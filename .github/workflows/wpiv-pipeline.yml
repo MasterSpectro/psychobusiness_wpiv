@@ -25,6 +25,16 @@ jobs:
           curl --fail --location --retry 3 --retry-delay 5 "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_data_2020_monthly.en.csv" -o data/raw/ecb.CES_data_2020_monthly.en.csv
           curl --fail --location --retry 3 --retry-delay 5 "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_data_2021_monthly.en.csv" -o data/raw/ecb.CES_data_2021_monthly.en.csv
 
+      - name: Download official ECB CES quarterly microdata 2020–2025
+        run: |
+          set -euo pipefail
+          for year in 2020 2021 2022 2023 2024 2025; do
+            curl --fail --location --retry 3 --retry-delay 5 \
+              "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_data_${year}_quarterly.en.csv" \
+              -o "data/raw/ecb.CES_data_${year}_quarterly.en.csv"
+          done
+
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
