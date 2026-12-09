@@ -34,10 +34,12 @@ controls:
   - C3010
   - C3110
   - B7040_QUINTILE
-  - age_if_available
+  - A1010_AGE_PREC_as_four_categories: {1: "18-34", 2: "35-49", 3: "50-70", 4: "71+"}
   - employment_status_only_post_wave_32_sensitivity
   - sex_education_household_size_only_if_dictionary_mapping_verified
 inference:
+  H1_sample: complete_case_individual_panel
+  H2_sample: complete_case_panel_with_quintile_wave_effective_N_at_least_100
   primary: respondent_clustered_standard_errors
   sensitivity: respondent_and_wave_two_way_clustered_standard_errors
 prediction:
@@ -47,5 +49,6 @@ prediction:
 robustness:
   weighting: weighted_and_unweighted
   disagreement_alternatives: [weighted_IQR, weighted_MAD]
+  disagreement_alternative_status: descriptive_diagnostics_only_until_leave_one_out_models_are_implemented
   no_unprespecified_winsorization: true
   no_causal_interpretation: true
