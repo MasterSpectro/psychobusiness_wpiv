@@ -38,7 +38,7 @@ GitHub Actions executes the tests and pipeline on relevant pushes and manual dis
 - `two_way_cluster_sensitivity.json`: respondent and wave clustered standard errors.
 - `unweighted_sensitivity.json`: unweighted model sensitivity.
 - `temporal_holdout.json`: final 12-wave temporal evaluation.
-- `secondary_analyses.json`: C6020 t+12 linkage diagnostics.
+- `secondary_analyses.json`: C6020 t+12 panel estimates, post-wave-32 EMP_STATUS sensitivity, and exploratory B4050/B4100 correlations.
 - `run_manifest.json`: software/config hashes and stage statuses.
 
 ## Scientific safeguards
