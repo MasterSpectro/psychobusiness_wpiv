@@ -119,6 +119,29 @@ class CrossCountryModelTests(unittest.TestCase):
         self.assertEqual(fit["weight"], "unweighted")
         self.assertIn("u_it", fit["coefficients"])
 
+    def test_temporal_interaction_model_estimates_slope_difference(self):
+        rng = np.random.default_rng(20261210)
+        rows = []
+        for entity in range(120):
+            entity_effect = rng.normal()
+            for wave in range(8):
+                u = rng.normal()
+                late = float(wave >= 4)
+                y = 0.5 * u - 0.7 * u * late + entity_effect + rng.normal(scale=0.5)
+                rows.append({
+                    "entity": f"R{entity}", "country_wave_time": wave,
+                    "wgt": float(rng.uniform(0.5, 2.0)),
+                    "c6120_next": y, "u_it": u, "u_it_late": u * late,
+                    "d_loo": rng.normal()
+                })
+        fit = model_fit(
+            pd.DataFrame(rows), ["u_it", "u_it_late", "d_loo"],
+            pooled=True, weighted=True
+        )
+        self.assertEqual(fit["status"], "estimated")
+        self.assertIn("u_it_late", fit["coefficients"])
+        self.assertLess(fit["coefficients"]["u_it_late"]["estimate"], 0)
+
     def test_heterogeneity_q_requires_two_countries(self):
         out = heterogeneity_q({
             "FR": {"status": "estimated", "coefficients": {"u_it": {"estimate": 0.2, "std_error": 0.1}}},
