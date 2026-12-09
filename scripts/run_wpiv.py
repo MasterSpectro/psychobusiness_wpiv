@@ -343,7 +343,7 @@ def secondary(panel,outdir):
             "income_q","age_2","age_3","age_4","wgt"]
     z=eligible.dropna(subset=needed).copy()
     z=z.loc[z.wgt>0]
-    if len(z)>=1000:
+    if len(z)>0:
         from linearmodels.panel import PanelOLS
         z=z.set_index(["a0010","wave"]).sort_index()
         base=["c6120","c3010","c3110","income_q","age_2","age_3","age_4"]
@@ -363,7 +363,7 @@ def secondary(panel,outdir):
           "models":estimates,"status":"secondary_panel_models_estimated"})
     else:
         result["C6020_t_plus_12"].update({"complete_case_n":int(len(z)),
-          "status":"descriptive_only_insufficient_complete_case_sample"})
+          "status":"descriptive_only_no_complete_case_observations"})
     (outdir/"secondary_analyses.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
     return result
 
