@@ -527,6 +527,34 @@ def quarterly_target_mask(frame, outcome):
     raise ValueError(f"Unsupported quarterly employment outcome: {outcome}")
 
 
+def quarterly_panel_diagnostics(sample, outcome):
+    """Describe the repeated-measures support behind quarterly fixed-effects models."""
+    if sample.empty:
+        return {
+            "respondents": 0, "respondents_with_2plus_waves": 0,
+            "singleton_respondents": 0, "median_waves_per_respondent": None,
+            "respondents_with_within_outcome_variation": 0,
+            "respondents_with_within_U_variation": 0,
+            "respondents_with_within_D_variation": 0
+        }
+    by_id = sample.groupby("a0010", observed=True)
+    counts = by_id.size()
+    def varying_respondents(variable):
+        if variable not in sample.columns:
+            return 0
+        return int((by_id[variable].nunique(dropna=True) > 1).sum())
+    return {
+        "respondents": int(counts.size),
+        "respondents_with_2plus_waves": int((counts >= 2).sum()),
+        "singleton_respondents": int((counts == 1).sum()),
+        "median_waves_per_respondent": float(counts.median()),
+        "max_waves_per_respondent": int(counts.max()),
+        "respondents_with_within_outcome_variation": varying_respondents(outcome),
+        "respondents_with_within_U_variation": varying_respondents("u_it"),
+        "respondents_with_within_D_variation": varying_respondents("d_loo")
+    }
+
+
 def run_quarterly_employment_analysis(monthly, outdir):
     """Estimate quarterly job-finding/job-loss expectations using official CES modules.
 
@@ -630,16 +658,22 @@ def run_quarterly_employment_analysis(monthly, outdir):
         ("q2302", 2, "unemployed_job_finding"),
         ("q2352", 1, "employed_job_loss")
     ]:
-        sample = linked.loc[quarterly_target_mask(linked, outcome)].copy()
+        eligible = linked.loc[quarterly_target_mask(linked, outcome)].copy()
+        eligible_n = int(len(eligible))
+        eligible_respondents = int(eligible.a0010.nunique())
         needed = sorted(set(base + ["c1120", "u_it", "mu_loo", "d_loo",
                                     "wgt_q", outcome]))
-        sample = sample.dropna(subset=needed)
+        sample = eligible.dropna(subset=needed)
         sample = sample.loc[sample.wgt_q > 0].copy()
+        panel_diagnostics = quarterly_panel_diagnostics(sample, outcome)
         summary = {
             "status": "insufficient_data",
+            "eligible_n_before_complete_case": eligible_n,
+            "eligible_respondents_before_complete_case": eligible_respondents,
             "nobs": int(len(sample)),
             "unique_respondents": int(sample.a0010.nunique()),
             "waves": sorted(map(int, sample.wave.unique())),
+            "panel_diagnostics": panel_diagnostics,
             "outcome": outcome,
             "employment_population": status_label,
             "models": {}
@@ -647,6 +681,7 @@ def run_quarterly_employment_analysis(monthly, outdir):
         # Require enough repeated observations to identify two-way fixed effects.
         if len(sample) >= 100 and sample.a0010.nunique() >= 30 and sample.wave.nunique() >= 4:
             sample = sample.set_index(["a0010", "wave"]).sort_index()
+            all_fits_succeeded = True
             for model_name, predictors in specs.items():
                 formula = outcome + " ~ 1 + " + " + ".join(predictors) + " + EntityEffects + TimeEffects"
                 model_results = {}
@@ -654,24 +689,44 @@ def run_quarterly_employment_analysis(monthly, outdir):
                     fit_data = {"data": sample, "drop_absorbed": True, "check_rank": False}
                     if weight_arg is not None:
                         fit_data["weights"] = weight_arg
-                    mod = PanelOLS.from_formula(formula, **fit_data)
+                    try:
+                        mod = PanelOLS.from_formula(formula, **fit_data)
+                    except Exception as exc:
+                        all_fits_succeeded = False
+                        model_results[f"{weight_label}_model_setup"] = {
+                            "status": "failed", "reason": f"{type(exc).__name__}: {exc}"
+                        }
+                        continue
                     for covariance_label, covariance_args in [
                         ("respondent_clustered", {"cov_type": "clustered", "cluster_entity": True}),
                         ("two_way_clustered", {"cov_type": "clustered", "cluster_entity": True, "cluster_time": True})
                     ]:
-                        fit = mod.fit(**covariance_args)
-                        model_results[f"{weight_label}_{covariance_label}"] = {
-                            "nobs": int(fit.nobs),
-                            "params": {k: float(v) for k, v in fit.params.items()},
-                            "std_errors": {k: float(v) for k, v in fit.std_errors.items()},
-                            "pvalues": {k: float(v) for k, v in fit.pvalues.items()},
-                            "covariance": covariance_label,
-                            "weight": "WGT_Q" if weight_arg is not None else "unweighted"
-                        }
+                        try:
+                            fit = mod.fit(**covariance_args)
+                            model_results[f"{weight_label}_{covariance_label}"] = {
+                                "status": "estimated",
+                                "nobs": int(fit.nobs),
+                                "params": {k: float(v) for k, v in fit.params.items()},
+                                "std_errors": {k: float(v) for k, v in fit.std_errors.items()},
+                                "pvalues": {k: float(v) for k, v in fit.pvalues.items()},
+                                "covariance": covariance_label,
+                                "weight": "WGT_Q" if weight_arg is not None else "unweighted"
+                            }
+                        except Exception as exc:
+                            all_fits_succeeded = False
+                            model_results[f"{weight_label}_{covariance_label}"] = {
+                                "status": "failed", "reason": f"{type(exc).__name__}: {exc}"
+                            }
                 summary["models"][model_name] = model_results
-            summary["status"] = "estimated"
+            summary["status"] = "estimated" if all_fits_succeeded else "partially_estimated"
         results[status_label] = summary
     audit["analyses"] = results
+    analysis_statuses = [v.get("status") for v in results.values()]
+    audit["status"] = (
+        "estimated" if analysis_statuses and all(s == "estimated" for s in analysis_statuses)
+        else "partially_estimated" if any(s in ("estimated", "partially_estimated") for s in analysis_statuses)
+        else "insufficient_data"
+    )
     audit["interpretation_guardrail"] = (
         "These are subjective three-month labour-market probabilities, not realised transitions "
         "or official unemployment rates. Associations are not causal. Q2302/Q2352 are estimated "
