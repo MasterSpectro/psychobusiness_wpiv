@@ -148,7 +148,7 @@ def make_country_panel(frame: pd.DataFrame) -> pd.DataFrame:
     return d
 
 
-def model_fit(sample: pd.DataFrame, terms: list[str], pooled: bool = False) -> dict:
+def model_fit(sample: pd.DataFrame, terms: list[str], pooled: bool = False, weighted: bool = True) -> dict:
     if sample.empty:
         return {"status": "blocked", "reason": "No complete-case observations."}
     index_time = "country_wave_time" if pooled else "wave"
@@ -158,7 +158,7 @@ def model_fit(sample: pd.DataFrame, terms: list[str], pooled: bool = False) -> d
     formula = "c6120_next ~ 1 + " + " + ".join(terms) + " + EntityEffects + TimeEffects"
     try:
         fit = PanelOLS.from_formula(
-            formula, data=x, weights=x.wgt,
+            formula, data=x, weights=(x.wgt if weighted else None),
             drop_absorbed=True, check_rank=False
         ).fit(cov_type="clustered", cluster_entity=True)
     except Exception as exc:
@@ -168,7 +168,7 @@ def model_fit(sample: pd.DataFrame, terms: list[str], pooled: bool = False) -> d
         "respondents": int(x.index.get_level_values(0).nunique()),
         "time_effects": "country × wave" if pooled else "wave within country",
         "covariance": "respondent-clustered",
-        "weight": "WGT",
+        "weight": "WGT" if weighted else "unweighted",
         "coefficients": {
             name: {"estimate": float(fit.params[name]),
                    "std_error": float(fit.std_errors[name]),
@@ -283,6 +283,40 @@ def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
         strict_group, MODEL_BASE + ["c1120", "u_it", "mu_loo", "d_loo"],
         pooled=True
     )
+
+    strict_terms = MODEL_BASE + ["c1120", "u_it", "mu_loo", "d_loo"]
+    strict_unweighted_pooled_m3 = model_fit(
+        strict_group, strict_terms, pooled=True, weighted=False
+    )
+    strict_unweighted_country_m3 = {
+        country: model_fit(
+            strict_group.loc[strict_group.country.eq(country)].copy(),
+            strict_terms, weighted=False
+        )
+        for country in sorted(countries)
+    }
+    # Temporal stability: split the strict M3 sample at its median predictor wave.
+    # Each half is re-estimated independently with the same specification.
+    temporal_split = {"status": "not_available"}
+    if strict_group.wave.nunique() >= 4:
+        split_wave = int(strict_group.wave.median())
+        early = strict_group.loc[strict_group.wave.le(split_wave)].copy()
+        late = strict_group.loc[strict_group.wave.gt(split_wave)].copy()
+        temporal_split = {
+            "status": "estimated",
+            "split_rule": "strict M3 sample split at median predictor wave",
+            "split_wave": split_wave,
+            "early": {
+                "first_wave": int(early.wave.min()) if len(early) else None,
+                "last_wave": int(early.wave.max()) if len(early) else None,
+                "model": model_fit(early, strict_terms, pooled=True)
+            },
+            "late": {
+                "first_wave": int(late.wave.min()) if len(late) else None,
+                "last_wave": int(late.wave.max()) if len(late) else None,
+                "model": model_fit(late, strict_terms, pooled=True)
+            }
+        }
     country_h1 = {
         c: v["individual_sample"]["M2"] for c, v in country_results.items()
     }
@@ -338,7 +372,14 @@ def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
             "support": strict_support,
             "pooled_M3": strict_pooled_m3,
             "country_M3": strict_country_m3,
+            "H1_U_it_heterogeneity": heterogeneity_q(strict_country_m3, "u_it"),
             "H2_D_gt_heterogeneity": heterogeneity_q(strict_country_m3, "d_loo"),
+            "robustness": {
+                "unweighted_pooled_M3_same_strict_sample": strict_unweighted_pooled_m3,
+                "unweighted_country_M3_same_strict_sample": strict_unweighted_country_m3,
+                "temporal_split_weighted_M3": temporal_split,
+                "interpretation": "Unweighted models assess dependence on WGT; early/late estimates assess temporal stability. Both are sensitivity analyses and do not replace the weighted full-period primary specification."
+            },
             "rule": "Recalculate WGT effective N within exact M3 complete-case country × wave × income-quintile cells; retain cells with effective N >= 100."
         },
         "interpretation_guardrail": (
