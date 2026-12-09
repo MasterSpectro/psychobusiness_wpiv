@@ -4,7 +4,7 @@ import pandas as pd
 
 from scripts.run_cross_country import (
     add_country_group_stats, make_country_panel, heterogeneity_q, validate_audit_gate,
-    filter_m3_complete_case_cells
+    filter_m3_complete_case_cells, model_fit
 )
 
 
@@ -98,6 +98,26 @@ class CrossCountryModelTests(unittest.TestCase):
         )
         self.assertEqual(len(strict), 240)
         self.assertEqual(diag["cells_excluded"], 0)
+
+    def test_unweighted_model_fit_runs_without_WGT(self):
+        rng = np.random.default_rng(20261209)
+        rows = []
+        for entity in range(80):
+            entity_effect = rng.normal()
+            for wave in range(4):
+                u = rng.normal()
+                d = rng.normal()
+                rows.append({
+                    "entity": f"R{entity}", "wave": wave,
+                    "wgt": float(rng.uniform(0.5, 2.0)),
+                    "c6120_next": 0.4 * u - 0.2 * d + entity_effect + rng.normal(),
+                    "u_it": u, "d_loo": d
+                })
+        fit = model_fit(pd.DataFrame(rows), ["u_it", "d_loo"],
+                        pooled=False, weighted=False)
+        self.assertEqual(fit["status"], "estimated")
+        self.assertEqual(fit["weight"], "unweighted")
+        self.assertIn("u_it", fit["coefficients"])
 
     def test_heterogeneity_q_requires_two_countries(self):
         out = heterogeneity_q({
