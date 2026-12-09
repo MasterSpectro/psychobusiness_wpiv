@@ -12,9 +12,9 @@ This repository implements the empirical protocol in `WP_IV_Protocole_Empirique_
 - Group mean and disagreement are calculated leave-one-out for each respondent.
 - Primary outcome: C6120 at t+1 (household spending expectation, not realized consumption).
 - Secondary outcome: C6020 at t+12 if panel continuity permits.
-- Models M0–M3 with respondent and wave fixed effects; respondent-clustered standard errors.
+- Models M0–M3 with respondent and wave fixed effects; respondent-clustered standard errors. H1 uses the individual complete-case sample; H2/M3 uses the subset with eligible quintile-wave cells (effective N ≥ 100).
 - Temporal holdout: last 12 waves; no random train/test split.
-- Robustness: weighted/unweighted estimates, alternative dispersion measures and two-way clustering sensitivity.
+- Robustness: weighted/unweighted estimates and two-way clustering sensitivity. Weighted IQR/MAD are currently descriptive diagnostics, not substitutes for the confirmatory leave-one-out SD model.
 
 ## Important data coverage limitation
 
@@ -33,7 +33,7 @@ GitHub Actions executes the tests and pipeline on relevant pushes and manual dis
 ## Outputs
 
 - `data_audit.json`: file hashes, coverage, missing columns, probability validity and exclusions.
-- `wave_descriptives.csv`: wave-level sample and descriptive summaries.
+- `wave_descriptives.csv`: wave-level sample and descriptive summaries, with calendar month mapping.
 - `panel_models.json`: M0–M3 coefficients, uncertainty and H1/H2 tests.
 - `two_way_cluster_sensitivity.json`: respondent and wave clustered standard errors.
 - `unweighted_sensitivity.json`: unweighted model sensitivity.
