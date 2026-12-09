@@ -2,7 +2,7 @@ import math
 import unittest
 import numpy as np
 import pandas as pd
-from scripts.run_wpiv import entropy, six_bins, weighted_quantile
+from scripts.run_wpiv import entropy, six_bins, weighted_quantile, loo_weighted_quantiles
 
 class ProtocolTests(unittest.TestCase):
     def test_entropy_uniform_six_bins(self):
@@ -26,5 +26,19 @@ class ProtocolTests(unittest.TestCase):
         self.assertTrue(np.allclose(q,[[.2,.1,.1,.1,.1,.4]]))
     def test_weighted_quantile(self):
         self.assertAlmostEqual(weighted_quantile([0,10],[1,1],.5),5.0)
+
+    def test_loo_weighted_quantiles_exclude_each_observation(self):
+        x=np.array([1.0,2.0,3.0])
+        w=np.array([1.0,1.0,1.0])
+        q=loo_weighted_quantiles(x,w,[0.25,0.75])
+        self.assertTrue(np.allclose(q,[[2.0,3.0],[1.0,3.0],[1.0,2.0]]))
+    def test_loo_weighted_quantiles_respect_weights(self):
+        x=np.array([1.0,2.0,3.0])
+        w=np.array([1.0,2.0,1.0])
+        q=loo_weighted_quantiles(x,w,[0.5])
+        self.assertTrue(np.allclose(q[:,0],[2.0,1.0,2.0]))
+    def test_loo_weighted_quantiles_reject_invalid_weights(self):
+        with self.assertRaises(ValueError):
+            loo_weighted_quantiles([1,2],[1,0],[0.5])
 
 if __name__=="__main__": unittest.main()
