@@ -517,6 +517,154 @@ def secondary(panel,outdir):
     (outdir/"secondary_analyses.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
     return result
 
+
+def run_quarterly_employment_analysis(monthly, outdir):
+    """Estimate quarterly job-finding/job-loss expectations using official CES modules.
+
+    Q2302 is observed for respondents classified unemployed (EMP_STATUS_Q=2);
+    Q2352 is observed for respondents classified employed (EMP_STATUS_Q=1).
+    Both outcomes refer to the next three months and are kept as separate samples.
+    """
+    raw = ROOT / "data" / "raw"
+    files = sorted(raw.glob("ecb.CES_data_*_quarterly.en.csv"))
+    audit = {"source_files": [], "status": "blocked", "reason": None}
+    frames = []
+    required = ["a0010", "a0020", "a0030", "wgt_q", "emp_status_q", "q2302", "q2352"]
+    for path in files:
+        header = pd.read_csv(path, nrows=0).columns.str.lower().tolist()
+        missing = [c for c in required if c not in header]
+        item = {"file": str(path.relative_to(ROOT)), "sha256": digest(path),
+                "bytes": path.stat().st_size, "missing_columns": missing}
+        if missing:
+            item["status"] = "blocked_missing_columns"
+            audit["source_files"].append(item)
+            continue
+        chunks = []
+        rows = french = 0
+        for ch in pd.read_csv(path, usecols=required + [
+                c for c in ["a1010_age_prec_q", "b7040_quintile_q"] if c in header],
+                chunksize=100000, dtype=str, encoding="utf-8-sig", low_memory=False):
+            rows += len(ch)
+            fr = ch.loc[ch.a0020.astype(str).str.upper().str.strip().eq("FR")].copy()
+            french += len(fr)
+            if not fr.empty:
+                chunks.append(fr)
+        item.update({"status": "audited", "rows_scanned": rows, "france_rows": french})
+        audit["source_files"].append(item)
+        if chunks:
+            frames.append(pd.concat(chunks, ignore_index=True))
+    if not frames:
+        audit["reason"] = "No quarterly CES files with the required employment variables are available."
+        (outdir / "quarterly_employment_analysis.json").write_text(
+            json.dumps(audit, indent=2, ensure_ascii=False), encoding="utf-8")
+        return audit
+
+    q = pd.concat(frames, ignore_index=True)
+    q["a0010"] = q.a0010.astype(str)
+    q["a0020"] = q.a0020.astype(str).str.upper().str.strip()
+    q["wave"] = num(q.a0030)
+    q = q.loc[q.a0020.eq("FR") & q.wave.notna()].copy()
+    q["wave"] = q.wave.astype(int)
+    if q.duplicated(["a0010", "wave"]).any():
+        dup = int(q.duplicated(["a0010", "wave"], keep=False).sum())
+        raise RuntimeError(f"Duplicate quarterly respondent-wave keys: {dup}")
+    for c in ["wgt_q", "emp_status_q", "q2302", "q2352",
+              "a1010_age_prec_q", "b7040_quintile_q"]:
+        if c not in q.columns:
+            q[c] = np.nan
+        q[c] = num(q[c])
+    q.loc[~q.wgt_q.gt(0), "wgt_q"] = np.nan
+    q.loc[~q.emp_status_q.isin([1, 2, 3, 4]), "emp_status_q"] = np.nan
+    for c in ["q2302", "q2352"]:
+        q.loc[~q[c].between(0, 100), c] = np.nan
+    q["income_q_q"] = q.b7040_quintile_q
+    q.loc[~q.income_q_q.between(1, 5), "income_q_q"] = np.nan
+    q["age_group_q"] = q.a1010_age_prec_q
+    q.loc[~q.age_group_q.isin([1, 2, 3, 4]), "age_group_q"] = np.nan
+    for k in (2, 3, 4):
+        q[f"age_{k}_q"] = np.where(q.age_group_q.notna(),
+                                    (q.age_group_q == k).astype(float), np.nan)
+
+    # Same respondent and CES wave only: no nearest-month or forward-fill matching.
+    monthly_cols = ["a0010", "wave", "c1120", "u_it", "mu_loo", "d_loo",
+                    "c3010", "c3110"]
+    m = monthly[monthly_cols].copy()
+    m["a0010"] = m.a0010.astype(str)
+    m = m.drop_duplicates(["a0010", "wave"])
+    linked = q.merge(m, on=["a0010", "wave"], how="left", validate="one_to_one",
+                     indicator=True)
+    audit.update({
+        "status": "audited",
+        "france_quarterly_rows": int(len(q)),
+        "quarterly_waves": sorted(map(int, q.wave.unique())),
+        "monthly_exact_key_match_rows": int(linked._merge.eq("both").sum()),
+        "monthly_exact_key_match_rate": float(linked._merge.eq("both").mean()),
+        "employment_status_codes": {
+            "1": "employed", "2": "unemployed", "3": "retired", "4": "other"
+        },
+        "outcomes": {
+            "q2302": "probability (0-100) of finding an acceptable job within 3 months; unemployed respondents only",
+            "q2352": "probability (0-100) of losing current job within 3 months; employed respondents only"
+        },
+        "matching_rule": "exact A0010 x A0030 match; no imputation or nearest-wave linkage"
+    })
+    linked = linked.loc[linked._merge.eq("both")].drop(columns="_merge")
+    base = ["c3010", "c3110", "income_q_q", "age_2_q", "age_3_q", "age_4_q"]
+    specs = {
+        "M0": base,
+        "M1": base + ["c1120"],
+        "M2": base + ["c1120", "u_it"],
+        "M3": base + ["c1120", "u_it", "mu_loo", "d_loo"]
+    }
+    results = {}
+    for outcome, status_code, status_label in [
+        ("q2302", 2, "unemployed_job_finding"),
+        ("q2352", 1, "employed_job_loss")
+    ]:
+        sample = linked.loc[(linked.emp_status_q == status_code) &
+                            linked[outcome].between(0, 100)].copy()
+        needed = sorted(set(base + ["c1120", "u_it", "mu_loo", "d_loo",
+                                    "wgt_q", outcome]))
+        sample = sample.dropna(subset=needed)
+        sample = sample.loc[sample.wgt_q > 0].copy()
+        summary = {
+            "status": "insufficient_data",
+            "nobs": int(len(sample)),
+            "unique_respondents": int(sample.a0010.nunique()),
+            "waves": sorted(map(int, sample.wave.unique())),
+            "outcome": outcome,
+            "employment_population": status_label,
+            "models": {}
+        }
+        # Require enough repeated observations to identify two-way fixed effects.
+        if len(sample) >= 100 and sample.a0010.nunique() >= 30 and sample.wave.nunique() >= 4:
+            sample = sample.set_index(["a0010", "wave"]).sort_index()
+            for model_name, predictors in specs.items():
+                formula = outcome + " ~ 1 + " + " + ".join(predictors) + " + EntityEffects + TimeEffects"
+                fit = PanelOLS.from_formula(
+                    formula, data=sample, weights=sample.wgt_q,
+                    drop_absorbed=True, check_rank=False
+                ).fit(cov_type="clustered", cluster_entity=True)
+                summary["models"][model_name] = {
+                    "nobs": int(fit.nobs),
+                    "params": {k: float(v) for k, v in fit.params.items()},
+                    "std_errors": {k: float(v) for k, v in fit.std_errors.items()},
+                    "pvalues": {k: float(v) for k, v in fit.pvalues.items()},
+                    "covariance": "respondent-clustered",
+                    "weight": "WGT_Q"
+                }
+            summary["status"] = "estimated"
+        results[status_label] = summary
+    audit["analyses"] = results
+    audit["interpretation_guardrail"] = (
+        "These are subjective three-month labour-market probabilities, not realised transitions "
+        "or official unemployment rates. Associations are not causal. Q2302/Q2352 are estimated "
+        "in separate status-eligible populations."
+    )
+    (outdir / "quarterly_employment_analysis.json").write_text(
+        json.dumps(audit, indent=2, ensure_ascii=False), encoding="utf-8")
+    return audit
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--config",default="config/study.yml")
@@ -535,6 +683,8 @@ def main():
         rawdata,audits=load_data(raw)
         d=construct_features(rawdata)
         d,g=add_group_stats(d)
+        quarterly_employment=run_quarterly_employment_analysis(d,out)
+        manifest["stages"]["quarterly_employment_analysis"]=quarterly_employment.get("status","unknown")
         panel=make_panel(d)
         # Aggregate-only wave descriptives; never export A0010 or row-level microdata.
         wave=d.groupby("wave").agg(n_france=("a0010","size"),n_U_valid=("u_it","count"),
