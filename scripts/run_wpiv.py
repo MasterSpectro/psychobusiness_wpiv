@@ -136,7 +136,7 @@ def audit_and_features(raw_dir, out_dir, first_wave):
       "instrument":"C1152","instrument_start_wave":first_wave,
       "probability_scale":"0-100 points converted to 0-1",
       "sum_tolerance_points":TOLERANCE_POINTS,
-      "special_codes_excluded":sorted(SPECIAL-{"")},
+      "special_codes_excluded":sorted(SPECIAL - {""})},
       "note":"C1150 is not pooled with C1152; only waves at or after first_wave are analyzed."}
     (out_dir/"data_audit.json").write_text(json.dumps(audit,indent=2,ensure_ascii=False),encoding="utf-8")
     return audit,features
