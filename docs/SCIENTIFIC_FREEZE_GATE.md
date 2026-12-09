@@ -1,17 +1,52 @@
 # WPIV — Frozen empirical protocol and audit trail
 
-This implementation follows WP_IV_Protocole_Empirique_CES_v0_2.docx.
+This implementation follows `WP_IV_Protocole_Empirique_CES_v0_2.docx`.
 
-- Harmonize C1150 (waves <=30) and C1152 (waves >=31) to six common bins.
-- Individual uncertainty U_it = -sum(q_ikt ln q_ikt)/ln(6).
-- Group disagreement D_g_t = weighted standard deviation of C1120 within France x B7040_QUINTILE x wave.
-- Compute group mean and D_g_t leave-one-out for each respondent to avoid mechanical self-inclusion.
-- Confirmatory group cells require effective N >= 100.
-- Outcome is C6120 at t+1, a household spending expectation, not realized spending.
-- M0 baseline C6120_it and controls plus respondent and wave fixed effects; M1 adds C1120; M2 adds U_it; M3 adds leave-one-out group mean C1120 and leave-one-out D_g_t.
-- Cluster standard errors by respondent; two-way respondent/wave clustering is a sensitivity.
-- Temporal holdout reserves the last 12 waves; random splits are prohibited.
-- C6020 at t+12 is secondary and conditional on panel continuity.
-- Other countries are deferred until French results and measurement comparability are validated.
+## Measurement and sample
 
-No raw respondent-level microdata or respondent identifiers are exported. The outputs contain aggregate wave and model summaries only.
+- France-only monthly CES sample, waves 4–81 (April 2020–September 2026).
+- C1150 is used through wave 30; C1152 from wave 31 onward.
+- Both instruments are harmonized into six common inflation-probability bins before entropy is calculated.
+- Individual uncertainty: (U_{it}=-\sum_{k=1}^{6}q_{ikt}\ln(q_{ikt})/\ln(6)).
+- Group disagreement: WGT-weighted standard deviation of C1120 within France × B7040_QUINTILE × wave.
+- Group mean and group standard deviation are recomputed leave-one-out for every respondent.
+- Confirmatory group cells require effective N ≥ 100.
+- Primary outcome: C6120 at the next consecutive monthly wave (t+1), an expectation rather than realized spending.
+- Secondary outcome: C6020 at t+12, a retrospective self-report, never substituted for C6120.
+
+## Frozen model ladder
+
+- M0: C6120_it + C3010 + C3110 + income quintile + age-group indicators + respondent FE + wave FE.
+- M1: M0 + C1120_it.
+- M2: M1 + U_it.
+- M3: M2 + leave-one-out group mean C1120 + leave-one-out D_g_t.
+
+H1 is evaluated in the individual complete-case sample. H2/M3 is evaluated in the sample with eligible quintile-wave group statistics. WGT is used as an analytical weight; standard errors are clustered by respondent. Two-way respondent/wave clustering and unweighted estimates are sensitivity checks. The final 12 predictive-origin waves are reserved for temporal holdout; random splitting is prohibited.
+
+## Background and secondary measures
+
+- The background module is linked internally by A0010/A0020. It provides gender, household size, education, B4050 risk attitude and B4100 trust.
+- Gender, education and household size are time-invariant in the background file and are absorbed by respondent fixed effects.
+- B4050/B4100 are used only in exploratory respondent-level Spearman correlations.
+- EMP_STATUS is a categorical post-wave-32 sensitivity only; it is not extrapolated to earlier waves.
+- Weighted IQR/MAD are currently descriptive diagnostics. Leave-one-out IQR/MAD alternative-regressor models remain an outstanding robustness extension.
+- Cross-country replication is deferred until French results and measurement comparability are validated.
+
+## Latest validated result (workflow run 48301690932)
+
+- 231,240 French monthly records; 15,110 respondents; 78 waves.
+- 218,540 valid probability allocations; 12,700 excluded allocations.
+- Background module matched 100% of monthly records.
+- Complete-case M0–M3 sample: 140,352 observations.
+- H1: weighted coefficient on U_it = −0.2549, p = 0.154.
+- H2: weighted coefficient on D_g_t = +0.00750, p = 0.802.
+- Joint Wald test: χ²(2) = 2.096, p = 0.351.
+- Unweighted H1 is significant (p = 0.027), indicating sensitivity to weighting; H2 remains insignificant.
+- Twelve-wave holdout shows no material predictive improvement from M3 over M0.
+- C6020 t+12 secondary models and post-wave-32 employment-status sensitivity do not show significant U_it or D_g_t coefficients.
+
+These are conditional associations, not causal effects. The current evidence does not support H1 or H2 robustly in the French primary specification.
+
+## Data protection and outputs
+
+No raw respondent-level microdata, respondent identifiers or row-level panel files are exported as workflow artifacts. Outputs contain aggregate wave statistics, model coefficients, audit metadata and diagnostics only.
