@@ -102,12 +102,38 @@ def load_data(raw):
     if duplicate_count:
         examples=data.loc[dup,keys].head(10).to_dict("records")
         raise RuntimeError(f"Duplicate respondent-wave keys ({duplicate_count}); examples={examples}")
+    # Link the official CES background module by respondent ID and country only.
+    bg_path=raw/"ecb.CES_data_background.en.csv"
+    bg_vars=["a1020_prec","b1000_prec","b2100_prec","b4050","b4100"]
+    if bg_path.exists():
+        bh=pd.read_csv(bg_path,nrows=0).columns.str.lower().tolist()
+        bkeep=["a0010","a0020"]+[c for c in bg_vars if c in bh]
+        if not {"a0010","a0020"}.issubset(bh):
+            raise RuntimeError("Background module lacks A0010/A0020 linking keys.")
+        bg=pd.read_csv(bg_path,usecols=bkeep,dtype=str,encoding="utf-8-sig")
+        bg["a0010"]=bg.a0010.astype(str)
+        bg["a0020"]=bg.a0020.astype(str).str.upper().str.strip()
+        bg=bg.loc[bg.a0020.eq("FR")].copy()
+        if bg.duplicated(["a0010","a0020"]).any():
+            raise RuntimeError("Duplicate French respondent keys in CES background module.")
+        bg_rows=len(bg)
+        data=data.merge(bg,on=["a0010","a0020"],how="left",validate="many_to_one")
+        for c in bg_vars:
+            if c not in data.columns: data[c]=np.nan
+        audits.append({"file":str(bg_path.relative_to(ROOT)),"sha256":digest(bg_path),
+          "bytes":bg_path.stat().st_size,"status":"audited_background_module",
+          "french_background_respondents":int(bg_rows),
+          "monthly_rows_matched":int(data.a1020_prec.notna().sum()),
+          "match_rate":float(data.a1020_prec.notna().mean())})
+    else:
+        for c in bg_vars: data[c]=np.nan
+        audits.append({"file":str(bg_path),"status":"not_available_background_module"})
     return data,audits
 
 def construct_features(data):
     d=data.copy()
     # Convert numeric survey fields; special codes are filtered by valid ranges below.
-    numeric=BASE[3:]+C1150+C1152+OPTIONAL
+    numeric=BASE[3:]+C1150+C1152+OPTIONAL+["a1020_prec","b1000_prec","b2100_prec","b4050","b4100"]
     for c in numeric: d[c]=num(d[c])
     # Instrument selection is fixed by CES questionnaire history.
     old=d.wave<=30
@@ -138,6 +164,16 @@ def construct_features(data):
     d["income_q"]=num(d.b7040_quintile)
     d.loc[~d.income_q.between(1,5),"income_q"]=np.nan
     d["emp_status"]=num(d.emp_status)
+    d["gender"]=num(d.a1020_prec)
+    d.loc[~d.gender.isin([1,2]),"gender"]=np.nan
+    d["household_size"]=num(d.b1000_prec)
+    d.loc[~d.household_size.between(1,5),"household_size"]=np.nan
+    d["education"]=num(d.b2100_prec)
+    d.loc[~d.education.isin([1,2,3]),"education"]=np.nan
+    d["risk_attitude"]=num(d.b4050)
+    d.loc[~d.risk_attitude.between(1,7),"risk_attitude"]=np.nan
+    d["trust"]=num(d.b4100)
+    d.loc[~d.trust.between(0,10),"trust"]=np.nan
     # CES C1120 and C6120 valid ranges; sentinel values outside the range are excluded.
     d.loc[~d.c1120.between(-100,100),"c1120"]=np.nan
     d.loc[~d.c6120.between(-100,100),"c6120"]=np.nan
