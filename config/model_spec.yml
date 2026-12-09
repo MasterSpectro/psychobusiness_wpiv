@@ -54,7 +54,9 @@ secondary:
   - respondent_level_Spearman_correlations_of_mean_U_and_mean_D_with_B4050_risk_and_B4100_trust
 robustness:
   weighting: weighted_and_unweighted
-  disagreement_alternatives: [weighted_IQR, weighted_MAD]
-  disagreement_alternative_status: descriptive_diagnostics_only_until_leave_one_out_models_are_implemented
+  disagreement_alternatives: [leave_one_out_weighted_IQR, leave_one_out_weighted_MAD]
+  disagreement_alternative_status: estimated_in_separate_M3_models_with_weighted_and_unweighted_sensitivity
+  MAD_definition: leave_one_out_weighted_median_of_absolute_deviations_from_full_cell_weighted_median
+  IQR_definition: leave_one_out_weighted_inverse_ECDF_75th_minus_25th_percentile
   no_unprespecified_winsorization: true
   no_causal_interpretation: true
