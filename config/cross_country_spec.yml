@@ -1,0 +1,41 @@
+# Frozen design for the first CES cross-country replication stage.
+# Stage 1 is a comparability audit only; estimation is blocked until this audit passes.
+source: ECB Consumer Expectations Survey monthly microdata
+country_codes:
+  initial_six: [BE, DE, ES, FR, IT, NL]
+  expanded_eleven: [BE, DE, ES, FR, IT, NL, IE, EL, AT, PT, FI]
+cohorts:
+  six_country:
+    first_wave: 4
+    last_wave: 81
+    countries: initial_six
+  eleven_country:
+    first_wave: 28
+    last_wave: 81
+    countries: expanded_eleven
+panel_keys: [A0020, A0010, A0030]
+monthly_weight: WGT
+income_group: B7040_QUINTILE
+group_cell_keys: [A0020, A0030, B7040_QUINTILE]
+probability_sum_tolerance_points: 1.0
+probability_instrument:
+  C1150:
+    waves: [4, 30]
+    native_bins: 8
+    six_bin_mapping: [7+8, 6, 5, 4, 3, 1+2]
+  C1152:
+    waves: [31, 81]
+    native_bins: 10
+    six_bin_mapping: [8+9+10, 7, 6, 5, 4, 1+2+3]
+comparability_rules:
+  - Keep country-specific respondent identifiers distinct using A0020 x A0010.
+  - Keep income quintiles country-specific and wave-specific; never pool quintiles across countries.
+  - Calculate U_it from each respondent's harmonised six-bin distribution.
+  - Calculate group mean and D_gt within country x wave x income quintile cells.
+  - Retain WGT and report country-specific as well as population-weighted pooled results.
+  - For the expanded eleven-country cohort, use the common period beginning at wave 28.
+  - Do not interpret pooled coefficients as homogeneous country effects without country heterogeneity tests.
+  - Report country-wave sample support, effective sample sizes, probability validity and complete-case attrition.
+  - Keep the French replication as the benchmark and do not overwrite its frozen primary specification.
+status: audit_only
+estimation_allowed: false
