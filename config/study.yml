@@ -2,20 +2,19 @@ study_id: WP_IV
 country: FR
 raw_dir: data/raw
 output_dir: outputs
-min_effective_n: 100
-entropy_base: 6
-test_horizon: next_wave
-primary_model: M3
+first_c1150_wave: 1
+first_c1152_wave: 31
+minimum_group_effective_n: 100
+probability_sum_tolerance_points: 1.0
+test_horizon: next_monthly_wave
+temporal_holdout_waves: 12
 cluster_errors_by: respondent_id
-analysis_mode: post_wave31_c1152_only
+group_variable: B7040_QUINTILE
 outcome_config: config/outcome.yml
-required_confirmations:
-  - ces_variable_dictionary
-  - probability_recoding_table
-  - available_wave_inventory
 source_requirements:
   citation: ECB Consumer Expectations Survey
   acknowledgement: This paper uses data from the ECB Consumer Expectations Survey.
   scientific_use_only: true
   no_deanonymisation_or_individual_linkage: true
   send_research_copy_to: ecb-ces@ecb.europa.eu
+data_coverage_note: "The repository currently contains monthly microdata files from 2022 onward; 2020-2021 coverage must be obtained or explicitly excluded after source audit."
