@@ -88,11 +88,7 @@ class CrossCountryModelTests(unittest.TestCase):
         self.assertGreaterEqual(diag["effective_n_min_retained"], 100)
 
     def test_strict_m3_support_preserves_all_cells_above_threshold(self):
-        d = synthetic_frame()
-        d = add_country_group_stats(d)
-        panel = make_country_panel(d)
         # Construct the exact M3 complete-case subset expected by the filter.
-        panel["income_q"] = panel["income_q"] if "income_q" in panel else panel.get("income_q")
         strict, diag = filter_m3_complete_case_cells(
             pd.DataFrame({
                 "country": ["FR"] * 120 + ["DE"] * 120,
