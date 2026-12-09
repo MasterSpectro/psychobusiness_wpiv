@@ -60,3 +60,44 @@ robustness:
   IQR_definition: leave_one_out_weighted_inverse_ECDF_75th_minus_25th_percentile
   no_unprespecified_winsorization: true
   no_causal_interpretation: true
+
+quarterly_secondary_extension:
+  status: secondary_non_confirmatory
+  source: ECB_CES_quarterly_microdata
+  outcomes:
+    Q2302:
+      definition: probability_of_finding_acceptable_job_within_3_months
+      eligible_EMP_STATUS_Q: 2
+    Q2352:
+      definition: probability_of_losing_current_job_within_3_months
+      eligible_EMP_STATUS_Q: 1
+  valid_probability_range: [0, 100]
+  weight: WGT_Q
+  exact_link_keys: [A0010, A0030]
+  matching:
+    nearest_wave_matching: false
+    interpolation: false
+    forward_fill: false
+  models:
+    M0: quarterly_controls + respondent_FE + wave_FE
+    M1: M0 + C1120
+    M2: M1 + U_it
+    M3: M2 + leave_one_out_group_mean_C1120 + leave_one_out_D_gt
+  inference:
+    weighted_and_unweighted: true
+    respondent_clustered: true
+    respondent_and_wave_two_way_clustered: true
+  minimum_estimation_support:
+    complete_case_observations: 100
+    unique_respondents: 30
+    waves: 4
+  diagnostics_reported:
+    - eligible_to_complete_case_attrition
+    - repeated_respondents_and_singletons
+    - within_respondent_outcome_variation
+    - within_respondent_U_it_variation
+    - within_respondent_D_gt_variation
+  interpretation:
+    causal: false
+    observed_job_transitions: false
+    official_unemployment_rate: false
