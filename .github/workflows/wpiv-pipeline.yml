@@ -1,0 +1,40 @@
+name: WPIV reproducible pipeline
+on:
+  push:
+    branches: [main, "automation/**"]
+    paths:
+      - "config/**"
+      - "scripts/**"
+      - "wpiv/**"
+      - "tests/**"
+      - "requirements.txt"
+      - ".github/workflows/wpiv-pipeline.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit-and-describe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Scientific unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Audit CES, construct U_it and D_t^g, and produce descriptives
+        run: python scripts/run_wpiv.py --config config/study.yml --model-config config/model_spec.yml
+      - name: Upload aggregate reports only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wpiv-audit-reports
+          path: outputs/**
+          if-no-files-found: warn
+          retention-days: 30
