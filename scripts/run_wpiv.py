@@ -371,7 +371,7 @@ def main():
           "invalid_probability_rows":int((~d.prob_valid).sum()),
           "group_definition":"B7040_QUINTILE x wave","minimum_group_effective_n":MIN_GROUP_ESS,
           "group_cells_below_threshold":int((g.n_eff<MIN_GROUP_ESS).sum()),
-          "weights":"WGT; positive values only","no_microdata_export":True}
+          "weights":"WGT; positive values only","age_control":"A1010_AGE_PREC categorical: 1=18-34, 2=35-49, 3=50-70, 4=71+","no_microdata_export":True}
         (out/"data_audit.json").write_text(json.dumps(audit,indent=2,ensure_ascii=False),encoding="utf-8")
         manifest["stages"]["data_audit"]="passed"
         manifest["stages"]["six_bin_harmonisation_and_U_it"]="passed"
@@ -381,11 +381,13 @@ def main():
           "unique_respondents":int(panel.a0010.nunique()),
           "linked_t_to_t1":int(panel.c6120_next.notna().sum())}
         x,models=fit_models(panel,out)
-        manifest["stages"]["M0_M3_estimation"]="passed"
+        manifest["stages"]["M0_M2_individual_estimation"]="passed"
+        manifest["stages"]["M0_M3_group_estimation"]="passed" if isinstance(models["group_sample"],dict) and "M3" in models["group_sample"] else "blocked_group_effective_n"
+        manifest["estimation_sample_sizes"]={"individual_M2_n":models["individual_sample"]["M2"]["nobs"],"group_M3_n":models["group_sample"].get("M3",{}).get("nobs") if "M3" in models["group_sample"] else 0}
         manifest["hypotheses"]=models["hypothesis_tests"]
         manifest["stages"]["temporal_holdout"]=temporal_holdout(panel,out)
         manifest["stages"]["secondary_analyses"]=secondary(panel,out)
-        manifest["overall_status"]="COMPLETED_WITH_DOCUMENTED_SECONDARY_LIMITS"
+        manifest["overall_status"]="COMPLETED_WITH_DOCUMENTED_SECONDARY_LIMITS" if manifest["stages"]["M0_M3_group_estimation"]=="passed" else "PARTIAL_SUCCESS_H2_GROUP_SAMPLE_BLOCKED"
         code=0
     except Exception as e:
         manifest["overall_status"]="FAILED"; manifest["error"]=f"{type(e).__name__}: {e}"
