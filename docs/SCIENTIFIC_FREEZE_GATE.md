@@ -79,3 +79,16 @@ The quarterly module is exploratory and does not change the confirmatory monthly
 - The last historical monthly CI artifact does not validate the quarterly extension. The quarterly section remains preliminary until a fresh successful workflow artifact reproduces the estimates and diagnostics.
 
 Interpret Q2302/Q2352 only as subjective three-month probabilities conditional on current employment status. Do not describe them as realised transitions, causal effects or official unemployment rates.
+
+
+## Cross-country CES replication — comparability gate
+
+The first international replication stage is an aggregate-only comparability audit. It does not alter or replace the frozen French primary analysis.
+
+The ECB CES initially covered Belgium, Germany, Spain, France, Italy and the Netherlands from 2020. Ireland, Greece, Austria, Portugal and Finland entered the survey in 2022. The replication therefore pre-specifies two cohorts: the initial six countries from wave 4, and all eleven countries from wave 28 (April 2022), when the expanded sample is available. The cohort definitions and mapping are recorded in `config/cross_country_spec.yml`.
+
+The inflation-probability instruments are common across countries but changed over time: C1150 (eight bins) was used through wave 30; C1152 (ten bins) replaced it in wave 31. The six-bin harmonisation must preserve the same ordered intervals for all countries. Each respondent-wave record must be keyed by country × respondent ID × wave to prevent accidental cross-country ID collisions.
+
+The ECB guide defines B7040_QUINTILE from weighted household-income distributions at the country and wave level. Therefore, all group statistics must be calculated within country × wave × income-quintile cells. Pooling the same quintile label across countries would be invalid. The monthly WGT weight is retained; country-specific estimates must be reported alongside any population-weighted pooled estimate. A pooled model must account for country-specific wave conditions and test coefficient heterogeneity rather than assuming identical effects across countries.
+
+The current CI stage only audits coverage, native probability-grid validity, weights, income-quintile availability, key uniqueness and complete-core-variable availability. It must not estimate pooled cross-country WPIV effects until these comparability gates pass. No respondent IDs or row-level records may be exported.
