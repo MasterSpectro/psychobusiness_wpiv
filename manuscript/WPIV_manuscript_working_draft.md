@@ -193,13 +193,25 @@ The automated robustness package includes weighted versus unweighted estimates, 
 
 The joint asymptotic Wald test of H1 and H2 is not significant (χ²(2) = 2.096, p = 0.351), providing no joint evidence that the two distributional measures add conditional information.
 
-## 7. Limitations
+## 7. Cross-country replication: first estimation stage
+
+The international extension uses the ECB CES monthly microdata for two pre-specified cohorts. The six-country cohort comprises Belgium, Germany, Spain, France, Italy and the Netherlands; the eleven-country cohort adds Austria, Greece, Finland, Ireland and Portugal and begins at wave 28 to provide a common period. The model outcome is C6120 at the next consecutive monthly wave. Country-specific models are estimated first with respondent and wave fixed effects, WGT weights and respondent-clustered standard errors. Pooled models include respondent fixed effects and country-by-wave time effects. Group disagreement is calculated within country × wave × B7040_QUINTILE cells, with leave-one-out statistics.
+
+The first complete cross-country run passed the scientific tests, data audit, comparability gate and model-estimation step. The six-country cohort contributes 905,118 respondent-wave rows before model complete-case restrictions, 878,488 valid probability allocations, 711,437 individual complete cases and 706,243 group complete cases. The eleven-country cohort contributes 861,343 rows, 849,023 valid probability allocations, 700,884 individual complete cases and 649,581 group complete cases. There are zero duplicate country × respondent × wave keys. The six-country estimation window is waves 4–80 and the eleven-country window is waves 28–80: wave 81 supplies the final next-wave outcome for observations whose predictor wave is 80.
+
+In pooled weighted fixed-effects models, individual uncertainty is negatively associated with next-wave spending expectations in both cohorts: for the six-country cohort, β(U_it) = −0.372 (SE = 0.091, p < 0.001); for the eleven-country cohort, β(U_it) = −0.238 (SE = 0.099, p = 0.0166). These coefficients are conditional associations, not causal effects. The estimates are not directly comparable as a treatment contrast because the cohorts cover different country compositions and time windows. Country-specific H1 coefficients are not uniform in statistical significance. Cochran Q heterogeneity diagnostics do not reject equality of country coefficients in either cohort (six countries: Q(5) = 4.37, p = 0.498; eleven countries: Q(10) = 12.13, p = 0.276).
+
+The group-disagreement hypothesis is not supported. In the pooled M3 specification, the leave-one-out D_gt coefficient is −0.00399 (SE = 0.0133, p = 0.764) in the six-country cohort and −0.00334 (SE = 0.0126, p = 0.792) in the eleven-country cohort. Country-specific D_gt estimates are also statistically insignificant, and the heterogeneity tests do not indicate detectable cross-country dispersion (six countries: Q(5) = 1.67, p = 0.892; eleven countries: Q(10) = 6.67, p = 0.756). Thus the first international run offers some pooled evidence of a negative conditional association for U_it, but no corresponding evidence for D_gt.
+
+An important support qualification remains. Although D_gt is only assigned where its measurement cell has effective N ≥ 100, the effective sample size of the stricter M3 next-wave complete-case cells falls below 100 in 311 of 2,287 cells in the six-country cohort and 638 of 2,520 cells in the eleven-country cohort. These cells remain in the reported M3 estimation sample because the frozen threshold currently applies to the D_gt measurement population, not to the subsequent next-wave complete-case subset. A sensitivity that additionally excludes low-effective-N M3 complete-case cells is required before the international H2 result can be considered fully robust. Greece and Portugal also have notably smaller group complete-case samples than individual samples. International results are therefore exploratory and should not replace or be pooled into the French confirmatory benchmark.
+
+## 8. Limitations
 
 Several limitations constrain interpretation. First, the CES is an online panel combining probabilistic and non-probabilistic components. Survey weights address observed calibration dimensions but cannot guarantee the absence of unobserved selection. Second, all key measures are self-reported and may be affected by measurement error, rounding and response behaviour. Third, U_it is entropy over six harmonized categorical scenarios, not the variance of a continuous subjective inflation distribution. Fourth, C6120 is an expectation and not realized spending. Fifth, D_gt measures dispersion in point expectations within an income group and wave; it is not a polarization index or a causal social-influence measure. Sixth, the fixed-effects model estimates conditional within-person associations and does not establish causality.
 
-The primary time-varying controls are restricted to monthly variables with verified mappings. Gender, education and household size are linked from the CES background file and are time-invariant, so their main effects are absorbed by respondent fixed effects. EMP_STATUS is a post-wave-32 sensitivity, while B4050 and B4100 are exploratory secondary measures. The alternative weighted-IQR/MAD leave-one-out model specifications and international replication remain necessary before the manuscript is submission-ready.
+The primary time-varying controls are restricted to monthly variables with verified mappings. Gender, education and household size are linked from the CES background file and are time-invariant, so their main effects are absorbed by respondent fixed effects. EMP_STATUS is a post-wave-32 sensitivity, while B4050 and B4100 are exploratory secondary measures. The alternative weighted-IQR/MAD leave-one-out model specifications, stricter cross-country M3 complete-case support sensitivity and international substantive review remain necessary before the manuscript is submission-ready.
 
-## 8. Conclusion
+## 9. Conclusion
 
 This paper operationalizes two distinct dimensions of household beliefs: individual uncertainty over inflation scenarios and disagreement in point inflation expectations across income groups. In the current French CES analysis, neither measure shows robust incremental information about next-wave household spending expectations in the survey-weighted primary specification. The sensitivity of H1 to weighting and the negligible out-of-period performance differences argue for a cautious interpretation.
 
@@ -224,7 +236,7 @@ The analysis uses public-use CES microdata for scientific research only. Respond
 - Georgarakos, D., & Kenny, G. (2022). Household Spending and Fiscal Support During the COVID-19 Pandemic: Insights from a New Consumer Survey. *Journal of Monetary Economics*, 129, 1–14.
 
 
-## 8. Quarterly labour-market expectations: secondary extension
+## 10. Quarterly labour-market expectations: secondary extension
 
 The quarterly CES module provides two subjective labour-market probabilities with a three-month horizon. Q2302 records the perceived probability (0–100) of finding an acceptable job among respondents classified as unemployed; Q2352 records the perceived probability (0–100) of losing the current job among respondents classified as employed. These are expectations, not observed employment transitions. The two outcomes are estimated separately and are not combined into a single labour-market index.
 
