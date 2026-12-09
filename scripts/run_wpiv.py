@@ -333,6 +333,33 @@ def fit_models(panel,outdir,weighting=True,robust=False):
         results["hypothesis_tests"]["H2_D_incremental"]={"status":"blocked",
           "reason":"No eligible group-wave cells with effective N >= 100."}
         results["joint_H1_H2"]={"status":"blocked","reason":"M3 cannot be estimated."}
+    # Robustness: replace weighted-SD disagreement with respondent-specific
+    # leave-one-out weighted IQR and MAD, one alternative at a time.
+    robust_alternatives={}
+    for alt,label in [("iqr_loo","M3_IQR_LOO"),("mad_loo","M3_MAD_LOO")]:
+        required_alt=individual_cols+["mu_loo",alt]
+        xa=panel.dropna(subset=required_alt).copy()
+        xa=xa.loc[xa.wgt>0].set_index(["a0010","wave"]).sort_index()
+        if xa.empty:
+            robust_alternatives[label]={"status":"blocked","reason":"No complete cases for alternative dispersion regressor."}
+            continue
+        pred=base+["c1120","u_it","mu_loo",alt]
+        formula_alt={"M3":pred}
+        weighted_res,weighted_mod=_estimate_set(xa,formula_alt,True)
+        unweighted_res,unweighted_mod=_estimate_set(xa,formula_alt,False)
+        key=alt
+        robust_alternatives[label]={
+          "status":"estimated","regressor":alt,"nobs":weighted_res["M3"]["nobs"],
+          "unique_respondents":int(xa.index.get_level_values(0).nunique()),
+          "weighted":weighted_res["M3"],"unweighted":unweighted_res["M3"],
+          "interpretation":"Alternative dispersion proxy; coefficient is conditional on C1120, U_it, leave-one-out group mean and fixed effects."}
+    (outdir/"robust_alternative_models.json").write_text(
+        json.dumps(robust_alternatives,indent=2,ensure_ascii=False),encoding="utf-8")
+    results["robust_alternative_models"]={k:({"status":v.get("status"),"regressor":v.get("regressor"),
+        "nobs":v.get("nobs"),"weighted_p_value":v.get("weighted",{}).get("pvalues",{}).get(v.get("regressor")),
+        "unweighted_p_value":v.get("unweighted",{}).get("pvalues",{}).get(v.get("regressor")),
+        "weighted_coefficient":v.get("weighted",{}).get("params",{}).get(v.get("regressor"))} if v.get("status")=="estimated" else v)
+        for k,v in robust_alternatives.items()}
     (outdir/"panel_models.json").write_text(json.dumps(results,indent=2,ensure_ascii=False),encoding="utf-8")
 
     # Two-way cluster sensitivity on the H2/M3 group sample.
