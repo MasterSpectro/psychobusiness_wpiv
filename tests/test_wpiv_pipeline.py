@@ -1,23 +1,29 @@
 import math
 import unittest
 import numpy as np
-from scripts.run_wpiv import entropy_rows, entropy_one, wave_month
+import pandas as pd
+from scripts.run_wpiv import entropy, six_bins, weighted_quantile
 
-class PipelineScientificTests(unittest.TestCase):
-    def test_uniform_entropy_is_one(self):
-        self.assertAlmostEqual(entropy_one(np.repeat(0.1,10)),1.0)
-    def test_degenerate_entropy_is_zero(self):
-        p=np.zeros(10); p[0]=1.0
-        self.assertAlmostEqual(entropy_one(p),0.0)
-    def test_row_entropy(self):
-        p=np.array([[0.5,0.5]+[0.0]*8])
-        self.assertAlmostEqual(float(entropy_rows(p)[0]),math.log(2)/math.log(10))
-    def test_wave_month_anchor(self):
-        self.assertEqual(wave_month(31),"2022-07")
-        self.assertEqual(wave_month(43),"2023-07")
-    def test_jsd_nonnegative(self):
-        p=np.zeros(10); q=np.zeros(10); p[0]=1.0; q[1]=1.0
-        self.assertGreaterEqual(entropy_one((p+q)/2)-(entropy_one(p)+entropy_one(q))/2,0.0)
+class ProtocolTests(unittest.TestCase):
+    def test_entropy_uniform_six_bins(self):
+        self.assertAlmostEqual(float(entropy(np.array([[1/6]*6]))[0]),1.0)
+    def test_entropy_degenerate(self):
+        p=np.array([[1,0,0,0,0,0]],dtype=float)
+        self.assertAlmostEqual(float(entropy(p)[0]),0.0)
+    def test_c1152_six_bin_mapping(self):
+        row={f"c1152_{i}":0.0 for i in range(1,11)}
+        row.update({"c1152_1":10,"c1152_2":10,"c1152_3":10,
+                    "c1152_4":10,"c1152_5":10,"c1152_6":10,
+                    "c1152_7":10,"c1152_8":10,"c1152_9":10,"c1152_10":10})
+        df=pd.DataFrame([row])
+        q=six_bins(df,pd.Series([31]))
+        self.assertTrue(np.allclose(q,[[.3,.1,.1,.1,.1,.3]]))
+    def test_c1150_six_bin_mapping(self):
+        row={f"c1150_{i}":10.0 for i in range(1,9)}
+        df=pd.DataFrame([row])
+        q=six_bins(df,pd.Series([30]))
+        self.assertTrue(np.allclose(q,[[.2,.1,.1,.1,.1,.2]]))
+    def test_weighted_quantile(self):
+        self.assertAlmostEqual(weighted_quantile([0,10],[1,1],.5),5.0)
 
-if __name__=="__main__":
-    unittest.main()
+if __name__=="__main__": unittest.main()
