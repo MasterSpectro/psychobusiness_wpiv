@@ -41,6 +41,7 @@ GitHub Actions executes the tests and pipeline on relevant pushes and manual dis
 - `temporal_holdout.json`: final 12-wave temporal evaluation.
 - `secondary_analyses.json`: C6020 t+12 panel estimates, post-wave-32 monthly EMP_STATUS sensitivity, and exploratory B4050/B4100 correlations.
 - `quarterly_employment_analysis.json`: separate Q2302/Q2352 models, exact-key match audit, eligible-to-complete-case attrition, quarterly wave coverage, repeated-respondent/singleton counts, within-person variation diagnostics, and aggregate-only estimates.
+- `cross_country_comparability.json`: aggregate-only coverage and measurement audit for the six-country 2020 cohort and eleven-country wave-28+ cohort; country-wave coverage, native probability-grid validity, weight/quintile availability, and duplicate country × respondent × wave checks. Cross-country estimation remains blocked until the audit passes and the country-specific grouping protocol is reviewed.
 - `run_manifest.json`: software/config hashes and stage statuses.
 
 ## Scientific safeguards
