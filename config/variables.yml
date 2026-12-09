@@ -14,7 +14,6 @@ income_quintile: B7040_QUINTILE
 age: A1010_age_prec
 employment_status: EMP_STATUS
 group: B7040_QUINTILE_by_A0030
-quarterly_weight: WGT_Q
 quarterly_employment_status: EMP_STATUS_Q
 quarterly_job_finding_probability: Q2302
 quarterly_job_loss_probability: Q2352
