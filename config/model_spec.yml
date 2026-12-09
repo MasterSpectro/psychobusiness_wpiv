@@ -1,23 +1,51 @@
-# Estimation gate: do not estimate until the WPIV manuscript and CES questionnaire mapping agree.
-status: blocked
-freeze_version: null
+# Frozen from WP_IV_Protocole_Empirique_CES_v0_2.docx
+status: frozen
+freeze_version: WPIV-CES-v0.2-2026-12-09
 primary_sample:
   country: FR
-  instrument: C1152
-  first_wave: 31
   frequency: monthly
+  instruments:
+    - C1150: waves 1-30
+    - C1152: waves 31 onward
+  harmonized_probability_categories: 6
+  group: B7040_QUINTILE by wave
+  group_minimum_effective_n: 100
+  weight: WGT
 outcomes:
-  H1: null
-  H2: null
+  primary:
+    variable: C6120
+    horizon: next_monthly_wave_t_plus_1
+    interpretation: household_spending_expectation_not_realized_consumption
+  secondary:
+    variable: C6020
+    horizon: t_plus_12
+    condition: sufficient_individual_panel_continuity_and_cell_sizes
+hypotheses:
+  H1: U_it incrementally explains C6120_i,t+1 conditional on C1120_i,t, C6120_i,t, and economic controls
+  H2: D_g_t incrementally explains C6120_i,t+1 conditional on group_mean_C1120, U_it, and economic controls
+  H3: robustness to weighting, dispersion measure, and valid extreme-value handling
+  H4: external replication in other CES countries only after French validation and measurement comparability
 models:
-  M0: null
-  M1: null
-  M2: null
-  M3: null
-blocking_items:
-  - Confirm exact CES outcome item(s) for spending expectations in H1 and H2.
-  - Confirm individual-level versus wave-level prediction and forecast horizon for H1.
-  - Confirm whether D_t^g is the sole distributional predictor in H2.
-  - Specify conventional economic controls and temporal validation window.
-  - Confirm panel structure, repeated-observation handling, and inference/clustering.
-scientific_rule: No M0-M3 estimation until status is frozen and all blockers are resolved.
+  M0: C6120_i,t + X_i,t + individual_fixed_effects + wave_fixed_effects
+  M1: M0 + C1120_i,t
+  M2: M1 + U_i,t
+  M3: M2 + leave_one_out_group_mean_C1120 + leave_one_out_group_weighted_sd_C1120
+controls:
+  - C3010
+  - C3110
+  - B7040_QUINTILE
+  - age_if_available
+  - employment_status_only_post_wave_32_sensitivity
+  - sex_education_household_size_only_if_dictionary_mapping_verified
+inference:
+  primary: respondent_clustered_standard_errors
+  sensitivity: respondent_and_wave_two_way_clustered_standard_errors
+prediction:
+  temporal_holdout_waves: 12
+  metrics: [MAE, RMSE, signed_error]
+  no_random_split: true
+robustness:
+  weighting: weighted_and_unweighted
+  disagreement_alternatives: [weighted_IQR, weighted_MAD]
+  no_unprespecified_winsorization: true
+  no_causal_interpretation: true
