@@ -7,7 +7,9 @@ The binding empirical specification is `WP_IV_Protocole_Empirique_CES_v0_2.docx`
 The repository currently contains monthly CES files for 2022, 2023, 2024, 2025 and 2026, the 2026 quarterly file, the background file, CES metadata workbooks and France HICP annual-rate data. The 2020–2021 monthly files specified by the protocol are not currently present in this repository and must be retrieved from the official ECB CES source or excluded with an explicit coverage limitation. No claim of full April 2020–September 2026 coverage is permitted until those files are audited.
 
 ## Confirmed variable schema
-Monthly files expose A0010 respondent ID, A0020 country, A0030 wave, WGT, C1120, C1150_1–8, C1152_1–10, C6120, C6020, C3010, C3110, B7040_QUINTILE, age and EMP_STATUS. EMP_STATUS harmonisation begins at wave 32 and is not used as a full-period main control.
+Monthly files expose A0010 respondent ID, A0020 country, A0030 wave, WGT, C1120, C1150_1–8, C1152_1–10, C6120, C6020, C3010, C3110, B7040_QUINTILE, A1010_AGE_PREC and EMP_STATUS. A1010_AGE_PREC is a four-category age group (18–34, 35–49, 50–70, 71+). EMP_STATUS is a four-category recode available from wave 32 (August 2022) and is used only in a post-wave-32 sensitivity.
+
+The background module is linked internally by A0010 and A0020. It provides A1020_PREC (gender), B1000_PREC (household size), B2100_PREC (education), B4050 (risk attitude) and B4100 (trust). Gender, education and household size are time-invariant and are absorbed by respondent fixed effects. B4050 and B4100 are used only for exploratory respondent-level correlations. No external individual-level data are linked.
 
 ## Probability instrument break and six-bin harmonisation
 C1150 applies through wave 30 (June 2022); C1152 applies from wave 31 (July 2022). The protocol requires harmonisation to six common bins:
