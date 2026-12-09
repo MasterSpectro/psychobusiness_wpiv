@@ -37,5 +37,32 @@ comparability_rules:
   - Do not interpret pooled coefficients as homogeneous country effects without country heterogeneity tests.
   - Report country-wave sample support, effective sample sizes, probability validity and complete-case attrition.
   - Keep the French replication as the benchmark and do not overwrite its frozen primary specification.
-status: audit_only
-estimation_allowed: false
+status: stage_2_estimation_enabled
+estimation_allowed: true
+estimation_gate:
+  required_audit_status: audited
+  zero_duplicate_country_respondent_wave_keys: true
+  no_missing_countries_or_wave_gaps: true
+model_specification:
+  outcome: C6120 at next consecutive monthly wave (t+1)
+  country_specific:
+    M2: M0 + C1120 + U_it
+    M3: M2 + leave_one_out_group_mean_C1120 + leave_one_out_D_gt
+    fixed_effects: [respondent, wave]
+    inference: respondent_clustered
+    weighting: WGT
+  pooled:
+    M0: C6120_t + controls + respondent_FE + country_wave_FE
+    M1: M0 + C1120_t
+    M2: M1 + U_it
+    M3: M2 + leave_one_out_group_mean_C1120 + leave_one_out_D_gt
+    inference: respondent_clustered
+    weighting: WGT
+  heterogeneity:
+    method: inverse_variance_Cochran_Q_across_country_specific_coefficients
+    targets: [U_it, D_gt]
+  reporting:
+    - country-specific estimates before pooled estimates
+    - individual and group complete-case counts
+    - effective-N diagnostics for measurement and M3 complete-case cells
+    - no causal interpretation
