@@ -132,6 +132,7 @@ def construct_features(data):
     d.loc[~d.age_group.isin([1,2,3,4]),"age_group"]=np.nan
     for k in (2,3,4): d[f"age_{k}"]=np.where(d.age_group.notna(),(d.age_group==k).astype(float),np.nan)
     d["income_q"]=num(d.b7040_quintile)
+    d.loc[~d.income_q.between(1,5),"income_q"]=np.nan
     d["emp_status"]=num(d.emp_status)
     # CES C1120 and C6120 valid ranges; sentinel values outside the range are excluded.
     d.loc[~d.c1120.between(-100,100),"c1120"]=np.nan
