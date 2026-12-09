@@ -1,2 +1,0 @@
-blocked
-Table de recodage C1150/C1152 non validée.
