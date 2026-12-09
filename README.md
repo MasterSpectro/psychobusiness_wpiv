@@ -40,7 +40,7 @@ GitHub Actions executes the tests and pipeline on relevant pushes and manual dis
 - `unweighted_sensitivity.json`: unweighted model sensitivity.
 - `temporal_holdout.json`: final 12-wave temporal evaluation.
 - `secondary_analyses.json`: C6020 t+12 panel estimates, post-wave-32 monthly EMP_STATUS sensitivity, and exploratory B4050/B4100 correlations.
-- `quarterly_employment_analysis.json`: separate Q2302/Q2352 models, exact-key match audit, quarterly wave coverage, and aggregate-only diagnostics.
+- `quarterly_employment_analysis.json`: separate Q2302/Q2352 models, exact-key match audit, eligible-to-complete-case attrition, quarterly wave coverage, repeated-respondent/singleton counts, within-person variation diagnostics, and aggregate-only estimates.
 - `run_manifest.json`: software/config hashes and stage statuses.
 
 ## Scientific safeguards
