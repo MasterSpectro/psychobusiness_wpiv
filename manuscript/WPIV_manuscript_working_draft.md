@@ -1,0 +1,203 @@
+# From Aggregate Sentiment to the Distribution of Beliefs
+
+## Individual Inflation Expectations, Subjective Uncertainty and Household Spending Expectations: Evidence from the ECB Consumer Expectations Survey
+
+**Tété Etonam Kondo**  
+Independent Researcher, Togo  
+Psychobusiness Research Programme
+
+**Working manuscript — version 0.1 (9 December 2026)**  
+**Status:** empirical draft; joint hypothesis test and secondary analyses remain under final validation.
+
+---
+
+## Abstract
+
+This paper examines whether the distribution of household inflation expectations contains information about subsequent household spending expectations beyond point inflation expectations and observed economic characteristics. Using the French monthly microdata of the ECB Consumer Expectations Survey (CES), the analysis distinguishes individual subjective uncertainty from disagreement across respondents. Individual uncertainty is measured as normalized Shannon entropy over six harmonized probability categories. Group disagreement is measured as the survey-weighted standard deviation of point inflation expectations within income-quintile-by-wave cells, with leave-one-out statistics used to avoid mechanical self-inclusion. The primary outcome is the respondent's household spending expectation at the next monthly wave.
+
+The automated audit currently covers 78 monthly waves, from April 2020 to September 2026, and identifies 231,240 French respondent-wave records and 15,110 distinct respondents. The complete-case panel estimation sample contains 140,352 observations. In the survey-weighted fixed-effects specification, the coefficient on individual uncertainty is negative but not statistically significant (β = −0.255, p = 0.154). The coefficient on group disagreement is also not statistically significant (β = 0.0075, p = 0.802). The unweighted sensitivity produces a statistically significant coefficient for individual uncertainty (p = 0.027), indicating sensitivity to weighting. A twelve-wave temporal holdout shows no material improvement in predictive performance from adding the distributional measures. These findings provide no robust confirmatory support for H1 or H2 in the current French specification. They do not constitute a test of the broader Psychobusiness framework.
+
+**Keywords:** Consumer Expectations Survey; inflation expectations; subjective uncertainty; disagreement; household spending expectations; panel data; entropy.
+
+---
+
+## 1. Introduction
+
+Household expectations are often summarized through point forecasts, means, medians or net balances. Such aggregates are useful, but they can conceal two distinct features of beliefs. First, an individual respondent may distribute probability diffusely across several possible inflation outcomes. Second, respondents may disagree with one another about the point value of future inflation. These phenomena operate at different levels: subjective uncertainty is intra-individual, whereas disagreement is inter-individual.
+
+This paper tests whether these distributional characteristics provide incremental information about subsequent household spending expectations. The empirical design is deliberately narrow. It does not attempt to measure a general psychological state, infer risk aversion from probability allocations, or validate the entire Psychobusiness framework. It tests two observable propositions using the CES.
+
+The first hypothesis concerns individual subjective uncertainty. The second concerns disagreement among respondents in income groups. Both are evaluated conditional on prior spending expectations, point inflation expectations and economic controls.
+
+## 2. Data and sample
+
+### 2.1. ECB Consumer Expectations Survey
+
+The CES is an online survey of adult consumers covering inflation, consumption, income, housing, labour-market conditions and other economic topics. The monthly microdata include respondent identifiers and wave identifiers that permit panel linkage. The official guide identifies A0010 as the respondent identifier, A0020 as country, A0030 as wave, and WGT as the monthly weight.
+
+The main analysis is restricted to France. The automated pipeline downloads the official monthly files for 2020 and 2021 at execution time and combines them with the 2022–2026 monthly files already held in the project repository. The current audited coverage runs from wave 4 (April 2020) through wave 81 (September 2026), covering 78 waves.
+
+The audit identifies 231,240 French respondent-wave records and 15,110 distinct respondents. A total of 162,387 consecutive-wave links are available for the primary t-to-t+1 outcome construction. The complete-case panel sample used in the initial M0–M3 run contains 140,352 observations.
+
+### 2.2. Survey weights and sample limitations
+
+The main specifications use WGT as analytical weights and cluster standard errors by respondent. The CES weights combine probabilistic and non-probabilistic panel components and are calibrated on observed demographic characteristics. They should not be interpreted as eliminating all selection bias. The weighted least-squares implementation is not a full design-based estimator incorporating all possible survey design features.
+
+The main control set uses C3010, C3110, B7040_QUINTILE and the four-category A1010_AGE_PREC variable. The latter is coded as 1 = 18–34, 2 = 35–49, 3 = 50–70 and 4 = 71+. EMP_STATUS is not included in the full-period main specification because the harmonized monthly recode begins at wave 32; it is reserved for post-wave-32 sensitivity analysis. Sex, education and household size are not added until their monthly/background codebook mappings and temporal comparability are verified.
+
+### 2.3. Questionnaire break in probability allocations
+
+The CES uses C1150 through wave 30 and C1152 from wave 31 onward. The two instruments contain different numbers of response categories. Their raw entropies are therefore not directly comparable. The pre-specified harmonization maps both instruments into six common scenarios:
+
+| Common scenario | C1150 (waves ≤ 30) | C1152 (waves ≥ 31) |
+|---|---|---|
+| Strong decline (≤ −4%) | 7 + 8 | 8 + 9 + 10 |
+| Decline (−4% to −2%) | 6 | 7 |
+| Slight decline (−2% to 0%) | 5 | 6 |
+| Slight increase (0% to +2%) | 4 | 5 |
+| Increase (+2% to +4%) | 3 | 4 |
+| Strong increase (≥ +4%) | 1 + 2 | 1 + 2 + 3 |
+
+The pipeline verifies that the original allocation is complete, non-negative, bounded between 0 and 100, and sums to 100 within a tolerance of one percentage point. Incomplete or invalid allocations are excluded rather than silently redistributed. Accepted vectors within the tolerance are normalized to sum to one before entropy is calculated.
+
+## 3. Measurement
+
+### 3.1. Individual subjective uncertainty
+
+Let q_ikt denote the probability assigned by respondent i at wave t to harmonized inflation scenario k, where k = 1,…,6. Individual subjective uncertainty is defined as normalized Shannon entropy:
+
+\[
+U_{it}=-\frac{\sum_{k=1}^{6}q_{ikt}\ln(q_{ikt})}{\ln(6)}.
+\]
+
+The measure lies between zero and one. A value near zero indicates concentration on one scenario; a value near one indicates a more diffuse allocation. The convention 0 ln(0) = 0 is applied. This measure captures uncertainty expressed in the respondent's probability allocation; it is not an objective measure of inflation uncertainty, a general psychological trait, or a measure of risk aversion.
+
+The audit finds 218,540 valid probability allocations and 12,700 excluded allocations across the French monthly records in the current run.
+
+### 3.2. Point expectations and group disagreement
+
+C1120 is used as the respondent's point inflation expectation. The analysis does not reconstruct point expectations from category midpoints because the extreme probability categories are open-ended.
+
+For group g, defined as a France-by-income-quintile-by-wave cell, the weighted mean point expectation is:
+
+\[
+\mu_{gt}=\frac{\sum_{i\in g,t}w_{it}C1120_{it}}{\sum_{i\in g,t}w_{it}}.
+\]
+
+Group disagreement is the WGT-weighted standard deviation of C1120 within that cell:
+
+\[
+D_{gt}=\sqrt{\frac{\sum_{i\in g,t}w_{it}(C1120_{it}-\mu_{gt})^2}{\sum_{i\in g,t}w_{it}}}.
+\]
+
+For each respondent-level model observation, the group mean and standard deviation are recomputed leave-one-out, excluding respondent i from the cell. This prevents the respondent's own point expectation from contributing mechanically to the contextual regressor. Group-wave cells with effective sample size below 100 are excluded from confirmatory H2 estimation. In the audited data, all five income-quintile cells per wave exceed this threshold; the minimum effective cell size is approximately 167.
+
+The weighted IQR and weighted MAD of C1120 are retained as descriptive robustness diagnostics. They are not substituted for the confirmatory leave-one-out standard deviation in M3.
+
+## 4. Hypotheses and empirical strategy
+
+### 4.1. Primary outcome
+
+The primary dependent variable is C6120 observed at the next consecutive monthly wave, t+1. It records the respondent's expected percentage change in total household spending over the next twelve months. It is an expectation, not realized consumption or observed transactions.
+
+C6020 at t+12, which records retrospective household spending perceptions over the previous twelve months, is a secondary outcome and is not substituted for C6120.
+
+### 4.2. Confirmatory hypotheses
+
+**H1 — Individual subjective uncertainty.** U_it provides incremental information about C6120_i,t+1 conditional on C1120_i,t, C6120_i,t and observed economic controls.
+
+**H2 — Group disagreement.** D_gt provides incremental information about C6120_i,t+1 conditional on the leave-one-out group mean of C1120, U_it and observed economic controls.
+
+The hypotheses are tested separately and jointly. No universal coefficient sign is imposed: uncertainty may delay, reduce or redirect spending depending on liquidity constraints, income expectations and the economic environment.
+
+### 4.3. Nested panel models
+
+The nested specifications are:
+
+- **M0:** C6120_i,t, controls, respondent fixed effects and wave fixed effects.
+- **M1:** M0 + C1120_i,t.
+- **M2:** M1 + U_it.
+- **M3:** M2 + leave-one-out group mean C1120 + leave-one-out D_gt.
+
+The control set includes C3010, C3110, B7040_QUINTILE and age-group indicators. The primary estimator is weighted least squares with respondent and wave fixed effects. Standard errors are clustered by respondent. Two-way clustering by respondent and wave is reported as a sensitivity check.
+
+H1 is evaluated in the complete-case individual panel sample. H2 and M3 are evaluated in the subset with valid leave-one-out group statistics and effective group sample size of at least 100. The current run contains 140,352 observations in each estimation sample.
+
+### 4.4. Temporal holdout
+
+The final twelve available predictive-origin waves are reserved for temporal evaluation. No random train/test split is used. The forecasting specification uses respondent effects, a deterministic time trend and calendar-month seasonality; future wave fixed effects are not estimated from the training period. Performance is compared using MAE, RMSE and signed prediction error.
+
+## 5. Results
+
+### 5.1. Main weighted fixed-effects estimates
+
+The first complete end-to-end estimation run produced the following confirmatory coefficients:
+
+| Hypothesis / variable | Coefficient | Clustered SE | p-value |
+|---|---:|---:|---:|
+| H1: U_it in M2 | −0.2549 | 0.1786 | 0.154 |
+| H2: D_gt in M3 | +0.00750 | 0.02988 | 0.802 |
+
+The H1 coefficient is negative but not statistically distinguishable from zero at conventional levels. The H2 coefficient is small and statistically insignificant. The group mean of C1120 is also insignificant in M3 (p = 0.985).
+
+The within R-squared rises from 0.02472 in M0 to 0.02516 in M3. The increase is small and should not be interpreted as evidence of meaningful predictive improvement.
+
+### 5.2. Weighting sensitivity
+
+The unweighted sensitivity produces a negative H1 coefficient with p = 0.027, whereas the weighted primary estimate has p = 0.154. The statistical support for H1 is therefore sensitive to the weighting choice. This is not sufficient to claim robust support for H1. H2 remains statistically insignificant in the unweighted specification (p = 0.520).
+
+Two-way respondent-and-wave clustered standard errors leave the main inference unchanged: the p-value for U_it is approximately 0.149 and that for D_gt approximately 0.813.
+
+### 5.3. Out-of-period predictive performance
+
+The first twelve-wave holdout contains 12,825 test observations. The results are:
+
+| Model | MAE | RMSE |
+|---|---:|---:|
+| M0 | 3.3105 | 7.5733 |
+| M1 | 3.3085 | 7.5803 |
+| M2 | 3.3114 | 7.5813 |
+| M3 | 3.3071 | 7.5808 |
+
+M3 has a marginally lower MAE than M0 but a slightly higher RMSE. The differences are very small. The current holdout therefore provides no persuasive evidence that the distributional measures materially improve out-of-period prediction.
+
+### 5.4. Preliminary interpretation
+
+The weighted primary specification does not support H1 or H2. H1 is sensitive to weighting; H2 is consistently unsupported in the tested specifications. The holdout does not show a meaningful improvement in predictive performance. These findings are limited to the French CES sample, the operational definitions and the model set tested here. They do not refute the broader Psychobusiness framework.
+
+## 6. Secondary analyses and robustness status
+
+The automated linkage identifies 57,449 potential respondent-wave links for C6020 at t+12, covering 5,745 respondents. This is a linkage diagnostic only; the secondary C6020 panel model and its continuity/cell-size checks remain to be completed.
+
+The current automated robustness package includes weighted versus unweighted estimates and two-way clustered standard errors. Weighted IQR and MAD are reported as descriptive diagnostics, not yet as leave-one-out alternative-regressor models. The post-wave-32 employment-status sensitivity, background risk-attitude and trust analyses, quarterly employment-probability analyses, and cross-country replication remain pending. Cross-country replication is deliberately deferred until the French measurement and model results are validated.
+
+The corrected joint Wald test of H1 and H2 is included in the latest pipeline revision and its result must be inserted after the latest CI artifact is reviewed.
+
+## 7. Limitations
+
+Several limitations constrain interpretation. First, the CES is an online panel combining probabilistic and non-probabilistic components. Survey weights address observed calibration dimensions but cannot guarantee the absence of unobserved selection. Second, all key measures are self-reported and may be affected by measurement error, rounding and response behaviour. Third, U_it is entropy over six harmonized categorical scenarios, not the variance of a continuous subjective inflation distribution. Fourth, C6120 is an expectation and not realized spending. Fifth, D_gt measures dispersion in point expectations within an income group and wave; it is not a polarization index or a causal social-influence measure. Sixth, the fixed-effects model estimates conditional within-person associations and does not establish causality.
+
+The primary controls are restricted to variables whose mappings are verified in the monthly files. Further controls will only be added after verifying their codebook definitions and temporal comparability. The secondary analyses and the joint H1/H2 test must be finalized before the manuscript is considered submission-ready.
+
+## 8. Conclusion
+
+This paper operationalizes two distinct dimensions of household beliefs: individual uncertainty over inflation scenarios and disagreement in point inflation expectations across income groups. In the current French CES analysis, neither measure shows robust incremental information about next-wave household spending expectations in the survey-weighted primary specification. The sensitivity of H1 to weighting and the negligible out-of-period performance differences argue for a cautious interpretation.
+
+The results are informative because they identify the limits of the tested distributional measures under a demanding panel design. Further work should complete the secondary outcome analysis, evaluate alternative leave-one-out disagreement measures, and replicate the frozen protocol in other CES countries only after measurement comparability is established.
+
+## Data source, acknowledgement and research ethics
+
+The data source must be cited as **ECB Consumer Expectations Survey**.
+
+The paper must include the following acknowledgement:
+
+> This paper uses data from the ECB Consumer Expectations Survey.
+
+The analysis uses public-use CES microdata for scientific research only. Respondent identifiers and row-level microdata are not published or exported. No attempt is made to identify respondents or link them to external individual-level databases. A copy of the completed research should be sent to the CES team in accordance with the ECB's microdata terms.
+
+## References
+
+- European Central Bank. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. Occasional Paper Series No. 287.
+- European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata Guide*, version 10.
+- European Central Bank. (2026). *Consumer Expectations Survey: Data and Methodological Information*.
+- Georgarakos, D., & Kenny, G. (2022). Household Spending and Fiscal Support During the COVID-19 Pandemic: Insights from a New Consumer Survey. *Journal of Monetary Economics*, 129, 1–14.
