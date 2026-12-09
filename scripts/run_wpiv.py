@@ -15,7 +15,8 @@ ROOT=Path(__file__).resolve().parents[1]
 C1150=[f"c1150_{i}" for i in range(1,9)]
 C1152=[f"c1152_{i}" for i in range(1,11)]
 BASE=["a0010","a0020","a0030","wgt","c1120","c6120","c6020","c3010","c3110",
-      "b7040_quintile","a1010_age_prec","emp_status"]
+      "b7040_quintile","a1010_age_prec"]
+OPTIONAL=["emp_status"]
 TOL=1.0
 SPECIAL_PROB={"-1","-2","-3","-8","-9",""}
 MIN_GROUP_ESS=100
@@ -65,13 +66,14 @@ def load_data(raw):
     frames=[]; audits=[]
     for path in files:
         header=pd.read_csv(path,nrows=0).columns.str.lower().tolist()
-        needed=BASE+C1150+C1152
-        missing=[c for c in needed if c not in header]
+        missing=[c for c in BASE if c not in header]
+        has_old=set(C1150).issubset(header); has_new=set(C1152).issubset(header)
+        if not (has_old or has_new): missing.append("complete_C1150_or_C1152_block")
         item={"file":str(path.relative_to(ROOT)),"sha256":digest(path),
               "bytes":path.stat().st_size,"missing_columns":missing}
         if missing:
             item["status"]="blocked_missing_columns"; audits.append(item); continue
-        keep=needed
+        keep=BASE+[c for c in C1150+C1152+OPTIONAL if c in header]
         chunks=[]; scanned=fr_count=0
         for ch in pd.read_csv(path,usecols=keep,chunksize=100000,dtype=str,
                               encoding="utf-8-sig",low_memory=False):
@@ -84,6 +86,8 @@ def load_data(raw):
         if chunks: frames.append(pd.concat(chunks,ignore_index=True))
     if not frames: raise RuntimeError("No French CES records could be loaded.")
     data=pd.concat(frames,ignore_index=True)
+    for c in C1150+C1152+OPTIONAL:
+        if c not in data.columns: data[c]=np.nan
     data["a0030"]=num(data.a0030)
     data=data.loc[data.a0030.notna()].copy()
     data["wave"]=data.a0030.astype(int)
@@ -99,7 +103,7 @@ def load_data(raw):
 def construct_features(data):
     d=data.copy()
     # Convert numeric survey fields; special codes are filtered by valid ranges below.
-    numeric=BASE[3:]+C1150+C1152
+    numeric=BASE[3:]+C1150+C1152+OPTIONAL
     for c in numeric: d[c]=num(d[c])
     # Instrument selection is fixed by CES questionnaire history.
     old=d.wave<=30
@@ -115,6 +119,7 @@ def construct_features(data):
     valid &= np.isfinite(q).all(axis=1)
     valid &= (q>=0).all(axis=1) & (q<=1).all(axis=1)
     valid &= np.abs(q.sum(axis=1)-1)<=TOL/100
+    q[valid]=q[valid]/q[valid].sum(axis=1,keepdims=True)
     d["u_it"]=np.nan
     d.loc[valid,"u_it"]=entropy(q[valid])
     d["c1120"]=num(d.c1120)
@@ -123,6 +128,7 @@ def construct_features(data):
     d["wgt"]=num(d.wgt)
     d["c3010"]=num(d.c3010); d["c3110"]=num(d.c3110)
     d["age"]=num(d.a1010_age_prec)
+    d.loc[~d.age.between(18,100),"age"]=np.nan
     d["income_q"]=num(d.b7040_quintile)
     d["emp_status"]=num(d.emp_status)
     # CES C1120 and C6120 valid ranges; sentinel values outside the range are excluded.
