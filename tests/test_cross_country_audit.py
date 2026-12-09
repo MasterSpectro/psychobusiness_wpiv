@@ -1,7 +1,7 @@
 import unittest
 import pandas as pd
 
-from scripts.audit_cross_country import audit_chunk, probability_validity
+from scripts.audit_cross_country import audit_chunk, probability_validity, group_cell_weight_stats
 
 
 def fixture():
@@ -37,6 +37,15 @@ class CrossCountryAuditTests(unittest.TestCase):
         self.assertEqual(out.rows.tolist(), [1, 1])
         self.assertEqual(out.valid_probability.tolist(), [1, 1])
         self.assertEqual(out.complete_core.tolist(), [1, 1])
+
+    def test_effective_sample_cells_are_country_specific(self):
+        d = fixture()
+        out = group_cell_weight_stats(d)
+        self.assertEqual(len(out), 2)
+        self.assertEqual(set(out.country), {"FR", "DE"})
+        self.assertTrue((out.n == 1).all())
+        self.assertTrue((out.sum_w == 1.5).all())
+        self.assertTrue((out.sum_w2 == 2.25).all())
 
 
 if __name__ == "__main__":
