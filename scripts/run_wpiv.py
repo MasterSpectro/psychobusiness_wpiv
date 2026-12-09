@@ -183,7 +183,7 @@ def make_panel(d):
 
 def fit_models(panel,outdir,weighting=True,robust=False):
     from linearmodels.panel import PanelOLS
-    cols=["c6120_next","c6120","c1120","u_it","mu_loo","d_loo","c3010","c3110","age","wgt"]
+    cols=["c6120_next","c6120","c1120","u_it","mu_loo","d_loo","c3010","c3110","income_q","age","wgt"]
     x=panel.dropna(subset=cols).copy()
     x=x.loc[x.wgt>0]
     if x.empty: raise RuntimeError("No complete respondent-wave panel observations for M0-M3.")
@@ -221,8 +221,8 @@ def fit_models(panel,outdir,weighting=True,robust=False):
         sens={}
         for name,preds in formulas.items():
             formula="c6120_next ~ 1 + "+" + ".join(preds)+" + EntityEffects + TimeEffects"
-            res=PanelOLS.from_formula(formula,data=x,drop_absorbed=True,check_rank=False).fit(
-                cov_type="clustered",cluster_entity=True,cluster_time=True,**({"weights":x.wgt} if weighting else {}))
+            res=PanelOLS.from_formula(formula,data=x,weights=(x.wgt if weighting else None),drop_absorbed=True,check_rank=False).fit(
+                cov_type="clustered",cluster_entity=True,cluster_time=True)
             sens[name]={"pvalues":{k:float(v) for k,v in res.pvalues.items()}}
         (outdir/"two_way_cluster_sensitivity.json").write_text(json.dumps(sens,indent=2),encoding="utf-8")
     except Exception as e:
@@ -253,15 +253,15 @@ def temporal_holdout(panel,outdir):
     if len(waves)<=12:
         return {"status":"exploratory_only","reason":"12-wave holdout leaves insufficient training waves."}
     cutoff=waves[-12]
-    required=["c6120_next","c6120","c1120","u_it","mu_loo","d_loo","c3010","c3110","age","wgt"]
+    required=["c6120_next","c6120","c1120","u_it","mu_loo","d_loo","c3010","c3110","income_q","age","wgt"]
     z=panel.dropna(subset=required).copy()
     z=z.loc[z.wgt>0]
     train=z.loc[z.wave<cutoff].copy()
     test=z.loc[z.wave>=cutoff].copy()
-    preds={"M0":["c6120","c3010","c3110","age"],
-           "M1":["c6120","c3010","c3110","age","c1120"],
-           "M2":["c6120","c3010","c3110","age","c1120","u_it"],
-           "M3":["c6120","c3010","c3110","age","c1120","u_it","mu_loo","d_loo"]}
+    preds={"M0":["c6120","c3010","c3110","income_q","age"],
+           "M1":["c6120","c3010","c3110","income_q","age","c1120"],
+           "M2":["c6120","c3010","c3110","income_q","age","c1120","u_it"],
+           "M3":["c6120","c3010","c3110","income_q","age","c1120","u_it","mu_loo","d_loo"]}
     out={}
     for name,terms in preds.items():
         formula="c6120_next ~ 1 + "+" + ".join(terms+["wave_trend","month_sin","month_cos"])+" + EntityEffects"
