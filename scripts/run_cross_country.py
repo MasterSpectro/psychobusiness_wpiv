@@ -249,7 +249,20 @@ def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
     ).agg(n=("wgt", "size"), sum_w=("wgt", "sum"),
           sum_w2=("wgt", lambda x: float(np.square(x).sum()))).reset_index()
     m3_cells["effective_n"] = m3_cells.sum_w.pow(2) / m3_cells.sum_w2
+    required_fits = [pooled_h1, *pooled_group_models.values()]
+    for country_result in country_results.values():
+        required_fits.extend([
+            country_result["individual_sample"]["M2"],
+            country_result["group_sample"]["M3"]
+        ])
+    estimated = sum(x.get("status") == "estimated" for x in required_fits)
+    cohort_status = "estimated" if estimated == len(required_fits) else (
+        "partially_estimated" if estimated else "blocked"
+    )
     return {
+        "status": cohort_status,
+        "model_fit_count": len(required_fits),
+        "models_estimated": estimated,
         "cohort": cohort_name, "countries": sorted(countries),
         "first_wave": min_wave, "last_wave": int(d.wave.max()),
         "input_rows": int(len(d)),
@@ -278,15 +291,32 @@ def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
     }
 
 
+def validate_audit_gate(audit: dict) -> None:
+    """Refuse estimation unless the aggregate comparability audit passed."""
+    if audit.get("status") != "audited":
+        raise RuntimeError("Cross-country estimation blocked: comparability audit did not pass.")
+    if int(audit.get("duplicate_country_respondent_wave_keys", -1)) != 0:
+        raise RuntimeError("Cross-country estimation blocked: duplicate country-respondent-wave keys.")
+    for key in ["six_country_cohort", "eleven_country_cohort"]:
+        cohort = audit.get(key, {})
+        if cohort.get("countries_missing") or cohort.get("countries_with_wave_gaps"):
+            raise RuntimeError(f"Cross-country estimation blocked: incomplete coverage in {key}.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="outputs/cross_country_estimation.json")
+    parser.add_argument("--audit", default="outputs/cross_country_comparability.json")
     args = parser.parse_args()
+    audit_path = ROOT / args.audit
+    if not audit_path.exists():
+        raise RuntimeError("Cross-country estimation blocked: audit report is missing.")
+    validate_audit_gate(json.loads(audit_path.read_text(encoding="utf-8")))
     data, source_audit = load_monthly_data(ROOT / "data" / "raw")
     data = add_country_group_stats(data)
     panel = make_country_panel(data)
     results = {
-        "status": "estimated",
+        "status": "pending",
         "source_files": source_audit,
         "duplicate_country_respondent_wave_keys": 0,
         "privacy": "aggregate model outputs only; no respondent identifiers or row-level records exported",
@@ -295,6 +325,15 @@ def main() -> None:
         "six_country_cohort": estimate_cohort(panel, "six_country", SIX_COUNTRY, 4),
         "eleven_country_cohort": estimate_cohort(panel, "eleven_country", ELEVEN_COUNTRY, 28)
     }
+    cohort_statuses = [
+        results["six_country_cohort"]["status"],
+        results["eleven_country_cohort"]["status"]
+    ]
+    results["status"] = (
+        "estimated" if all(x == "estimated" for x in cohort_statuses)
+        else "partially_estimated" if any(x in ("estimated", "partially_estimated") for x in cohort_statuses)
+        else "blocked"
+    )
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
