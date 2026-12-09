@@ -198,6 +198,7 @@ The analysis uses public-use CES microdata for scientific research only. Respond
 ## References
 
 - European Central Bank. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. Occasional Paper Series No. 287.
+- European Central Bank. (2024). *ECB Consumer Expectations Survey: Methodological information on the survey*. February 2024.
 - European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata Guide*, version 10.
 - European Central Bank. (2026). *Consumer Expectations Survey: Data and Methodological Information*.
 - Georgarakos, D., & Kenny, G. (2022). Household Spending and Fiscal Support During the COVID-19 Pandemic: Insights from a New Consumer Survey. *Journal of Monetary Economics*, 129, 1–14.
