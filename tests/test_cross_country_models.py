@@ -4,7 +4,8 @@ import pandas as pd
 
 from scripts.run_cross_country import (
     add_country_group_stats, make_country_panel, heterogeneity_q, validate_audit_gate,
-    filter_m3_complete_case_cells, model_fit
+    filter_m3_complete_case_cells, model_fit, fit_temporal_interaction,
+    temporal_interaction_robustness
 )
 
 
@@ -141,6 +142,34 @@ class CrossCountryModelTests(unittest.TestCase):
         self.assertEqual(fit["status"], "estimated")
         self.assertIn("u_it_late", fit["coefficients"])
         self.assertLess(fit["coefficients"]["u_it_late"]["estimate"], 0)
+
+    def test_temporal_interaction_requires_minimum_waves_each_side(self):
+        rows = []
+        rng = np.random.default_rng(20261211)
+        for country_idx, country in enumerate(["FR", "DE"]):
+            for entity in range(20):
+                entity_id = f"{country}-{entity}"
+                entity_effect = rng.normal()
+                for wave in range(30, 50):
+                    u = rng.normal()
+                    late = float(wave > 40)
+                    y = 0.4 * u - 0.3 * u * late + entity_effect + rng.normal(scale=0.4)
+                    rows.append({
+                        "country": country, "entity": entity_id, "wave": wave,
+                        "country_wave_time": (country_idx + 1) * 100 + wave,
+                        "wgt": 1.0, "u_it": u, "c6120_next": y
+                    })
+        sample = pd.DataFrame(rows)
+        fit = fit_temporal_interaction(sample, ["u_it"], 40)
+        self.assertEqual(fit["status"], "estimated")
+        self.assertIn("u_it_late", fit["model"]["coefficients"])
+        robustness = temporal_interaction_robustness(sample, ["u_it"], 40)
+        cutoff_40 = next(x for x in robustness["cutoff_sensitivity"]["results"]
+                         if x["split_wave"] == 40)
+        self.assertEqual(cutoff_40["status"], "estimated")
+        self.assertEqual(set(robustness["leave_one_country_out"]["results"]), {"FR", "DE"})
+        self.assertTrue(all(x["status"] == "estimated"
+                            for x in robustness["leave_one_country_out"]["results"].values()))
 
     def test_heterogeneity_q_requires_two_countries(self):
         out = heterogeneity_q({
