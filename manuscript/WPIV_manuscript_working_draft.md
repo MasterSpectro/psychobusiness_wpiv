@@ -7,7 +7,7 @@ Independent Researcher, Togo
 Psychobusiness Research Programme
 
 **Working manuscript — version 0.2 (9 December 2026)**  
-**Status:** empirical working draft; the main pipeline, joint test and specified secondary analyses execute successfully. Alternative leave-one-out dispersion models and international replication remain open.
+**Status:** empirical working draft; the main pipeline, joint test, leave-one-out dispersion alternatives and specified secondary analyses execute successfully. Quarterly employment-probability analysis and international replication remain open.
 
 ---
 
@@ -92,7 +92,7 @@ D_{gt}=\sqrt{\frac{\sum_{i\in g,t}w_{it}(C1120_{it}-\mu_{gt})^2}{\sum_{i\in g,t}
 
 For each respondent-level model observation, the group mean and standard deviation are recomputed leave-one-out, excluding respondent i from the cell. This prevents the respondent's own point expectation from contributing mechanically to the contextual regressor. Group-wave cells with effective sample size below 100 are excluded from confirmatory H2 estimation. In the audited data, all five income-quintile cells per wave exceed this threshold; the minimum effective cell size is approximately 167.
 
-The weighted IQR and weighted MAD of C1120 are retained as descriptive robustness diagnostics. They are not substituted for the confirmatory leave-one-out standard deviation in M3.
+Two alternative dispersion proxies are estimated in separate M3 specifications on the same complete-case sample. The leave-one-out weighted IQR is the difference between the 75th and 25th weighted inverse-empirical-CDF quantiles after excluding respondent i. The leave-one-out weighted MAD is the weighted median of absolute deviations after excluding respondent i from the deviation distribution; the common center is the full-cell weighted median. This fixed-center convention is stated explicitly because recomputing a separate center for every respondent would define a different estimator. Neither alternative replaces the confirmatory leave-one-out weighted standard deviation.
 
 ## 4. Hypotheses and empirical strategy
 
@@ -170,7 +170,18 @@ The first twelve-wave holdout contains 12,825 test observations. The results are
 
 M3 has a marginally lower MAE than M0 but a slightly higher RMSE. The differences are very small. The current holdout therefore provides no persuasive evidence that the distributional measures materially improve out-of-period prediction.
 
-### 5.4. Preliminary interpretation
+### 5.4. Alternative leave-one-out dispersion measures
+
+The robustness pipeline replaces the leave-one-out weighted standard deviation with two alternative group-dispersion measures, one at a time. Both specifications use the same 140,352 observations and 13,475 respondents as the main complete-case estimation sample.
+
+| Alternative M3 regressor | Weighted coefficient | Weighted p-value | Unweighted coefficient | Unweighted p-value |
+|---|---:|---:|---:|---:|
+| Leave-one-out weighted IQR | +0.0225 | 0.583 | +0.0150 | 0.664 |
+| Leave-one-out weighted MAD | +0.0982 | 0.250 | +0.1280 | 0.086 |
+
+Neither alternative dispersion coefficient is statistically significant in the weighted primary specification. The unweighted MAD estimate is also not significant at the 5% level. The uncertainty coefficient remains negative and statistically insignificant in both weighted alternative specifications (p = 0.152 for IQR and p = 0.150 for MAD). These results do not provide robust support for H2 under alternative dispersion definitions. Coefficient magnitudes across standard deviation, IQR and MAD specifications are not directly comparable because the measures have different scales.
+
+### 5.5. Preliminary interpretation
 
 The weighted primary specification does not support H1 or H2. H1 is sensitive to weighting; H2 is consistently unsupported in the tested specifications. The holdout does not show a meaningful improvement in predictive performance. These findings are limited to the French CES sample, the operational definitions and the model set tested here. They do not refute the broader Psychobusiness framework.
 
@@ -178,7 +189,7 @@ The weighted primary specification does not support H1 or H2. H1 is sensitive to
 
 The automated linkage identifies 57,449 potential respondent-wave links for C6020 at t+12, covering 5,745 respondents. After complete-case restrictions, the secondary fixed-effects panel contains 48,006 observations and 5,547 respondents. In M2, the coefficient on U_it is −0.550 (p = 0.146); in M3, it is −0.554 (p = 0.143). The M3 coefficient on D_gt is −0.0679 (p = 0.264). These secondary estimates do not provide statistically significant evidence for either distributional measure. The outcome is retrospective spending perception and should not be interpreted as observed transactions.
 
-The current automated robustness package includes weighted versus unweighted estimates and two-way clustered standard errors. Weighted IQR and MAD are reported as descriptive diagnostics, not as leave-one-out alternative-regressor models. The post-wave-32 EMP_STATUS sensitivity contains 67,977 observations and 11,192 respondents. In M2, the coefficient on U_it has p = 0.325; in M3, U_it has p = 0.320 and D_gt has p = 0.437. Neither distributional measure is significant after adding employment status. Exploratory respondent-level Spearman correlations show near-zero associations between mean U_it and B4050 risk attitude (ρ = −0.0115, p = 0.161) and between mean U_it and B4100 trust (ρ = 0.0093, p = 0.257). Mean D_gt has small negative correlations with risk attitude (ρ = −0.0621, p < 0.001) and trust (ρ = −0.1095, p < 0.001). These are descriptive correlations in a large sample, not causal effects; the magnitudes are small. Quarterly employment-probability analyses and cross-country replication remain pending. Cross-country replication is deliberately deferred until the French measurement and model results are validated.
+The automated robustness package includes weighted versus unweighted estimates, two-way clustered standard errors, and separate M3 specifications using leave-one-out weighted IQR and leave-one-out weighted MAD. The post-wave-32 EMP_STATUS sensitivity contains 67,977 observations and 11,192 respondents. In M2, the coefficient on U_it has p = 0.325; in M3, U_it has p = 0.320 and D_gt has p = 0.437. Neither distributional measure is significant after adding employment status. Exploratory respondent-level Spearman correlations show near-zero associations between mean U_it and B4050 risk attitude (ρ = −0.0115, p = 0.161) and between mean U_it and B4100 trust (ρ = 0.0093, p = 0.257). Mean D_gt has small negative correlations with risk attitude (ρ = −0.0621, p < 0.001) and trust (ρ = −0.1095, p < 0.001). These are descriptive correlations in a large sample, not causal effects; the magnitudes are small. Quarterly employment-probability analyses and cross-country replication remain pending. Cross-country replication is deliberately deferred until the French measurement and model results are validated.
 
 The joint asymptotic Wald test of H1 and H2 is not significant (χ²(2) = 2.096, p = 0.351), providing no joint evidence that the two distributional measures add conditional information.
 
