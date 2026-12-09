@@ -20,9 +20,10 @@ class ProtocolTests(unittest.TestCase):
         self.assertTrue(np.allclose(q,[[.3,.1,.1,.1,.1,.3]]))
     def test_c1150_six_bin_mapping(self):
         row={f"c1150_{i}":10.0 for i in range(1,9)}
+        row.update({"c1150_1":20.0,"c1150_2":20.0})
         df=pd.DataFrame([row])
         q=six_bins(df,pd.Series([30]))
-        self.assertTrue(np.allclose(q,[[.2,.1,.1,.1,.1,.2]]))
+        self.assertTrue(np.allclose(q,[[.2,.1,.1,.1,.1,.4]]))
     def test_weighted_quantile(self):
         self.assertAlmostEqual(weighted_quantile([0,10],[1,1],.5),5.0)
 
