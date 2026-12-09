@@ -7,7 +7,7 @@ Independent Researcher, Togo
 Psychobusiness Research Programme
 
 **Working manuscript — version 0.2 (9 December 2026)**  
-**Status:** empirical working draft; the main pipeline, joint test, leave-one-out dispersion alternatives and specified secondary analyses execute successfully. Quarterly employment-probability analysis and international replication remain open.
+**Status:** empirical working draft; the main pipeline, joint test, leave-one-out dispersion alternatives and specified secondary analyses execute successfully. Quarterly employment-probability analysis has been executed as a secondary extension; two-way-cluster and unweighted sensitivity checks are being validated. International replication remains open.
 
 ---
 
@@ -222,3 +222,14 @@ The analysis uses public-use CES microdata for scientific research only. Respond
 - European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata Guide*, version 10.
 - European Central Bank. (2026). *Consumer Expectations Survey: Data and Methodological Information*.
 - Georgarakos, D., & Kenny, G. (2022). Household Spending and Fiscal Support During the COVID-19 Pandemic: Insights from a New Consumer Survey. *Journal of Monetary Economics*, 129, 1–14.
+
+
+## 8. Quarterly labour-market expectations: secondary extension
+
+The quarterly CES module provides two subjective labour-market probabilities with a three-month horizon. Q2302 records the perceived probability (0–100) of finding an acceptable job among respondents classified as unemployed; Q2352 records the perceived probability (0–100) of losing the current job among respondents classified as employed. These are expectations, not observed employment transitions. The two outcomes are therefore estimated separately and are not combined into a single labour-market index.
+
+The quarterly audit covers 75,227 French respondent-wave records from 26 quarterly waves (waves 4–79). It links 75,197 records to the monthly panel using exact respondent and wave identifiers (99.96% match); no nearest-wave matching, interpolation or forward filling is used. The complete-case samples contain 3,001 observations from 1,301 respondents for Q2302 and 41,167 observations from 10,717 respondents for Q2352. Each specification includes respondent and wave fixed effects and uses quarterly survey weights. The initial standard errors are clustered by respondent.
+
+In the weighted M3 specification for job-finding expectations, the coefficients on individual uncertainty (U_it; β = −1.880, p = 0.660), leave-one-out group mean (β = −0.099, p = 0.975) and leave-one-out disagreement (D_gt; β = −0.455, p = 0.700) are not statistically significant. For job-loss expectations, the corresponding coefficients are U_it β = 0.046 (p = 0.955), group mean β = 0.380 (p = 0.383) and D_gt β = 0.0069 (p = 0.956). These estimates provide no evidence that the WPIV distributional measures explain the two quarterly labour-market expectations in these samples.
+
+The extension is secondary and should be interpreted cautiously. Q2302 is estimated on a substantially smaller eligible sample than Q2352. The outcomes are subjective probabilities conditional on current employment status, so they are not directly comparable across the two populations. The exact-key linkage is highly complete but does not establish causal ordering beyond the survey-wave timing. Additional unweighted and two-way-clustered inference checks are being added before this section is frozen. The results do not alter the confirmatory interpretation of H1 and H2.
