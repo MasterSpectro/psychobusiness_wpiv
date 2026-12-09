@@ -203,11 +203,49 @@ def heterogeneity_q(estimates: dict, term: str) -> dict:
     }
 
 
+
+def filter_m3_complete_case_cells(
+    group_sample: pd.DataFrame, min_effective_n: float = MIN_GROUP_ESS
+) -> tuple[pd.DataFrame, dict]:
+    """Apply the effective-N threshold again inside the exact M3 complete-case sample."""
+    keys = ["country", "wave", "income_q"]
+    if group_sample.empty:
+        return group_sample.copy(), {
+            "threshold": float(min_effective_n), "cells_before": 0,
+            "cells_retained": 0, "cells_excluded": 0,
+            "rows_before": 0, "rows_retained": 0, "rows_excluded": 0
+        }
+    cells = group_sample.groupby(keys, observed=True).agg(
+        sum_w=("wgt", "sum"),
+        sum_w2=("wgt", lambda x: float(np.square(x).sum())),
+        rows=("wgt", "size")
+    ).reset_index()
+    cells["effective_n"] = cells.sum_w.pow(2) / cells.sum_w2
+    eligible = cells.loc[cells.effective_n.ge(min_effective_n), keys]
+    strict = group_sample.merge(eligible.assign(_strict_keep=True),
+                                on=keys, how="inner", validate="many_to_one")
+    return strict.drop(columns="_strict_keep"), {
+        "threshold": float(min_effective_n),
+        "cells_before": int(len(cells)),
+        "cells_retained": int(len(eligible)),
+        "cells_excluded": int(len(cells) - len(eligible)),
+        "rows_before": int(len(group_sample)),
+        "rows_retained": int(len(strict)),
+        "rows_excluded": int(len(group_sample) - len(strict)),
+        "effective_n_min_retained": float(cells.loc[
+            cells.set_index(keys).index.isin(
+                eligible.set_index(keys).index
+            ), "effective_n"
+        ].min()) if len(eligible) else None
+    }
+
+
 def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
                     countries: set[str], min_wave: int) -> dict:
     d = panel.loc[panel.country.isin(countries) & panel.wave.ge(min_wave)].copy()
     individual = d.dropna(subset=INDIVIDUAL_REQUIRED).loc[lambda x: x.wgt.gt(0)].copy()
     group = d.dropna(subset=GROUP_REQUIRED).loc[lambda x: x.wgt.gt(0)].copy()
+    strict_group, strict_support = filter_m3_complete_case_cells(group)
     country_results = {}
     for country in sorted(countries):
         ci = individual.loc[individual.country.eq(country)].copy()
@@ -235,6 +273,16 @@ def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
     for name, terms in pooled_specs.items():
         pooled_group_models[name] = model_fit(group, terms, pooled=True)
     pooled_h1 = model_fit(individual, MODEL_BASE + ["c1120", "u_it"], pooled=True)
+    strict_country_m3 = {}
+    for country in sorted(countries):
+        strict_ci = strict_group.loc[strict_group.country.eq(country)].copy()
+        strict_country_m3[country] = model_fit(
+            strict_ci, MODEL_BASE + ["c1120", "u_it", "mu_loo", "d_loo"]
+        )
+    strict_pooled_m3 = model_fit(
+        strict_group, MODEL_BASE + ["c1120", "u_it", "mu_loo", "d_loo"],
+        pooled=True
+    )
     country_h1 = {
         c: v["individual_sample"]["M2"] for c, v in country_results.items()
     }
@@ -285,6 +333,13 @@ def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
         "heterogeneity": {
             "H1_U_it": heterogeneity_q(country_h1, "u_it"),
             "H2_D_gt": heterogeneity_q(country_h2, "d_loo")
+        },
+        "strict_M3_complete_case_effective_n_sensitivity": {
+            "support": strict_support,
+            "pooled_M3": strict_pooled_m3,
+            "country_M3": strict_country_m3,
+            "H2_D_gt_heterogeneity": heterogeneity_q(strict_country_m3, "d_loo"),
+            "rule": "Recalculate WGT effective N within exact M3 complete-case country × wave × income-quintile cells; retain cells with effective N >= 100."
         },
         "interpretation_guardrail": (
             "Country-specific weighted fixed-effects estimates precede pooled models. "
