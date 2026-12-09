@@ -36,6 +36,7 @@ comparability_rules:
   - For the expanded eleven-country cohort, use the common period beginning at wave 28.
   - Do not interpret pooled coefficients as homogeneous country effects without country heterogeneity tests.
   - Report country-wave sample support, effective sample sizes, probability validity and complete-case attrition.
+  - For the strict M3 sensitivity, recompute WGT effective N in the exact M3 complete-case country × wave × income-quintile cells and retain only cells with effective N >= 100.
   - Keep the French replication as the benchmark and do not overwrite its frozen primary specification.
 status: stage_2_estimation_enabled
 estimation_allowed: true
@@ -65,4 +66,5 @@ model_specification:
     - country-specific estimates before pooled estimates
     - individual and group complete-case counts
     - effective-N diagnostics for measurement and M3 complete-case cells
+    - strict M3 sensitivity re-estimated after excluding exact complete-case cells with effective N < 100
     - no causal interpretation
