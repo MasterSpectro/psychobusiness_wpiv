@@ -1,22 +1,17 @@
-# WPIV scientific freeze gate
+# WPIV — Frozen empirical protocol and audit trail
 
-## Automated stages
-- France-only CES monthly sample.
-- C1152 only from wave 31 onward; C1150 is never pooled with C1152.
-- Probability points on 0-100 are converted to 0-1.
-- Exclude and count missing/non-numeric/special values, values outside [0,100], sums outside 100 +/- 0.02 points, and non-positive weights.
-- Individual uncertainty U_it is normalized Shannon entropy over ten C1152 bins.
-- Group disagreement D_t^g is the weighted Jensen-Shannon gap H(weighted mean p) minus weighted mean individual H(p).
-- Produce wave-level weighted mean U_it, median and SD of U_it, D_t^g, weighted bin shares, effective sample size and exclusion counts.
-- Align France HICP annual inflation at t and t+12.
-- Export aggregate wave-level reports only; no respondent identifiers or raw microdata.
+This implementation follows WP_IV_Protocole_Empirique_CES_v0_2.docx.
 
-## Estimation blocked pending scientific freeze
-The repository contains competing outcome framings: config/outcome.yml specifies HICP at t+12, while the WPIV H1/H2 research framing describes spending expectations. Confirm the CES outcome item, forecast horizon, model ladder, macro controls, temporal split, and panel inference against the manuscript and questionnaire before estimating M0-M3. This gate prevents unsupported model choices and fabricated conclusions.
+- Harmonize C1150 (waves <=30) and C1152 (waves >=31) to six common bins.
+- Individual uncertainty U_it = -sum(q_ikt ln q_ikt)/ln(6).
+- Group disagreement D_g_t = weighted standard deviation of C1120 within France x B7040_QUINTILE x wave.
+- Compute group mean and D_g_t leave-one-out for each respondent to avoid mechanical self-inclusion.
+- Confirmatory group cells require effective N >= 100.
+- Outcome is C6120 at t+1, a household spending expectation, not realized spending.
+- M0 baseline C6120_it and controls plus respondent and wave fixed effects; M1 adds C1120; M2 adds U_it; M3 adds leave-one-out group mean C1120 and leave-one-out D_g_t.
+- Cluster standard errors by respondent; two-way respondent/wave clustering is a sensitivity.
+- Temporal holdout reserves the last 12 waves; random splits are prohibited.
+- C6020 at t+12 is secondary and conditional on panel continuity.
+- Other countries are deferred until French results and measurement comparability are validated.
 
-## Definitions
-U_it = -sum_k p_ikt log(p_ikt) / log(10).
-pbar_gt = sum_i w_it p_it / sum_i w_it.
-D_t^g = H(pbar_gt) - sum_i w_it H(p_it) / sum_i w_it.
-
-D_t^g is distributional disagreement, not a polarization index, causal effect, or network influence measure.
+No raw respondent-level microdata or respondent identifiers are exported. The outputs contain aggregate wave and model summaries only.
