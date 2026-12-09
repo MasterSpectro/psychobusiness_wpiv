@@ -240,6 +240,65 @@ def filter_m3_complete_case_cells(
     }
 
 
+
+def fit_temporal_interaction(
+    sample: pd.DataFrame, terms: list[str], split_wave: int,
+    min_waves_per_period: int = 8
+) -> dict:
+    """Estimate late-minus-early U_it slope at a specified absolute wave cutoff."""
+    early = sample.loc[sample.wave.le(split_wave)].copy()
+    late = sample.loc[sample.wave.gt(split_wave)].copy()
+    early_waves, late_waves = int(early.wave.nunique()), int(late.wave.nunique())
+    base = {
+        "split_wave": int(split_wave),
+        "early_waves": early_waves, "late_waves": late_waves,
+        "early_n": int(len(early)), "late_n": int(len(late)),
+        "early_respondents": int(early.entity.nunique()),
+        "late_respondents": int(late.entity.nunique()),
+        "minimum_waves_per_period": int(min_waves_per_period),
+    }
+    if min(early_waves, late_waves) < min_waves_per_period:
+        return {**base, "status": "not_available",
+                "reason": "Insufficient distinct waves on one side of the cutoff."}
+    work = sample.copy()
+    work["u_it_late"] = work.u_it * work.wave.gt(split_wave).astype(float)
+    fit = model_fit(work, terms + ["u_it_late"], pooled=True, weighted=True)
+    coef = fit.get("coefficients", {}).get("u_it_late")
+    return {
+        **base, "status": fit.get("status"), "model": fit,
+        "slope_difference_late_minus_early": coef,
+        "test": "Two-sided respondent-clustered Wald test of H0: beta_U_late - beta_U_early = 0."
+    }
+
+
+def temporal_interaction_robustness(
+    strict_group: pd.DataFrame, terms: list[str], primary_split: int
+) -> dict:
+    """Assess absolute-cutoff sensitivity and dependence on individual countries."""
+    cutoffs = [40, 46, 55, 65]
+    cutoff_results = [
+        fit_temporal_interaction(strict_group, terms, cutoff)
+        for cutoff in cutoffs
+        if strict_group.wave.min() < cutoff < strict_group.wave.max()
+    ]
+    leave_one_country_out = {}
+    for country in sorted(strict_group.country.dropna().unique()):
+        reduced = strict_group.loc[strict_group.country.ne(country)].copy()
+        leave_one_country_out[country] = fit_temporal_interaction(
+            reduced, terms, primary_split
+        )
+    return {
+        "cutoff_sensitivity": {
+            "rule": "Common absolute predictor-wave cutoffs; at least eight distinct waves required on each side.",
+            "results": cutoff_results
+        },
+        "leave_one_country_out": {
+            "rule": "Re-estimate the interaction at the cohort median cutoff after excluding each country in turn.",
+            "results": leave_one_country_out
+        }
+    }
+
+
 def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
                     countries: set[str], min_wave: int) -> dict:
     d = panel.loc[panel.country.isin(countries) & panel.wave.ge(min_wave)].copy()
@@ -317,30 +376,22 @@ def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
                 "model": model_fit(late, strict_terms, pooled=True)
             }
         }
-    # Formal temporal-slope test: pooled strict sample with a U_it × late-period
-    # interaction. The interaction coefficient tests equality of early/late slopes.
+    # Formal temporal-slope test and sensitivity to common absolute cutoffs.
     temporal_interaction = {"status": "not_available"}
+    temporal_interaction_sensitivity = {"status": "not_available"}
     if strict_group.wave.nunique() >= 4:
         split_wave = int(strict_group.wave.median())
-        interaction_sample = strict_group.copy()
-        interaction_sample["u_it_late"] = (
-            interaction_sample.u_it * interaction_sample.wave.gt(split_wave).astype(float)
+        temporal_interaction = fit_temporal_interaction(
+            strict_group, strict_terms, split_wave, min_waves_per_period=2
         )
-        interaction_terms = strict_terms + ["u_it_late"]
-        interaction_fit = model_fit(
-            interaction_sample, interaction_terms, pooled=True, weighted=True
-        )
-        interaction_coef = interaction_fit.get("coefficients", {}).get("u_it_late")
-        temporal_interaction = {
-            "status": interaction_fit.get("status"),
-            "split_wave": split_wave,
+        temporal_interaction.update({
             "early_period": f"waves <= {split_wave}",
             "late_period": f"waves > {split_wave}",
-            "model": interaction_fit,
-            "slope_difference_late_minus_early": interaction_coef,
-            "test": "Two-sided respondent-clustered Wald test of H0: beta_U_late - beta_U_early = 0; implemented as the u_it_late interaction coefficient in a pooled strict-sample model with entity and country-wave fixed effects.",
             "interpretation": "A significant interaction indicates evidence that the U_it slope differs between periods; separate significance/non-significance of split-sample coefficients is not itself a test of their difference."
-        }
+        })
+        temporal_interaction_sensitivity = temporal_interaction_robustness(
+            strict_group, strict_terms, split_wave
+        )
     country_h1 = {
         c: v["individual_sample"]["M2"] for c, v in country_results.items()
     }
@@ -405,6 +456,7 @@ def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
                 "unweighted_H2_D_gt_heterogeneity": heterogeneity_q(strict_unweighted_country_m3, "d_loo"),
                 "temporal_split_weighted_M3": temporal_split,
                 "temporal_interaction_weighted_M3": temporal_interaction,
+                "temporal_interaction_sensitivity": temporal_interaction_sensitivity,
                 "interpretation": "Unweighted models assess dependence on WGT; early/late estimates assess temporal stability. Both are sensitivity analyses and do not replace the weighted full-period primary specification."
             },
             "rule": "Recalculate WGT effective N within exact M3 complete-case country × wave × income-quintile cells; retain cells with effective N >= 100."
