@@ -14,7 +14,7 @@ from linearmodels.panel import PanelOLS
 ROOT=Path(__file__).resolve().parents[1]
 C1150=[f"c1150_{i}" for i in range(1,9)]
 C1152=[f"c1152_{i}" for i in range(1,11)]
-BASE=["a0010","a0020","a0030","wgt","c1120","c6120","c3010","c3110",
+BASE=["a0010","a0020","a0030","wgt","c1120","c6120","c6020","c3010","c3110",
       "b7040_quintile","a1010_age_prec","emp_status"]
 TOL=1.0
 SPECIAL_PROB={"-1","-2","-3","-8","-9",""}
@@ -103,16 +103,14 @@ def construct_features(data):
     for c in numeric: d[c]=num(d[c])
     # Instrument selection is fixed by CES questionnaire history.
     old=d.wave<=30
-    raw=np.full((len(d),10),np.nan)
     old_ok=old.to_numpy()
-    if old_ok.any(): raw[old_ok,:8]=d.loc[old,C1150].to_numpy()
-    if (~old).any(): raw[~old_ok,:10]=d.loc[~old,C1152].to_numpy()
-    active_count=np.where(old_ok,8,10)
-    active=raw.copy()
-    valid=np.isfinite(active).all(axis=1)
-    valid &= (active>=0).all(axis=1) & (active<=100).all(axis=1)
-    sums=np.nansum(active,axis=1)
-    valid &= np.abs(sums-100)<=TOL
+    valid=np.zeros(len(d),dtype=bool)
+    if old_ok.any():
+        a=d.loc[old,C1150].to_numpy(dtype=float)
+        valid[old_ok]=np.isfinite(a).all(axis=1) & (a>=0).all(axis=1) & (a<=100).all(axis=1) & (np.abs(a.sum(axis=1)-100)<=TOL)
+    if (~old).any():
+        a=d.loc[~old,C1152].to_numpy(dtype=float)
+        valid[~old_ok]=np.isfinite(a).all(axis=1) & (a>=0).all(axis=1) & (a<=100).all(axis=1) & (np.abs(a.sum(axis=1)-100)<=TOL)
     q=six_bins(d,d.wave)
     valid &= np.isfinite(q).all(axis=1)
     valid &= (q>=0).all(axis=1) & (q<=1).all(axis=1)
@@ -121,6 +119,7 @@ def construct_features(data):
     d.loc[valid,"u_it"]=entropy(q[valid])
     d["c1120"]=num(d.c1120)
     d["c6120"]=num(d.c6120)
+    d["c6020"]=num(d.c6020)
     d["wgt"]=num(d.wgt)
     d["c3010"]=num(d.c3010); d["c3110"]=num(d.c3110)
     d["age"]=num(d.a1010_age_prec)
@@ -129,6 +128,7 @@ def construct_features(data):
     # CES C1120 and C6120 valid ranges; sentinel values outside the range are excluded.
     d.loc[~d.c1120.between(-100,100),"c1120"]=np.nan
     d.loc[~d.c6120.between(-100,100),"c6120"]=np.nan
+    d.loc[~d.c6020.between(-100,100),"c6020"]=np.nan
     d.loc[~d.wgt.gt(0),"wgt"]=np.nan
     d["prob_valid"]=valid
     d["instrument"]=np.where(d.wave<=30,"C1150","C1152")
@@ -170,6 +170,8 @@ def make_panel(d):
     d=d.sort_values(["a0010","wave"]).copy()
     d["next_wave"]=d.groupby("a0010").wave.shift(-1)
     d["c6120_next"]=d.groupby("a0010").c6120.shift(-1)
+    d["c6020_t12_wave"]=d.groupby("a0010").wave.shift(-12)
+    d["c6020_t12"]=d.groupby("a0010").c6020.shift(-12)
     d=d.loc[d.next_wave.eq(d.wave+1)].copy()
     # EMP_STATUS begins at wave 32; excluded from the full-period main control set.
     # Available pre-specified economic controls in the monthly file: C3010/C3110,
@@ -186,7 +188,7 @@ def fit_models(panel,outdir,weighting=True,robust=False):
     x=x.loc[x.wgt>0]
     if x.empty: raise RuntimeError("No complete respondent-wave panel observations for M0-M3.")
     x=x.set_index(["a0010","wave"]).sort_index()
-    base=["c6120","c3010","c3110","age"]
+    base=["c6120","c3010","c3110","income_q","age"]
     formulas={
       "M0":base,
       "M1":base+["c1120"],
@@ -196,9 +198,8 @@ def fit_models(panel,outdir,weighting=True,robust=False):
     results={}; models={}
     for name,preds in formulas.items():
         formula="c6120_next ~ 1 + "+" + ".join(preds)+" + EntityEffects + TimeEffects"
-        mod=PanelOLS.from_formula(formula,data=x,drop_absorbed=True,check_rank=False)
+        mod=PanelOLS.from_formula(formula,data=x,weights=(x.wgt if weighting else None),drop_absorbed=True,check_rank=False)
         kwargs={"cov_type":"clustered","cluster_entity":True}
-        if weighting: kwargs["weights"]=x.wgt
         res=mod.fit(**kwargs)
         models[name]=res
         results[name]={"nobs":int(res.nobs),"rsquared_within":float(res.rsquared_within),
@@ -267,8 +268,8 @@ def temporal_holdout(panel,outdir):
         tr=train.set_index(["a0010","wave"]).sort_index()
         te=test.set_index(["a0010","wave"]).sort_index()
         try:
-            r=PanelOLS.from_formula(formula,data=tr,drop_absorbed=True,check_rank=False).fit(
-                cov_type="clustered",cluster_entity=True,weights=tr.wgt)
+            r=PanelOLS.from_formula(formula,data=tr,weights=tr.wgt,drop_absorbed=True,check_rank=False).fit(
+                cov_type="clustered",cluster_entity=True)
             eff=r.estimated_effects.iloc[:,0].groupby(level=0).mean()
             common=te.index.get_level_values(0).isin(eff.index)
             te=te.loc[common]
@@ -292,12 +293,12 @@ def temporal_holdout(panel,outdir):
     return {"status":"completed","cutoff_wave":int(cutoff),"test_waves":waves[-12:],"models":out}
 
 def secondary(panel,outdir):
-    # Retrospective C6020 at t+12 is secondary and is not substituted for C6120.
-    p=panel.sort_values(["a0010","wave"]).copy()
-    p["wave_t12"]=p.groupby("a0010").wave.shift(-12)
-    p["c6020_t12"]=p.groupby("a0010").c6020.shift(-12) if "c6020" in p else np.nan
-    # Current data frame may not carry C6020; report availability rather than infer.
-    result={"C6020_t_plus_12":"not_run_unless_C6020_is_added_to_ingestion"}
+    # Retrospective C6020 at t+12 is secondary; it is not substituted for C6120.
+    p=panel.copy()
+    eligible=p.loc[p.c6020_t12_wave.eq(p.wave+12) & p.c6020_t12.notna()]
+    result={"C6020_t_plus_12":{"linked_observations":int(len(eligible)),
+      "unique_respondents":int(eligible.a0010.nunique()),
+      "status":"descriptive_only_pending_panel_continuity_and_cell_size_review"}}
     (outdir/"secondary_analyses.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
     return result
 
