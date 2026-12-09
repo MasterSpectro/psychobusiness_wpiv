@@ -425,6 +425,33 @@ def secondary(panel,outdir):
           "unique_respondents":int(emp.index.get_level_values(0).nunique()),
           "models":estimates,"control":"EMP_STATUS categorical (1 employed, 2 unemployed, 3 retired, 4 other)"}
     result["post_wave_32_employment_status_sensitivity"]=emp_result
+
+    # Exploratory respondent-level association with background risk and trust attitudes.
+    from scipy.stats import spearmanr
+    v=panel.copy()
+    v["wu"]=v.wgt*v.u_it
+    v["wu_den"]=np.where(v.u_it.notna(),v.wgt,0.0)
+    v["wd"]=v.wgt*v.d_loo
+    v["wd_den"]=np.where(v.d_loo.notna(),v.wgt,0.0)
+    agg=v.groupby("a0010").agg(sum_wu=("wu","sum"),sum_wu_den=("wu_den","sum"),
+        sum_wd=("wd","sum"),sum_wd_den=("wd_den","sum"),
+        risk_attitude=("risk_attitude","first"),trust=("trust","first")).reset_index()
+    agg["mean_u"]=agg.sum_wu/agg.sum_wu_den.replace(0,np.nan)
+    agg["mean_d"]=agg.sum_wd/agg.sum_wd_den.replace(0,np.nan)
+    correlations={}
+    for xname in ["mean_u","mean_d"]:
+        for yname in ["risk_attitude","trust"]:
+            sub=agg[[xname,yname]].dropna()
+            if len(sub)>2:
+                rho,pval=spearmanr(sub[xname],sub[yname])
+                correlations[f"{xname}_by_{yname}"]={"n_respondents":int(len(sub)),
+                    "spearman_rho":float(rho),"p_value":float(pval)}
+            else:
+                correlations[f"{xname}_by_{yname}"]={"status":"not_available","n_respondents":int(len(sub))}
+    result["background_risk_trust_exploratory"]={
+      "status":"descriptive_association_only","risk_measure":"B4050 ordinal certainty-equivalent choice (1-7)",
+      "trust_measure":"B4100 trust scale (0-10)","correlations":correlations,
+      "warning":"Exploratory respondent-level Spearman correlations; not causal and not part of H1/H2."}
     (outdir/"secondary_analyses.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
     return result
 
