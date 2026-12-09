@@ -7,7 +7,7 @@ Independent Researcher, Togo
 Psychobusiness Research Programme
 
 **Working manuscript — version 0.1 (9 December 2026)**  
-**Status:** empirical draft; joint hypothesis test and secondary analyses remain under final validation.
+**Status:** empirical working draft; the main pipeline, joint test and specified secondary analyses execute successfully. Alternative leave-one-out dispersion models and international replication remain open.
 
 ---
 
@@ -37,7 +37,7 @@ The CES is an online survey of adult consumers covering inflation, consumption, 
 
 The main analysis is restricted to France. The automated pipeline downloads the official monthly files for 2020 and 2021 at execution time and combines them with the 2022–2026 monthly files already held in the project repository. The current audited coverage runs from wave 4 (April 2020) through wave 81 (September 2026), covering 78 waves.
 
-The audit identifies 231,240 French respondent-wave records and 15,110 distinct respondents. A total of 162,387 consecutive-wave links are available for the primary t-to-t+1 outcome construction. The complete-case panel sample used in the initial M0–M3 run contains 140,352 observations.
+The audit identifies 231,240 French respondent-wave records and 15,110 distinct respondents. The background file contains 24,457 French respondents and matches 100% of the monthly records on A0010/A0020. A total of 162,387 consecutive-wave links are available for the primary t-to-t+1 outcome construction. The complete-case panel sample used in the initial M0–M3 run contains 140,352 observations.
 
 ### 2.2. Survey weights and sample limitations
 
@@ -169,7 +169,7 @@ The weighted primary specification does not support H1 or H2. H1 is sensitive to
 
 The automated linkage identifies 57,449 potential respondent-wave links for C6020 at t+12, covering 5,745 respondents. After complete-case restrictions, the secondary fixed-effects panel contains 48,006 observations and 5,547 respondents. In M2, the coefficient on U_it is −0.550 (p = 0.146); in M3, it is −0.554 (p = 0.143). The M3 coefficient on D_gt is −0.0679 (p = 0.264). These secondary estimates do not provide statistically significant evidence for either distributional measure. The outcome is retrospective spending perception and should not be interpreted as observed transactions.
 
-The current automated robustness package includes weighted versus unweighted estimates and two-way clustered standard errors. Weighted IQR and MAD are reported as descriptive diagnostics, not as leave-one-out alternative-regressor models. The post-wave-32 employment-status sensitivity and respondent-level B4050/B4100 risk-trust correlations are implemented in the latest pipeline revision and await the latest execution artifact. Quarterly employment-probability analyses and cross-country replication remain pending. Cross-country replication is deliberately deferred until the French measurement and model results are validated.
+The current automated robustness package includes weighted versus unweighted estimates and two-way clustered standard errors. Weighted IQR and MAD are reported as descriptive diagnostics, not as leave-one-out alternative-regressor models. The post-wave-32 EMP_STATUS sensitivity contains 67,977 observations and 11,192 respondents. In M2, the coefficient on U_it has p = 0.325; in M3, U_it has p = 0.320 and D_gt has p = 0.437. Neither distributional measure is significant after adding employment status. Exploratory respondent-level Spearman correlations show near-zero associations between mean U_it and B4050 risk attitude (ρ = −0.0115, p = 0.161) and between mean U_it and B4100 trust (ρ = 0.0093, p = 0.257). Mean D_gt has small negative correlations with risk attitude (ρ = −0.0621, p < 0.001) and trust (ρ = −0.1095, p < 0.001). These are descriptive correlations in a large sample, not causal effects; the magnitudes are small. Quarterly employment-probability analyses and cross-country replication remain pending. Cross-country replication is deliberately deferred until the French measurement and model results are validated.
 
 The joint asymptotic Wald test of H1 and H2 is not significant (χ²(2) = 2.096, p = 0.351), providing no joint evidence that the two distributional measures add conditional information.
 
@@ -177,7 +177,7 @@ The joint asymptotic Wald test of H1 and H2 is not significant (χ²(2) = 2.096,
 
 Several limitations constrain interpretation. First, the CES is an online panel combining probabilistic and non-probabilistic components. Survey weights address observed calibration dimensions but cannot guarantee the absence of unobserved selection. Second, all key measures are self-reported and may be affected by measurement error, rounding and response behaviour. Third, U_it is entropy over six harmonized categorical scenarios, not the variance of a continuous subjective inflation distribution. Fourth, C6120 is an expectation and not realized spending. Fifth, D_gt measures dispersion in point expectations within an income group and wave; it is not a polarization index or a causal social-influence measure. Sixth, the fixed-effects model estimates conditional within-person associations and does not establish causality.
 
-The primary controls are restricted to variables whose mappings are verified in the monthly files. The background module provides gender, education and household size, but these are time-invariant in the available file and are absorbed by respondent fixed effects. The post-wave-32 employment status and risk/trust measures are treated as secondary analyses rather than silently inserted into the full-period primary specification. The secondary analyses and the joint H1/H2 test must be finalized before the manuscript is considered submission-ready.
+The primary time-varying controls are restricted to monthly variables with verified mappings. Gender, education and household size are linked from the CES background file and are time-invariant, so their main effects are absorbed by respondent fixed effects. EMP_STATUS is a post-wave-32 sensitivity, while B4050 and B4100 are exploratory secondary measures. The alternative weighted-IQR/MAD leave-one-out model specifications and international replication remain necessary before the manuscript is submission-ready.
 
 ## 8. Conclusion
 
