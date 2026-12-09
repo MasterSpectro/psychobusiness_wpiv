@@ -52,3 +52,14 @@ These are conditional associations, not causal effects. The current evidence doe
 ## Data protection and outputs
 
 No raw respondent-level microdata, respondent identifiers or row-level panel files are exported as workflow artifacts. Outputs contain aggregate wave statistics, model coefficients, audit metadata and diagnostics only.
+
+
+## Quarterly labour-market extension (secondary, non-confirmatory)
+
+The ECB CES microdata guide distinguishes the quarterly employment recode `EMP_STATUS_Q` from the monthly `EMP_STATUS` variable. The quarterly recode is available from wave 10 (October 2020): 1 employed, 2 unemployed, 3 retired, 4 other. The associated job-probability questions refer to the next three months:
+- `Q2302`: probability (0–100) of finding an acceptable job, asked of respondents whose underlying employment response is unemployed (recoded `EMP_STATUS_Q=2`).
+- `Q2352`: probability (0–100) of losing the current job, asked of respondents whose underlying employment response is employed (recoded `EMP_STATUS_Q=1`).
+
+These outcomes are analysed separately in their eligible populations. The implementation links quarterly records to monthly `U_it` and `D_g_t` only by exact `A0010 × A0030` keys; it does not carry forward, interpolate, or choose a nearest month. It uses `WGT_Q`, respondent and wave fixed effects, and respondent-clustered standard errors. Results are secondary/exploratory and are not substituted for H1/H2 or interpreted as realised job transitions, causal effects, or official unemployment rates. The workflow downloads quarterly 2020–2025 files from the ECB; the 2026 quarterly file is included in the repository. The output reports file hashes, wave coverage, exact-match rate, sample sizes and aggregate coefficients only.
+
+Codebook references: ECB CES Microdata Guide, EMP_STATUS_Q (p. 156), Q2302 (p. 178), Q2352 (p. 179), 23 October 2026 release.
