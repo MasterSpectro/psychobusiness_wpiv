@@ -2,7 +2,7 @@ import math
 import unittest
 import numpy as np
 import pandas as pd
-from scripts.run_wpiv import entropy, six_bins, weighted_quantile, loo_weighted_quantiles
+from scripts.run_wpiv import entropy, six_bins, weighted_quantile, loo_weighted_quantiles, quarterly_target_mask
 
 class ProtocolTests(unittest.TestCase):
     def test_entropy_uniform_six_bins(self):
@@ -26,6 +26,22 @@ class ProtocolTests(unittest.TestCase):
         self.assertTrue(np.allclose(q,[[.2,.1,.1,.1,.1,.4]]))
     def test_weighted_quantile(self):
         self.assertAlmostEqual(weighted_quantile([0,10],[1,1],.5),5.0)
+
+
+    def test_quarterly_job_finding_probability_only_for_unemployed(self):
+        df=pd.DataFrame({"emp_status_q":[1,2,2,3],"q2302":[50,60,-999,20]})
+        mask=quarterly_target_mask(df,"q2302")
+        self.assertEqual(mask.tolist(),[False,True,False,False])
+
+    def test_quarterly_job_loss_probability_only_for_employed(self):
+        df=pd.DataFrame({"emp_status_q":[1,2,1,4],"q2352":[25,30,101,10]})
+        mask=quarterly_target_mask(df,"q2352")
+        self.assertEqual(mask.tolist(),[True,False,False,False])
+
+    def test_quarterly_target_rejects_unknown_outcome(self):
+        df=pd.DataFrame({"emp_status_q":[1],"q2302":[50],"q2352":[20]})
+        with self.assertRaises(ValueError):
+            quarterly_target_mask(df,"q2393")
 
     def test_loo_weighted_quantiles_exclude_each_observation(self):
         x=np.array([1.0,2.0,3.0])
