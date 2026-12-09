@@ -8,7 +8,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import numpy as np
 import pandas as pd
@@ -17,8 +22,6 @@ from linearmodels.panel import PanelOLS
 
 from scripts.run_wpiv import C1150, C1152, entropy, six_bins
 from scripts.audit_cross_country import COUNTRIES, SIX_COUNTRY, ELEVEN_COUNTRY, probability_validity
-
-ROOT = Path(__file__).resolve().parents[1]
 BASE = ["a0010", "a0020", "a0030", "wgt", "c1120", "c6120",
         "c3010", "c3110", "b7040_quintile", "a1010_age_prec"]
 MODEL_BASE = ["c6120", "c3010", "c3110", "income_q",
