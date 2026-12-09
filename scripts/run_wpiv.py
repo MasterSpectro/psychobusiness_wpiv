@@ -189,75 +189,92 @@ def make_panel(d):
     d["month_cos"]=np.cos(2*np.pi*((d.wave-1)%12)/12)
     return d
 
-def fit_models(panel,outdir,weighting=True,robust=False):
+def _estimate_set(x,formulas,weighting=True):
     from linearmodels.panel import PanelOLS
-    cols=["c6120_next","c6120","c1120","u_it","mu_loo","d_loo","c3010","c3110","income_q","age_2","age_3","age_4","wgt"]
-    x=panel.dropna(subset=cols).copy()
-    x=x.loc[x.wgt>0]
-    if x.empty: raise RuntimeError("No complete respondent-wave panel observations for M0-M3.")
-    x=x.set_index(["a0010","wave"]).sort_index()
-    base=["c6120","c3010","c3110","income_q","age_2","age_3","age_4"]
-    formulas={
-      "M0":base,
-      "M1":base+["c1120"],
-      "M2":base+["c1120","u_it"],
-      "M3":base+["c1120","u_it","mu_loo","d_loo"]
-    }
-    results={}; models={}
+    models={}; result={}
     for name,preds in formulas.items():
         formula="c6120_next ~ 1 + "+" + ".join(preds)+" + EntityEffects + TimeEffects"
-        mod=PanelOLS.from_formula(formula,data=x,weights=(x.wgt if weighting else None),drop_absorbed=True,check_rank=False)
-        kwargs={"cov_type":"clustered","cluster_entity":True}
-        res=mod.fit(**kwargs)
+        mod=PanelOLS.from_formula(formula,data=x,weights=(x.wgt if weighting else None),
+                                  drop_absorbed=True,check_rank=False)
+        res=mod.fit(cov_type="clustered",cluster_entity=True)
         models[name]=res
-        results[name]={"nobs":int(res.nobs),"rsquared_within":float(res.rsquared_within),
-          "rsquared_overall":float(res.rsquared_overall),"params":{k:float(v) for k,v in res.params.items()},
+        result[name]={"nobs":int(res.nobs),"rsquared_within":float(res.rsquared_within),
+          "rsquared_overall":float(res.rsquared_overall),
+          "params":{k:float(v) for k,v in res.params.items()},
           "std_errors":{k:float(v) for k,v in res.std_errors.items()},
           "pvalues":{k:float(v) for k,v in res.pvalues.items()},
-          "covariance":"respondent-clustered","survey_weighted_wls":bool(weighting)}
-    # Incremental tests: U in M2; group disagreement D in M3 conditional on group mean and U.
-    results["hypothesis_tests"]={
-      "H1_U_incremental":{"coefficient":results["M2"]["params"].get("u_it"),
-          "p_value":results["M2"]["pvalues"].get("u_it"),
-          "interpretation":"incremental association of individual subjective uncertainty"},
-      "H2_D_incremental":{"coefficient":results["M3"]["params"].get("d_loo"),
-          "p_value":results["M3"]["pvalues"].get("d_loo"),
-          "conditional_on":["mu_loo","u_it","C1120_it","C6120_it","controls","individual_FE","wave_FE"]}}
-    try:
-        joint=models["M3"].wald_test("u_it = 0, d_loo = 0")
-        results["joint_H1_H2"]={"statistic":float(joint.stat),"p_value":float(joint.pval),
-                                "df":int(joint.df),"interpretation":"joint null that U_it and D_g_t add no conditional information"}
-    except Exception as exc:
-        results["joint_H1_H2"]={"status":"not_available","reason":str(exc)}
-    (outdir/"panel_models.json").write_text(json.dumps(results,indent=2,ensure_ascii=False),encoding="utf-8")
-    # Two-way cluster sensitivity where supported.
-    try:
-        sens={}
-        for name,preds in formulas.items():
-            formula="c6120_next ~ 1 + "+" + ".join(preds)+" + EntityEffects + TimeEffects"
-            res=PanelOLS.from_formula(formula,data=x,weights=(x.wgt if weighting else None),drop_absorbed=True,check_rank=False).fit(
-                cov_type="clustered",cluster_entity=True,cluster_time=True)
-            sens[name]={"pvalues":{k:float(v) for k,v in res.pvalues.items()}}
-        (outdir/"two_way_cluster_sensitivity.json").write_text(json.dumps(sens,indent=2),encoding="utf-8")
-    except Exception as e:
-        (outdir/"two_way_cluster_sensitivity.json").write_text(json.dumps({"status":"not_available","reason":str(e)},indent=2),encoding="utf-8")
-    # Unweighted sensitivity.
-    if weighting:
-        try:
-            fit_models_unweighted(x,formulas,outdir)
-        except Exception as e:
-            (outdir/"unweighted_sensitivity.json").write_text(json.dumps({"status":"failed","reason":str(e)},indent=2),encoding="utf-8")
-    return x,results
+          "covariance":"respondent-clustered","WGT_weighted_least_squares":bool(weighting)}
+    return result,models
 
-def fit_models_unweighted(x,formulas,outdir):
-    from linearmodels.panel import PanelOLS
-    out={}
-    for name,preds in formulas.items():
-        f="c6120_next ~ 1 + "+" + ".join(preds)+" + EntityEffects + TimeEffects"
-        r=PanelOLS.from_formula(f,data=x,drop_absorbed=True,check_rank=False).fit(cov_type="clustered",cluster_entity=True)
-        out[name]={"nobs":int(r.nobs),"params":{k:float(v) for k,v in r.params.items()},
-                   "pvalues":{k:float(v) for k,v in r.pvalues.items()}}
-    (outdir/"unweighted_sensitivity.json").write_text(json.dumps(out,indent=2),encoding="utf-8")
+def fit_models(panel,outdir,weighting=True,robust=False):
+    individual_cols=["c6120_next","c6120","c1120","u_it","c3010","c3110",
+                     "income_q","age_2","age_3","age_4","wgt"]
+    x0=panel.dropna(subset=individual_cols).copy()
+    x0=x0.loc[x0.wgt>0]
+    if x0.empty:
+        raise RuntimeError("No complete respondent-wave observations for individual models M0-M2.")
+    x0=x0.set_index(["a0010","wave"]).sort_index()
+    base=["c6120","c3010","c3110","income_q","age_2","age_3","age_4"]
+    formulas_ind={"M0":base,"M1":base+["c1120"],"M2":base+["c1120","u_it"]}
+    individual,individual_models=_estimate_set(x0,formulas_ind,weighting)
+
+    # H2 requires valid leave-one-out quintile-wave statistics and n_eff >= 100.
+    xg=panel.dropna(subset=individual_cols+["mu_loo","d_loo"]).copy()
+    xg=xg.loc[xg.wgt>0]
+    group_results=None; group_models={}
+    formulas_group={"M0":base,"M1":base+["c1120"],"M2":base+["c1120","u_it"],
+                    "M3":base+["c1120","u_it","mu_loo","d_loo"]}
+    if not xg.empty:
+        xg=xg.set_index(["a0010","wave"]).sort_index()
+        group_results,group_models=_estimate_set(xg,formulas_group,weighting)
+    else:
+        group_results={"status":"blocked","reason":"No respondent-wave observations remain in quintile-wave cells with effective N >= 100."}
+
+    results={"individual_sample":individual,"group_sample":group_results}
+    results["hypothesis_tests"]={
+      "H1_U_incremental":{"sample":"individual_complete_case",
+        "coefficient":individual["M2"]["params"].get("u_it"),
+        "p_value":individual["M2"]["pvalues"].get("u_it"),
+        "interpretation":"U_it adds information conditional on C1120_it, C6120_it and controls."}}
+    if group_models:
+        results["hypothesis_tests"]["H2_D_incremental"]={
+          "sample":"quintile_wave_cells_effective_N_at_least_100",
+          "coefficient":group_results["M3"]["params"].get("d_loo"),
+          "p_value":group_results["M3"]["pvalues"].get("d_loo"),
+          "conditional_on":["leave_one_out_group_mean_C1120","U_it","C1120_it","C6120_it","controls","individual_FE","wave_FE"]}
+        try:
+            joint=group_models["M3"].wald_test("u_it = 0, d_loo = 0")
+            results["joint_H1_H2"]={"statistic":float(joint.stat),"p_value":float(joint.pval),
+              "df":int(joint.df),"sample":"group_complete_case",
+              "interpretation":"joint null that U_it and D_g_t add no conditional information"}
+        except Exception as exc:
+            results["joint_H1_H2"]={"status":"not_available","reason":str(exc)}
+    else:
+        results["hypothesis_tests"]["H2_D_incremental"]={"status":"blocked",
+          "reason":"No eligible group-wave cells with effective N >= 100."}
+        results["joint_H1_H2"]={"status":"blocked","reason":"M3 cannot be estimated."}
+    (outdir/"panel_models.json").write_text(json.dumps(results,indent=2,ensure_ascii=False),encoding="utf-8")
+
+    # Two-way cluster sensitivity on the H2/M3 group sample.
+    if group_models:
+        try:
+            sens={}
+            for name,preds in formulas_group.items():
+                formula="c6120_next ~ 1 + "+" + ".join(preds)+" + EntityEffects + TimeEffects"
+                res=PanelOLS.from_formula(formula,data=xg,weights=(xg.wgt if weighting else None),
+                    drop_absorbed=True,check_rank=False).fit(cov_type="clustered",cluster_entity=True,cluster_time=True)
+                sens[name]={"pvalues":{k:float(v) for k,v in res.pvalues.items()}}
+            (outdir/"two_way_cluster_sensitivity.json").write_text(json.dumps(sens,indent=2),encoding="utf-8")
+        except Exception as e:
+            (outdir/"two_way_cluster_sensitivity.json").write_text(json.dumps({"status":"not_available","reason":str(e)},indent=2),encoding="utf-8")
+    else:
+        (outdir/"two_way_cluster_sensitivity.json").write_text(json.dumps({"status":"blocked","reason":"No eligible M3 group sample."},indent=2),encoding="utf-8")
+
+    if weighting:
+        unweighted={"individual_sample":_estimate_set(x0,formulas_ind,False)[0]}
+        if not xg.empty: unweighted["group_sample"]=_estimate_set(xg,formulas_group,False)[0]
+        (outdir/"unweighted_sensitivity.json").write_text(json.dumps(unweighted,indent=2),encoding="utf-8")
+    return (xg if not xg.empty else x0),results
 
 def temporal_holdout(panel,outdir):
     # Last 12 waves are untouched. Forecast specification uses entity effects plus
