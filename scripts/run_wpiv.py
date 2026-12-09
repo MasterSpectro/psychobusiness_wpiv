@@ -58,31 +58,6 @@ def six_bins(df,wave):
 def wave_month(wave):
     return str(pd.Period("2020-04",freq="M")+(int(wave)-4))
 
-def loo_weighted_quantiles(values,weights,quantiles):
-    """Leave-one-observation-out weighted inverse-ECDF quantiles.
-
-    For each observation i, remove its weight and locate q*(W-w_i)
-    in the remaining weighted empirical CDF. Returns n x len(quantiles).
-    """
-    x=np.asarray(values,dtype=float); w=np.asarray(weights,dtype=float)
-    if x.ndim!=1 or w.ndim!=1 or len(x)!=len(w) or len(x)<2:
-        raise ValueError("LOO quantiles require equal one-dimensional arrays with n >= 2.")
-    if not np.isfinite(x).all() or not np.isfinite(w).all() or (w<=0).any():
-        raise ValueError("LOO quantiles require finite values and strictly positive weights.")
-    order=np.argsort(x,kind="mergesort")
-    xs=x[order]; ws=w[order]; cum=np.cumsum(ws); total=float(cum[-1])
-    original_to_sorted=np.empty(len(x),dtype=int); original_to_sorted[order]=np.arange(len(x))
-    out=np.empty((len(x),len(quantiles)),dtype=float)
-    for k,q in enumerate(quantiles):
-        if not 0<q<1: raise ValueError("Quantiles must lie strictly between zero and one.")
-        target=q*(total-ws)
-        j=np.searchsorted(cum,target,side="left")
-        remove_before=(j>=original_to_sorted)
-        j=np.where(remove_before,np.searchsorted(cum[:,None],(target+ws)[:,None],side="left").ravel(),j)
-        j=np.clip(j,0,len(x)-1)
-        out[:,k]=xs[j]
-    return out
-
 def weighted_quantile(x,w,q):
     order=np.argsort(x); x=np.asarray(x)[order]; w=np.asarray(w)[order]
     c=np.cumsum(w)-0.5*w
@@ -224,16 +199,9 @@ def add_group_stats(d):
     for (wave,q),cell in z.groupby(["wave","income_q"],observed=True):
         x=cell.c1120.to_numpy(float); w=cell.wgt.to_numpy(float)
         med=weighted_quantile(x,w,.5)
-        loo_iqr=loo_weighted_quantiles(x,w,[.25,.75])
-        loo_dev=loo_weighted_quantiles(np.abs(x-med),w,[.5])[:,0]
         qrows.append({"wave":wave,"income_q":q,"iqr_g":weighted_quantile(x,w,.75)-weighted_quantile(x,w,.25),
-                      "mad_g":weighted_quantile(np.abs(x-med),w,.5),
-                      "iqr_loo_mean_center":float(np.mean(loo_iqr[:,1]-loo_iqr[:,0])),
-                      "mad_loo_fixed_center":float(np.mean(loo_dev))})
+                      "mad_g":weighted_quantile(np.abs(x-med),w,.5)})
     g=g.merge(pd.DataFrame(qrows),on=["wave","income_q"],how="left")
-    # Attach respondent-specific leave-one-out robust dispersions. The IQR
-    # removes i from both quartiles. MAD removes i from the deviation distribution
-    # while retaining the full-cell weighted median as a common center.
     # Leave-one-out group statistics; individual i is removed from its own group cell.
     d=d.merge(g,on=["wave","income_q"],how="left",validate="many_to_one")
     denom=d.sw-d.wgt
@@ -241,25 +209,10 @@ def add_group_stats(d):
     loo_second=(d.swx2-d.wgt*d.c1120**2)/denom
     d["mu_loo"]=loo_mu
     d["d_loo"]=np.sqrt((loo_second-loo_mu**2).clip(lower=0))
-    robust_rows=[]
-    for (wave,q),cell in z.groupby(["wave","income_q"],observed=True):
-        x=cell.c1120.to_numpy(float); w=cell.wgt.to_numpy(float)
-        med=weighted_quantile(x,w,.5)
-        iqr=loo_weighted_quantiles(x,w,[.25,.75])
-        mad=loo_weighted_quantiles(np.abs(x-med),w,[.5])[:,0]
-        robust_rows.append(pd.DataFrame({"_row":cell.index.to_numpy(),
-            "iqr_loo":iqr[:,1]-iqr[:,0],"mad_loo":mad}))
-    robust=pd.concat(robust_rows,ignore_index=True) if robust_rows else pd.DataFrame(columns=["_row","iqr_loo","mad_loo"])
-    d=d.reset_index(drop=True)
-    if not robust.empty:
-        robust=robust.set_index("_row")
-        d["iqr_loo"]=robust.reindex(d.index).iqr_loo.to_numpy()
-        d["mad_loo"]=robust.reindex(d.index).mad_loo.to_numpy()
-    else:
-        d["iqr_loo"]=np.nan; d["mad_loo"]=np.nan
-    # Robust alternative regressors are respondent-specific leave-one-out statistics.
+    # Weighted IQR/MAD are retained as descriptive robustness measures only;
+    # they are not leave-one-out and are therefore not used in confirmatory M3.
     # Confirmatory group cells below effective-N threshold are not used.
-    d.loc[d.n_eff<MIN_GROUP_ESS,["mu_loo","d_loo","iqr_loo","mad_loo"]]=np.nan
+    d.loc[d.n_eff<MIN_GROUP_ESS,["mu_loo","d_loo"]]=np.nan
     return d,g
 
 def make_panel(d):
