@@ -29,7 +29,7 @@ H1 is evaluated in the individual complete-case sample. H2/M3 is evaluated in th
 - Gender, education and household size are time-invariant in the background file and are absorbed by respondent fixed effects.
 - B4050/B4100 are used only in exploratory respondent-level Spearman correlations.
 - EMP_STATUS is a categorical post-wave-32 sensitivity only; it is not extrapolated to earlier waves.
-- Weighted IQR/MAD are currently descriptive diagnostics. Leave-one-out IQR/MAD alternative-regressor models remain an outstanding robustness extension.
+- Leave-one-out weighted IQR and leave-one-out weighted MAD are estimated in separate M3 alternatives; each has weighted and unweighted specifications. MAD uses the full-cell weighted median as a fixed center while excluding the respondent from the weighted absolute-deviation distribution.
 - Cross-country replication is deferred until French results and measurement comparability are validated.
 
 ## Latest validated result (workflow run 48301690932)
@@ -43,6 +43,8 @@ H1 is evaluated in the individual complete-case sample. H2/M3 is evaluated in th
 - Joint Wald test: χ²(2) = 2.096, p = 0.351.
 - Unweighted H1 is significant (p = 0.027), indicating sensitivity to weighting; H2 remains insignificant.
 - Twelve-wave holdout shows no material predictive improvement from M3 over M0.
+- Alternative M3, LOO weighted IQR: weighted coefficient +0.0225 (p = 0.583); unweighted +0.0150 (p = 0.664).
+- Alternative M3, LOO weighted MAD: weighted coefficient +0.0982 (p = 0.250); unweighted +0.1280 (p = 0.086). Neither alternative supports H2 at the 5% level.
 - C6020 t+12 secondary models and post-wave-32 employment-status sensitivity do not show significant U_it or D_g_t coefficients.
 
 These are conditional associations, not causal effects. The current evidence does not support H1 or H2 robustly in the French primary specification.
