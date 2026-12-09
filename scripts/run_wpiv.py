@@ -333,12 +333,37 @@ def temporal_holdout(panel,outdir):
     return {"status":"completed","cutoff_wave":int(cutoff),"test_waves":waves[-12:],"models":out}
 
 def secondary(panel,outdir):
-    # Retrospective C6020 at t+12 is secondary; it is not substituted for C6120.
+    # C6020 at t+12 is a secondary retrospective self-report, never substituted for C6120.
     p=panel.copy()
-    eligible=p.loc[p.c6020_t12_wave.eq(p.wave+12) & p.c6020_t12.notna()]
+    eligible=p.loc[p.c6020_t12_wave.eq(p.wave+12) & p.c6020_t12.notna()].copy()
     result={"C6020_t_plus_12":{"linked_observations":int(len(eligible)),
       "unique_respondents":int(eligible.a0010.nunique()),
-      "status":"descriptive_only_pending_panel_continuity_and_cell_size_review"}}
+      "interpretation":"retrospective household spending perception; not observed transactions"}}
+    needed=["c6020_t12","c6120","c1120","u_it","mu_loo","d_loo","c3010","c3110",
+            "income_q","age_2","age_3","age_4","wgt"]
+    z=eligible.dropna(subset=needed).copy()
+    z=z.loc[z.wgt>0]
+    if len(z)>=1000:
+        from linearmodels.panel import PanelOLS
+        z=z.set_index(["a0010","wave"]).sort_index()
+        base=["c6120","c3010","c3110","income_q","age_2","age_3","age_4"]
+        specs={"M0":base,"M1":base+["c1120"],"M2":base+["c1120","u_it"],
+               "M3":base+["c1120","u_it","mu_loo","d_loo"]}
+        estimates={}
+        for name,terms in specs.items():
+            formula="c6020_t12 ~ 1 + "+" + ".join(terms)+" + EntityEffects + TimeEffects"
+            fit=PanelOLS.from_formula(formula,data=z,weights=z.wgt,drop_absorbed=True,check_rank=False).fit(
+                cov_type="clustered",cluster_entity=True)
+            estimates[name]={"nobs":int(fit.nobs),
+              "params":{k:float(v) for k,v in fit.params.items()},
+              "std_errors":{k:float(v) for k,v in fit.std_errors.items()},
+              "pvalues":{k:float(v) for k,v in fit.pvalues.items()}}
+        result["C6020_t_plus_12"].update({"complete_case_n":int(len(z)),
+          "unique_complete_case_respondents":int(z.index.get_level_values(0).nunique()),
+          "models":estimates,"status":"secondary_panel_models_estimated"})
+    else:
+        result["C6020_t_plus_12"].update({"complete_case_n":int(len(z)),
+          "status":"descriptive_only_insufficient_complete_case_sample"})
     (outdir/"secondary_analyses.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
     return result
 
