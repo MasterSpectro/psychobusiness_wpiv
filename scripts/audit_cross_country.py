@@ -85,8 +85,15 @@ def audit_chunk(frame: pd.DataFrame) -> pd.DataFrame:
     ).reset_index()
 
 
-def group_cell_weight_stats(frame: pd.DataFrame) -> pd.DataFrame:
-    """Aggregate weight support on the exact complete-case sample used for D_gt."""
+def group_cell_weight_stats(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return measurement support for D_gt and stricter joint-model support.
+
+    D_gt is a weighted dispersion of C1120, so its cell effective N must be
+    based on valid C1120, WGT and country-wave income quintile. Requiring the
+    dependent variable or model controls here would incorrectly redefine the
+    measurement population. The second table separately describes complete
+    cases available for the joint U_it/D_gt model.
+    """
     d = frame.copy()
     d["country"] = d.a0020.astype(str).str.upper().str.strip()
     d["wave"] = pd.to_numeric(d.a0030, errors="coerce")
@@ -95,21 +102,28 @@ def group_cell_weight_stats(frame: pd.DataFrame) -> pd.DataFrame:
     d["probability_valid"] = probability_validity(d)
     for col in ["c1120", "c6120", "c3010", "c3110", "a1010_age_prec"]:
         d[col] = pd.to_numeric(d[col], errors="coerce")
+    # Match the primary C1120 measurement domain used by the French pipeline.
+    measurement = (
+        d.c1120.between(-100, 100) & d.income_q.between(1, 5) & d.weight.gt(0)
+    )
     complete = (
-        d[["c1120", "c6120", "c3010", "c3110", "a1010_age_prec",
-           "income_q", "weight"]].notna().all(axis=1)
-        & d.income_q.between(1, 5) & d.weight.gt(0)
+        measurement
+        & d[["c6120", "c3010", "c3110", "a1010_age_prec"]].notna().all(axis=1)
+        & d.a1010_age_prec.isin([1, 2, 3, 4])
+        & d[["c6120", "c3010", "c3110"]].apply(
+            lambda col: col.between(-100, 100)
+        ).all(axis=1)
         & d.probability_valid
     )
-    d = d.loc[
-        d.country.isin(COUNTRIES) & d.wave.notna() & complete
-    ].copy()
-    d["wave"] = d.wave.astype(int)
-    d["weight_sq"] = d.weight.pow(2)
-    return d.groupby(["country", "wave", "income_q"], observed=True).agg(
-        n=("weight", "size"), sum_w=("weight", "sum"),
-        sum_w2=("weight_sq", "sum")
-    ).reset_index()
+    def aggregate(mask: pd.Series) -> pd.DataFrame:
+        z = d.loc[d.country.isin(COUNTRIES) & d.wave.notna() & mask].copy()
+        z["wave"] = z.wave.astype(int)
+        z["weight_sq"] = z.weight.pow(2)
+        return z.groupby(["country", "wave", "income_q"], observed=True).agg(
+            n=("weight", "size"), sum_w=("weight", "sum"),
+            sum_w2=("weight_sq", "sum")
+        ).reset_index()
+    return aggregate(measurement), aggregate(complete)
 
 
 def main() -> None:
@@ -145,7 +159,8 @@ def main() -> None:
     respondent_sets = defaultdict(set)
     respondent_sets_by_wave = defaultdict(set)
     seen_keys = set()
-    cell_accum = defaultdict(lambda: {"n": 0, "sum_w": 0.0, "sum_w2": 0.0})
+    measurement_cell_accum = defaultdict(lambda: {"n": 0, "sum_w": 0.0, "sum_w2": 0.0})
+    model_cell_accum = defaultdict(lambda: {"n": 0, "sum_w": 0.0, "sum_w2": 0.0})
     duplicate_keys = 0
     for path in files:
         header = pd.read_csv(path, nrows=0).columns.str.lower().tolist()
@@ -179,12 +194,16 @@ def main() -> None:
                     seen_keys.add(key)
                 respondent_sets[country].add(rid)
                 respondent_sets_by_wave[(country, int(wave))].add(rid)
-            cell_stats = group_cell_weight_stats(chunk)
-            for row in cell_stats.itertuples(index=False):
-                cell = cell_accum[(row.country, int(row.wave), int(row.income_q))]
-                cell["n"] += int(row.n)
-                cell["sum_w"] += float(row.sum_w)
-                cell["sum_w2"] += float(row.sum_w2)
+            measurement_stats, model_stats = group_cell_weight_stats(chunk)
+            for stats, accumulator in [
+                (measurement_stats, measurement_cell_accum),
+                (model_stats, model_cell_accum),
+            ]:
+                for row in stats.itertuples(index=False):
+                    cell = accumulator[(row.country, int(row.wave), int(row.income_q))]
+                    cell["n"] += int(row.n)
+                    cell["sum_w"] += float(row.sum_w)
+                    cell["sum_w2"] += float(row.sum_w2)
             agg = audit_chunk(chunk)
             for row in agg.itertuples(index=False):
                 key = (row.country, int(row.wave))
@@ -202,35 +221,47 @@ def main() -> None:
         country_wave.append({"country": country, "country_name": COUNTRIES[country],
                              "wave": wave, **{**values, "respondents": len(respondent_sets_by_wave[(country, wave)])}})
     report["country_wave"] = country_wave
-    group_cells = []
-    for (country, wave, income_q), values in sorted(cell_accum.items()):
-        neff = values["sum_w"] ** 2 / values["sum_w2"] if values["sum_w2"] > 0 else 0.0
-        group_cells.append({
-            "country": country, "wave": wave, "income_quintile": income_q,
-            "n": values["n"], "effective_n": round(neff, 4)
-        })
-    neffs = [x["effective_n"] for x in group_cells]
-    low_support_by_country = {}
-    for country in COUNTRIES:
-        country_neffs = [x["effective_n"] for x in group_cells if x["country"] == country]
-        if country_neffs:
-            low_support_by_country[country] = {
-                "cells": len(country_neffs),
-                "cells_below_effective_n_100": sum(x < 100 for x in country_neffs),
-                "minimum_effective_n": min(country_neffs),
-                "median_effective_n": round(float(np.median(country_neffs)), 4)
-            }
-    report["group_cell_support"] = {
-        "definition": "country × wave × B7040_QUINTILE, restricted to complete cases with valid native probability grid and positive WGT",
-        "minimum_effective_n_threshold": 100,
-        "cells": group_cells,
-        "number_of_cells": len(group_cells),
-        "cells_below_effective_n_100": sum(x < 100 for x in neffs),
-        "minimum_effective_n": min(neffs) if neffs else None,
-        "median_effective_n": float(np.median(neffs)) if neffs else None,
-        "by_country": low_support_by_country,
-        "interpretation": "Cells below threshold must not contribute to primary D_gt group means; retain them only in explicitly labelled sensitivity analyses."
-    }
+    def summarise_cell_support(accumulator: dict, definition: str) -> dict:
+        cells = []
+        for (country, wave, income_q), values in sorted(accumulator.items()):
+            neff = values["sum_w"] ** 2 / values["sum_w2"] if values["sum_w2"] > 0 else 0.0
+            cells.append({
+                "country": country, "wave": wave, "income_quintile": income_q,
+                "n": values["n"], "effective_n": round(neff, 4)
+            })
+        neffs = [x["effective_n"] for x in cells]
+        by_country = {}
+        for country in COUNTRIES:
+            country_neffs = [x["effective_n"] for x in cells if x["country"] == country]
+            if country_neffs:
+                by_country[country] = {
+                    "cells": len(country_neffs),
+                    "cells_below_effective_n_100": sum(x < 100 for x in country_neffs),
+                    "minimum_effective_n": min(country_neffs),
+                    "median_effective_n": round(float(np.median(country_neffs)), 4)
+                }
+        return {
+            "definition": definition,
+            "minimum_effective_n_threshold": 100,
+            "cells": cells,
+            "number_of_cells": len(cells),
+            "cells_below_effective_n_100": sum(x < 100 for x in neffs),
+            "minimum_effective_n": min(neffs) if neffs else None,
+            "median_effective_n": float(np.median(neffs)) if neffs else None,
+            "by_country": by_country
+        }
+    report["group_cell_support"] = summarise_cell_support(
+        measurement_cell_accum,
+        "D_gt measurement population: valid C1120 in [-100,100], valid country-wave income quintile, and positive WGT; no outcome/control/probability-grid restriction."
+    )
+    report["group_cell_support"]["interpretation"] = (
+        "Cells below threshold must not contribute to primary D_gt group means; "
+        "retain them only in explicitly labelled sensitivity analyses."
+    )
+    report["model_complete_case_cell_support"] = summarise_cell_support(
+        model_cell_accum,
+        "Joint-model complete cases: D_gt measurement population plus valid C6120, C3010, C3110, age group, and native probability grid."
+    )
     report["duplicate_country_respondent_wave_keys"] = duplicate_keys
     report["countries"] = {
         c: {
