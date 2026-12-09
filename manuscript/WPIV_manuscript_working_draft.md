@@ -6,8 +6,8 @@
 Independent Researcher, Togo  
 Psychobusiness Research Programme
 
-**Working manuscript — version 0.2 (9 December 2026)**  
-**Status:** empirical working draft; the French monthly pipeline, joint test, leave-one-out dispersion alternatives and specified secondary analyses have passed the recorded end-to-end validation. The quarterly employment-probability extension has preliminary estimates, but its current implementation and new panel-support diagnostics still require a fresh GitHub Actions run. International replication remains open.
+**Working manuscript — version 0.3 (9 December 2026)**  
+**Status:** empirical working draft; the French confirmatory pipeline and specified secondary analyses have passed end-to-end validation. The first six- and eleven-country CES replications, including the stricter M3 complete-case effective-sample-size sensitivity, have also passed GitHub Actions run 70. International findings remain exploratory; the French benchmark is unchanged. The quarterly employment-probability extension remains secondary and exploratory.
 
 ---
 
@@ -193,29 +193,59 @@ The automated robustness package includes weighted versus unweighted estimates, 
 
 The joint asymptotic Wald test of H1 and H2 is not significant (χ²(2) = 2.096, p = 0.351), providing no joint evidence that the two distributional measures add conditional information.
 
-## 7. Cross-country replication: first estimation stage
+## 7. Cross-country replication and strict M3 support sensitivity
 
-The international extension uses the ECB CES monthly microdata for two pre-specified cohorts. The six-country cohort comprises Belgium, Germany, Spain, France, Italy and the Netherlands; the eleven-country cohort adds Austria, Greece, Finland, Ireland and Portugal and begins at wave 28 to provide a common period. The model outcome is C6120 at the next consecutive monthly wave. Country-specific models are estimated first with respondent and wave fixed effects, WGT weights and respondent-clustered standard errors. Pooled models include respondent fixed effects and country-by-wave time effects. Group disagreement is calculated within country × wave × B7040_QUINTILE cells, with leave-one-out statistics.
+The international extension uses the ECB CES monthly microdata for two pre-specified cohorts. The six-country cohort comprises Belgium, Germany, Spain, France, Italy and the Netherlands; the eleven-country cohort adds Austria, Greece, Finland, Ireland and Portugal and begins at wave 28 to provide a common period. The outcome is C6120 at the next consecutive monthly wave. Country-specific models are estimated before pooled models, using WGT weights, respondent fixed effects and wave fixed effects. Pooled models use respondent fixed effects and country-by-wave time effects. Group disagreement is calculated within country × wave × B7040_QUINTILE cells, with respondent-specific leave-one-out statistics. The six-country estimation window is waves 4–80 and the eleven-country window is waves 28–80; wave 81 supplies the next-wave outcome for predictor wave 80.
 
-The first complete cross-country run passed the scientific tests, data audit, comparability gate and model-estimation step. The six-country cohort contributes 905,118 respondent-wave rows before model complete-case restrictions, 878,488 valid probability allocations, 711,437 individual complete cases and 706,243 group complete cases. The eleven-country cohort contributes 861,343 rows, 849,023 valid probability allocations, 700,884 individual complete cases and 649,581 group complete cases. There are zero duplicate country × respondent × wave keys. The six-country estimation window is waves 4–80 and the eleven-country window is waves 28–80: wave 81 supplies the final next-wave outcome for observations whose predictor wave is 80.
+The initial cross-country estimation was produced in GitHub Actions run 66. The strict complete-case support sensitivity was subsequently implemented and executed successfully in run 70. The run-70 reference M3 estimates reproduce the run-66 estimates to numerical precision. Both runs passed the scientific unit tests, cross-country audit and comparability gate; run 70 also completed the strict sensitivity and uploaded aggregate-only outputs. There are zero duplicate country × respondent × wave keys.
 
-In pooled weighted fixed-effects models, individual uncertainty is negatively associated with next-wave spending expectations in both cohorts: for the six-country cohort, β(U_it) = −0.372 (SE = 0.091, p < 0.001); for the eleven-country cohort, β(U_it) = −0.238 (SE = 0.099, p = 0.0166). These coefficients are conditional associations, not causal effects. The estimates are not directly comparable as a treatment contrast because the cohorts cover different country compositions and time windows. Country-specific H1 coefficients are not uniform in statistical significance. Cochran Q heterogeneity diagnostics do not reject equality of country coefficients in either cohort (six countries: Q(5) = 4.37, p = 0.498; eleven countries: Q(10) = 12.13, p = 0.276).
+### 7.1. Reference estimates and sample restriction
 
-The group-disagreement hypothesis is not supported. In the pooled M3 specification, the leave-one-out D_gt coefficient is −0.00399 (SE = 0.0133, p = 0.764) in the six-country cohort and −0.00334 (SE = 0.0126, p = 0.792) in the eleven-country cohort. Country-specific D_gt estimates are also statistically insignificant, and the heterogeneity tests do not indicate detectable cross-country dispersion (six countries: Q(5) = 1.67, p = 0.892; eleven countries: Q(10) = 6.67, p = 0.756). Thus the first international run offers some pooled evidence of a negative conditional association for U_it, but no corresponding evidence for D_gt.
+The six-country cohort contributes 905,118 respondent-wave rows before model restrictions, 878,488 valid probability allocations, 711,437 individual complete cases and 706,243 reference M3 complete cases (62,079 respondents). The eleven-country cohort contributes 861,343 rows, 849,023 valid probability allocations, 700,884 individual complete cases and 649,581 reference M3 complete cases (72,772 respondents).
 
-An important support qualification remains. Although D_gt is only assigned where its measurement cell has effective N ≥ 100, the effective sample size of the stricter M3 next-wave complete-case cells falls below 100 in 311 of 2,287 cells in the six-country cohort and 638 of 2,520 cells in the eleven-country cohort. These cells remain in the reported M3 estimation sample because the frozen threshold currently applies to the D_gt measurement population, not to the subsequent next-wave complete-case subset. A sensitivity that additionally excludes low-effective-N M3 complete-case cells is required before the international H2 result can be considered fully robust. Greece and Portugal also have notably smaller group complete-case samples than individual samples. International results are therefore exploratory and should not replace or be pooled into the French confirmatory benchmark.
+In the individual-sample pooled M2 models, U_it is negatively associated with next-wave spending expectations: β = −0.3719 (SE = 0.0908, p < 0.001) in the six-country cohort and β = −0.2376 (SE = 0.0992, p = 0.0166) in the eleven-country cohort. These are conditional associations, not causal effects. Country-coefficient heterogeneity is not detected by the inverse-variance Cochran Q diagnostic (six countries: Q(5) = 4.37, p = 0.498; eleven countries: Q(10) = 12.13, p = 0.276).
 
+In reference pooled M3, the U_it coefficients on the group complete-case samples are −0.3642 (SE = 0.0909, p < 0.001) for six countries and −0.2404 (SE = 0.1019, p = 0.0183) for eleven countries. The corresponding leave-one-out disagreement coefficients are −0.00399 (SE = 0.01328, p = 0.764) and −0.00334 (SE = 0.01265, p = 0.792). Thus, the reference M3 estimates provide no pooled evidence for H2.
+
+### 7.2. Strict effective-sample-size sensitivity
+
+The strict sensitivity recalculates the WGT effective sample size within the exact country × wave × income-quintile cells represented in the M3 next-wave complete-case sample. It retains only cells with effective N ≥ 100. This is a stricter requirement than applying the threshold to the D_gt measurement population alone.
+
+| Cohort | Reference M3 N | Strict M3 N | Respondents, strict | Cells excluded | Rows excluded |
+|---|---:|---:|---:|---:|---:|
+| Six countries | 706,243 | 659,711 | 60,351 | 311 / 2,287 | 46,532 |
+| Eleven countries | 649,581 | 568,239 | 66,946 | 638 / 2,520 | 81,342 |
+
+The minimum effective N among retained cells is 100.013 in the six-country cohort and 100.036 in the eleven-country cohort. The strict restriction therefore removes approximately 6.6% and 12.5% of the respective reference M3 observations.
+
+| Cohort and M3 sample | U_it β (SE) | U_it p | D_gt β (SE) | D_gt p |
+|---|---:|---:|---:|---:|
+| Six countries — reference | −0.3642 (0.0909) | <0.001 | −0.00399 (0.01328) | 0.764 |
+| Six countries — strict | −0.3678 (0.0931) | <0.001 | −0.00715 (0.01376) | 0.604 |
+| Eleven countries — reference | −0.2404 (0.1019) | 0.018 | −0.00334 (0.01265) | 0.792 |
+| Eleven countries — strict | −0.2285 (0.1086) | 0.035 | −0.01184 (0.01451) | 0.414 |
+
+The negative pooled U_it coefficient remains statistically significant in both cohorts after the stricter sample restriction, with similar magnitude to the reference M3 estimates. This supports the stability of the pooled conditional association to this particular support restriction; it does not establish causality or remove other sources of model and survey uncertainty.
+
+The pooled D_gt coefficient remains statistically insignificant in both strict specifications. Strict-sample Cochran Q tests do not reject equality of country-specific D_gt coefficients (six countries: Q(5) = 7.31, p = 0.199; eleven countries: Q(10) = 10.81, p = 0.372). At the country level, the six-country strict estimates include a nominally significant negative D_gt coefficient for Belgium (β = −0.0700, p = 0.046) and a borderline estimate for Italy (β = −0.0818, p = 0.060); the other four country estimates are not significant. No country-specific D_gt estimate is significant at the 5% level in the eleven-country cohort. These isolated country-level results are exploratory, involve multiple country comparisons and do not overturn the pooled null result.
+
+The strict country-specific estimates for Greece and Portugal are especially imprecise (strict M3 N = 2,595 and 2,788, respectively); their D_gt point estimates are extreme and accompanied by very large standard errors. They should not be substantively interpreted. This reinforces the need to distinguish successful numerical estimation from adequate country-level support.
+
+### 7.3. Interpretation
+
+The international evidence is now more complete: the pooled negative association for individual uncertainty is stable under the strict M3 support rule, while the pooled disagreement measure remains unsupported. The strict sensitivity addresses the previously identified low-effective-N complete-case cells, but does not convert the international extension into confirmatory evidence. Differences in cohort composition, country-level precision, survey design and measurement remain relevant. These estimates must remain separate from the French confirmatory benchmark and must not be interpreted causally.
+ 
 ## 8. Limitations
 
 Several limitations constrain interpretation. First, the CES is an online panel combining probabilistic and non-probabilistic components. Survey weights address observed calibration dimensions but cannot guarantee the absence of unobserved selection. Second, all key measures are self-reported and may be affected by measurement error, rounding and response behaviour. Third, U_it is entropy over six harmonized categorical scenarios, not the variance of a continuous subjective inflation distribution. Fourth, C6120 is an expectation and not realized spending. Fifth, D_gt measures dispersion in point expectations within an income group and wave; it is not a polarization index or a causal social-influence measure. Sixth, the fixed-effects model estimates conditional within-person associations and does not establish causality.
 
-The primary time-varying controls are restricted to monthly variables with verified mappings. Gender, education and household size are linked from the CES background file and are time-invariant, so their main effects are absorbed by respondent fixed effects. EMP_STATUS is a post-wave-32 sensitivity, while B4050 and B4100 are exploratory secondary measures. The alternative weighted-IQR/MAD leave-one-out model specifications, stricter cross-country M3 complete-case support sensitivity and international substantive review remain necessary before the manuscript is submission-ready.
+The primary time-varying controls are restricted to monthly variables with verified mappings. Gender, education and household size are linked from the CES background file and are time-invariant, so their main effects are absorbed by respondent fixed effects. EMP_STATUS is a post-wave-32 sensitivity, while B4050 and B4100 are exploratory secondary measures. The alternative weighted-IQR/MAD leave-one-out model specifications and international substantive review remain necessary before the manuscript is submission-ready. The strict cross-country M3 complete-case support sensitivity has been completed, but country-level imprecision in Greece and Portugal remains a limitation.
 
 ## 9. Conclusion
 
 This paper operationalizes two distinct dimensions of household beliefs: individual uncertainty over inflation scenarios and disagreement in point inflation expectations across income groups. In the current French CES analysis, neither measure shows robust incremental information about next-wave household spending expectations in the survey-weighted primary specification. The sensitivity of H1 to weighting and the negligible out-of-period performance differences argue for a cautious interpretation.
 
-The results are informative because they identify the limits of the tested distributional measures under a demanding panel design. Further work should complete the secondary outcome analysis, evaluate alternative leave-one-out disagreement measures, and replicate the frozen protocol in other CES countries only after measurement comparability is established.
+The results are informative because they identify the limits of the tested distributional measures under a demanding panel design. Further work should evaluate alternative leave-one-out disagreement measures and deepen the international substantive review, especially for countries with weak strict-sample support. The cross-country replication is a separate exploratory validation and does not alter the French confirmatory conclusions.
 
 ## Data source, acknowledgement and research ethics
 
