@@ -6,8 +6,8 @@
 Independent Researcher, Togo  
 Psychobusiness Research Programme
 
-**Working manuscript — version 0.3 (9 December 2026)**  
-**Status:** empirical working draft; the French confirmatory pipeline and specified secondary analyses have passed end-to-end validation. The first six- and eleven-country CES replications, including the stricter M3 complete-case effective-sample-size sensitivity, have also passed GitHub Actions run 70. International findings remain exploratory; the French benchmark is unchanged. The quarterly employment-probability extension remains secondary and exploratory.
+**Working manuscript — version 0.4 (9 December 2026)**  
+**Status:** empirical working draft; the French confirmatory pipeline and specified secondary analyses have passed end-to-end validation. The six- and eleven-country CES replications, strict M3 support sensitivity, and unweighted/temporal robustness audit have passed GitHub Actions runs 70 and 73. International findings remain exploratory; the French benchmark is unchanged. The quarterly employment-probability extension remains secondary and exploratory.
 
 ---
 
@@ -237,8 +237,18 @@ The international evidence is now more complete: the pooled negative association
  
 ### 7.4. Additional robustness audit: weighting and temporal stability
 
-The strict M3 support sensitivity is the current verified international robustness result. A further audit layer has been added to the reproducible pipeline to assess (i) dependence on WGT by re-estimating M3 without analytical weights on the identical strict complete-case sample, and (ii) temporal stability by splitting that strict sample at its median predictor wave and re-estimating weighted pooled M3 separately in the early and late periods. Country-specific unweighted strict M3 estimates and strict-sample Cochran Q diagnostics are also generated. These analyses are explicitly secondary sensitivities: the unweighted model does not replace the weighted primary specification, and the temporal split is descriptive rather than a pre-registered external validation. The new code and unit test are committed, but numerical results are not yet reported because a fresh GitHub Actions run and aggregate artifact have not been verified. No inference about weighting robustness or temporal stability should be drawn until that run passes.
+The additional audit was executed successfully in GitHub Actions [run 73](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48396135277), on the strict M3 complete-case samples. All scientific unit tests, the cross-country comparability gate, estimation stages and aggregate-only artifact upload passed. The analysis compares weighted and unweighted pooled M3 on identical strict samples and re-estimates weighted M3 in early and late periods split at the median predictor wave. These are sensitivity analyses; the weighted full-period model remains primary.
 
+| Cohort | Strict weighted U_it β (SE), p | Strict unweighted U_it β (SE), p | Strict weighted D_gt β (SE), p | Strict unweighted D_gt β (SE), p |
+|---|---:|---:|---:|---:|
+| Six countries (N = 659,711) | −0.3678 (0.0931), p < 0.001 | −0.3529 (0.0778), p < 0.001 | −0.00715 (0.01376), p = 0.604 | −0.01165 (0.01101), p = 0.290 |
+| Eleven countries (N = 568,239) | −0.2285 (0.1086), p = 0.035 | −0.2093 (0.0891), p = 0.019 | −0.01184 (0.01451), p = 0.414 | −0.01396 (0.01093), p = 0.201 |
+
+The negative pooled U_it association is therefore not an artefact of applying WGT in these two strict samples: its sign and conventional statistical significance persist in the unweighted estimates. This does not establish causal identification, and unweighted estimates are not a substitute for the survey-weighted primary specification. Pooled D_gt remains statistically insignificant with or without weights. Country-coefficient heterogeneity diagnostics likewise do not reject equality for U_it or D_gt in the weighted or unweighted strict analyses (all Cochran Q p-values exceed 0.05).
+
+Temporal estimates are less stable. In the six-country cohort, the median split is predictor wave 46: the early period (waves 4–46; N = 330,793) gives U_it β = −0.5399 (SE = 0.1266, p < 0.001), while the late period (waves 47–80; N = 328,918) gives β = −0.1866 (SE = 0.1382, p = 0.177). In the eleven-country cohort, the split is wave 55: the early period (waves 28–55; N = 290,406) gives β = −0.2696 (SE = 0.1522, p = 0.076), and the late period (waves 56–80; N = 277,833) gives β = −0.2091 (SE = 0.1506, p = 0.165). D_gt is statistically insignificant in all four period-specific models. Because these are separate period estimates and no formal cross-period coefficient-equality test is reported, the pattern is descriptive evidence of temporal variation, not proof of a structural break.
+
+Taken together, the robustness audit strengthens the evidence that the pooled negative U_it association is insensitive to the weighting choice within the strict international samples, but it qualifies any claim of temporal stability. The pooled D_gt result remains unsupported. International estimates remain exploratory and separate from the French confirmatory benchmark; all coefficients are conditional associations, not causal effects.
 ## 8. Limitations
 
 Several limitations constrain interpretation. First, the CES is an online panel combining probabilistic and non-probabilistic components. Survey weights address observed calibration dimensions but cannot guarantee the absence of unobserved selection. Second, all key measures are self-reported and may be affected by measurement error, rounding and response behaviour. Third, U_it is entropy over six harmonized categorical scenarios, not the variance of a continuous subjective inflation distribution. Fourth, C6120 is an expectation and not realized spending. Fifth, D_gt measures dispersion in point expectations within an income group and wave; it is not a polarization index or a causal social-influence measure. Sixth, the fixed-effects model estimates conditional within-person associations and does not establish causality.
