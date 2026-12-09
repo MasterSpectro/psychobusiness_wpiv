@@ -649,18 +649,26 @@ def run_quarterly_employment_analysis(monthly, outdir):
             sample = sample.set_index(["a0010", "wave"]).sort_index()
             for model_name, predictors in specs.items():
                 formula = outcome + " ~ 1 + " + " + ".join(predictors) + " + EntityEffects + TimeEffects"
-                fit = PanelOLS.from_formula(
-                    formula, data=sample, weights=sample.wgt_q,
-                    drop_absorbed=True, check_rank=False
-                ).fit(cov_type="clustered", cluster_entity=True)
-                summary["models"][model_name] = {
-                    "nobs": int(fit.nobs),
-                    "params": {k: float(v) for k, v in fit.params.items()},
-                    "std_errors": {k: float(v) for k, v in fit.std_errors.items()},
-                    "pvalues": {k: float(v) for k, v in fit.pvalues.items()},
-                    "covariance": "respondent-clustered",
-                    "weight": "WGT_Q"
-                }
+                model_results = {}
+                for weight_label, weight_arg in [("weighted", sample.wgt_q), ("unweighted", None)]:
+                    fit_data = {"data": sample, "drop_absorbed": True, "check_rank": False}
+                    if weight_arg is not None:
+                        fit_data["weights"] = weight_arg
+                    mod = PanelOLS.from_formula(formula, **fit_data)
+                    for covariance_label, covariance_args in [
+                        ("respondent_clustered", {"cov_type": "clustered", "cluster_entity": True}),
+                        ("two_way_clustered", {"cov_type": "clustered", "cluster_entity": True, "cluster_time": True})
+                    ]:
+                        fit = mod.fit(**covariance_args)
+                        model_results[f"{weight_label}_{covariance_label}"] = {
+                            "nobs": int(fit.nobs),
+                            "params": {k: float(v) for k, v in fit.params.items()},
+                            "std_errors": {k: float(v) for k, v in fit.std_errors.items()},
+                            "pvalues": {k: float(v) for k, v in fit.pvalues.items()},
+                            "covariance": covariance_label,
+                            "weight": "WGT_Q" if weight_arg is not None else "unweighted"
+                        }
+                summary["models"][model_name] = model_results
             summary["status"] = "estimated"
         results[status_label] = summary
     audit["analyses"] = results
