@@ -518,6 +518,15 @@ def secondary(panel,outdir):
     return result
 
 
+def quarterly_target_mask(frame, outcome):
+    """Return the ECB-defined eligible sample for a three-month job probability."""
+    if outcome == "q2302":
+        return frame.emp_status_q.eq(2) & frame.q2302.between(0, 100)
+    if outcome == "q2352":
+        return frame.emp_status_q.eq(1) & frame.q2352.between(0, 100)
+    raise ValueError(f"Unsupported quarterly employment outcome: {outcome}")
+
+
 def run_quarterly_employment_analysis(monthly, outdir):
     """Estimate quarterly job-finding/job-loss expectations using official CES modules.
 
@@ -621,8 +630,7 @@ def run_quarterly_employment_analysis(monthly, outdir):
         ("q2302", 2, "unemployed_job_finding"),
         ("q2352", 1, "employed_job_loss")
     ]:
-        sample = linked.loc[(linked.emp_status_q == status_code) &
-                            linked[outcome].between(0, 100)].copy()
+        sample = linked.loc[quarterly_target_mask(linked, outcome)].copy()
         needed = sorted(set(base + ["c1120", "u_it", "mu_loo", "d_loo",
                                     "wgt_q", outcome]))
         sample = sample.dropna(subset=needed)
