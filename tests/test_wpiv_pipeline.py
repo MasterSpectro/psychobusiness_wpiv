@@ -2,7 +2,8 @@ import math
 import unittest
 import numpy as np
 import pandas as pd
-from scripts.run_wpiv import (entropy, six_bins, weighted_quantile, loo_weighted_quantiles,\n                              quarterly_target_mask, quarterly_panel_diagnostics)
+from scripts.run_wpiv import (entropy, six_bins, weighted_quantile, loo_weighted_quantiles,
+                              quarterly_target_mask, quarterly_panel_diagnostics)
 
 class ProtocolTests(unittest.TestCase):
     def test_entropy_uniform_six_bins(self):
