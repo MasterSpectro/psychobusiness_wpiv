@@ -188,11 +188,14 @@ def main() -> None:
         for c in sorted(countries):
             cr = [r for r in rows if r["country"] == c]
             waves = [r["wave"] for r in cr]
+            expected_waves = set(range(min_wave, 82))
+            missing_waves = sorted(expected_waves - set(waves))
             by_country[c] = {
                 "country_name": COUNTRIES[c],
                 "waves": len(waves),
                 "first_wave": min(waves) if waves else None,
                 "last_wave": max(waves) if waves else None,
+                "missing_waves": missing_waves,
                 "rows": sum(r["rows"] for r in cr),
                 "valid_probability_rows": sum(r["valid_probability"] for r in cr),
                 "complete_core_rows": sum(r["complete_core"] for r in cr),
@@ -200,8 +203,10 @@ def main() -> None:
         return {
             "countries_requested": sorted(countries),
             "minimum_wave": min_wave,
+            "expected_waves": len(range(min_wave, 82)),
             "countries_present": sorted(c for c, v in by_country.items() if v["waves"]),
             "countries_missing": sorted(c for c, v in by_country.items() if not v["waves"]),
+            "countries_with_wave_gaps": sorted(c for c, v in by_country.items() if v["missing_waves"]),
             "by_country": by_country,
             "pooled_rows": sum(v["rows"] for v in by_country.values()),
             "pooled_valid_probability_rows": sum(v["valid_probability_rows"] for v in by_country.values()),
@@ -214,8 +219,12 @@ def main() -> None:
         set(report["six_country_cohort"]["countries_present"]) == SIX_COUNTRY
         and set(report["eleven_country_cohort"]["countries_present"]) == ELEVEN_COUNTRY
     )
+    continuous_wave_coverage = (
+        not report["six_country_cohort"]["countries_with_wave_gaps"]
+        and not report["eleven_country_cohort"]["countries_with_wave_gaps"]
+    )
     files_ok = all(x["status"] == "audited" for x in report["source_files"])
-    report["status"] = "audited" if files_ok and required_countries_present and duplicate_keys == 0 else "partially_audited"
+    report["status"] = "audited" if files_ok and required_countries_present and continuous_wave_coverage and duplicate_keys == 0 else "partially_audited"
     if not required_countries_present:
         report["warning"] = "One or more expected CES countries have no observations in the specified cohort windows."
     if duplicate_keys:
