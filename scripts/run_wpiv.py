@@ -127,8 +127,10 @@ def construct_features(data):
     d["c6020"]=num(d.c6020)
     d["wgt"]=num(d.wgt)
     d["c3010"]=num(d.c3010); d["c3110"]=num(d.c3110)
-    d["age"]=num(d.a1010_age_prec)
-    d.loc[~d.age.between(18,100),"age"]=np.nan
+    # A1010_AGE_PREC is categorical (1=18-34, 2=35-49, 3=50-70, 4=71+), not exact age.
+    d["age_group"]=num(d.a1010_age_prec)
+    d.loc[~d.age_group.isin([1,2,3,4]),"age_group"]=np.nan
+    for k in (2,3,4): d[f"age_{k}"]=np.where(d.age_group.notna(),(d.age_group==k).astype(float),np.nan)
     d["income_q"]=num(d.b7040_quintile)
     d["emp_status"]=num(d.emp_status)
     # CES C1120 and C6120 valid ranges; sentinel values outside the range are excluded.
@@ -189,12 +191,12 @@ def make_panel(d):
 
 def fit_models(panel,outdir,weighting=True,robust=False):
     from linearmodels.panel import PanelOLS
-    cols=["c6120_next","c6120","c1120","u_it","mu_loo","d_loo","c3010","c3110","income_q","age","wgt"]
+    cols=["c6120_next","c6120","c1120","u_it","mu_loo","d_loo","c3010","c3110","income_q","age_2","age_3","age_4","wgt"]
     x=panel.dropna(subset=cols).copy()
     x=x.loc[x.wgt>0]
     if x.empty: raise RuntimeError("No complete respondent-wave panel observations for M0-M3.")
     x=x.set_index(["a0010","wave"]).sort_index()
-    base=["c6120","c3010","c3110","income_q","age"]
+    base=["c6120","c3010","c3110","income_q","age_2","age_3","age_4"]
     formulas={
       "M0":base,
       "M1":base+["c1120"],
@@ -265,15 +267,15 @@ def temporal_holdout(panel,outdir):
     if len(waves)<=12:
         return {"status":"exploratory_only","reason":"12-wave holdout leaves insufficient training waves."}
     cutoff=waves[-12]
-    required=["c6120_next","c6120","c1120","u_it","mu_loo","d_loo","c3010","c3110","income_q","age","wgt"]
+    required=["c6120_next","c6120","c1120","u_it","mu_loo","d_loo","c3010","c3110","income_q","age_2","age_3","age_4","wgt"]
     z=panel.dropna(subset=required).copy()
     z=z.loc[z.wgt>0]
     train=z.loc[z.wave<cutoff].copy()
     test=z.loc[z.wave>=cutoff].copy()
-    preds={"M0":["c6120","c3010","c3110","income_q","age"],
-           "M1":["c6120","c3010","c3110","income_q","age","c1120"],
-           "M2":["c6120","c3010","c3110","income_q","age","c1120","u_it"],
-           "M3":["c6120","c3010","c3110","income_q","age","c1120","u_it","mu_loo","d_loo"]}
+    preds={"M0":["c6120","c3010","c3110","income_q","age_2","age_3","age_4"],
+           "M1":["c6120","c3010","c3110","income_q","age_2","age_3","age_4","c1120"],
+           "M2":["c6120","c3010","c3110","income_q","age_2","age_3","age_4","c1120","u_it"],
+           "M3":["c6120","c3010","c3110","income_q","age_2","age_3","age_4","c1120","u_it","mu_loo","d_loo"]}
     out={}
     for name,terms in preds.items():
         formula="c6120_next ~ 1 + "+" + ".join(terms+["wave_trend","month_sin","month_cos"])+" + EntityEffects"
