@@ -63,3 +63,19 @@ The ECB CES microdata guide distinguishes the quarterly employment recode `EMP_S
 These outcomes are analysed separately in their eligible populations. The implementation links quarterly records to monthly `U_it` and `D_g_t` only by exact `A0010 × A0030` keys; it does not carry forward, interpolate, or choose a nearest month. It uses `WGT_Q`, respondent and wave fixed effects, and respondent-clustered standard errors. Results are secondary/exploratory and are not substituted for H1/H2 or interpreted as realised job transitions, causal effects, or official unemployment rates. The workflow downloads quarterly 2020–2025 files from the ECB; the 2026 quarterly file is included in the repository. The output reports file hashes, wave coverage, exact-match rate, sample sizes and aggregate coefficients only. The first completed weighted respondent-clustered run returned N=3,001 (1,301 respondents) for Q2302 and N=41,167 (10,717 respondents) for Q2352. In M3, Q2302 coefficients were U_it −1.880 (p=.660), mu_loo −0.099 (p=.975), and D_loo −0.455 (p=.700); Q2352 coefficients were U_it +0.046 (p=.955), mu_loo +0.380 (p=.383), and D_loo +0.0069 (p=.956). None is statistically significant. Weighted/unweighted and two-way-clustered sensitivity estimates are being validated separately.
 
 Codebook references: ECB CES Microdata Guide, EMP_STATUS_Q (p. 156), Q2302 (p. 178), Q2352 (p. 179), 23 October 2026 release.
+
+## Quarterly extension — validation gate (secondary only)
+
+The quarterly module is exploratory and does not change the confirmatory monthly hypotheses or frozen M0–M3 primary sample.
+
+- Q2302 is restricted to EMP_STATUS_Q = 2 (unemployed); Q2352 is restricted to EMP_STATUS_Q = 1 (employed).
+- Both probability outcomes must be in [0, 100] and are estimated separately.
+- Link quarterly and monthly records only on exact A0010 × A0030 keys. No nearest-wave match, interpolation or forward-fill is permitted.
+- Use WGT_Q for the weighted specification and report the same complete-case sample in the unweighted sensitivity.
+- Estimate M0–M3 with respondent and wave fixed effects. Report both respondent-clustered and respondent-plus-wave two-way-clustered inference for weighted and unweighted estimates.
+- Report eligible counts before complete-case restrictions, final N, unique respondents, waves, repeated respondents, singleton respondents, and the number of respondents with within-person variation in the outcome, U_it and D_g_t.
+- The minimum execution gate is 100 complete-case observations, 30 respondents and 4 waves. Passing this mechanical gate is not, by itself, evidence of adequate within-person identification; panel-support diagnostics must be reviewed.
+- A quarterly model failure must be recorded at model/specification level and must not silently be represented as an estimated result.
+- The last historical monthly CI artifact does not validate the quarterly extension. The quarterly section remains preliminary until a fresh successful workflow artifact reproduces the estimates and diagnostics.
+
+Interpret Q2302/Q2352 only as subjective three-month probabilities conditional on current employment status. Do not describe them as realised transitions, causal effects or official unemployment rates.
