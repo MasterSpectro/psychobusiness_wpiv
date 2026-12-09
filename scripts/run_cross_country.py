@@ -377,6 +377,8 @@ def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
             "robustness": {
                 "unweighted_pooled_M3_same_strict_sample": strict_unweighted_pooled_m3,
                 "unweighted_country_M3_same_strict_sample": strict_unweighted_country_m3,
+                "unweighted_H1_U_it_heterogeneity": heterogeneity_q(strict_unweighted_country_m3, "u_it"),
+                "unweighted_H2_D_gt_heterogeneity": heterogeneity_q(strict_unweighted_country_m3, "d_loo"),
                 "temporal_split_weighted_M3": temporal_split,
                 "interpretation": "Unweighted models assess dependence on WGT; early/late estimates assess temporal stability. Both are sensitivity analyses and do not replace the weighted full-period primary specification."
             },
