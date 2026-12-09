@@ -14,11 +14,12 @@ This repository implements the empirical protocol in `WP_IV_Protocole_Empirique_
 - Secondary outcome: C6020 at t+12 if panel continuity permits.
 - Models M0–M3 with respondent and wave fixed effects; respondent-clustered standard errors. H1 uses the individual complete-case sample; H2/M3 uses the subset with eligible quintile-wave cells (effective N ≥ 100).
 - Temporal holdout: last 12 waves; no random train/test split.
-- Robustness: weighted/unweighted estimates and two-way clustering sensitivity. Weighted IQR/MAD are currently descriptive diagnostics, not substitutes for the confirmatory leave-one-out SD model.
+- Robustness: weighted/unweighted estimates, two-way clustering sensitivity, and separate leave-one-out weighted IQR/MAD M3 alternatives.
+- Quarterly labour-market extension: Q2302 (job-finding probability among respondents classified unemployed) and Q2352 (job-loss probability among respondents classified employed), each referring to the next three months. These outcomes are estimated separately and never interpreted as realised transitions.
 
 ## Important data coverage limitation
 
-The repository currently contains monthly microdata files for 2022–2026, plus 2026 quarterly and background files. The protocol specifies coverage from April 2020. The 2020–2021 monthly files are not currently present in this repository. The pipeline will report the actual available waves; do not describe the study as covering April 2020–September 2026 until the missing years have been obtained from the official ECB CES source and audited.
+The workflow retrieves the official ECB monthly 2020–2021 and quarterly 2020–2025 files at run time; the quarterly 2026 file is versioned in the repository. Quarterly job-probability models require exact respondent-and-wave matching to monthly U_it/D_g_t measures. The analysis records match rates and will remain blocked or report insufficient data if the quarterly panel is not adequate. Do not interpret Q2302/Q2352 as observed job transitions or as official unemployment measures.
 
 ## Run
 
@@ -38,7 +39,8 @@ GitHub Actions executes the tests and pipeline on relevant pushes and manual dis
 - `two_way_cluster_sensitivity.json`: respondent and wave clustered standard errors.
 - `unweighted_sensitivity.json`: unweighted model sensitivity.
 - `temporal_holdout.json`: final 12-wave temporal evaluation.
-- `secondary_analyses.json`: C6020 t+12 panel estimates, post-wave-32 EMP_STATUS sensitivity, and exploratory B4050/B4100 correlations.
+- `secondary_analyses.json`: C6020 t+12 panel estimates, post-wave-32 monthly EMP_STATUS sensitivity, and exploratory B4050/B4100 correlations.
+- `quarterly_employment_analysis.json`: separate Q2302/Q2352 models, exact-key match audit, quarterly wave coverage, and aggregate-only diagnostics.
 - `run_manifest.json`: software/config hashes and stage statuses.
 
 ## Scientific safeguards
