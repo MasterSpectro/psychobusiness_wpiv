@@ -1,0 +1,14 @@
+primary_outcome:
+  id: hicp_fr_annual_rate_t_plus_12
+  definition: "France HICP all-items annual inflation rate observed 12 calendar months after the CES fieldwork wave."
+  unit: percent
+  source: official_euro_area_price_statistics
+  release_lag_rule: "Use only observations available at the analysis freeze date; never backfill a future outcome into a real-time test."
+  alignment: "Map A0030 to its documented fieldwork interval, then take the published month+12 observation."
+secondary_outcomes:
+  - id: c1120_next_wave
+    definition: "Individual open-ended price expectation in the next eligible CES monthly wave."
+    role: behavioral_or_psychological_outcome
+identification_limits:
+  - "HICP is an aggregate outcome and cannot establish individual causal effects."
+  - "The 2026 release has no fully observed t+12 HICP outcome for its latest waves at the current freeze."

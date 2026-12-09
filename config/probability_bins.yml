@@ -1,0 +1,18 @@
+# Native CES coding confirmed against the ECB Microdata Guide (2026, version 10).
+# Values are respondent-assigned points on a 0-100 scale; divide by 100 before
+# treating them as probabilities. Cross-instrument harmonisation remains a
+# separate, blocked decision and must not be inferred by the pipeline.
+validated: false
+native_c1152_validated: true
+native_scales:
+  C1150:
+    active_until_wave: 30
+    bins: [">=8", "4_to_8", "2_to_4", "0_to_2", "minus_0_to_minus_2", "minus_2_to_minus_4", "minus_4_to_minus_8", "<=minus_8"]
+    units: points_0_100
+  C1152:
+    active_from_wave: 31
+    bins: [">=12", "8_to_12", "4_to_8", "2_to_4", "0_to_2", "minus_0_to_minus_2", "minus_2_to_minus_4", "minus_4_to_minus_8", "minus_8_to_minus_12", "<=minus_12"]
+    units: points_0_100
+cross_instrument_harmonisation:
+  validated: false
+  reason: "Requires an explicit WP IV decision on the common support; no silent aggregation."

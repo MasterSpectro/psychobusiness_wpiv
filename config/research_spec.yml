@@ -1,0 +1,39 @@
+project: PSYCHOBUSINESS
+scientific_director: TETE ETONAM KONDO
+paper: WP_IV
+primary_hypothesis:
+  id: H_P2
+  statement: "I(Y_{t+h}; D_t | X_t, M_t, mu_t) > 0"
+questions:
+  - id: Q1
+    text: "Existe-t-il une hétérogénéité psychologique individuelle mesurable ?"
+  - id: Q2
+    text: "La distribution contient-elle une information non représentée par sa moyenne ?"
+  - id: Q3
+    text: "Cette information améliore-t-elle l'explication ou la prévision hors période ?"
+characteristics:
+  mean: estimable_if: valid_measure_and_weights
+  dispersion: estimable_if: valid_measure_and_weights
+  asymmetry: estimable_if: sufficient_support
+  entropy: estimable_if: validated_probability_bins
+  polarization: estimable_if: prespecified_distance_or_mixture_model
+  concentration_of_influence: estimable_if: defensible_influence_measure
+models:
+  - id: M0
+    name: baseline_outcome_only
+  - id: M1
+    name: conventional_economic_covariates
+  - id: M2
+    name: mean_psychological_measure
+  - id: M3
+    name: mean_plus_distributional_characteristics
+validation:
+  temporal_split: true
+  no_random_split_for_primary_test: true
+  metrics: [MAE, RMSE, calibration]
+  uncertainty: [panel_bootstrap, clustered_standard_errors]
+rejection_rules:
+  - "Ne pas conclure à une contribution distributionnelle si l'amélioration hors période est absente ou instable."
+  - "Ne pas appeler polarisation une simple variance ou dispersion."
+  - "Ne pas interpréter une association prédictive comme causale."
+  - "Laisser non résolue toute caractéristique non identifiée par les données."

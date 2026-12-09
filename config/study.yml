@@ -1,0 +1,21 @@
+study_id: WP_IV
+country: FR
+raw_dir: data/raw
+output_dir: outputs
+min_effective_n: 100
+entropy_base: 6
+test_horizon: next_wave
+primary_model: M3
+cluster_errors_by: respondent_id
+analysis_mode: post_wave31_c1152_only
+outcome_config: config/outcome.yml
+required_confirmations:
+  - ces_variable_dictionary
+  - probability_recoding_table
+  - available_wave_inventory
+source_requirements:
+  citation: ECB Consumer Expectations Survey
+  acknowledgement: This paper uses data from the ECB Consumer Expectations Survey.
+  scientific_use_only: true
+  no_deanonymisation_or_individual_linkage: true
+  send_research_copy_to: ecb-ces@ecb.europa.eu

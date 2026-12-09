@@ -1,0 +1,11 @@
+respondent_id: A0010
+country: A0020
+wave_id: A0030
+probability_modules:
+  - C1150_1-8
+  - C1152_1-10
+employment_status: EMP_STATUS
+income_quintile: B7040_QUINTILE
+monthly_weight: WGT
+quarterly_weight: WGT_Q
+special_values: ["-1", "-2", "-3", "-8", "-9"]
