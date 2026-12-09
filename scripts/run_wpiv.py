@@ -364,6 +364,31 @@ def secondary(panel,outdir):
     else:
         result["C6020_t_plus_12"].update({"complete_case_n":int(len(z)),
           "status":"descriptive_only_no_complete_case_observations"})
+    # EMP_STATUS is a four-category recode available from wave 32 (Aug 2022).
+    emp=panel.loc[panel.wave.ge(32) & panel.emp_status.isin([1,2,3,4])].copy()
+    emp_needed=["c6120_next","c6120","c1120","u_it","mu_loo","d_loo","c3010","c3110",
+                "income_q","age_2","age_3","age_4","wgt","emp_status"]
+    emp=emp.dropna(subset=emp_needed)
+    emp=emp.loc[emp.wgt>0]
+    emp_result={"status":"not_available","reason":"No complete post-wave-32 employment-status sample."}
+    if not emp.empty:
+        emp=emp.set_index(["a0010","wave"]).sort_index()
+        base=["c6120","c3010","c3110","income_q","age_2","age_3","age_4"]
+        specs={"M0":base,"M1":base+["c1120"],"M2":base+["c1120","u_it"],
+               "M3":base+["c1120","u_it","mu_loo","d_loo"]}
+        estimates={}
+        for name,terms in specs.items():
+            formula="c6120_next ~ 1 + "+" + ".join(terms)+" + C(emp_status) + EntityEffects + TimeEffects"
+            fit=PanelOLS.from_formula(formula,data=emp,weights=emp.wgt,drop_absorbed=True,check_rank=False).fit(
+                cov_type="clustered",cluster_entity=True)
+            estimates[name]={"nobs":int(fit.nobs),
+              "params":{k:float(v) for k,v in fit.params.items()},
+              "std_errors":{k:float(v) for k,v in fit.std_errors.items()},
+              "pvalues":{k:float(v) for k,v in fit.pvalues.items()}}
+        emp_result={"status":"estimated","nobs":int(len(emp)),
+          "unique_respondents":int(emp.index.get_level_values(0).nunique()),
+          "models":estimates,"control":"EMP_STATUS categorical (1 employed, 2 unemployed, 3 retired, 4 other)"}
+    result["post_wave_32_employment_status_sensitivity"]=emp_result
     (outdir/"secondary_analyses.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
     return result
 
