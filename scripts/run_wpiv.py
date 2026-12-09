@@ -221,6 +221,12 @@ def fit_models(panel,outdir,weighting=True,robust=False):
       "H2_D_incremental":{"coefficient":results["M3"]["params"].get("d_loo"),
           "p_value":results["M3"]["pvalues"].get("d_loo"),
           "conditional_on":["mu_loo","u_it","C1120_it","C6120_it","controls","individual_FE","wave_FE"]}}
+    try:
+        joint=models["M3"].wald_test("u_it = 0, d_loo = 0")
+        results["joint_H1_H2"]={"statistic":float(joint.stat),"p_value":float(joint.pval),
+                                "df":int(joint.df),"interpretation":"joint null that U_it and D_g_t add no conditional information"}
+    except Exception as exc:
+        results["joint_H1_H2"]={"status":"not_available","reason":str(exc)}
     (outdir/"panel_models.json").write_text(json.dumps(results,indent=2,ensure_ascii=False),encoding="utf-8")
     # Two-way cluster sensitivity where supported.
     try:
