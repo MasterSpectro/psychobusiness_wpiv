@@ -317,6 +317,30 @@ def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
                 "model": model_fit(late, strict_terms, pooled=True)
             }
         }
+    # Formal temporal-slope test: pooled strict sample with a U_it × late-period
+    # interaction. The interaction coefficient tests equality of early/late slopes.
+    temporal_interaction = {"status": "not_available"}
+    if strict_group.wave.nunique() >= 4:
+        split_wave = int(strict_group.wave.median())
+        interaction_sample = strict_group.copy()
+        interaction_sample["u_it_late"] = (
+            interaction_sample.u_it * interaction_sample.wave.gt(split_wave).astype(float)
+        )
+        interaction_terms = strict_terms + ["u_it_late"]
+        interaction_fit = model_fit(
+            interaction_sample, interaction_terms, pooled=True, weighted=True
+        )
+        interaction_coef = interaction_fit.get("coefficients", {}).get("u_it_late")
+        temporal_interaction = {
+            "status": interaction_fit.get("status"),
+            "split_wave": split_wave,
+            "early_period": f"waves <= {split_wave}",
+            "late_period": f"waves > {split_wave}",
+            "model": interaction_fit,
+            "slope_difference_late_minus_early": interaction_coef,
+            "test": "Two-sided respondent-clustered Wald test of H0: beta_U_late - beta_U_early = 0; implemented as the u_it_late interaction coefficient in a pooled strict-sample model with entity and country-wave fixed effects.",
+            "interpretation": "A significant interaction indicates evidence that the U_it slope differs between periods; separate significance/non-significance of split-sample coefficients is not itself a test of their difference."
+        }
     country_h1 = {
         c: v["individual_sample"]["M2"] for c, v in country_results.items()
     }
@@ -380,6 +404,7 @@ def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
                 "unweighted_H1_U_it_heterogeneity": heterogeneity_q(strict_unweighted_country_m3, "u_it"),
                 "unweighted_H2_D_gt_heterogeneity": heterogeneity_q(strict_unweighted_country_m3, "d_loo"),
                 "temporal_split_weighted_M3": temporal_split,
+                "temporal_interaction_weighted_M3": temporal_interaction,
                 "interpretation": "Unweighted models assess dependence on WGT; early/late estimates assess temporal stability. Both are sensitivity analyses and do not replace the weighted full-period primary specification."
             },
             "rule": "Recalculate WGT effective N within exact M3 complete-case country × wave × income-quintile cells; retain cells with effective N >= 100."
