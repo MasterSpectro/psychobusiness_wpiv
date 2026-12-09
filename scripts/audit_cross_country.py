@@ -86,15 +86,23 @@ def audit_chunk(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def group_cell_weight_stats(frame: pd.DataFrame) -> pd.DataFrame:
-    """Aggregate country × wave × income-quintile weight support."""
+    """Aggregate weight support on the exact complete-case sample used for D_gt."""
     d = frame.copy()
     d["country"] = d.a0020.astype(str).str.upper().str.strip()
     d["wave"] = pd.to_numeric(d.a0030, errors="coerce")
     d["income_q"] = pd.to_numeric(d.b7040_quintile, errors="coerce")
     d["weight"] = pd.to_numeric(d.wgt, errors="coerce")
-    d = d.loc[
-        d.country.isin(COUNTRIES) & d.wave.notna()
+    d["probability_valid"] = probability_validity(d)
+    for col in ["c1120", "c6120", "c3010", "c3110", "a1010_age_prec"]:
+        d[col] = pd.to_numeric(d[col], errors="coerce")
+    complete = (
+        d[["c1120", "c6120", "c3010", "c3110", "a1010_age_prec",
+           "income_q", "weight"]].notna().all(axis=1)
         & d.income_q.between(1, 5) & d.weight.gt(0)
+        & d.probability_valid
+    )
+    d = d.loc[
+        d.country.isin(COUNTRIES) & d.wave.notna() & complete
     ].copy()
     d["wave"] = d.wave.astype(int)
     d["weight_sq"] = d.weight.pow(2)
@@ -202,14 +210,26 @@ def main() -> None:
             "n": values["n"], "effective_n": round(neff, 4)
         })
     neffs = [x["effective_n"] for x in group_cells]
+    low_support_by_country = {}
+    for country in COUNTRIES:
+        country_neffs = [x["effective_n"] for x in group_cells if x["country"] == country]
+        if country_neffs:
+            low_support_by_country[country] = {
+                "cells": len(country_neffs),
+                "cells_below_effective_n_100": sum(x < 100 for x in country_neffs),
+                "minimum_effective_n": min(country_neffs),
+                "median_effective_n": round(float(np.median(country_neffs)), 4)
+            }
     report["group_cell_support"] = {
-        "definition": "country × wave × B7040_QUINTILE",
+        "definition": "country × wave × B7040_QUINTILE, restricted to complete cases with valid native probability grid and positive WGT",
         "minimum_effective_n_threshold": 100,
         "cells": group_cells,
         "number_of_cells": len(group_cells),
         "cells_below_effective_n_100": sum(x < 100 for x in neffs),
         "minimum_effective_n": min(neffs) if neffs else None,
-        "median_effective_n": float(np.median(neffs)) if neffs else None
+        "median_effective_n": float(np.median(neffs)) if neffs else None,
+        "by_country": low_support_by_country,
+        "interpretation": "Cells below threshold must not contribute to primary D_gt group means; retain them only in explicitly labelled sensitivity analyses."
     }
     report["duplicate_country_respondent_wave_keys"] = duplicate_keys
     report["countries"] = {
