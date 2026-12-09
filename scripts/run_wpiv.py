@@ -58,6 +58,29 @@ def six_bins(df,wave):
 def wave_month(wave):
     return str(pd.Period("2020-04",freq="M")+(int(wave)-4))
 
+def loo_weighted_quantiles(values,weights,quantiles):
+    """Leave-one-out weighted inverse-ECDF quantiles (one excluded row per result)."""
+    x=np.asarray(values,dtype=float); w=np.asarray(weights,dtype=float)
+    if x.ndim!=1 or w.ndim!=1 or len(x)!=len(w) or len(x)<2:
+        raise ValueError("LOO quantiles require equal one-dimensional arrays with n >= 2.")
+    if not np.isfinite(x).all() or not np.isfinite(w).all() or (w<=0).any():
+        raise ValueError("LOO quantiles require finite values and strictly positive weights.")
+    order=np.argsort(x,kind="mergesort")
+    xs=x[order]; ws=w[order]; cum=np.cumsum(ws); total=float(cum[-1])
+    original_to_sorted=np.empty(len(x),dtype=int); original_to_sorted[order]=np.arange(len(x))
+    out=np.empty((len(x),len(quantiles)),dtype=float)
+    for k,q in enumerate(quantiles):
+        if not 0<q<1: raise ValueError("Quantiles must lie strictly between zero and one.")
+        target=q*(total-ws)
+        j=np.fromiter((np.searchsorted(cum,t,side="left") for t in target),dtype=int,count=len(x))
+        adjust=j>=original_to_sorted
+        if adjust.any():
+            idx=np.flatnonzero(adjust)
+            j[adjust]=np.fromiter((np.searchsorted(cum,target[i]+ws[i],side="left")
+                                   for i in idx),dtype=int,count=len(idx))
+        out[:,k]=xs[np.clip(j,0,len(x)-1)]
+    return out
+
 def weighted_quantile(x,w,q):
     order=np.argsort(x); x=np.asarray(x)[order]; w=np.asarray(w)[order]
     c=np.cumsum(w)-0.5*w
@@ -209,10 +232,22 @@ def add_group_stats(d):
     loo_second=(d.swx2-d.wgt*d.c1120**2)/denom
     d["mu_loo"]=loo_mu
     d["d_loo"]=np.sqrt((loo_second-loo_mu**2).clip(lower=0))
-    # Weighted IQR/MAD are retained as descriptive robustness measures only;
-    # they are not leave-one-out and are therefore not used in confirmatory M3.
+    # Robust alternatives remove respondent i from the weighted empirical CDF.
+    # MAD uses the full-cell weighted median as a common center, but excludes i
+    # from the weighted distribution of absolute deviations.
+    robust_rows=[]
+    for (wave,q),cell in z.groupby(["wave","income_q"],observed=True):
+        xv=cell.c1120.to_numpy(float); wv=cell.wgt.to_numpy(float)
+        med=weighted_quantile(xv,wv,.5)
+        iqr=loo_weighted_quantiles(xv,wv,[.25,.75])
+        mad=loo_weighted_quantiles(np.abs(xv-med),wv,[.5])[:,0]
+        robust_rows.append(pd.DataFrame({"_row":cell.index.to_numpy(),
+            "iqr_loo":iqr[:,1]-iqr[:,0],"mad_loo":mad}))
+    robust=pd.concat(robust_rows,ignore_index=True).set_index("_row")
+    d["iqr_loo"]=robust.reindex(d.index).iqr_loo.to_numpy()
+    d["mad_loo"]=robust.reindex(d.index).mad_loo.to_numpy()
     # Confirmatory group cells below effective-N threshold are not used.
-    d.loc[d.n_eff<MIN_GROUP_ESS,["mu_loo","d_loo"]]=np.nan
+    d.loc[d.n_eff<MIN_GROUP_ESS,["mu_loo","d_loo","iqr_loo","mad_loo"]]=np.nan
     return d,g
 
 def make_panel(d):
