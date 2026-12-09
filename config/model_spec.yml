@@ -36,7 +36,10 @@ controls:
   - B7040_QUINTILE
   - A1010_AGE_PREC_as_four_categories: {1: "18-34", 2: "35-49", 3: "50-70", 4: "71+"}
   - employment_status_only_post_wave_32_sensitivity
-  - sex_education_household_size_only_if_dictionary_mapping_verified
+  - time_invariant_background_controls_are_absorbed_by_respondent_fixed_effects
+  - A1020_PREC_gender_from_background
+  - B2100_PREC_education_from_background
+  - B1000_PREC_household_size_from_background
 inference:
   H1_sample: complete_case_individual_panel
   H2_sample: complete_case_panel_with_quintile_wave_effective_N_at_least_100
@@ -46,6 +49,9 @@ prediction:
   temporal_holdout_waves: 12
   metrics: [MAE, RMSE, signed_error]
   no_random_split: true
+secondary:
+  - C6020_at_t_plus_12_panel_models_if_linkage_is_valid
+  - respondent_level_Spearman_correlations_of_mean_U_and_mean_D_with_B4050_risk_and_B4100_trust
 robustness:
   weighting: weighted_and_unweighted
   disagreement_alternatives: [weighted_IQR, weighted_MAD]
