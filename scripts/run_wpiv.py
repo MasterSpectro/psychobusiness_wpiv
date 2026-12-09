@@ -168,10 +168,10 @@ def add_group_stats(d):
     loo_second=(d.swx2-d.wgt*d.c1120**2)/denom
     d["mu_loo"]=loo_mu
     d["d_loo"]=np.sqrt((loo_second-loo_mu**2).clip(lower=0))
-    d["iqr_loo"]=d.iqr_g
-    d["mad_loo"]=d.mad_g
+    # Weighted IQR/MAD are retained as descriptive robustness measures only;
+    # they are not leave-one-out and are therefore not used in confirmatory M3.
     # Confirmatory group cells below effective-N threshold are not used.
-    d.loc[d.n_eff<MIN_GROUP_ESS,["mu_loo","d_loo","iqr_loo","mad_loo"]]=np.nan
+    d.loc[d.n_eff<MIN_GROUP_ESS,["mu_loo","d_loo"]]=np.nan
     return d,g
 
 def make_panel(d):
@@ -358,6 +358,7 @@ def main():
           sd_C1120=("c1120","std"),n_C6120=("c6120","count")).reset_index()
         group=g.groupby("wave").agg(n_income_cells=("income_q","count"),
           mean_D_g=("d_g","mean"),mean_group_mu=("mu_g","mean"),
+          mean_weighted_IQR_C1120=("iqr_g","mean"),mean_weighted_MAD_C1120=("mad_g","mean"),
           min_group_ess=("n_eff","min"),max_group_ess=("n_eff","max")).reset_index()
         wave=wave.merge(group,on="wave",how="left")
         wave.to_csv(out/"wave_descriptives.csv",index=False)
