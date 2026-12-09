@@ -116,6 +116,7 @@ def main() -> None:
         "valid_income_quintile": 0, "valid_probability": 0, "complete_core": 0
     })
     respondent_sets = defaultdict(set)
+    respondent_sets_by_wave = defaultdict(set)
     seen_keys = set()
     duplicate_keys = 0
     for path in files:
@@ -149,6 +150,7 @@ def main() -> None:
                 else:
                     seen_keys.add(key)
                 respondent_sets[country].add(rid)
+                respondent_sets_by_wave[(country, int(wave))].add(rid)
             agg = audit_chunk(chunk)
             for row in agg.itertuples(index=False):
                 key = (row.country, int(row.wave))
@@ -164,7 +166,7 @@ def main() -> None:
     country_wave = []
     for (country, wave), values in sorted(accum.items()):
         country_wave.append({"country": country, "country_name": COUNTRIES[country],
-                             "wave": wave, **values})
+                             "wave": wave, **{**values, "respondents": len(respondent_sets_by_wave[(country, wave)])}})
     report["country_wave"] = country_wave
     report["duplicate_country_respondent_wave_keys"] = duplicate_keys
     report["countries"] = {
@@ -234,5 +236,5 @@ def main() -> None:
         raise SystemExit("Cross-country comparability audit did not pass all coverage gates.")
 
 
-if __args__ == "__main__":
+if __name__ == "__main__":
     main()
