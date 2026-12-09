@@ -2,7 +2,7 @@ import math
 import unittest
 import numpy as np
 import pandas as pd
-from scripts.run_wpiv import entropy, six_bins, weighted_quantile, loo_weighted_quantiles, quarterly_target_mask
+from scripts.run_wpiv import (entropy, six_bins, weighted_quantile, loo_weighted_quantiles,\n                              quarterly_target_mask, quarterly_panel_diagnostics)
 
 class ProtocolTests(unittest.TestCase):
     def test_entropy_uniform_six_bins(self):
@@ -42,6 +42,28 @@ class ProtocolTests(unittest.TestCase):
         df=pd.DataFrame({"emp_status_q":[1],"q2302":[50],"q2352":[20]})
         with self.assertRaises(ValueError):
             quarterly_target_mask(df,"q2393")
+
+    def test_quarterly_panel_diagnostics_identify_repeated_and_varying_respondents(self):
+        df=pd.DataFrame({
+            "a0010":["a","a","a","b","b","c"],
+            "wave":[10,11,12,10,11,10],
+            "q2302":[10,10,12,30,30,50],
+            "u_it":[.1,.2,.2,.3,.3,.1],
+            "d_loo":[1,1,2,1,1,2]
+        })
+        out=quarterly_panel_diagnostics(df,"q2302")
+        self.assertEqual(out["respondents"],3)
+        self.assertEqual(out["respondents_with_2plus_waves"],2)
+        self.assertEqual(out["singleton_respondents"],1)
+        self.assertEqual(out["respondents_with_within_outcome_variation"],1)
+        self.assertEqual(out["respondents_with_within_U_variation"],1)
+        self.assertEqual(out["respondents_with_within_D_variation"],1)
+
+    def test_quarterly_panel_diagnostics_empty_sample(self):
+        df=pd.DataFrame(columns=["a0010","wave","q2352","u_it","d_loo"])
+        out=quarterly_panel_diagnostics(df,"q2352")
+        self.assertEqual(out["respondents"],0)
+        self.assertEqual(out["respondents_with_2plus_waves"],0)
 
     def test_loo_weighted_quantiles_exclude_each_observation(self):
         x=np.array([1.0,2.0,3.0])
