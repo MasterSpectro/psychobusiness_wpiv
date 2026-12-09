@@ -3,7 +3,8 @@ import numpy as np
 import pandas as pd
 
 from scripts.run_cross_country import (
-    add_country_group_stats, make_country_panel, heterogeneity_q, validate_audit_gate
+    add_country_group_stats, make_country_panel, heterogeneity_q, validate_audit_gate,
+    filter_m3_complete_case_cells
 )
 
 
@@ -68,6 +69,39 @@ class CrossCountryModelTests(unittest.TestCase):
             "eleven_country_cohort": {"countries_missing": [], "countries_with_wave_gaps": []}
         }
         validate_audit_gate(audit)
+
+    def test_strict_m3_support_filters_low_effective_n_cells(self):
+        rows = []
+        for country, count in [("FR", 120), ("DE", 20)]:
+            for i in range(count):
+                rows.append({
+                    "country": country, "wave": 40, "income_q": 1,
+                    "wgt": 1.0, "c6120_next": 1.0, "d_loo": 0.5
+                })
+        strict, diag = filter_m3_complete_case_cells(pd.DataFrame(rows), 100)
+        self.assertEqual(set(strict.country), {"FR"})
+        self.assertEqual(len(strict), 120)
+        self.assertEqual(diag["cells_before"], 2)
+        self.assertEqual(diag["cells_retained"], 1)
+        self.assertEqual(diag["cells_excluded"], 1)
+        self.assertEqual(diag["rows_excluded"], 20)
+        self.assertGreaterEqual(diag["effective_n_min_retained"], 100)
+
+    def test_strict_m3_support_preserves_all_cells_above_threshold(self):
+        d = synthetic_frame()
+        d = add_country_group_stats(d)
+        panel = make_country_panel(d)
+        # Construct the exact M3 complete-case subset expected by the filter.
+        panel["income_q"] = panel["income_q"] if "income_q" in panel else panel.get("income_q")
+        strict, diag = filter_m3_complete_case_cells(
+            pd.DataFrame({
+                "country": ["FR"] * 120 + ["DE"] * 120,
+                "wave": [40] * 240, "income_q": [1] * 240,
+                "wgt": [1.0] * 240
+            }), 100
+        )
+        self.assertEqual(len(strict), 240)
+        self.assertEqual(diag["cells_excluded"], 0)
 
     def test_heterogeneity_q_requires_two_countries(self):
         out = heterogeneity_q({
