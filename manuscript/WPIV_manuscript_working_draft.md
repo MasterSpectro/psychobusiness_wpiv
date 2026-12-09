@@ -6,7 +6,7 @@
 Independent Researcher, Togo  
 Psychobusiness Research Programme
 
-**Working manuscript — version 0.1 (9 December 2026)**  
+**Working manuscript — version 0.2 (9 December 2026)**  
 **Status:** empirical working draft; the main pipeline, joint test and specified secondary analyses execute successfully. Alternative leave-one-out dispersion models and international replication remain open.
 
 ---
@@ -139,6 +139,15 @@ The first complete end-to-end estimation run produced the following confirmatory
 | H2: D_gt in M3 | +0.00750 | 0.02988 | 0.802 |
 
 The H1 coefficient is negative but not statistically distinguishable from zero at conventional levels. The H2 coefficient is small and statistically insignificant. The group mean of C1120 is also insignificant in M3 (p = 0.985).
+
+The nested model sequence is summarized below.
+
+| Model | N | Within R² | C1120 coefficient (p) | U_it coefficient (p) | Group mean coefficient (p) | D_gt coefficient (p) |
+|---|---:|---:|---:|---:|---:|---:|
+| M0 | 140,352 | 0.02472 | — | — | — | — |
+| M1 | 140,352 | 0.02510 | +0.0217 (0.184) | — | — | — |
+| M2 | 140,352 | 0.02515 | +0.0205 (0.215) | −0.2549 (0.154) | — | — |
+| M3 | 140,352 | 0.02516 | +0.0205 (0.214) | −0.2548 (0.153) | −0.00205 (0.985) | +0.00750 (0.802) |
 
 The within R-squared rises from 0.02472 in M0 to 0.02516 in M3. The increase is small and should not be interpreted as evidence of meaningful predictive improvement.
 
