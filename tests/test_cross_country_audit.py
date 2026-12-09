@@ -40,19 +40,22 @@ class CrossCountryAuditTests(unittest.TestCase):
 
     def test_effective_sample_cells_are_country_specific(self):
         d = fixture()
-        out = group_cell_weight_stats(d)
-        self.assertEqual(len(out), 2)
-        self.assertEqual(set(out.country), {"FR", "DE"})
-        self.assertTrue((out.n == 1).all())
-        self.assertTrue((out.sum_w == 1.5).all())
-        self.assertTrue((out.sum_w2 == 2.25).all())
+        measurement, model_complete = group_cell_weight_stats(d)
+        self.assertEqual(len(measurement), 2)
+        self.assertEqual(len(model_complete), 2)
+        self.assertEqual(set(measurement.country), {"FR", "DE"})
+        self.assertTrue((measurement.n == 1).all())
+        self.assertTrue((measurement.sum_w == 1.5).all())
+        self.assertTrue((measurement.sum_w2 == 2.25).all())
 
     def test_effective_n_uses_only_complete_probability_valid_rows(self):
         d = fixture()
         d.loc[0, "c1150_1"] = "30"  # invalid native probability sum in wave 30
         d.loc[1, "a1010_age_prec"] = None  # incomplete core covariate
-        out = group_cell_weight_stats(d)
-        self.assertTrue(out.empty)
+        measurement, model_complete = group_cell_weight_stats(d)
+        # Invalid probability affects joint-model support, not C1120 measurement support.
+        self.assertEqual(len(measurement), 2)
+        self.assertTrue(model_complete.empty)
 
 
 if __name__ == "__main__":
