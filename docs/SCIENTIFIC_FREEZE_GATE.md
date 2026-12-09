@@ -92,3 +92,9 @@ The inflation-probability instruments are common across countries but changed ov
 The ECB guide defines B7040_QUINTILE from weighted household-income distributions at the country and wave level. Therefore, all group statistics must be calculated within country × wave × income-quintile cells. Pooling the same quintile label across countries would be invalid. The monthly WGT weight is retained; country-specific estimates must be reported alongside any population-weighted pooled estimate. A pooled model must account for country-specific wave conditions and test coefficient heterogeneity rather than assuming identical effects across countries.
 
 The current CI stage only audits coverage, native probability-grid validity, weights, income-quintile availability, key uniqueness and complete-core-variable availability. It must not estimate pooled cross-country WPIV effects until these comparability gates pass. No respondent IDs or row-level records may be exported.
+
+### Effective-N support definitions
+
+- The primary D_gt measurement-cell effective N is calculated only from valid C1120 values (within the CES response range), positive WGT and valid country-wave B7040_QUINTILE. It must not be restricted by C6120, probability-grid validity or model controls, because those variables do not define the C1120 dispersion measure.
+- A separate joint-core support diagnostic additionally requires a valid native C1150/C1152 probability grid, current-wave C6120, C3010, C3110 and age group. This is a diagnostic for the potential joint U_it/D_gt model sample, not the exact M3 complete-case sample: exact next-wave C6120 linkage and attrition must be audited in the respondent panel before estimation.
+- The effective-N threshold of 100 applies to the D_gt measurement cells. Report joint-core support separately; do not conflate the two denominators or infer cross-country model readiness from the measurement audit alone.
