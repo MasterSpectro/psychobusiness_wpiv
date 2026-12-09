@@ -86,13 +86,13 @@ def audit_chunk(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def group_cell_weight_stats(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Return measurement support for D_gt and stricter joint-model support.
+    """Return measurement support for D_gt and stricter joint-core support.
 
     D_gt is a weighted dispersion of C1120, so its cell effective N must be
     based on valid C1120, WGT and country-wave income quintile. Requiring the
     dependent variable or model controls here would incorrectly redefine the
     measurement population. The second table separately describes complete
-    cases available for the joint U_it/D_gt model.
+    cases available for joint U_it/D_gt measurement and current-wave controls.
     """
     d = frame.copy()
     d["country"] = d.a0020.astype(str).str.upper().str.strip()
@@ -258,9 +258,9 @@ def main() -> None:
         "Cells below threshold must not contribute to primary D_gt group means; "
         "retain them only in explicitly labelled sensitivity analyses."
     )
-    report["model_complete_case_cell_support"] = summarise_cell_support(
+    report["joint_core_cell_support"] = summarise_cell_support(
         model_cell_accum,
-        "Joint-model complete cases: D_gt measurement population plus valid C6120, C3010, C3110, age group, and native probability grid."
+        "Joint-core support: D_gt measurement population plus valid current-wave C6120, C3010, C3110, age group, and native probability grid; next-wave C6120 linkage is not assessed by this chunked audit."
     )
     report["duplicate_country_respondent_wave_keys"] = duplicate_keys
     report["countries"] = {
