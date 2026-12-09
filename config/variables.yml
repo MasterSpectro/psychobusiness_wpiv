@@ -1,11 +1,16 @@
 respondent_id: A0010
 country: A0020
 wave_id: A0030
-probability_modules:
-  - C1150_1-8
-  - C1152_1-10
-employment_status: EMP_STATUS
-income_quintile: B7040_QUINTILE
 monthly_weight: WGT
 quarterly_weight: WGT_Q
-special_values: ["-1", "-2", "-3", "-8", "-9"]
+point_inflation_expectation: C1120
+probabilistic_inflation_old: C1150_1-8
+probabilistic_inflation_new: C1152_1-10
+primary_spending_expectation: C6120
+secondary_retrospective_spending: C6020
+financial_situation_past: C3010
+financial_situation_expected: C3110
+income_quintile: B7040_QUINTILE
+age: A1010_age_prec
+employment_status: EMP_STATUS
+group: B7040_QUINTILE_by_A0030
