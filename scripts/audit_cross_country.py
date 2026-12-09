@@ -85,6 +85,25 @@ def audit_chunk(frame: pd.DataFrame) -> pd.DataFrame:
     ).reset_index()
 
 
+def group_cell_weight_stats(frame: pd.DataFrame) -> pd.DataFrame:
+    """Aggregate country × wave × income-quintile weight support."""
+    d = frame.copy()
+    d["country"] = d.a0020.astype(str).str.upper().str.strip()
+    d["wave"] = pd.to_numeric(d.a0030, errors="coerce")
+    d["income_q"] = pd.to_numeric(d.b7040_quintile, errors="coerce")
+    d["weight"] = pd.to_numeric(d.wgt, errors="coerce")
+    d = d.loc[
+        d.country.isin(COUNTRIES) & d.wave.notna()
+        & d.income_q.between(1, 5) & d.weight.gt(0)
+    ].copy()
+    d["wave"] = d.wave.astype(int)
+    d["weight_sq"] = d.weight.pow(2)
+    return d.groupby(["country", "wave", "income_q"], observed=True).agg(
+        n=("weight", "size"), sum_w=("weight", "sum"),
+        sum_w2=("weight_sq", "sum")
+    ).reset_index()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="outputs/cross_country_comparability.json")
@@ -118,6 +137,7 @@ def main() -> None:
     respondent_sets = defaultdict(set)
     respondent_sets_by_wave = defaultdict(set)
     seen_keys = set()
+    cell_accum = defaultdict(lambda: {"n": 0, "sum_w": 0.0, "sum_w2": 0.0})
     duplicate_keys = 0
     for path in files:
         header = pd.read_csv(path, nrows=0).columns.str.lower().tolist()
@@ -151,6 +171,12 @@ def main() -> None:
                     seen_keys.add(key)
                 respondent_sets[country].add(rid)
                 respondent_sets_by_wave[(country, int(wave))].add(rid)
+            cell_stats = group_cell_weight_stats(chunk)
+            for row in cell_stats.itertuples(index=False):
+                cell = cell_accum[(row.country, int(row.wave), int(row.income_q))]
+                cell["n"] += int(row.n)
+                cell["sum_w"] += float(row.sum_w)
+                cell["sum_w2"] += float(row.sum_w2)
             agg = audit_chunk(chunk)
             for row in agg.itertuples(index=False):
                 key = (row.country, int(row.wave))
@@ -168,6 +194,23 @@ def main() -> None:
         country_wave.append({"country": country, "country_name": COUNTRIES[country],
                              "wave": wave, **{**values, "respondents": len(respondent_sets_by_wave[(country, wave)])}})
     report["country_wave"] = country_wave
+    group_cells = []
+    for (country, wave, income_q), values in sorted(cell_accum.items()):
+        neff = values["sum_w"] ** 2 / values["sum_w2"] if values["sum_w2"] > 0 else 0.0
+        group_cells.append({
+            "country": country, "wave": wave, "income_quintile": income_q,
+            "n": values["n"], "effective_n": round(neff, 4)
+        })
+    neffs = [x["effective_n"] for x in group_cells]
+    report["group_cell_support"] = {
+        "definition": "country × wave × B7040_QUINTILE",
+        "minimum_effective_n_threshold": 100,
+        "cells": group_cells,
+        "number_of_cells": len(group_cells),
+        "cells_below_effective_n_100": sum(x < 100 for x in neffs),
+        "minimum_effective_n": min(neffs) if neffs else None,
+        "median_effective_n": float(np.median(neffs)) if neffs else None
+    }
     report["duplicate_country_respondent_wave_keys"] = duplicate_keys
     report["countries"] = {
         c: {
