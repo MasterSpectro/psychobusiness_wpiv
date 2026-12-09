@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 
 from scripts.run_cross_country import (
-    add_country_group_stats, make_country_panel, heterogeneity_q
+    add_country_group_stats, make_country_panel, heterogeneity_q, validate_audit_gate
 )
 
 
@@ -11,7 +11,7 @@ def synthetic_frame():
     rows = []
     for country in ["FR", "DE"]:
         for wave in [30, 31, 32]:
-            for i in range(120):
+            for i in range(600):
                 rows.append({
                     "country": country, "a0010": f"{country}-{i}",
                     "wave": wave, "c1120": float((i % 20) - 10),
@@ -35,7 +35,9 @@ class CrossCountryModelTests(unittest.TestCase):
 
     def test_low_effective_n_cells_are_excluded_from_primary_D(self):
         d = synthetic_frame()
-        d = d.loc[~((d.country == "FR") & (d.wave == 30) & (d.income_q == 1))].copy()
+        target = (d.country == "FR") & (d.wave == 30) & (d.income_q == 1)
+        keep = d.loc[target].head(20)
+        d = pd.concat([d.loc[~target], keep], ignore_index=True)
         out = add_country_group_stats(d, min_effective_n=100)
         cell = out.loc[(out.country == "FR") & (out.wave == 30) & (out.income_q == 1)]
         self.assertTrue(cell.mu_loo.isna().all())
@@ -49,6 +51,23 @@ class CrossCountryModelTests(unittest.TestCase):
         out = make_country_panel(d)
         self.assertEqual(out.wave.tolist(), [30])
         self.assertEqual(out.c6120_next.tolist(), [2.0])
+
+    def test_audit_gate_rejects_incomplete_coverage(self):
+        audit = {
+            "status": "audited", "duplicate_country_respondent_wave_keys": 0,
+            "six_country_cohort": {"countries_missing": [], "countries_with_wave_gaps": []},
+            "eleven_country_cohort": {"countries_missing": ["PT"], "countries_with_wave_gaps": []}
+        }
+        with self.assertRaises(RuntimeError):
+            validate_audit_gate(audit)
+
+    def test_audit_gate_accepts_complete_audit(self):
+        audit = {
+            "status": "audited", "duplicate_country_respondent_wave_keys": 0,
+            "six_country_cohort": {"countries_missing": [], "countries_with_wave_gaps": []},
+            "eleven_country_cohort": {"countries_missing": [], "countries_with_wave_gaps": []}
+        }
+        validate_audit_gate(audit)
 
     def test_heterogeneity_q_requires_two_countries(self):
         out = heterogeneity_q({
