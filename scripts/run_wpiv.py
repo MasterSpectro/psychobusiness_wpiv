@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import numpy as np
 import pandas as pd
+from scipy.stats import chi2
 import yaml
 from linearmodels.panel import PanelOLS
 
@@ -53,6 +54,9 @@ def six_bins(df,wave):
         x=df.loc[new,C1152].to_numpy(dtype=float)/100
         out[new]=np.column_stack([x[:,7]+x[:,8]+x[:,9],x[:,6],x[:,5],x[:,4],x[:,3],x[:,0]+x[:,1]+x[:,2]])
     return out
+
+def wave_month(wave):
+    return str(pd.Period("2020-04",freq="M")+(int(wave)-4))
 
 def weighted_quantile(x,w,q):
     order=np.argsort(x); x=np.asarray(x)[order]; w=np.asarray(w)[order]
@@ -186,8 +190,9 @@ def make_panel(d):
     # Available pre-specified economic controls in the monthly file: C3010/C3110,
     # income quintile and age. Time-invariant/undocumented controls are not guessed.
     d["wave_trend"]=d.wave.astype(float)
-    d["month_sin"]=np.sin(2*np.pi*((d.wave-1)%12)/12)
-    d["month_cos"]=np.cos(2*np.pi*((d.wave-1)%12)/12)
+    month_num=((d.wave-4+3)%12)+1
+    d["month_sin"]=np.sin(2*np.pi*(month_num-1)/12)
+    d["month_cos"]=np.cos(2*np.pi*(month_num-1)/12)
     return d
 
 def _estimate_set(x,formulas,weighting=True):
@@ -244,9 +249,12 @@ def fit_models(panel,outdir,weighting=True,robust=False):
           "p_value":group_results["M3"]["pvalues"].get("d_loo"),
           "conditional_on":["leave_one_out_group_mean_C1120","U_it","C1120_it","C6120_it","controls","individual_FE","wave_FE"]}
         try:
-            joint=group_models["M3"].wald_test("u_it = 0, d_loo = 0")
-            results["joint_H1_H2"]={"statistic":float(joint.stat),"p_value":float(joint.pval),
-              "df":int(joint.df),"sample":"group_complete_case",
+            terms=["u_it","d_loo"]
+            beta=group_models["M3"].params.loc[terms].to_numpy(dtype=float)
+            cov=group_models["M3"].cov.loc[terms,terms].to_numpy(dtype=float)
+            statistic=float(beta.T @ np.linalg.solve(cov,beta))
+            results["joint_H1_H2"]={"statistic":statistic,"p_value":float(chi2.sf(statistic,df=2)),
+              "df":2,"sample":"group_complete_case","reference_distribution":"chi-square asymptotic Wald test",
               "interpretation":"joint null that U_it and D_g_t add no conditional information"}
         except Exception as exc:
             results["joint_H1_H2"]={"status":"not_available","reason":str(exc)}
@@ -357,6 +365,7 @@ def main():
         wave=d.groupby("wave").agg(n_france=("a0010","size"),n_U_valid=("u_it","count"),
           mean_U=("u_it","mean"),sd_U=("u_it","std"),mean_C1120=("c1120","mean"),
           sd_C1120=("c1120","std"),n_C6120=("c6120","count")).reset_index()
+        wave["month"]=wave.wave.map(wave_month)
         group=g.groupby("wave").agg(n_income_cells=("income_q","count"),
           mean_D_g=("d_g","mean"),mean_group_mu=("mu_g","mean"),
           mean_weighted_IQR_C1120=("iqr_g","mean"),mean_weighted_MAD_C1120=("mad_g","mean"),
