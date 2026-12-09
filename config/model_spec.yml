@@ -1,0 +1,23 @@
+# Estimation gate: do not estimate until the WPIV manuscript and CES questionnaire mapping agree.
+status: blocked
+freeze_version: null
+primary_sample:
+  country: FR
+  instrument: C1152
+  first_wave: 31
+  frequency: monthly
+outcomes:
+  H1: null
+  H2: null
+models:
+  M0: null
+  M1: null
+  M2: null
+  M3: null
+blocking_items:
+  - Confirm exact CES outcome item(s) for spending expectations in H1 and H2.
+  - Confirm individual-level versus wave-level prediction and forecast horizon for H1.
+  - Confirm whether D_t^g is the sole distributional predictor in H2.
+  - Specify conventional economic controls and temporal validation window.
+  - Confirm panel structure, repeated-observation handling, and inference/clustering.
+scientific_rule: No M0-M3 estimation until status is frozen and all blockers are resolved.
