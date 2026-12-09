@@ -16,7 +16,7 @@ C1150=[f"c1150_{i}" for i in range(1,9)]
 C1152=[f"c1152_{i}" for i in range(1,11)]
 BASE=["a0010","a0020","a0030","wgt","c1120","c6120","c6020","c3010","c3110",
       "b7040_quintile","a1010_age_prec"]
-OPTIONAL=["emp_status"]
+OPTIONAL=["emp_status","c6020"]
 TOL=1.0
 SPECIAL_PROB={"-1","-2","-3","-8","-9",""}
 MIN_GROUP_ESS=100
