@@ -60,6 +60,11 @@ def main():
             "This audit does not perform factor analysis, ACM, clustering or index construction."
         ]
     }
+    background_ids_for_join=set()
+    background_country_for_join={}
+    monthly_ids_for_join=set()
+    monthly_country_for_join={}
+    monthly_rows_for_join=0
     for name in FILES:
         p=RAW/name
         if not p.exists():
@@ -195,6 +200,39 @@ def main():
             "variable_coverage":variable_report,"country_wave_counts":group_report,
             "adjacent_wave_panel_overlap":overlap
         })
+        # Preserve only in-memory sets for aggregate Background-to-Monthly linkage diagnostics.
+        if name == "ecb.CES_data_background.en.csv":
+            background_ids_for_join = set(unique_ids)
+            background_country_for_join = {ident: set(countries) for ident, countries in id_country_sets.items()}
+        elif name.endswith("_monthly.en.csv"):
+            monthly_rows_for_join += row_count
+            monthly_ids_for_join.update(unique_ids)
+            for ident, countries in id_country_sets.items():
+                monthly_country_for_join.setdefault(ident, set()).update(countries)
+    if background_ids_for_join:
+        matched = background_ids_for_join & monthly_ids_for_join
+        country_mismatch = 0
+        monthly_multi_country = 0
+        for ident in matched:
+            bg_countries = background_country_for_join.get(ident, set())
+            mo_countries = monthly_country_for_join.get(ident, set())
+            if len(mo_countries) > 1:
+                monthly_multi_country += 1
+            if bg_countries and mo_countries and bg_countries.isdisjoint(mo_countries):
+                country_mismatch += 1
+        report["background_monthly_linkage"] = {
+            "join_key_tested": "A0010 only; A0020 evaluated as a country-consistency check, not added to the key",
+            "background_distinct_ids": len(background_ids_for_join),
+            "monthly_rows_across_2022_2026": monthly_rows_for_join,
+            "monthly_distinct_ids": len(monthly_ids_for_join),
+            "monthly_ids_found_in_background": len(matched),
+            "monthly_ids_not_found_in_background": len(monthly_ids_for_join - background_ids_for_join),
+            "background_ids_not_observed_in_monthly_2022_2026": len(background_ids_for_join - monthly_ids_for_join),
+            "monthly_ids_linked_to_multiple_countries": monthly_multi_country,
+            "matched_ids_with_background_monthly_country_disagreement": country_mismatch,
+            "monthly_id_match_rate_pct": round(100*len(matched)/len(monthly_ids_for_join), 4) if monthly_ids_for_join else None,
+            "interpretation": "Counts only; Background is expected to be unique by A0010 and monthly observations repeat across waves. No respondent identifiers or individual linkage rows are exported."
+        }
     report["status"]="aggregate_coverage_audited" if any(x.get("status")=="audited" for x in report["files"]) else "blocked_no_microdata_files"
     out=ROOT/args.out; out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
