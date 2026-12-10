@@ -52,6 +52,14 @@ def load_labels() -> dict[str, dict[str, str]]:
         label = str(row.get("Value label", "")).strip()
         if variable in VARIABLES and code and label:
             labels.setdefault(variable, {})[code] = label
+    # Correct the stale local category workbook using the ECB Microdata Guide v9/v10.
+    labels["b5020"] = {
+        "1": "More than €102",
+        "2": "Exactly €102",
+        "3": "Less than €102",
+        "4": "Don't know",
+        "-888": "Skipped",
+    }
     return labels
 
 
