@@ -1,0 +1,127 @@
+# Cross-manuscript reconciliation — WPIV and Psychobusiness multivariate
+
+**Date:** 10 December 2026  
+**Branch reviewed:** `research/psychobusiness-multivariate-validation`  
+**Commit reviewed:** `7461ee10a723e341ae64511b7057e115d3aa5220`  
+**Status:** audit in progress; neither manuscript is cleared for submission.
+
+## 1. Workflow status and source hierarchy
+
+The latest WPIV end-to-end workflow is GitHub Actions run [48642938791](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48642938791), run number 87. At the last status check (10 December 2026, 20:59 UTC), it was still `in_progress` and had uploaded no artifact. The following stages had completed successfully: scientific unit tests; French CES audit, feature construction and descriptives; exploratory economic-identification diagnostics; and cross-country coverage/comparability audit. The country-specific and pooled international estimation stage was still running. The aggregate report upload had not yet run. Therefore run 87 is not a final report and must not yet be cited as a completed validation.
+
+The latest completed end-to-end WPIV baseline inspected here is run [48499901363](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48499901363), run 81, artifact [16386520906](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48499901363/artifacts/16386520906). Its ZIP was downloaded and the JSON/CSV outputs inspected. Run 87 must supersede or confirm this baseline before the WPIV manuscript is frozen.
+
+## 2. Article 1 — WPIV: verified baseline and unresolved work
+
+### 2.1 French sample and M0–M3 comparability
+
+Run 81 reports 231,240 French respondent-wave records, 15,110 distinct respondents, 78 waves (4–81), 218,540 valid probability allocations and 12,700 invalid allocations. There are no duplicate respondent-wave keys. The complete-case model sample is 140,352 observations.
+
+The run-81 `panel_models.json` contains both `individual_sample` and `group_sample` model blocks. In the group block, M0–M3 all have N = 140,352; their within-R² values are:
+
+| Model | N | Within R² |
+|---|---:|---:|
+| M0 | 140,352 | 0.024719 |
+| M1 | 140,352 | 0.025095 |
+| M2 | 140,352 | 0.025154 |
+| M3 | 140,352 | 0.025162 |
+
+Thus the manuscript's same-sample nested comparison is supported by run 81. The wording that M3 uses a narrower subset should be qualified: in this run, the French audit found zero measurement cells below the effective-N threshold, and M2/M3 have identical N.
+
+H1's stated primary coefficient comes from M2: U_it = −0.254909, respondent-clustered SE = 0.178641, p = 0.153601. In M3, U_it = −0.254794 (p = 0.153343) and D_gt = +0.007496 (SE = 0.02988, p = 0.801935). The manuscript's rounded M2 and M3 values are consistent with the JSON; the text/table should explicitly distinguish the H1 M2 estimate from the corresponding U_it coefficient retained in M3. Run 81's French two-way respondent/wave sensitivity gives p = 0.149 for H1 and p = 0.813 for H2; the joint Wald test is χ²(2) = 2.096, p = 0.351.
+
+### 2.2 International cohort composition
+
+The six-country cohort is Belgium, Germany, Spain, France, Italy and the Netherlands. The eleven-country cohort adds Austria, Greece, Finland, Ireland and Portugal. The run-81 report and current manuscript distinguish reference M3 from the stricter effective-N support sensitivity:
+
+| Cohort | Reference M3 N | Strict M3 N | Strict respondents |
+|---|---:|---:|---:|
+| Six countries | 706,243 | 659,711 | 60,351 |
+| Eleven countries | 649,581 | 568,239 | 66,946 |
+
+These international estimates remain exploratory and non-causal. They must not be merged into the French confirmatory result.
+
+### 2.3 Outstanding Article 1 requirements
+
+The manuscript still needs:
+1. a descriptive-statistics table sourced from the final run-87 report (the current prose sample counts do not replace a variable-level table);
+2. a model excluding the lagged outcome control C6120_t;
+3. an explicit dynamic-panel bias assessment/correction for the respondent fixed-effects model containing the lagged dependent variable (Nickell-bias issue);
+4. a final confirmation of the exact M3 sample and coefficients from run 87.
+
+The new `economic_identification_diagnostics.py` step completed in run 87, but its JSON has not yet been uploaded. Its same-M3-sample nested models, incremental tests, within-person variation, partial U_it/C1120 association, transformed-design diagnostics and cell-cluster sensitivity must be inspected before writing its numerical findings. It does not, by itself, replace the no-lag and Nickell-bias work above.
+
+## 3. Article 2 — Psychobusiness multivariate: verifiable results and manuscript gaps
+
+### 3.1 CCA sample, variables and estimation
+
+The wave-81 CCA artifact identifies 19,272 complete linked respondents in eleven countries, from 20,035 linked records. The ten Background variables are `b4010`, `b4020`, `b4050`, `b4100`, `b4150`, `b5010`, `b5020`, `b5030`, `b5040` and `b5050`. The six Monthly features are `price_mam`, `price_erps`, `home_price_mam`, `home_price_erps`, `income_mam` and `income_erps`.
+
+The four objective knowledge items are recoded using the official answer keys; explicit “Don't know” is retained as a separate category. In the CCA implementation, special values `-888`, `-999`, `-666`, `-777` and `-555` are treated distinctly rather than collapsed indiscriminately. MAM is a bin-midpoint approximation; ERPS is an ordinal distributional uncertainty statistic. Neither is interchangeable with WPIV's six-bin normalized Shannon entropy.
+
+The regularization grid is 0.01, 0.03, 0.1, 0.3, 1.0 and 3.0, selected within the training data by an inner country-stratified validation split. In the three wave-81 weighted partitions, the selected ridge penalties were 3.0, 0.01 and 1.0; in the unweighted partitions, 0.3, 0.01 and 0.1. The test uses 499 within-country permutations of Monthly canonical scores. The pre-Holm permutation p-values for weighted components 1/2/3 were (0.002, 0.002, 0.100), (0.002, 0.002, 0.132) and (0.002, 0.002, 0.012); the corresponding Holm-adjusted values were (0.006, 0.006, 0.100), (0.006, 0.006, 0.132) and (0.006, 0.006, 0.012). At the resolution of 499 permutations, 0.002 should be reported as p ≤ 0.002. Component 3 is weak and is not retained substantively.
+
+The wave-81 weighted median test canonical correlations across the three partitions are 0.258, 0.175 and 0.028 for components 1–3. The first two are the retained associations; their modest magnitude must be stated alongside statistical significance.
+
+### 3.2 Canonical structure loadings available for reporting
+
+The 199-replicate country-stratified bootstrap artifact for wave 81 provides bootstrap medians and 95% percentile intervals for variable–canonical-score structure correlations. These are structure correlations, not the raw canonical coefficient weights. Sign orientation is conventional and was aligned before bootstrap summaries.
+
+Selected weighted wave-81 values are:
+
+| Component | Block | Feature | Bootstrap median | 95% interval |
+|---|---|---|---:|---:|
+| 1 | Background | b5030_correct | +0.662 | [0.532, 0.781] |
+| 1 | Background | b5030_incorrect | −0.699 | [−0.782, −0.584] |
+| 1 | Background | b5040_incorrect | −0.511 | [−0.602, −0.324] |
+| 1 | Background | b5020_correct | +0.386 | [0.244, 0.535] |
+| 1 | Monthly | price_erps | −0.880 | [−0.939, −0.716] |
+| 1 | Monthly | income_erps | −0.871 | [−0.927, −0.701] |
+| 1 | Monthly | home_price_erps | −0.856 | [−0.934, −0.693] |
+| 1 | Monthly | price_mam | +0.638 | [0.468, 0.828] |
+| 2 | Background | b4150_7 | −0.509 | [−0.614, −0.390] |
+| 2 | Background | b4100_0 | −0.418 | [−0.519, −0.321] |
+| 2 | Background | b4020_1 | −0.340 | [−0.444, −0.224] |
+| 2 | Background | b5040_correct | +0.354 | [0.247, 0.452] |
+| 2 | Monthly | price_mam | −0.617 | [−0.786, −0.361] |
+| 2 | Monthly | income_mam | +0.415 | [0.231, 0.575] |
+| 2 | Monthly | price_erps | −0.414 | [−0.697, −0.168] |
+| 2 | Monthly | income_erps | −0.351 | [−0.583, −0.144] |
+
+The full artifact contains the other feature-level summaries. The manuscript should add a concise table of the leading stable structure correlations (and point to a supplement for the full set), while avoiding definitive psychological labels for either component.
+
+### 3.3 Factor-analysis indices and descriptive reporting
+
+Technical reports contain fuller indices than the current article text:
+- Background MCA: N = 165,882; total inertia 4.10; first five eigenvalues 0.2249, 0.1620, 0.1331, 0.1255, 0.1105; cumulative inertia 18.44%.
+- Monthly qualitative MCA, wave 81: N = 20,035; total inertia 3.61538462; first five eigenvalues 0.36625, 0.23128, 0.19673, 0.17408, 0.14396; cumulative inertia 30.77%.
+- Monthly six-feature MAM–ERPS PCA, wave 81: eigenvalues 2.8616, 1.2601, 0.9987, 0.6130, 0.1601; explained variance 47.69%, 21.00%, 16.64%, 10.22%, 2.67%.
+- Block-balanced MFA, wave 81: first five eigenvalues 1.1208, 0.9645, 0.6757, 0.5715, 0.5451; explained inertia 5.56%, 4.79%, 3.35%, 2.84%, 2.70%; Background/Monthly variance shares and cross-block covariance are documented in the MFA report.
+
+The article should either include these compact spectra and key contributions in its methods/results or clearly cite a supplementary technical appendix. It should also provide descriptive summaries for the ten Background variables and six Monthly features, plus coding/response-category tables. The current article identifies the variable families but does not yet provide a sufficiently reproducible coding/descriptive appendix.
+
+The SCE external-bridge section already reports HC3 standard errors for its principal Q9_iqr regressions and log-variance sensitivities. These values should still be checked mechanically against the SCE artifact during the final pass.
+
+### 3.4 Background identifier-count discrepancy
+
+The current Background CSV contains 169,785 distinct non-empty identifiers; the metadata archive's count is 157,951. The difference is 1,834. The manuscript acknowledges that the mismatch persists but does not explain it. This is not safely resolvable by arithmetic: the exact file release, timestamp, country/wave scope, identifier normalization and archive counting rule must be traced. Until then, report both counts and label the discrepancy unresolved; do not silently replace one denominator with the other.
+
+## 4. Cross-paper concordance rules
+
+1. Article 1 is the French WPIV panel study (78 waves, waves 4–81); Article 2 is the exploratory multivariate CES programme using eleven countries and specific wave-level linked samples. Their sample sizes and estimates are not expected to match.
+2. WPIV's `U_it` is normalized Shannon entropy over its harmonized six-bin French inflation allocation. Article 2's `price_erps`, `home_price_erps` and `income_erps` are separate ordinal uncertainty features built from ten-bin distributions. They are related concepts but not the same measure; Article 2 is not a direct validation of the WPIV entropy coefficient.
+3. Article 1's French confirmatory result remains unsupported for H1 and H2 at 5% in run 81. Article 2's two CCA bridges remain exploratory statistical associations, not validated reflective psychological factors and not causal effects.
+4. Do not create a pooled headline conclusion, global Psychobusiness score or causal narrative by combining the two manuscripts.
+
+## 5. Release gate — remaining work
+
+- [ ] Retrieve the final run-87 artifact and inspect every report against the scripts.
+- [ ] Reconcile the run-87 M0–M3 table, sample counts, descriptive statistics and economic-identification diagnostics with Article 1.
+- [ ] Estimate the no-lag WPIV specification and a defensible Nickell-bias correction; report changes in estimates and uncertainty.
+- [ ] Complete Article 2's variable/coding/descriptive appendix, canonical structure-loading table, exact ridge/permutation/Holm reporting and factor-analysis spectra.
+- [ ] Trace the 169,785 versus 157,951 identifier-count difference to the source-release/counting rule or preserve it explicitly as unresolved.
+- [ ] Check every table cell and numerical claim in both manuscripts against the final JSON/CSV artifacts and corresponding scripts.
+- [ ] Cross-check terminology, references, sample definitions, and the separation of confirmatory versus exploratory claims.
+- [ ] Freeze both manuscripts only after the above checks pass; leave the WPIV PR draft/open until the scientific review is complete.
+
+**Decision:** the run-81 baseline is reproducible and several Article 2 technical reports already contain the missing numeric detail, but the two manuscripts are not yet submission-ready. Run 87 and the remaining identification, descriptive, coding and provenance tasks are release blockers.
