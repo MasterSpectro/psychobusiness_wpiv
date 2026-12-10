@@ -21,7 +21,7 @@ Le SCE est une enquête mensuelle américaine sur panel rotatif. Il collecte des
 | ERPS / dispersion de la distribution | Density IQR / mesures de dispersion SCE | Conceptuellement proche, formule à harmoniser |
 | Variables Background de connaissances / attitudes | Numératie, caractéristiques et modules finance du SCE | Partielle ; pas d'équivalence automatique aux items CES |
 
-Le SCE permet donc une réplication indépendante des propriétés de distributions probabilistes et de leurs mesures d'incertitude, mais pas une réplication exacte de la CCA Background–Monthly CES. Les différences de pays, de formulation et de domaine doivent rester explicites.
+Le SCE documente également des questions de numératie et de littératie financière. Il pourrait donc permettre une réplication externe partielle du pont « connaissances objectives ↔ incertitude anticipative » sur les mêmes répondants, sous réserve que les items et vagues correspondants soient effectivement présents dans le fichier récent. Il ne permet pas de reproduire à l'identique les items CES ni les ponts complets Background–Monthly. Les différences de pays, de formulation et de domaine doivent rester explicites.
 
 ## 3. Analyses préspécifiées
 
@@ -42,4 +42,4 @@ Le SCE permet donc une réplication indépendante des propriétés de distributi
 
 ## 5. État opérationnel
 
-Les URL officielles sont identifiées. Le workflow de découverte télécharge le classeur public sur GitHub Actions et exporte uniquement son schéma (noms de feuilles, dimensions et en-têtes), jamais les microdonnées. L'analyse complète sera écrite après vérification des libellés et des colonnes réelles du fichier.
+Les URL officielles sont identifiées. Le workflow de découverte télécharge le classeur public sur GitHub Actions et exporte uniquement son schéma (noms de feuilles, dimensions et en-têtes), jamais les microdonnées. L'analyse complète sera écrite après vérification des libellés et des colonnes réelles du fichier. La possibilité d'un test externe du pont connaissances–incertitude sera décidée uniquement après audit des variables de numératie/littératie.
