@@ -116,3 +116,29 @@ The official metadata audit completed successfully in GitHub Actions:
 - Sources: `CES_microdata_variables.xlsx`, `CES_microdata_categories_labels.xlsx`, `CES_microdata_numobs.xlsx`, and the packaged `ecb.CES_metadata.en.zip`.
 
 The metadata inventory covers regular and non-regular monthly/quarterly modules and topical modules. However, the seven respondent-data files audited in this phase include Background, Monthly and Quarterly only. Topical module metadata must not be confused with topical microdata availability.
+
+
+## 9. Corrected analytic availability inventory (run 48561992662)
+
+The corrected metadata-to-data matching pipeline now reads the official workbook header robustly and completed successfully. It matched **125 metadata variables** in the screened families: 26 Background, 64 Monthly, 33 Quarterly and 2 Topical_Cf metadata entries. Of these, 123 are represented in the seven respondent-data files audited; the two Topical_Cf fields (`b7040_quintile_t`, `wgt_t`) have no corresponding topical respondent CSV in this corpus. The 125 are not 125 psychological indicators: the inventory includes IDs, country, wave, demographic controls, weights, and other technical/economic measures.
+
+The 7 respondent files and weights:
+- Background: 169,785 rows; no weight column was observed. Do not borrow a Monthly or Quarterly weight.
+- Monthly 2022–2026: 5 files, 1,139,697 file-rows in total; `wgt` is present in each.
+- Quarterly 2026: 57,908 file-rows; `wgt_q` is present.
+- Topical weight `wgt_t` is documented in metadata but absent from the audited respondent files.
+
+### Version and availability findings
+
+- Monthly probability expectations for prices: `c1150_1`–`c1150_8` and `c1152_1`–`c1152_10` are distinct instrument families. In the 2022 file, the former family is nonblank for 104,772 rows (46.8953%) and the latter for 118,645 (53.1047%). In 2023–2026, `c1150_*` is entirely blank and `c1152_*` is fully populated. This is consistent with an instrument/version transition but the precise routing and equivalence still require the questionnaire.
+- The same split is present for household-income probability expectations: `c3250_*` versus `c3251_*`. In 2022 the groups cover 46.8953% and 53.1047% respectively; from 2023 onward `c3250_*` is blank and `c3251_*` is fully populated.
+- Trust in institutions: `c8010_1`–`c8010_4` are blank in every monthly file. The newer `c8011_1`–`c8011_5` family is fully populated in 2022–2023, then only 91.8736% in 2024 and about 33.05% in 2025–2026. These rates are identical across its five items. It is not safe to impute or treat the 2025–2026 blanks as random before checking wave/country/questionnaire routing.
+- Quarterly credit application: `q4010_1`–`q4010_11` are blank in the 2026 Quarterly file; the corresponding `q4011_*` family is nonblank for all 57,908 rows. The code-family difference must be resolved against the questionnaire before any longitudinal or pooled use.
+- Quarterly late-payment history (`q4201_1`–`q4201_4`) and late-payment expectations (`q4251_1`–`q4251_4`) are nonblank throughout the quarterly file. Their actual category distributions and skip patterns still need checking.
+- Monthly credit-access items `c7111` and `c7121` are present throughout all five monthly files; the earlier zero-column result for `c7110`/`c7120` was a different variable-code spelling and should not be carried forward.
+
+### Weighting and analytic safeguards
+
+The Monthly and Quarterly weights are module-specific and should be used only for the corresponding documented target estimand. The absence of a Background weight in the observed file is unresolved; no weight should be fabricated or borrowed. The current inventory reports nonblank counts, not valid-response counts, and only counts a small documented set of `-888` codes in selected Background variables. It is therefore an availability screen, not a complete special-code cleaning pass.
+
+The next audit must add wave-level availability, country-by-wave coverage, full category-frequency tables and special-code interpretation from the official category workbook. Until those checks are complete, no factor analysis, MCA, clustering, pooled score or index is authorized.
