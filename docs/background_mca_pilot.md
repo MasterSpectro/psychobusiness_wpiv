@@ -1,0 +1,55 @@
+# Background MCA pilot — exploratory findings
+
+**Workflow:** [GitHub Actions run 48570685970](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48570685970)  
+**Artifact:** `psychobusiness-background-mca-pilot`  
+**Method:** unweighted nominal MCA on ten Background attitude/financial-knowledge items; respondent coordinates are not exported.
+
+## Sample and model
+
+- Input Background records: 169,785.
+- Complete cases on the ten active items: 165,882 (97.70%).
+- Active variables: `b4010`, `b4020`, `b4050`, `b4100`, `b4150`, `b5010`, `b5020`, `b5030`, `b5040`, `b5050`.
+- The four objective knowledge items use the official ECB answer key; “Don’t know” remains a separate category, while `-888` skip responses are excluded from the active matrix.
+- The total MCA inertia is 4.10, matching the theoretical ((K-J)/J) check for 51 observed categories and 10 active variables.
+
+| Dimension | Eigenvalue | Explained inertia | Cumulative |
+|---|---:|---:|---:|
+| 1 | 0.2249 | 5.48% | 5.48% |
+| 2 | 0.1620 | 3.95% | 9.44% |
+| 3 | 0.1331 | 3.25% | 12.68% |
+| 4 | 0.1255 | 3.06% | 15.74% |
+| 5 | 0.1105 | 2.70% | 18.44% |
+
+## Variable contributions
+
+| Active variable | Dim 1 | Dim 2 | Dim 3 | Dim 4 | Dim 5 |
+|---|---:|---:|---:|---:|---:|
+| `b5030` real-rate knowledge | 20.15% | 25.73% | 5.61% | 5.89% | 1.58% |
+| `b5050` compound-interest knowledge | 17.78% | 6.06% | 0.43% | 12.89% | 1.29% |
+| `b5020` compound-interest knowledge | 16.46% | 15.67% | 3.64% | 9.72% | 2.23% |
+| `b5040` diversification knowledge | 13.68% | 23.96% | 4.39% | 2.75% | 1.11% |
+| `b5010` self-assessed financial knowledge | 11.38% | 2.46% | 8.74% | 21.95% | 5.11% |
+| `b4020` planning horizon | 8.24% | 4.65% | 16.04% | 11.20% | 5.29% |
+| `b4100` trust attitudes | 5.53% | 9.96% | 21.21% | 10.39% | 24.28% |
+| `b4150` perceived inequality | 2.41% | 1.81% | 28.15% | 11.61% | 27.90% |
+| `b4050` risk attitudes | 3.33% | 6.83% | 5.15% | 8.90% | 2.87% |
+| `b4010` financial decisions | 1.03% | 2.87% | 6.65% | 4.70% | 28.35% |
+
+## Preliminary reading — not factor labels
+
+1. The first two axes are dominated by the objective financial-knowledge items (`b5020`–`b5050`) and, importantly, their “Don’t know” categories. For example, the “Don’t know” categories of `b5030`, `b5020`, `b5050` and `b5040` are among the largest contributors to Dimension 1. The axis may therefore partly capture uncertainty/knowledge-response behaviour, not simply knowledge correctness.
+2. Dimensions 3 and 5 receive larger contributions from trust (`b4100`), perceived inequality (`b4150`), planning horizon (`b4020`) and financial decisions (`b4010`). This is evidence that the Background block is not reducible to one financial-knowledge dimension.
+3. The first five dimensions explain only 18.44% of total inertia. There is no dominant one-factor structure in this baseline.
+4. Country centroids differ across dimensions. The pooled solution may partly reflect cross-country response patterns; within-country and country-stability checks are required.
+
+## Next validation steps
+
+- Refit MCA with “Don’t know” categories treated as missing, to determine how much the first axes depend on uncertainty responses.
+- Fit a knowledge-only MCA and an ordinal sensitivity for ordered scales (`b4020`, `b4050`, `b4100`, `b4150`).
+- Test split-sample and country-specific stability; inspect rare-category influence.
+- Compare self-assessed knowledge (`b5010`) with objective item correctness without creating a composite score yet.
+- Only after these checks should dimensions be described or named.
+
+## Limits
+
+This is a pilot on the Background module, not the full Psychobusiness model. It is unweighted because the released Background file contains no sampling weight. It does not establish measurement invariance, construct validity, causality, a score or clusters. The ordinal items were treated nominally in this first baseline.
