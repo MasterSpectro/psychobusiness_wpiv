@@ -146,3 +146,29 @@ Les cinq premiers axes expliquent 19,24 % de l'inertie combinée. Le premier axe
 **Décision :** cette première MFA ne met pas en évidence de dimension commune forte entre Background et anticipations probabilistes. Elle soutient une architecture modulaire. Ce résultat n'annule pas les associations prédictives interblocs observées dans les régressions et les holdouts ; il indique que celles-ci ne se résument pas à un axe latent partagé dominant dans cette représentation.
 
 Rapport détaillé : [MFA Background–Monthly vague 81](psychobusiness_block_balanced_mfa_wave81.md). Le test suivant est une CCA régularisée avec pénalisation choisie exclusivement dans l'échantillon d'entraînement, corrélations canoniques sur un test réservé et permutations intra-pays. Cette étape est en cours ; aucune dimension commune n'est nommée avant ses résultats.
+
+
+## 10. CCA régularisée et stabilité temporelle des ponts interblocs
+
+Le workflow matriciel [48595219004](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48595219004) a répliqué la CCA régularisée sur les vagues 73, 76 et 81, avec trois partitions par vague, centrage intra-pays et permutations intra-pays. Les échantillons complets liés comptent respectivement 19 364, 19 422 et 19 272 observations.
+
+Les deux premières corrélations canoniques test pondérées sont :
+- vague 73 : 0,273 et 0,179 ;
+- vague 76 : 0,236 et 0,150 ;
+- vague 81 : 0,258 et 0,175.
+
+Les deux premières associations sont significatives dans les trois partitions de chacune des vagues (p ≤ 0,002 ; p ajustée Holm ≤ 0,006). Les sous-espaces de chargements à deux dimensions sont très proches entre vagues : cosinus principaux de 0,937 à 0,975 pour Background et de 0,964 à 0,999 pour Monthly. Les axes individuels se redistribuent davantage à la vague 76 ; la comparaison porte donc sur le sous-espace, pas sur les numéros d'axes.
+
+**Décision :** deux ponts statistiques interblocs montrent une stabilité temporelle encourageante. Ils ne constituent pas des facteurs psychologiques réflexifs validés, et ne justifient aucun indice global. Le test leave-one-country-out des directions canoniques reste à faire.
+
+Rapport : [stabilité temporelle de la CCA, vagues 73/76/81](psychobusiness_regularized_cca_temporal.md).
+
+## 11. Confiance institutionnelle — CFA ordinale
+
+Le run threshold-first [48593757423](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48593757423) a estimé le modèle ordinal à cinq items sur 18 679 cas complets de la vague 80 et comparé onze pays, puis trois groupes temporels disjoints (vagues 74/77/80 attribuées à chaque répondant).
+
+Le modèle seuils + charges présente un ajustement approximatif favorable : pays CFI scaled = 0,99399, TLI = 0,99866, RMSEA scaled = 0,07394, SRMR = 0,02851 ; temps CFI scaled = 0,99396, TLI = 0,99824, RMSEA scaled = 0,07791, SRMR = 0,02925. La contrainte de charges ne détériore pas les indices approximatifs. Le test exact rejette l'égalité stricte entre pays (p = 1,22 × 10⁻³³) mais pas entre groupes temporels (p = 0,329). Le modèle configurationnel libre conserve un RMSEA scaled élevé, réserve explicitée dans le rapport.
+
+**Décision :** conserver un bloc institutionnel cohérent, distinct de la confiance généralisée ; comparabilité temporelle encourageante et comparabilité entre pays approximative, sans autoriser la comparaison de moyennes latentes nationales à ce stade.
+
+Rapport : [CFA ordinale et invariance de la confiance institutionnelle](monthly_wave80_trust_cfa_invariance.md).
