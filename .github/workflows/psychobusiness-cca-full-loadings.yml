@@ -37,9 +37,12 @@ jobs:
           git add docs/psychobusiness_cca_wave81_full_loadings.md
           if ! git diff --cached --quiet; then
             git commit -m "Add complete CCA wave-81 structure loading supplement"
-            git push
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
           fi
       - name: Upload aggregate-only CCA outputs
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: psychobusiness-cca-wave81-full-loadings
