@@ -58,6 +58,40 @@ def main():
     repo_bg=background_counts(BG)
     official_bg=background_counts(Path(args.background_csv))
     current=repo_bg["counts"]
+
+    # Cross-check that current monthly respondents are contained in Background.
+    monthly_files=[]
+    for p in sorted((ROOT/"data/raw").glob("ecb.CES_data_20*_monthly.en.csv")):
+        year=int(p.name.split("_")[2])
+        if 2022 <= year <= 2026:
+            monthly_files.append(p)
+    if not monthly_files:
+        raise FileNotFoundError("No 2022–2026 monthly CES files found.")
+    monthly_parts=[]
+    for p in monthly_files:
+        z=pd.read_csv(p,usecols=[ID,COUNTRY],dtype=str,low_memory=False)
+        z[ID]=z[ID].map(clean_id)
+        z["_source_year"]=p.name.split("_")[2]
+        monthly_parts.append(z)
+    monthly=pd.concat(monthly_parts,ignore_index=True)
+    monthly_country_sets=monthly.groupby(ID)[COUNTRY].agg(lambda s:set(str(v).strip() for v in s.dropna()))
+    monthly_ids=set(monthly_country_sets.index)
+    bg_data=pd.read_csv(BG,usecols=[ID,COUNTRY],dtype=str,low_memory=False)
+    bg_data[ID]=bg_data[ID].map(clean_id)
+    bg_country_map=dict(zip(bg_data[ID],bg_data[COUNTRY].astype(str).str.strip()))
+    missing_monthly_ids=monthly_ids-set(bg_country_map)
+    country_mismatch_ids=[]
+    for rid,codes in monthly_country_sets.items():
+        if rid in bg_country_map and codes and bg_country_map[rid] not in codes:
+            country_mismatch_ids.append(rid)
+    monthly_reconciliation={
+        "files":[p.name for p in monthly_files],
+        "unique_monthly_ids_2022_2026":len(monthly_ids),
+        "unique_monthly_ids_found_in_background":len(monthly_ids & set(bg_country_map)),
+        "monthly_ids_missing_from_background":len(missing_monthly_ids),
+        "monthly_ids_with_country_mismatch":len(country_mismatch_ids),
+        "monthly_unique_ids_minus_metadata_total":len(monthly_ids)-latest["counts"]["All countries"],
+    }
     def compare(meta):
         return {k:current.get(k,0)-v for k,v in meta["counts"].items() if k!="All countries"}
     report={
@@ -68,6 +102,7 @@ def main():
       "latest_archive_sha256":latest["sha256"],
       "latest_background_sheet":latest["sheet"],
       "latest_published_counts":latest["counts"],
+      "monthly_background_consistency":monthly_reconciliation,
       "repository_archive_file":str(repo_path.relative_to(ROOT)),
       "repository_archive_sha256":repo_meta["sha256"],
       "repository_published_counts":repo_meta["counts"],
