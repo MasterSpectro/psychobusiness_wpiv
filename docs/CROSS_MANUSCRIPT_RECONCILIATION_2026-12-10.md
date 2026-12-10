@@ -116,18 +116,18 @@ The current Background CSV contains 169,785 distinct non-empty identifiers; the 
 
 1. Article 1 is the French WPIV panel study (78 waves, waves 4–81); Article 2 is the exploratory multivariate CES programme using eleven countries and specific wave-level linked samples. Their sample sizes and estimates are not expected to match.
 2. WPIV's `U_it` is normalized Shannon entropy over its harmonized six-bin French inflation allocation. Article 2's `price_erps`, `home_price_erps` and `income_erps` are separate ordinal uncertainty features built from ten-bin distributions. They are related concepts but not the same measure; Article 2 is not a direct validation of the WPIV entropy coefficient.
-3. Article 1's French confirmatory result remains unsupported for H1 and H2 at 5% in run 81. Article 2's two CCA bridges remain exploratory statistical associations, not validated reflective psychological factors and not causal effects.
+3. Article 1's French reference analysis does not support H1 or H2 at the 5% level in the completed run-81 baseline. Article 2's two CCA bridges remain exploratory statistical associations, not validated reflective psychological factors and not causal effects.
 4. Do not create a pooled headline conclusion, global Psychobusiness score or causal narrative by combining the two manuscripts.
 
 ## 5. Release gate — remaining work
 
-- [ ] Retrieve the final run-87 artifact and inspect every report against the scripts (run 87 remains in progress; no artifact uploaded).
-- [ ] Reconcile the final run-87 M0–M3 table and economic-identification diagnostics with Article 1; the descriptive table now matches the run-81 baseline sample exactly.
-- [ ] Review the corrected Arellano–Bond difference-GMM artifact from run 48648922193; the no-lag FE sensitivity is complete and already added to Article 1.
-- [x] Complete Article 2's variable/coding/descriptive appendix, canonical structure-loading table, exact ridge/permutation/Holm reporting and factor-analysis spectra (working manuscript and technical appendix updated; final SCE SE cross-check remains).
-- [ ] Trace the 169,785 versus 157,951 identifier-count difference to the source-release/counting rule or preserve it explicitly as unresolved.
+- [ ] Retrieve the latest full WPIV pipeline artifact from run [48649474019](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48649474019); the earlier run 48642938791 is superseded. Run 48649474019 remains in progress.
+- [ ] Reconcile the final run-88 M0–M3 table and economic-identification diagnostics with Article 1; the descriptive table now matches the completed run-81 baseline sample exactly.
+- [ ] Review the corrected Arellano–Bond difference-GMM artifact from run [48648959662](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48648959662); the no-lag FE sensitivity is complete and already added to Article 1.
+- [x] Complete Article 2's variable/coding/descriptive appendix, selected canonical structure-loading table, exact ridge/permutation/Holm reporting, MFA and CFA fit indices, and SCE HC3 standard-error cross-check.
+- [ ] Complete the country-level 169,785 versus 157,951 Background identifier-count reconciliation (difference = 11,834); the metadata workbook table is extracted, and the current-CSV comparison workflow is being debugged.
 - [ ] Check every table cell and numerical claim in both manuscripts against the final JSON/CSV artifacts and corresponding scripts.
-- [ ] Cross-check terminology, references, sample definitions, and the separation of confirmatory versus exploratory claims.
+- [ ] Complete the final reference and terminology audit; unsupported 'confirmatory' wording has been removed, and the manuscripts now distinguish the French reference analysis from exploratory multivariate associations.
 - [ ] Freeze both manuscripts only after the above checks pass; leave the WPIV PR draft/open until the scientific review is complete.
 
-**Decision:** the run-81 baseline is reproducible and several Article 2 technical reports already contain the missing numeric detail, but the two manuscripts are not yet submission-ready. Run 87 and the remaining identification, descriptive, coding and provenance tasks are release blockers.
+**Decision:** the run-81 baseline and M3 descriptive table are reproducible; the Article 2 multivariate and SCE results are numerically documented and cross-checked. The manuscripts are not yet submission-ready. The latest full WPIV run, the difference-GMM validity checks, the Background identifier-count provenance and the final reference/table audit remain release blockers.
