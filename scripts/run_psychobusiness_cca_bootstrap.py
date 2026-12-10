@@ -162,7 +162,7 @@ def main():
         "status":"psychobusiness_cca_country_stratified_bootstrap",
         "wave":int(WAVE),"monthly_raw_n":int(raw_n),"linked_n":int(linked_n),
         "complete_linked_n":int(len(x)),"countries":sorted(np.unique(country).tolist()),
-        "bootstrap_replicates_requested":B,"seed":SEED,
+        "bootstrap_replicates_requested":B,"seed":SEED,"outer_split_seed":SEED+23,
         "results":all_results,
         "guardrails":[
             "Bootstrap resampling is stratified within country and does not resample countries; it quantifies respondent-level sampling and estimation uncertainty conditional on the CES country set.",
