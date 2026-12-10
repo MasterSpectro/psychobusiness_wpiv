@@ -103,6 +103,7 @@ def main() -> None:
     variables = sorted(metadata)
     availability = {v: {"files": []} for v in variables}
     file_reports = []
+    wave_availability = {}
     for filename in FILES:
         path = RAW / filename
         if not path.exists():
@@ -115,6 +116,7 @@ def main() -> None:
         read_cols = list(dict.fromkeys(present + [c for c in ("a0020", "a0030") if c in header]))
         counts = {v: {"nonblank_n": 0, "blank_n": 0, "special_code_counts": {}} for v in present}
         rows = 0
+        wave_counts: dict[str, dict] = {}
         for chunk in pd.read_csv(path, usecols=read_cols, dtype=str, chunksize=CHUNK, low_memory=False):
             rows += len(chunk)
             for var in present:
@@ -126,7 +128,29 @@ def main() -> None:
                     n = int((s == code).sum())
                     if n:
                         counts[var]["special_code_counts"][code] = counts[var]["special_code_counts"].get(code, 0) + n
+            # Aggregate nonblank counts by survey round; no row-level values are retained.
+            if "a0030" in chunk.columns:
+                wave = chunk["a0030"].astype("string").str.strip()
+                wave_labels = wave.fillna("MISSING_WAVE")
+                for label, row_index in wave_labels.groupby(wave_labels).groups.items():
+                    target = wave_counts.setdefault(str(label), {"rows": 0, "variables": {}})
+                    target["rows"] += len(row_index)
+                for var in present:
+                    if var == "a0030":
+                        continue
+                    s = chunk[var].astype("string").str.strip()
+                    blank = s.isna() | s.isin(["", "nan", "NaN", "None"])
+                    grouped = pd.DataFrame({"wave": wave_labels, "valid": (~blank).astype("int64")}).groupby("wave")["valid"].agg(["size", "sum"])
+                    for label, agg in grouped.iterrows():
+                        target = wave_counts.setdefault(str(label), {"rows": int(agg["size"]), "variables": {}})
+                        item = target["variables"].setdefault(var, {"nonblank_n": 0})
+                        item["nonblank_n"] += int(agg["sum"])
         weight_name = next((w for w in WEIGHTS if w in header), None)
+        if wave_counts:
+            for wave_label, wave_item in wave_counts.items():
+                for var, var_item in wave_item["variables"].items():
+                    var_item["nonblank_pct"] = round(100 * var_item["nonblank_n"] / wave_item["rows"], 4) if wave_item["rows"] else None
+            wave_availability[filename] = wave_counts
         file_reports.append({
             "file": filename,
             "status": "audited",
@@ -160,6 +184,7 @@ def main() -> None:
         "scope": "candidate variables and module weights; aggregate counts only; no respondent identifiers or row-level records exported",
         "metadata_source": str(VARIABLES_BOOK.relative_to(ROOT)),
         "files": file_reports,
+        "wave_availability": wave_availability,
         "variables": availability,
         "module_weight_rules": {
             "Monthly": "WGT (wgt), present in monthly files audited",
@@ -170,7 +195,7 @@ def main() -> None:
         "critical_limits": [
             "Column presence is not proof of response eligibility or valid measurement.",
             "Observed nonblank counts do not establish questionnaire universes or reasons for missingness.",
-            "Questionnaire wording, skip logic, fieldwork dates and wave-specific universes remain to be audited.",
+            "Wave-specific nonblank counts are descriptive only; questionnaire wording, skip logic, fieldwork dates and wave-specific universes remain to be audited.",
             "Topical modules are documented in metadata but no corresponding topical respondent CSV is among the seven files audited.",
             "This inventory does not authorize a merge, factor analysis, ACM, clustering or index construction.",
         ],
