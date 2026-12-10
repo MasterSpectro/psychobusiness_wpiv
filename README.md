@@ -118,3 +118,5 @@ Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV 
 - [Validité externe de la confiance institutionnelle](docs/monthly_wave80_trust_external_anchor_validity.md) : association modérée avec la confiance généralisée, faible avec l'inégalité perçue.
 
 - [État scientifique consolidé de Psychobusiness au 10 décembre 2026](docs/PSYCHOBUSINESS_RESEARCH_STATUS_2026-12-10.md) : décisions par bloc, deux ponts interblocs, preuves et portes restantes.
+
+- [Plan de validation externe ESS Round 11](docs/PSYCHOBUSINESS_EXTERNAL_VALIDATION_ESS11_PLAN.md) : source indépendante identifiée, correspondance exacte partielle des items et limites de réplication.
