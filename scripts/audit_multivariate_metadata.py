@@ -77,10 +77,14 @@ def inspect_frame(frame: pd.DataFrame, source: str, sheet: str) -> dict:
         "candidate_rows_returned": min(len(matched), 1000),
         "candidate_rows_total": len(matched),
         "candidate_rows_truncated": len(matched) > 1000,
+        # Preserve every row from the official metadata tables. These are
+        # metadata labels, modalities and observation counts, not respondent data.
+        # Candidate rows remain a convenience subset; all_rows is the complete
+        # source table required for exact codebook and wave-count audits.
         "all_rows": [
             [scalar(value) for value in row]
             for row in frame.itertuples(index=False, name=None)
-        ] if "numobs" in source.lower() else None,
+        ],
     }
 
 
