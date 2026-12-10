@@ -269,3 +269,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# 2026-12-10: re-run official metadata inventory after corrected CES coverage audit.
