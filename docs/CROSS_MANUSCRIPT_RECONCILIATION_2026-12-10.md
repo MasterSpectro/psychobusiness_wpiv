@@ -110,7 +110,7 @@ The SCE external-bridge coefficients and HC3 standard errors were checked agains
 
 ### 3.4 Background identifier-count discrepancy
 
-The current Background CSV contains 169,785 distinct non-empty identifiers; the metadata archive's count is 157,951. The difference is 11,834. The manuscript acknowledges that the mismatch persists but does not explain it. This is not safely resolvable by arithmetic: the exact file release, timestamp, country/wave scope, identifier normalization and archive counting rule must be traced. Until then, report both counts and label the discrepancy unresolved; do not silently replace one denominator with the other.
+The current Background CSV contains 169,785 distinct non-empty identifiers; the repository metadata workbook reports 157,951, a difference of 11,834 (+7.49%). Workflow [48650340434](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48650340434) reconciles the difference by country: all eleven countries have positive differences, which sum exactly to 11,834; the current CSV has no duplicate A0010 IDs and no missing country codes. File hashes and the country table are preserved in `docs/psychobusiness_background_count_reconciliation.md`. This pattern is consistent with a source-vintage or counting-universe mismatch, but it does not prove the cause. A further comparison against the latest official ECB metadata ZIP, linked on the ECB page with a displayed release date of 23 October 2026, is running as workflow [48650819429](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48650819429). Until that comparison completes, report both counts and do not treat the denominators as interchangeable.
 
 ## 4. Cross-paper concordance rules
 
@@ -125,7 +125,7 @@ The current Background CSV contains 169,785 distinct non-empty identifiers; the 
 - [ ] Reconcile the final run-88 M0–M3 table and economic-identification diagnostics with Article 1; the descriptive table now matches the completed run-81 baseline sample exactly.
 - [ ] Review the corrected Arellano–Bond difference-GMM artifact from run [48648959662](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48648959662); the no-lag FE sensitivity is complete and already added to Article 1.
 - [x] Complete Article 2's variable/coding/descriptive appendix, selected canonical structure-loading table, exact ridge/permutation/Holm reporting, MFA and CFA fit indices, and SCE HC3 standard-error cross-check.
-- [ ] Complete the country-level 169,785 versus 157,951 Background identifier-count reconciliation (difference = 11,834); the metadata workbook table is extracted, and the current-CSV comparison workflow is being debugged.
+- [ ] Review the latest official ECB metadata ZIP comparison (run 48650819429); country-level counts and source hashes are already documented, but the cause of the +11,834 discrepancy is not yet proven.
 - [ ] Check every table cell and numerical claim in both manuscripts against the final JSON/CSV artifacts and corresponding scripts.
 - [ ] Complete the final reference and terminology audit; unsupported 'confirmatory' wording has been removed, and the manuscripts now distinguish the French reference analysis from exploratory multivariate associations.
 - [ ] Freeze both manuscripts only after the above checks pass; leave the WPIV PR draft/open until the scientific review is complete.
