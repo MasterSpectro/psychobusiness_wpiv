@@ -44,6 +44,8 @@ def weighted_spearman(x,y,w,country,within=True):
             ix=np.flatnonzero(country==c)
             rx[ix]=rankdata(x[ix],method="average")
             ry[ix]=rankdata(y[ix],method="average")
+            rx[ix]-=np.average(rx[ix],weights=w[ix])
+            ry[ix]-=np.average(ry[ix],weights=w[ix])
     else:
         rx=rankdata(x,method="average");ry=rankdata(y,method="average")
     return wcorr(rx,ry,w)
