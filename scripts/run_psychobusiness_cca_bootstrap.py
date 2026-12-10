@@ -84,7 +84,7 @@ def main():
         fit=fit_bootstrap(x[tr],y[tr],weights[tr],country[tr],xnames,ynames,SEED)
         base_corr,base_x,base_y=score_test(x[te],y[te],weights[te],country[te],fit,xnames,ynames)
         rng=np.random.default_rng(SEED+(0 if mode=="weighted_WGT" else 10000))
-        corr_draws=[];ridge_draws=[];x_draws=[];y_draws=[];failures=0
+        corr_draws=[];ridge_draws=[];x_draws=[];y_draws=[];failures=0;error_examples=[]
         for b in range(B):
             try:
                 btr=stratified_resample(tr,country,rng);bte=stratified_resample(te,country,rng)
@@ -92,10 +92,11 @@ def main():
                 bc,bx,by=score_test(x[bte],y[bte],weights[bte],country[bte],bfit,xnames,ynames)
                 corr_draws.append(bc);ridge_draws.append(bfit[0])
                 x_draws.append(bx);y_draws.append(by)
-            except Exception:
+            except Exception as exc:
                 failures+=1
+                if len(error_examples)<5:error_examples.append(repr(exc))
         if len(corr_draws)<max(50,int(.7*B)):
-            raise RuntimeError(f"Too few successful bootstrap replicates for {mode}: {len(corr_draws)}/{B}")
+            raise RuntimeError(f"Too few successful bootstrap replicates for {mode}: {len(corr_draws)}/{B}; examples={error_examples}")
         corr_arr=np.asarray(corr_draws,float)
         component_results=[]
         for j in range(corr_arr.shape[1]):
