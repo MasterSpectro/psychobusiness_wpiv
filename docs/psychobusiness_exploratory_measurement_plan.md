@@ -157,3 +157,21 @@ A first multivariate pilot transformed each eligible vector into four transparen
 
 
 A more parsimonious probability-vector representation was then tested using mass-at-midpoint (MAM) expected-change approximations and the Expected Ranked Probability Score (ERPS) as an ordinal uncertainty measure. ERPS retains sparse and multimodal valid histograms, including exactly-two-non-adjacent-bin cases, without imposing a parametric distribution fit. The all-three-family valid intersection rises to 19,632 (97.99%) across all 11 countries. A six-feature weighted PCA (three MAM means and three ERPS uncertainty measures) yields a common uncertainty component (PC1 47.69%) and separate expected-change components for prices/home prices and income. Weighted/unweighted profile correlations are 0.9987–1.000; split-half profile correlations are 0.9974–0.9999. This is currently the preferred transparent exploratory representation, but MAM means remain approximations for open-ended bins. ERPS follows Krüger and Pavlova (2023); it is not a mean forecast. The ECB's triangular/generalized-beta fitted moments remain a separate replication gate. Full report: [MAM–ERPS probability block](monthly_wave81_probability_erps.md), [workflow run 48580390398](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48580390398).
+
+
+## 11. First empirical cross-block Psychobusiness test
+
+Background respondents were linked to their wave-81 Monthly records using the verified respondent identifier. All 20,035 wave-81 respondents linked to Background; 19,272 (96.19%) had complete data for the six expectation outcomes and all specified Background predictors. Weighted least-squares models include country fixed effects and HC3 heteroskedasticity-robust standard errors.
+
+The overall weighted R² ranges from 3.41% to 6.95%. The pattern is differentiated: the trust/inequality block has the largest conditional contribution to expected price changes (partial R² 2.70%), while the financial-knowledge block contributes most to uncertainty in prices, home prices and income (partial R² 2.99%, 2.57% and 2.69%). Planning horizon, risk attitudes and decision control add less conditional explanatory information in this specification.
+
+A country-stratified 70/30 holdout (N=13,491 train; 5,781 test) retains positive weighted R² for all six outcomes, ranging from 2.15% to 6.22%. This is an encouraging internal replication of the associations, but the explanatory and predictive power remains modest. It is not external or temporal validation, and no causal claim is warranted.
+
+This is the first direct empirical bridge from Background behavioural/attitudinal information to contemporaneous subjective economic expectations. It supports investigating Psychobusiness as a multivariate empirical framework, while ruling out premature claims of a validated index or high-accuracy individual prediction. Full report: [Background × Monthly wave-81 associations](background_monthly_wave81_associations.md), [workflow run 48581165966](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48581165966).
+
+### Next validation gates
+
+1. Test country heterogeneity in the trust/inequality and financial-knowledge associations.
+2. Replicate the cross-block models on a later monthly wave with comparable probability-vector and Background fields.
+3. Compare a parsimonious predictor specification with the full categorical model in a second holdout or later wave.
+4. Only after those tests, consider a formal multiblock latent-variable model. Keep the observed measures, exploratory dimensions and any eventual index separate.
