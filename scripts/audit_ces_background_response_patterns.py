@@ -107,6 +107,19 @@ def main() -> None:
         "countries": countries,
         "variables_audited": [v for v in VARIABLES if v in df.columns],
         "category_label_source": str(LABELS.relative_to(ROOT)),
+        "official_guide_overrides": {
+            "b5020": {
+                "source": "ECB Consumer Expectations Survey Microdata Guide v9/v10",
+                "labels": {
+                    "1": "More than €102",
+                    "2": "Exactly €102",
+                    "3": "Less than €102",
+                    "4": "Don't know",
+                    "-888": "Skipped",
+                },
+                "note": "Local category workbook incorrectly labels code 1 as Skipped; official guide takes precedence."
+            }
+        },
         "distributions": results,
         "critical_limits": [
             "Country-level category frequencies do not identify questionnaire universes or skip logic.",
