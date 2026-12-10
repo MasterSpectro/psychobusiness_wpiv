@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: python -m pip install --upgrade 'numpy<2.5' pandas scipy pyyaml linearmodels pydynpd==0.2.2
+        run: python -m pip install --upgrade 'numpy==1.26.4' 'pandas<3'  scipy pyyaml linearmodels pydynpd==0.2.2
       - name: Estimate no-lag FE and difference-GMM sensitivities
         run: python analysis/wpiv_dynamic_panel_bias.py
       - name: Upload aggregate-only dynamic-panel report
