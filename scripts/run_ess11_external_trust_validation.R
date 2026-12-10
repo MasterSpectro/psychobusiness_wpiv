@@ -27,9 +27,12 @@ for(v in items) {
 }
 cc <- dt[complete.cases(dt[,..items]) & !is.na(cntry) & is.finite(anweight) & anweight>0]
 if(nrow(cc)<1000) stop("Too few complete ESS11 cases for external audit")
-model1 <- paste0("trust =~ ",paste(items,collapse=" + "))
+model_inst <- paste0("institutional =~ ",paste(inst,collapse=" + "))
+model1 <- paste0("general_trust =~ ",paste(items,collapse=" + "))
 model2 <- paste0("institutional =~ ",paste(inst,collapse=" + "),
                  "\ninterpersonal =~ ",paste(social,collapse=" + "))
+fit_inst <- cfa(model_inst,data=as.data.frame(cc),ordered=inst,estimator="WLSMV",
+                parameterization="theta",std.lv=TRUE)
 fit1 <- cfa(model1,data=as.data.frame(cc),ordered=items,estimator="WLSMV",
             parameterization="theta",std.lv=TRUE)
 fit2 <- cfa(model2,data=as.data.frame(cc),ordered=items,estimator="WLSMV",
@@ -83,7 +86,8 @@ report <- list(
  missing_codes=list("77"="refusal","88"="dont_know","99"="no_answer"),
  weight="anweight; primary pooled cross-country analysis weight recommended by ESS",
  cfa_weighting="Unweighted WLSMV ordinal CFA; design-based uncertainty is not claimed for the CFA. Weighted within-country rank associations use anweight.",
- one_factor=fit_summary(fit1),two_correlated_factors=fit_summary(fit2),
+ institutional_only_six_item_model=fit_summary(fit_inst),
+ general_trust_one_factor=fit_summary(fit1),two_correlated_factors=fit_summary(fit2),
  two_factor_correlation=parameterEstimates(fit2,standardized=TRUE)[
    parameterEstimates(fit2)$op=="~~" &
    parameterEstimates(fit2)$lhs=="institutional" &
