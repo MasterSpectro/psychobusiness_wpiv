@@ -120,6 +120,28 @@ fit_group_models <- function(dat, group_var, label) {
          caveat="Country groups are independent respondents within wave 80. Temporal groups are formed by assigning each respondent to at most one of waves 74/77/80 using a fixed random seed; this avoids counting the same panel respondent in multiple groups."
        ))
 }
+summarize_single_group <- function(dat, label) {
+  fit <- cfa(model,data=dat,ordered=items,estimator="WLSMV",
+             parameterization="theta",std.lv=TRUE,missing="listwise")
+  fm <- fitMeasures(fit,c("chisq.scaled","df.scaled","pvalue.scaled",
+    "cfi.scaled","tli.scaled","rmsea.scaled","srmr"))
+  rr <- tryCatch(lavResiduals(fit,type="cor.bentler",se=FALSE,zstat=FALSE,
+                              summary=FALSE,drop.list.single.group=FALSE),
+                 error=function(e)list(error=conditionMessage(e)))
+  mats <- if(is.list(rr)&&is.matrix(rr$cov)) list(rr$cov) else if(is.matrix(rr)) list(rr) else list()
+  residual_summary <- if(length(mats)) {
+    m <- mats[[1]];v <- m[upper.tri(m,diag=FALSE)]
+    pairs <- which(upper.tri(m,diag=FALSE),arr.ind=TRUE);ord <- order(abs(v),decreasing=TRUE)
+    list(max_abs_residual_correlation=max(abs(v),na.rm=TRUE),
+         count_abs_residual_gt_0_05=sum(abs(v)>0.05,na.rm=TRUE),
+         count_abs_residual_gt_0_10=sum(abs(v)>0.10,na.rm=TRUE),
+         largest_pairs=lapply(head(ord,5),function(j)list(item_1=rownames(m)[pairs[j,1]],
+           item_2=colnames(m)[pairs[j,2]],residual=unname(v[j]))))
+  } else rr
+  list(group=label,n=nrow(dat),converged=isTRUE(lavInspect(fit,"converged")),
+       post_check=lavInspect(fit,"post.check"),fit_indices=as.list(round(fm,6)),
+       residual_correlation_diagnostics=residual_summary)
+}
 # Read only needed fields to minimize memory use.
 dt <- fread(raw_path,select=c(id,country,wave,weight,items),colClasses="character",showProgress=FALSE)
 dt[, (wave):=clean_code(get(wave))]
@@ -157,6 +179,11 @@ temporal <- temporal[as.character(temporal$wave)==temporal$assigned_wave,]
 if (anyDuplicated(temporal[[id]])>0) stop("Temporal assignment did not produce one record per respondent.")
 temporal$assigned_wave <- factor(temporal$assigned_wave,levels=waves)
 temporal_result <- fit_group_models(temporal,"assigned_wave","temporal_independent_assignment")
+single_overall_wave80 <- summarize_single_group(w80,"all_wave80")
+single_country_wave80 <- lapply(levels(w80$country),function(g)
+  summarize_single_group(w80[w80$country==g,,drop=FALSE],g))
+single_temporal <- lapply(levels(temporal$assigned_wave),function(g)
+  summarize_single_group(temporal[temporal$assigned_wave==g,,drop=FALSE],g))
 # Independent respondent split-half within each country, preserving country composition.
 set.seed(20261210)
 w80$split_half <- NA_character_
@@ -170,6 +197,8 @@ for (g in levels(w80$country)) {
 }
 w80$split_half <- factor(w80$split_half,levels=c("A","B"))
 split_half_result <- fit_group_models(w80,"split_half","split_half_wave80")
+single_split_half <- lapply(levels(w80$split_half),function(g)
+  summarize_single_group(w80[w80$split_half==g,,drop=FALSE],g))
 # Aggregate response and missingness diagnostics by wave/country.
 response_counts <- lapply(waves,function(ww) {
   d <- dt[get(wave)==ww]
@@ -188,6 +217,9 @@ report <- list(
  country_wave80=country_result,
  temporal_wave_groups=temporal_result,
  split_half_wave80=split_half_result,
+ single_group_diagnostics=list(overall_wave80=single_overall_wave80,
+   country_wave80=single_country_wave80,temporal_groups=single_temporal,
+   split_half=single_split_half),
  guardrails=c(
   "This is a one-factor candidate model for a narrow institutional-trust block, not a global Psychobusiness factor.",
   "No item parcels, post-hoc category collapsing, or data-driven modifications are used.",
