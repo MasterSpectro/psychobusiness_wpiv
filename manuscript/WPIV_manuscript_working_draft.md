@@ -6,8 +6,8 @@
 Independent Researcher, Togo  
 Psychobusiness Research Programme
 
-**Working manuscript — version 0.7 (10 December 2026)**  
-**Status:** empirical working draft; the French confirmatory pipeline and specified secondary analyses have passed end-to-end validation. The six- and eleven-country CES replications, strict M3 support sensitivity, weighting/temporal robustness, formal early/late interaction tests, temporal-cutoff sensitivity and leave-one-country-out checks passed GitHub Actions runs 70, 73, 74, 77 and 78. International findings remain exploratory; the French benchmark is unchanged. The quarterly employment-probability extension remains secondary and exploratory.
+**Working manuscript — version 0.8 (10 December 2026)**  
+**Status:** empirical working draft; the French confirmatory pipeline and specified secondary analyses have passed end-to-end validation. The six- and eleven-country CES replications, strict M3 support sensitivity, weighting/temporal robustness, formal early/late interaction tests, temporal-cutoff sensitivity, leave-one-country-out checks and two-way clustered inference passed GitHub Actions run 81. International findings remain exploratory; the French benchmark is unchanged. The quarterly employment-probability extension remains secondary and exploratory.
 
 ---
 
@@ -15,7 +15,7 @@ Psychobusiness Research Programme
 
 This paper examines whether the distribution of household inflation expectations contains information about subsequent household spending expectations beyond point inflation expectations and observed economic characteristics. Using the French monthly microdata of the ECB Consumer Expectations Survey (CES), the analysis distinguishes individual subjective uncertainty from disagreement across respondents. Individual uncertainty is measured as normalized Shannon entropy over six harmonized probability categories. Group disagreement is measured as the survey-weighted standard deviation of point inflation expectations within income-quintile-by-wave cells, with leave-one-out statistics used to avoid mechanical self-inclusion. The primary outcome is the respondent's household spending expectation at the next monthly wave.
 
-The automated audit currently covers 78 monthly waves, from April 2020 to September 2026, and identifies 231,240 French respondent-wave records and 15,110 distinct respondents. The complete-case panel estimation sample contains 140,352 observations. In the survey-weighted fixed-effects specification, the coefficient on individual uncertainty is negative but not statistically significant (β = −0.255, p = 0.154). The coefficient on group disagreement is also not statistically significant (β = 0.0075, p = 0.802). The unweighted sensitivity produces a statistically significant coefficient for individual uncertainty (p = 0.027), indicating sensitivity to weighting. The joint asymptotic Wald test of U_it and D_gt is not significant (χ²(2) = 2.096, p = 0.351). A twelve-wave temporal holdout shows no material improvement in predictive performance from adding the distributional measures. These findings provide no robust confirmatory support for H1 or H2 in the current French specification. They do not constitute a test of the broader Psychobusiness framework.
+The automated audit currently covers 78 monthly waves (waves 4–81), from April 2020 to September 2026, and identifies 231,240 French respondent-wave records and 15,110 distinct respondents. The complete-case panel estimation sample contains 140,352 observations. In the survey-weighted fixed-effects specification, the coefficient on individual uncertainty is negative but not statistically significant (β = −0.255, p = 0.154). The coefficient on group disagreement is also not statistically significant (β = 0.0075, p = 0.802). The unweighted sensitivity produces a statistically significant coefficient for individual uncertainty (p = 0.027), indicating sensitivity to weighting. Two-way clustering by respondent and wave yields p = 0.149 for H1 and p = 0.813 for H2, leaving both hypotheses unsupported. The joint asymptotic Wald test of U_it and D_gt is not significant (χ²(2) = 2.096, p = 0.351). A twelve-wave temporal holdout shows no material improvement in predictive performance from adding the distributional measures. These findings provide no robust confirmatory support for H1 or H2 in the current French specification. They do not constitute a test of the broader Psychobusiness framework.
 
 **Keywords:** Consumer Expectations Survey; inflation expectations; subjective uncertainty; disagreement; household spending expectations; panel data; entropy.
 
@@ -155,7 +155,7 @@ The within R-squared rises from 0.02472 in M0 to 0.02516 in M3. The increase is 
 
 The unweighted sensitivity produces a negative H1 coefficient with p = 0.027, whereas the weighted primary estimate has p = 0.154. The statistical support for H1 is therefore sensitive to the weighting choice. This is not sufficient to claim robust support for H1. H2 remains statistically insignificant in the unweighted specification (p = 0.520).
 
-Two-way respondent-and-wave clustered standard errors leave the main inference unchanged: the p-value for U_it is approximately 0.149 and that for D_gt approximately 0.813.
+The run-81 two-way respondent-and-wave clustered estimates are U_it β = −0.2549 (SE = 0.1767, p = 0.149) in M2 and D_gt β = +0.00750 (SE = 0.03168, p = 0.813) in M3. Relative to respondent-only clustering (SE = 0.1786 and 0.02988, respectively), the U_it standard error is slightly smaller and the D_gt standard error slightly larger. Neither inference changes at the 5% level. The coefficients and estimation sample (N = 140,352) are identical across covariance estimators.
 
 ### 5.3. Out-of-period predictive performance
 
@@ -305,17 +305,45 @@ The run-78 strict M3 results reproduce the previously reported estimates and sup
 
 The French confirmatory benchmark is also reproduced: weighted H1 U_it β = −0.2549 (p = 0.154) and H2 D_gt β = +0.00750 (p = 0.802). No change to the confirmatory interpretation is warranted. Run 78 is a reproducibility and integration check, not a new independent sample or a new hypothesis test. International findings remain exploratory, all reported coefficients are conditional associations rather than causal effects, and the French benchmark remains the confirmatory reference.
 
+### 7.6. End-to-end replication and two-way clustered inference (run 81)
+
+GitHub Actions [run 81](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48499901363) completed successfully on commit `1cc7ded734eb15283c6b92ca3b53266efb591448`. The run passed the scientific unit tests, French monthly and quarterly analyses, cross-country comparability audit, country-specific and pooled estimations, and aggregate-only artifact upload. The [run-81 aggregate artifact](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48499901363/artifacts/16386520906) contains `cross_country_estimation.json` and the full two-way covariance results. The workflow timeout was extended to 120 minutes to permit the complete international estimation stage.
+
+For the French confirmatory sample, respondent-only and respondent-plus-wave covariance estimators produce identical point estimates and N, with only the standard errors changing:
+
+| French hypothesis | β | Respondent-clustered SE | p | Two-way SE (respondent + wave) | p |
+|---|---:|---:|---:|---:|---:|
+| H1: U_it, M2 | −0.25491 | 0.17864 | 0.154 | 0.17666 | 0.149 |
+| H2: D_gt, M3 | +0.00750 | 0.02988 | 0.802 | 0.03168 | 0.813 |
+
+Both p-values remain above 0.05. The joint respondent-clustered Wald test remains χ²(2) = 2.096, p = 0.351. The covariance sensitivity therefore does not alter the French confirmatory conclusion.
+
+The run also estimates two-way clustered covariance by respondent and country × wave for the pooled international models. The table compares conventional respondent-clustered and two-way clustered standard errors on the same reference and strict M3 samples; point estimates and sample sizes are unchanged.
+
+| Cohort / sample | N | U_it β (respondent SE; p) | U_it two-way SE; p | D_gt β (respondent SE; p) | D_gt two-way SE; p |
+|---|---:|---:|---:|---:|---:|
+| Six countries — reference | 706,243 | −0.36417 (0.09093; <0.001) | 0.08782; <0.001 | −0.00399 (0.01328; 0.764) | 0.01404; 0.776 |
+| Six countries — strict | 659,711 | −0.36778 (0.09312; <0.001) | 0.09296; <0.001 | −0.00715 (0.01376; 0.604) | 0.01441; 0.620 |
+| Eleven countries — reference | 649,581 | −0.24043 (0.10190; 0.018) | 0.09973; 0.016 | −0.00334 (0.01265; 0.792) | 0.01317; 0.800 |
+| Eleven countries — strict | 568,239 | −0.22848 (0.10858; 0.035) | 0.10613; 0.031 | −0.01184 (0.01451; 0.414) | 0.01505; 0.431 |
+
+The negative pooled U_it association remains statistically significant at 5% under both covariance estimators in both cohorts and both support samples. The pooled D_gt estimates remain statistically insignificant. Two-way clustering modestly changes the standard errors and p-values but does not change the substantive international interpretation. These international results remain exploratory conditional associations, not causal effects.
+
+Run 81 also reproduces the temporal-cutoff and leave-one-country-out diagnostics. For the six-country cohort, the late-minus-early U_it slope difference is +0.6499 (SE = 0.1517, p < 0.001) at cutoff 40 and +0.5504 (SE = 0.1402, p < 0.001) at cutoff 46, but is not significant at cutoffs 55 (+0.1906, p = 0.160) or 65 (+0.0574, p = 0.722). For the eleven-country cohort, none of the four cutoffs is significant (differences +0.2739, +0.2292, −0.0397 and −0.1309; p = 0.092, 0.148, 0.786 and 0.439). At the cohort-median split, the six-country interaction remains positive after every single-country deletion (+0.3359 to +0.6738; p = 0.000005–0.050), while no eleven-country leave-one-country-out interaction is significant (p = 0.587–0.982). The result is therefore cohort-specific and cutoff-sensitive, not evidence of a general cross-country structural break.
+
+The French audit and international estimation are fully reproduced in run 81. The international covariance comparison and the temporal/LOCO checks are sensitivity analyses; they do not replace the pre-specified weighted full-period estimates or alter the French confirmatory status.
+
 ## 8. Limitations
 
 Several limitations constrain interpretation. First, the CES is an online panel combining probabilistic and non-probabilistic components. Survey weights address observed calibration dimensions but cannot guarantee the absence of unobserved selection. Second, all key measures are self-reported and may be affected by measurement error, rounding and response behaviour. Third, U_it is entropy over six harmonized categorical scenarios, not the variance of a continuous subjective inflation distribution. Fourth, C6120 is an expectation and not realized spending. Fifth, D_gt measures dispersion in point expectations within an income group and wave; it is not a polarization index or a causal social-influence measure. Sixth, the fixed-effects model estimates conditional within-person associations and does not establish causality.
 
-The primary time-varying controls are restricted to monthly variables with verified mappings. Gender, education and household size are linked from the CES background file and are time-invariant, so their main effects are absorbed by respondent fixed effects. EMP_STATUS is a post-wave-32 sensitivity, while B4050 and B4100 are exploratory secondary measures. The alternative weighted-IQR/MAD leave-one-out model specifications and international substantive review remain necessary before the manuscript is submission-ready. The strict cross-country M3 complete-case support sensitivity has been completed, but country-level imprecision in Greece and Portugal remains a limitation.
+The primary time-varying controls are restricted to monthly variables with verified mappings. Gender, education and household size are linked from the CES background file and are time-invariant, so their main effects are absorbed by respondent fixed effects. EMP_STATUS is a post-wave-32 sensitivity, while B4050 and B4100 are exploratory secondary measures. The alternative weighted-IQR/MAD leave-one-out model specifications and international substantive review remain necessary before the manuscript is submission-ready. The strict cross-country M3 complete-case support sensitivity and run-81 two-way covariance comparison have been completed, but country-level imprecision in Greece and Portugal remains a limitation.
 
 ## 9. Conclusion
 
 This paper operationalizes two distinct dimensions of household beliefs: individual uncertainty over inflation scenarios and disagreement in point inflation expectations across income groups. In the current French CES analysis, neither measure shows robust incremental information about next-wave household spending expectations in the survey-weighted primary specification. The sensitivity of H1 to weighting and the negligible out-of-period performance differences argue for a cautious interpretation.
 
-The results are informative because they identify the limits of the tested distributional measures under a demanding panel design. Further work should evaluate alternative leave-one-out disagreement measures and deepen the international substantive review, especially for countries with weak strict-sample support. The cross-country replication is a separate exploratory validation and does not alter the French confirmatory conclusions.
+The results are informative because they identify the limits of the tested distributional measures under a demanding panel design. Further work should evaluate alternative leave-one-out disagreement measures and deepen the international substantive review, especially for countries with weak strict-sample support. Run 81 confirms that the French null findings are insensitive to two-way respondent/wave clustering; the international U_it association is also retained under respondent/country-wave clustering, whereas D_gt remains unsupported. The cross-country replication is a separate exploratory validation and does not alter the French confirmatory conclusions.
 
 ## Data source, acknowledgement and research ethics
 
