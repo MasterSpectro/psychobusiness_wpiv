@@ -130,9 +130,9 @@ The 7 respondent files and weights:
 
 ### Version and availability findings
 
-- Monthly probability expectations for prices: `c1150_1`–`c1150_8` and `c1152_1`–`c1152_10` are distinct instrument families. In the 2022 file, the former family is nonblank for 104,772 rows (46.8953%) and the latter for 118,645 (53.1047%). In 2023–2026, `c1150_*` is entirely blank and `c1152_*` is fully populated. This is consistent with an instrument/version transition but the precise routing and equivalence still require the questionnaire.
-- The same split is present for household-income probability expectations: `c3250_*` versus `c3251_*`. In 2022 the groups cover 46.8953% and 53.1047% respectively; from 2023 onward `c3250_*` is blank and `c3251_*` is fully populated.
-- Trust in institutions: `c8010_1`–`c8010_4` are blank in every monthly file. The newer `c8011_1`–`c8011_5` family is fully populated in 2022–2023, then only 91.8736% in 2024 and about 33.05% in 2025–2026. These rates are identical across its five items. It is not safe to impute or treat the 2025–2026 blanks as random before checking wave/country/questionnaire routing.
+- Monthly probability expectations for prices: `c1150_1`–`c1150_8` and `c1152_1`–`c1152_10` are distinct instrument families. **Wave-level counts show a clean break, not a split sample within each wave:** `c1150_*` is populated in waves 25–30 and empty from wave 31 onward; `c1152_*` is empty in waves 25–30 and populated from wave 31 through wave 81. The 2022 pooled percentages (46.8953% versus 53.1047%) simply reflect the relative number of records in those two wave blocks. Do not treat the families as directly equivalent without the questionnaire and category definitions.
+- The same wave break is present for household-income probability expectations: `c3250_*` is populated in waves 25–30 only, while `c3251_*` is populated from wave 31 onward. The same pooled 2022 percentages are a consequence of wave composition, not evidence of within-wave random assignment.
+- Trust in institutions: `c8010_1`–`c8010_4` are blank in every monthly file. The `c8011_1`–`c8011_5` family is populated in every wave 25–59, absent in wave 60–61, then administered in a rotating pattern at waves 62, 65, 68, 71, 74, 77 and 80. The apparent 2025–2026 pooled coverage of about 33% is therefore a wave-design pattern, not ordinary item nonresponse. Use only the waves in which the module was fielded; do not impute the other waves.
 - Quarterly credit application: `q4010_1`–`q4010_11` are blank in the 2026 Quarterly file; the corresponding `q4011_*` family is nonblank for all 57,908 rows. The code-family difference must be resolved against the questionnaire before any longitudinal or pooled use.
 - Quarterly late-payment history (`q4201_1`–`q4201_4`) and late-payment expectations (`q4251_1`–`q4251_4`) are nonblank throughout the quarterly file. Their actual category distributions and skip patterns still need checking.
 - Monthly credit-access items `c7111` and `c7121` are present throughout all five monthly files; the earlier zero-column result for `c7110`/`c7120` was a different variable-code spelling and should not be carried forward.
@@ -142,3 +142,18 @@ The 7 respondent files and weights:
 The Monthly and Quarterly weights are module-specific and should be used only for the corresponding documented target estimand. The absence of a Background weight in the observed file is unresolved; no weight should be fabricated or borrowed. The current inventory reports nonblank counts, not valid-response counts, and only counts a small documented set of `-888` codes in selected Background variables. It is therefore an availability screen, not a complete special-code cleaning pass.
 
 The next audit must add wave-level availability, country-by-wave coverage, full category-frequency tables and special-code interpretation from the official category workbook. Until those checks are complete, no factor analysis, MCA, clustering, pooled score or index is authorized.
+
+
+## 10. Wave-level availability audit
+
+The wave-level aggregation completed for the Monthly and Quarterly respondent files. It reports only counts and percentages by survey round; no respondent identifiers or row-level data are exported.
+
+- Monthly: 57 waves (25–81); Quarterly: waves 73, 76 and 79. The Background file has no `a0030` field and remains unassigned to a wave.
+- The `c1150_*` to `c1152_*` and `c3250_*` to `c3251_*` changes occur precisely at wave 31. Within each applicable wave, the relevant family is populated across the wave's released rows. This strongly indicates a questionnaire/version boundary at wave 31; formal equivalence remains unproven.
+- Trust items `c8011_1`–`c8011_5` are observed for all records in waves 25–59, are absent in waves 60–61, and recur every third wave from 62 through 80. This is a scheduled/rotating-wave pattern to be confirmed against fieldwork documentation, not a reason to fill missing waves.
+- `emp_status` is also wave-dependent: some Monthly waves have no values while others are essentially complete. Its pooled 60.55% completion rate must not be interpreted as 39.45% respondent-level item nonresponse. The exact wave and country patterns must be assessed before selecting it as a control.
+- Quarterly fields `q4011_*`, `q4201_*` and `q4251_*` are nonblank in all three released Quarterly waves (73, 76, 79); this establishes availability only, not response variability or measurement quality.
+
+The corrected wave report is generated by `scripts/build_ces_analytic_availability.py` and stored as the workflow artifact `psychobusiness-ces-analytic-availability`. The first wave-level run succeeded: [run 48563380698](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48563380698). A vectorized performance version of the same aggregation is being validated in [run 48563638630](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48563638630).
+
+**Correction to the initial pooled interpretation:** the 2022 46.9%/53.1% split for the old/new probability expectation variables is caused by the change between waves 30 and 31. It is not evidence of a random or stratified respondent split inside the same wave.
