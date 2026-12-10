@@ -85,8 +85,8 @@ def main():
         for y in OUTCOMES:
             wtr=tr[WEIGHT].astype(float).to_numpy();wte=te[WEIGHT].astype(float).to_numpy()
             base=float(np.average(tr[y].astype(float),weights=wtr))
-            fit=sm.WLS(tr[y].astype(float),xt,weights=wtr).fit()
-            pred=np.asarray(fit.predict(xv),float)
+            fit=sm.WLS(tr[y].astype(float).to_numpy(),xt.to_numpy(),weights=wtr).fit()
+            pred=np.asarray(fit.predict(xv.to_numpy()),float)
             mb=metrics(te[y],np.repeat(base,len(te)),wte)
             mm=metrics(te[y],pred,wte)
             per_country[held]["outcomes"][y]={"country_only_baseline":mb,"background_model":mm,
