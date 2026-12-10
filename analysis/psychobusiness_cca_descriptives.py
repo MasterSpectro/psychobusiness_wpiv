@@ -145,7 +145,8 @@ def main():
         count = str(row.iloc[1]).strip()
         if country in {"All countries","AT","BE","DE","EL","ES","FI","FR","IE","IT","NL","PT"} and count.isdigit():
             published_counts[country] = int(count)
-    current_by_country = {str(k):int(v) for k,v in bg.groupby(COUNTRY)[ID].nunique().sort_index().items()}
+    bg["_country_metadata_code"] = bg[COUNTRY].astype(str).str.strip().replace({"GR":"EL"})
+    current_by_country = {str(k):int(v) for k,v in bg.groupby("_country_metadata_code")[ID].nunique().sort_index().items()}
     current_by_country["All countries"] = int(bg[ID].nunique())
     count_reconciliation = {
         "current_background_file": BG.name,
