@@ -9,7 +9,7 @@ Les anticipations économiques des ménages sont souvent étudiées à partir de
 
 Les analyses séparées par type de mesure, conduites avec des méthodes adaptées à la nature catégorielle ou continue des variables (Le Roux & Rouanet, 2010 ; Greenacre, 2017), révèlent plusieurs structures descriptives reproductibles. L'ACM du module Background est stable en split-half. Les associations Background–Monthly font apparaître deux premières composantes canoniques modestes, reproduites sur les vagues 73, 76 et 81, positives dans les onze pays en leave-one-country-out et robustes au bootstrap répondant. La première composante relie principalement des profils de réponses de connaissance aux mesures de dispersion des anticipations ; la seconde combine des modalités d'attitudes/confiance/connaissance avec des contrastes entre domaines d'anticipation. Le facteur réflexif unidimensionnel de confiance institutionnelle n'est toutefois pas accepté par la CFA ordinale, dont le RMSEA robuste reste très élevé ; les cinq items sont donc conservés séparément.
 
-Une validation externe partielle dans le Survey of Consumer Expectations de la Federal Reserve Bank of New York retrouve, sur deux périodes américaines, une association négative entre numératie/littératie financière et dispersion des anticipations d'inflation. Cette analyse soutient le lien conceptuel connaissances–incertitude, sans reproduire la CCA CES exacte. Les résultats défendent une architecture empirique multidimensionnelle et relationnelle, non une échelle psychologique générale, une typologie universelle, un indice Psychobusiness global ou une relation causale.
+Une validation externe partielle dans le Survey of Consumer Expectations de la Federal Reserve Bank of New York retrouve, sur deux périodes américaines, une association négative entre numératie/littératie financière et dispersion des anticipations d'inflation. Le signe résiste au contrôle de la médiane anticipée d'inflation et à l'utilisation de la variance de la densité comme mesure alternative. Cette analyse soutient le lien conceptuel connaissances–incertitude, sans reproduire la CCA CES exacte. Les résultats défendent une architecture empirique multidimensionnelle et relationnelle, non une échelle psychologique générale, une typologie universelle, un indice Psychobusiness global ou une relation causale.
 
 **Mots-clés :** anticipations économiques ; perceptions ; confiance ; connaissances financières ; incertitude subjective ; analyse des correspondances multiples ; données de panel ; Psychobusiness ; Consumer Expectations Survey.
 
@@ -174,13 +174,13 @@ La confiance institutionnelle illustre l'importance de ne pas confondre cohéren
 
 La portée des résultats demeure limitée par les R² modestes, les différences de formulations entre CES et SCE, la non-équivalence de Q9_iqr/Q9_var et ERPS, l'absence de validation externe du second pont et l'impossibilité de déduire une causalité. La validation ESS11 de la distinction entre confiance institutionnelle et confiance interpersonnelle reste une extension non exécutée ; elle ne doit pas être présentée comme un résultat acquis.
 
-## 6. Limites et travaux nécessaires
+## 6. Limites, portée et extensions
 
 1. La CFA unidimensionnelle de confiance institutionnelle n'étant pas acceptée, conserver les cinq items séparément ; toute exploration multidimensionnelle future doit être préspécifiée et justifiée théoriquement.
 2. Tester la sensibilité des deux ponts CCA à d'autres grilles de pénalisation, aux catégories rares et à l'alignement continu des sous-espaces canoniques.
-3. Obtenir le fichier ESS Round 11 authentique pour une validation externe partielle de la distinction entre confiance institutionnelle et confiance interpersonnelle ; le pipeline est préparé mais non exécuté.
-4. Chercher une source indépendante contenant simultanément connaissances/attitudes et distributions probabilistes afin de tester le second pont et la CCA complète.
-5. Les sensibilités SCE contrôlant Q9_cent50 et utilisant log(Q9_var) ont été exécutées avec succès (workflow 48601282449) et sont intégrées à la section 4.11.
+3. La validation externe ESS Round 11 de la distinction entre confiance institutionnelle et confiance interpersonnelle reste une extension non exécutée ; elle n'est pas nécessaire pour soutenir les résultats empiriques CES présentés ici, mais elle serait nécessaire avant toute prétention à une validité externe de cette structure de confiance.
+4. Une source indépendante contenant simultanément connaissances/attitudes et distributions probabilistes serait nécessaire pour tester le second pont et répliquer la CCA complète ; en son absence, le second pont doit rester explicitement une association interne à la CES.
+5. Les sensibilités SCE contrôlant Q9_cent50 et utilisant log(Q9_var) ont été exécutées avec succès (workflow 48601282449) et sont intégrées à la section 4.11 ; elles renforcent la réplication conceptuelle du pont A sans constituer une validation de la mesure CES.
 6. Étudier l'attrition, la sélection des cas complets, les pondérations et l'inférence tenant compte du plan d'échantillonnage.
 7. Ne proposer aucun indice Psychobusiness global tant que la validité convergente, discriminante, l'invariance et l'incertitude des scores ne sont pas documentées.
 
