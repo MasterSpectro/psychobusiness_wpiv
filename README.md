@@ -128,3 +128,5 @@ Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV 
 - [Validation bootstrap CCA — vagues 73/76/81](docs/psychobusiness_cca_bootstrap_validation.md) : 199 réplications par vague et pondération, intervalles positifs pour les deux premières composantes, troisième composante non retenue.
 
 - [Plan de validation externe NY Fed SCE](docs/PSYCHOBUSINESS_EXTERNAL_VALIDATION_NYFED_SCE_PLAN.md) et [audit de schéma](scripts/audit_nyfed_sce_microdata.py) : microdonnées probabilistes indépendantes pour l'inflation, les revenus et les prix immobiliers.
+
+- [Validation externe NY Fed SCE — QNUM et incertitude d'inflation](scripts/run_nyfed_sce_external_bridge_validation.py) : test indépendant partiel sur les nouveaux entrants du panel, avec score de numératie/littératie et Q9_iqr.
