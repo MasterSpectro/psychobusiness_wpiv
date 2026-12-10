@@ -395,3 +395,5 @@ if __name__ == "__main__":
 # 2026-12-10: vectorized response-code counting across all official CES module fields.
 
 # 2026-12-10: reconcile all monthly columns against ECB Microdata Guide v10.
+
+# 2026-12-10: record guide-vs-workbook provenance for every category label.
