@@ -70,6 +70,8 @@ Les blocs sont analysés séparément avant leur mise en relation. Pour le modul
 
 Les items qualitatifs Monthly sont étudiés par ACM pondérée par WGT, séparément sur les vagues 73, 76, 79, 80 et 81. La stabilité est évaluée à partir des profils de contributions des modalités, après alignement des axes, et non par comparaison directe de coordonnées brutes. Les mesures probabilistes sont résumées par six caractéristiques MAM–ERPS, trois domaines (prix, prix immobiliers et revenus) et deux moments (anticipation et dispersion). Pour une distribution valide q sur les dix classes, MAM est calculée par MAM = Σₖ qₖmₖ, où mₖ ∈ {−14, −10, −6, −3, −1, 1, 3, 6, 10, 14} sont les milieux fixes retenus ; il s'agit d'une approximation, notamment pour les classes extrêmes ouvertes. ERPS est calculée par ERPS = Σⱼ Fⱼ(1 − Fⱼ) / 2,25, où Fⱼ est la probabilité cumulative jusqu'à la classe j (j = 1,…,9). Les vecteurs incomplets, hors bornes ou dont la somme diffère de 100 sont exclus, sans redistribution des probabilités manquantes. Ces mesures ne sont pas assimilées à des traits psychologiques.
 
+Une analyse factorielle multiple (MFA) exploratoire équilibrée entre blocs est également estimée sur la vague 81. Le bloc Background utilise la géométrie ACM des indicatrices catégorielles ; le bloc Monthly utilise les six caractéristiques MAM–ERPS centrées-réduites. Chaque bloc est normalisé par sa première valeur singulière pondérée avant concaténation. Le calcul est répété avec WGT et sans pondération. Cette décomposition commune décrit la géométrie statistique interblocs ; elle n'est ni une CFA ni une validation d'un facteur latent.
+
 ### 3.2 Associations inter-blocs et analyse canonique
 
 Les variables Background sont reliées aux observations Monthly par identifiant répondant, avec contrôle de l'unicité de la clé, du pays et de la complétude des six caractéristiques probabilistes. Les relations inter-blocs sont étudiées par analyse canonique régularisée, dans la tradition de Hotelling (1936), avec pénalisation ridge des matrices de covariance (Tenenhaus & Tenenhaus, 2011 ; Tenenhaus et al., 2017). Les réponses Background sont codées en indicatrices ; les six caractéristiques Monthly sont conservées comme variables numériques. Les dix variables Background de la CCA sont `b4010`, `b4020`, `b4050`, `b4100`, `b4150`, `b5010`, `b5020`, `b5030`, `b5040` et `b5050`. Les six caractéristiques Monthly sont `price_mam`, `price_erps`, `home_price_mam`, `home_price_erps`, `income_mam` et `income_erps`. Les quatre items objectifs (`b5020`, `b5030`, `b5040`, `b5050`) sont recodés selon les clés officielles en réponses correctes, incorrectes et « Don't know ». Les modalités spéciales sont traitées selon le type d'item : les codes non prévus par les clés de réponse des items objectifs deviennent manquants, tandis que les modalités spéciales des autres variables Background sont conservées séparément lorsqu'elles sont observées. Les réponses catégorielles Background produisent 51 indicatrices observées.
@@ -148,7 +150,23 @@ Sur la vague 81, le bloc MAM–ERPS à six caractéristiques présente un premie
 
 Ces caractéristiques décrivent la structure des distributions d'anticipations. Elles ne sont pas des facteurs psychologiques latents.
 
-### 4.5 Associations Background–Monthly en vague 81
+### 4.5 Analyse factorielle multiple équilibrée entre blocs
+
+La MFA exploratoire sur les 19 272 cas complets de la vague 81 et les onze pays produit cinq premiers axes d'inertie cumulée de 19,24 %. Les valeurs propres et la décomposition par blocs sont :
+
+| Axe | Valeur propre | Inertie expliquée | Variance propre Background | Variance propre Monthly | Covariance interblocs |
+|---|---:|---:|---:|---:|---:|
+| 1 | 1,1208 | 5,56 % | 29,7 % | 56,5 % | +13,8 % |
+| 2 | 0,9645 | 4,79 % | 79,2 % | 21,4 % | −0,6 % |
+| 3 | 0,6757 | 3,35 % | 94,4 % | 10,6 % | −5,1 % |
+| 4 | 0,5715 | 2,84 % | 98,2 % | 1,4 % | +0,4 % |
+| 5 | 0,5451 | 2,70 % | 86,2 % | 18,4 % | −4,6 % |
+
+La corrélation entre les scores projetés Background et Monthly vaut 0,168 sur l'axe 1 ; elle est de −0,007, −0,080, +0,019 et −0,058 sur les axes 2 à 5. Sans pondération, la corrélation du premier axe est 0,191 ; les corrélations des axes 2 à 5 sont −0,003, −0,109, +0,035 et −0,046. La conclusion est donc peu sensible à WGT dans ce pilote.
+
+L'axe 1 est le seul à recevoir une contribution non négligeable des deux blocs, mais la corrélation entre scores projetés reste faible. Les axes suivants sont dominés par un seul bloc et présentent une covariance interblocs faible ou négative. La MFA soutient une architecture modulaire plutôt qu'un facteur global dominant ; elle ne prouve ni l'absence de toute relation entre blocs, ni l'existence d'une dimension psychologique commune.
+
+### 4.6 Associations Background–Monthly en vague 81
 
 La fusion technique donne 20 035 correspondances ; 19 272 répondants disposent de données complètes pour les modèles, dans les onze pays. Les R² pondérés sont compris entre 3,41 % et 6,95 %, indiquant un pouvoir explicatif modeste.
 
@@ -156,19 +174,19 @@ Le bloc confiance/inégalité présente le plus grand R² partiel pour l'anticip
 
 Un holdout aléatoire 70/30 stratifié par pays conserve des R² pondérés positifs de 2,15 % à 6,22 %. Cette vérification est interne à la vague 81.
 
-### 4.6 Réplication sur trois vagues
+### 4.7 Réplication sur trois vagues
 
 Sur les vagues 73, 76 et 81, les modèles comprennent 19 272 à 19 422 cas complets par vague. Le bloc confiance/inégalité apporte un R² partiel de 2,24 % à 2,70 % à l'anticipation des prix. Le bloc connaissances est le plus grand bloc conditionnel pour les six modèles d'incertitude ERPS, avec des R² partiels de 2,01 % à 3,03 %. Les R² globaux restent modestes, environ 3,4 % à 8,8 %.
 
 La répétition des répondants entre vagues interdit de présenter cette réplication comme une validation par échantillons indépendants.
 
-### 4.7 Hétérogénéité entre pays
+### 4.8 Hétérogénéité entre pays
 
 Les modèles ajustés par rangs pondérés intra-pays montrent une association négative entre confiance généralisée et anticipation des prix dans les onze pays, et une association positive entre accord avec l'énoncé sur les inégalités de revenu et anticipation des prix dans les onze pays. Les pentes ajustées de connaissance vers les trois incertitudes ERPS sont également négatives dans les onze pays.
 
 Les interactions pays ajoutent toutefois seulement 0,33 % à 0,47 % de R² partiel. Les magnitudes varient entre pays ; les résultats ne démontrent pas l'existence de onze types psychologiques nationaux.
 
-### 4.8 Test temporel strict vague 73 → vague 81
+### 4.9 Test temporel strict vague 73 → vague 81
 
 L'entraînement sur la vague 73 utilise 19 364 cas complets. Le test sur la vague 81 en comprend 19 272, dont 8 377 répondants présents dans les deux vagues et 10 895 répondants absents de la vague d'entraînement.
 
@@ -187,13 +205,13 @@ Le gain de R² de test par rapport au modèle pays seul est de +4,09 points pour
 
 Ce résultat est encourageant pour certaines issues, mais l'apport additionnel est quasi nul pour l'anticipation des revenus et faible pour l'anticipation immobilière. Le modèle ne constitue pas un outil de prévision individuelle à haute précision.
 
-### 4.9 Validation leave-one-country-out
+### 4.10 Validation leave-one-country-out
 
 Le test leave-one-country-out comprend 19 272 cas complets et onze pays. Les R² pondérés agrégés hors pays du modèle Background sont de 2,43 % pour l'anticipation des prix, 3,24 % pour l'incertitude des prix, −1,94 % pour l'anticipation des prix immobiliers, 2,26 % pour l'incertitude immobilière, −0,34 % pour l'anticipation des revenus et 2,28 % pour l'incertitude des revenus. Le gain par rapport à la moyenne pondérée des dix pays d'entraînement est positif pour cinq issues sur six, mais l'anticipation immobilière et l'anticipation des revenus ne se généralisent pas correctement.
 
 Le R² du modèle est positif dans 7/11 pays pour l'anticipation des prix, 9/11 pour l'incertitude des prix, 2/11 pour l'anticipation immobilière, 9/11 pour l'incertitude immobilière, 4/11 pour l'anticipation des revenus et 7/11 pour l'incertitude des revenus. Cette analyse confirme que la transférabilité entre pays est partielle et dépend fortement de l'issue. Le modèle pays seul est une référence simple (moyenne pondérée des dix pays), et le test n'est pas une validation externe à la CES.
 
-### 4.10 CCA régularisée, transportabilité et bootstrap
+### 4.11 CCA régularisée, transportabilité et bootstrap
 
 Les associations entre les blocs Background et Monthly ont été estimées par CCA régularisée avec pénalisation sélectionnée dans l'échantillon d'entraînement. Les deux premières corrélations canoniques hors échantillon sont modestes mais se reproduisent sur les trois vagues. Le bootstrap stratifié par pays (199 réplications par vague et par régime de pondération) donne les résultats suivants :
 
@@ -233,7 +251,7 @@ Le leave-one-country-out entraîne les directions sur dix pays puis les teste da
 
 Ces résultats autorisent à conserver deux **ponts statistiques interblocs** : (i) profils de réponses de connaissance associés à l'incertitude des anticipations ; (ii) profils d'attitudes/confiance/connaissance associés à des contrastes entre domaines d'anticipation. Ils ne démontrent ni facteurs psychologiques réflexifs, ni causalité. Le bootstrap ne rééchantillonne pas les pays et reste conditionnel aux onze pays CES et à la partition externe retenue.
 
-### 4.11 Validation externe partielle du pont connaissances–incertitude
+### 4.12 Validation externe partielle du pont connaissances–incertitude
 
 Une analyse indépendante a été conduite sur les microdonnées publiques du *Survey of Consumer Expectations* (SCE) de la Federal Reserve Bank of New York. Les items QNUM de numératie et de littératie financière ne sont posés qu'aux nouveaux entrants ; une première observation complète par répondant est conservée. La dispersion de la distribution subjective d'inflation à un an est mesurée par Q9_iqr (écart interquartile) et, en sensibilité, par Q9_var (variance). Ces mesures sont des analogues conceptuels de dispersion, non des équivalents exacts de l'ERPS CES.
 
