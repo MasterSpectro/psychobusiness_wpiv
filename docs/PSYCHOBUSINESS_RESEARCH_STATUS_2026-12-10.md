@@ -54,8 +54,8 @@ Aucun facteur général unique, indice global, typologie de ménage ou score ind
 
 1. **Confiance institutionnelle :** CFA unidimensionnelle non acceptée ; les cinq items restent séparés. Une exploration multidimensionnelle devra être préspécifiée avant toute nouvelle estimation.
 2. **CCA :** bootstrap répondant terminé sur trois vagues ; les deux premières composantes passent les intervalles bootstrap. La robustesse à d'autres grilles de pénalisation et aux catégories rares reste une sensibilité complémentaire.
-3. **Validité discriminante :** tester les ponts contre des modèles de contexte/pays seul et des blocs isolés ; confirmer les libellés officiels des modalités b4020 et b4150 avant de nommer les patterns.
-4. **Externe :** répliquer sur une source indépendante du panel CES avant toute prétention à l'universalité.
+3. **Validité discriminante :** les libellés de B4020 (horizon de planification) et B4150 (inégalité perçue) sont maintenant vérifiés dans le guide CES 2026, version 10. Les contrastes de blocs et les modèles pays seul sont rapportés ; les patterns doivent rester descriptifs, et les analyses de catégories rares/pénalisation alternative restent des sensibilités complémentaires.
+4. **Externe :** le NY Fed SCE apporte désormais une réplication conceptuelle partielle du pont connaissances–incertitude sur deux périodes et deux mesures de dispersion (IQR et variance). Le second pont attitudes/confiance–contrastes d'anticipations n'a pas de validation externe ; la confiance institutionnelle via ESS11 reste une extension non exécutée. Aucune prétention à l'universalité n'est justifiée.
 5. **Manuscrit :** intégrer uniquement les résultats dont le protocole, le code, l'artefact agrégé et la décision scientifique sont archivés.
 
 ## 6. Fichiers de référence
@@ -77,7 +77,7 @@ Aucun construit ne sera nommé « validé » sur la seule base d'une convergence
 
 - **CFA confiance institutionnelle :** modèle réflexif unique non accepté ; les cinq items restent distincts. Voir [rapport CFA révisé](monthly_wave80_trust_cfa_invariance.md).
 - **CCA :** bootstrap 199 réplications par vague et pondération terminé ; les deux premières composantes ont des intervalles de corrélation test entièrement positifs sur les vagues 73, 76 et 81. Voir [rapport bootstrap](psychobusiness_cca_bootstrap_validation.md).
-- **Validation externe :** le NY Fed SCE fournit une réplication partielle indépendante du lien connaissances–incertitude sur deux périodes. Voir [rapport SCE](psychobusiness_nyfed_sce_external_bridge_validation.md). La validation indépendante de la confiance via ESS11 reste bloquée sur l'obtention du fichier authentique.
+- **Validation externe :** le NY Fed SCE fournit une réplication partielle indépendante du lien connaissances–incertitude sur deux périodes. Voir [rapport SCE](psychobusiness_nyfed_sce_external_bridge_validation.md). La validation indépendante de la confiance via ESS11 reste non exécutée, faute de fichier authentique accessible.
 - **Architecture :** deux ponts statistiques CCA conservés ; aucune dimension psychologique générale ni score institutionnel unique n'est validé.
 
 
@@ -86,3 +86,11 @@ Aucun construit ne sera nommé « validé » sur la seule base d'une convergence
 Le workflow [48601282449](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48601282449) est terminé avec succès. Les modèles pondérés contrôlant âge, éducation, revenu, région et médiane anticipée d'inflation Q9_cent50 conservent des coefficients négatifs pour la numératie et la littératie financière dans les périodes 2020–2024 et 2025–2026. La sensibilité utilisant log(Q9_var) comme résultat alternatif confirme le signe dans les six modèles. Les résultats détaillés, IC bootstrap, coefficients et limites sont consignés dans [le rapport NY Fed SCE](psychobusiness_nyfed_sce_external_bridge_validation.md).
 
 **Décision mise à jour :** soutien externe partiel indépendant et robuste à deux mesures de dispersion (IQR et variance) pour le lien connaissances objectives–incertitude anticipative. Cela reste une réplication conceptuelle américaine, non une reproduction de la CCA CES, non causale et non une validation d'un score psychologique général.
+
+
+## Mise à jour du manuscrit et des sources — 10 décembre 2026
+
+- Le manuscrit [Psychobusiness CES multivarié](../manuscript/PSYCHOBUSINESS_CES_MULTIVARIATE.md) a été révisé : méthodes CCA/ACM détaillées, dictionnaire des dix variables Background, formules MAM/ERPS, validation NY Fed SCE et limites de transportabilité.
+- Le guide officiel CES 2026, version 10 (23 octobre 2026), remplace la version 9 dans l'inventaire documentaire. Les libellés actifs B4010–B5050 sont vérifiés.
+- Les sensibilités NY Fed SCE avec contrôle Q9_cent50 et résultat alternatif log(Q9_var) sont terminées (workflow 48601282449) et intégrées au manuscrit.
+- Le code et les rapports agrégés restent dans un dépôt privé ; une archive publique reproductible doit être créée avant soumission.
