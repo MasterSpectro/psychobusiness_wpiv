@@ -99,3 +99,5 @@ Livrables rédigés :
 
 
 Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV et tests d'invariance du bloc de cinq items de confiance institutionnelle CES. Le protocole est [documenté ici](docs/ordinal_cfa_invariance_trust_protocol.md). Les workflows sont en cours ; aucun résultat de CFA/invariance n'est revendiqué avant vérification.
+
+- [Architecture gate et protocole de recherche des dimensions communes entre blocs](docs/PSYCHOBUSINESS_ARCHITECTURE_GATE.md) : hypothèses B1–B4, MFA équilibrée par bloc, validation hors échantillon et règles d'acceptation/refus.
