@@ -96,7 +96,6 @@ def main() -> None:
         "status": "aggregate_background_response_distribution",
         "scope": "Background response-code frequencies by country; no respondent identifiers or row-level data exported",
         "rows": int(len(df)),
-        "unique_respondents": int(df["a0020"].notna().sum()),
         "countries": countries,
         "variables_audited": [v for v in VARIABLES if v in df.columns],
         "category_label_source": str(LABELS.relative_to(ROOT)),
