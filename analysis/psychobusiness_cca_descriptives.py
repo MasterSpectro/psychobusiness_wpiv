@@ -59,6 +59,11 @@ def main():
     bg[ID] = bg[ID].map(clean_id)
     if bg[ID].duplicated().any():
         raise ValueError("Duplicate Background respondent IDs")
+    bg_country_raw = bg[COUNTRY].copy()
+    bg_country_codes = bg_country_raw.astype("string").str.strip().replace({"GR":"EL"})
+    bg_country_counts = {str(k):int(v) for k,v in bg.assign(_country_metadata_code=bg_country_codes).groupby("_country_metadata_code")[ID].nunique().sort_index().items()}
+    bg_country_counts["All countries"] = int(bg[ID].nunique())
+    bg.drop(columns=[COUNTRY], inplace=True)
     for v in BG_ITEMS:
         s = bg[v].astype("string").str.strip()
         if v in KEYS:
@@ -146,8 +151,7 @@ def main():
         if country in {"All countries","AT","BE","DE","EL","ES","FI","FR","IE","IT","NL","PT"} and count.isdigit():
             published_counts[country] = int(count)
     bg["_country_metadata_code"] = bg[COUNTRY].astype(str).str.strip().replace({"GR":"EL"})
-    current_by_country = {str(k):int(v) for k,v in bg.groupby("_country_metadata_code")[ID].nunique().sort_index().items()}
-    current_by_country["All countries"] = int(bg[ID].nunique())
+    current_by_country = bg_country_counts
     count_reconciliation = {
         "current_background_file": BG.name,
         "current_background_sha256": hashlib.sha256(BG.read_bytes()).hexdigest(),
@@ -166,7 +170,7 @@ def main():
             for k,v in published_counts.items() if k!="All countries"
         },
         "duplicate_a0010_ids": int(bg[ID].duplicated().sum()),
-        "missing_country_rows": int(bg[COUNTRY].isna().sum()),
+        "missing_country_rows": int(bg_country_raw.isna().sum()),
         "interpretation": "Counts refer to two separately hashed source files. A difference is established, but its cause is not assigned without release-date and universe documentation."
     }
     report = {
