@@ -304,3 +304,14 @@ These universes are confirmed by the [ECB Microdata Guide 2026](https://www.ecb.
 ### Home-price wave break
 
 The new home-price probability family `c2151` is complete from waves 31–78 and 81, but entirely blank in waves 79 and 80 across countries. This is a separate fielding break from the old/new 8-to-10-bin transition at wave 31. Keep waves 79–80 out of home-price probability analysis unless ECB documentation confirms the reason for the omission.
+
+
+## 17. Spending brackets: routing validated
+
+The latest routing audit used the ECB's numeric sentinel definition (`-999` = “Don’t know”) rather than string matching, so decimal-formatted numeric cells are handled correctly. The results are fully consistent with the official questionnaire routing:
+
+- Past spending: 989,260 valid numeric `c6020` responses and 150,437 explicit `-999` responses. All 150,437 `c6030` bracket responses coincide with `c6020=-999`; there are zero cases with both a valid numeric answer and a bracket answer.
+- Expected spending: 990,897 valid numeric `c6120` responses and 148,800 explicit `-999` responses. All 148,800 `c6130` bracket responses coincide with `c6120=-999`; again, there are zero valid numeric/bracket overlaps.
+- No bracket response occurs when the qualitative item indicates “exactly the same” (`c6010=5` or `c6110=5)); this is consistent with the ECB's automatic zero fill for the open-ended field in that case.
+
+The routing is therefore validated. The next step, if these measures enter the analysis, is to implement the ECB conditional-median procedure for bracketed responses and the weighted 2nd/98th-percentile winsorisation for quantitative measures. The audit does **not** yet impute bracket values or calculate a combined spending indicator. See the [ECB aggregate-statistics guide, household-spending method](https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.et.pdf).
