@@ -1,0 +1,34 @@
+name: WPIV dynamic-panel bias sensitivity
+on:
+  push:
+    branches: ["research/**"]
+    paths:
+      - "analysis/wpiv_dynamic_panel_bias.py"
+      - "scripts/run_wpiv.py"
+      - "data/raw/ecb.CES_data_*_monthly.en.csv"
+      - "config/study.yml"
+      - ".github/workflows/wpiv-dynamic-panel-bias.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dynamic-panel-bias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade numpy pandas scipy pyyaml linearmodels pydynpd==0.2.2
+      - name: Estimate no-lag FE and difference-GMM sensitivities
+        run: python analysis/wpiv_dynamic_panel_bias.py
+      - name: Upload aggregate-only dynamic-panel report
+        uses: actions/upload-artifact@v4
+        with:
+          name: wpiv-dynamic-panel-bias-sensitivity
+          path: outputs/wpiv_dynamic_panel_bias.json
+          if-no-files-found: error
+          retention-days: 30
