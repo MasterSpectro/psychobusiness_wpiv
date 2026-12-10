@@ -6,7 +6,7 @@
 Independent Researcher, Togo  
 Psychobusiness Research Programme
 
-**Working manuscript — version 0.8 (10 December 2026)**  
+**Working manuscript — version 0.9 (10 December 2026)**  
 **Status:** empirical working draft; the French confirmatory pipeline and specified secondary analyses have passed end-to-end validation. The six- and eleven-country CES replications, strict M3 support sensitivity, weighting/temporal robustness, formal early/late interaction tests, temporal-cutoff sensitivity, leave-one-country-out checks and two-way clustered inference passed GitHub Actions run 81. International findings remain exploratory; the French benchmark is unchanged. The quarterly employment-probability extension remains secondary and exploratory.
 
 ---
@@ -376,6 +376,8 @@ The paper must include the following acknowledgement:
 > This paper uses data from the ECB Consumer Expectations Survey.
 
 The analysis uses public-use CES microdata for scientific research only. Respondent identifiers and row-level microdata are not published or exported. No attempt is made to identify respondents or link them to external individual-level databases. A copy of the completed research should be sent to the CES team in accordance with the ECB's microdata terms.
+
+**Code and data availability.** The analysis scripts, configuration files and aggregate-only outputs are versioned in the research repository. The repository is currently private; a public, versioned release or an archived reproducibility package must be made available before journal submission. The CES microdata are not redistributed and must be obtained from the ECB under its own access and use conditions. No respondent-level data or identifiers are included in the public research outputs.
 
 ## References
 
