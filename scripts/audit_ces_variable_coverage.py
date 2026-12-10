@@ -122,3 +122,5 @@ def main():
 if __name__=="__main__": main()
 
 # Workflow trigger: aggregate-only audit remains isolated from WPIV.
+
+# Re-run after correcting wave detection and CES-only input selection.
