@@ -72,7 +72,7 @@ Les blocs sont analysés séparément avant leur mise en relation. Pour le modul
 
 Les items qualitatifs Monthly sont étudiés par ACM pondérée par WGT, séparément sur les vagues 73, 76, 79, 80 et 81. La stabilité est évaluée à partir des profils de contributions des modalités, après alignement des axes, et non par comparaison directe de coordonnées brutes. Les mesures probabilistes sont résumées par six caractéristiques MAM–ERPS, trois domaines (prix, prix immobiliers et revenus) et deux moments (anticipation et dispersion). Pour une distribution valide q sur les dix classes, MAM est calculée par MAM = Σₖ qₖmₖ, où mₖ ∈ {−14, −10, −6, −3, −1, 1, 3, 6, 10, 14} sont les milieux fixes retenus ; il s'agit d'une approximation, notamment pour les classes extrêmes ouvertes. ERPS est calculée par ERPS = Σⱼ Fⱼ(1 − Fⱼ) / 2,25, où Fⱼ est la probabilité cumulative jusqu'à la classe j (j = 1,…,9). Les vecteurs incomplets, hors bornes ou dont la somme diffère de 100 sont exclus, sans redistribution des probabilités manquantes. Ces mesures ne sont pas assimilées à des traits psychologiques.
 
-Une analyse factorielle multiple (MFA) exploratoire équilibrée entre blocs est également estimée sur la vague 81. Le bloc Background utilise la géométrie ACM des indicatrices catégorielles ; le bloc Monthly utilise les six caractéristiques MAM–ERPS centrées-réduites. Chaque bloc est normalisé par sa première valeur singulière pondérée avant concaténation. Le calcul est répété avec WGT et sans pondération. Cette décomposition commune décrit la géométrie statistique interblocs ; elle n'est ni une CFA ni une validation d'un facteur latent.
+Une analyse factorielle multiple (MFA) exploratoire équilibrée entre blocs est également estimée sur la vague 81. Le bloc Background utilise la géométrie ACM des indicatrices catégorielles ; le bloc Monthly utilise les six caractéristiques MAM–ERPS centrées-réduites. Chaque bloc est normalisé par sa première valeur singulière pondérée avant concaténation. Le calcul est répété avec WGT et sans pondération. Cette décomposition commune décrit la géométrie statistique interblocs selon le principe de normalisation de la MFA (Abdi, Williams & Valentin, 2013) ; elle n'est ni une CFA ni une validation d'un facteur latent.
 
 ### 3.2 Associations inter-blocs et analyse canonique
 
@@ -303,6 +303,7 @@ Les scripts d'analyse et les rapports agrégés sont versionnés dans le dépôt
 
 ## Références
 
+- Abdi, H., Williams, L. J., & Valentin, D. (2013). Multiple factor analysis: Principal component analysis for multitable and multiblock data sets. *Wiley Interdisciplinary Reviews: Computational Statistics*, 5(2), 149–179. https://doi.org/10.1002/wics.1246
 - Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. *Psychometrika*, 16(3), 297–334. https://doi.org/10.1007/BF02310555
 - D'Acunto, F., & Weber, M. (2024). Why Survey-Based Subjective Expectations Are Meaningful and Important. *Annual Review of Economics*, 16, 329–357. https://doi.org/10.1146/annurev-economics-091523-043659
 - European Central Bank. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. Occasional Paper Series No. 287. https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op287~ea7eebc23f.en.pdf
