@@ -57,6 +57,10 @@ GitHub Actions executes the tests and pipeline on relevant pushes and manual dis
 
 `docs/ECONOMIC_IDENTIFICATION_AUDIT.md` documents the implemented M0–M3 estimands, what respondent and wave fixed effects do and do not identify, the leave-one-out quintile × wave construction, the current run-81 interpretation, and the additional aggregate diagnostics required before making stronger claims. This is a design-level audit only: it does not change the frozen confirmatory specification or convert conditional associations into causal effects. The next step is a separate exploratory diagnostic stage on the exact French M3 sample.
 
+## Exploratory economic identification diagnostics
+
+The separate `scripts/economic_identification_diagnostics.py` stage is run by CI on the frozen French M3 complete-case sample. It compares M0–M3 on the identical sample, reports incremental tests and within-R² changes, respondent-level within-person support, partial U_it/C1120 correlation after controls and two-way fixed effects, leave-one-out cell support, transformed-design rank/conditioning, and respondent × income-quintile-wave cell clustered inference sensitivity. The JSON report is aggregate-only: no respondent identifiers or row-level residuals are exported. These diagnostics do not change the frozen confirmatory protocol and are not causal estimates. See [the economic identification audit](docs/ECONOMIC_IDENTIFICATION_AUDIT.md).
+
 ## Scientific safeguards
 
 The code does not infer undocumented variable mappings, silently reallocate incomplete probability vectors, winsorize the primary sample, pool the old and new probability instruments without harmonisation, or interpret predictive associations as causal effects. The official CES terms prohibit re-identification and external individual linkage; only aggregate research outputs are retained.
