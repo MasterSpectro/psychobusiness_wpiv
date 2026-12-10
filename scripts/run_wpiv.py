@@ -372,7 +372,7 @@ def fit_models(panel,outdir,weighting=True,robust=False):
                 formula="c6120_next ~ 1 + "+" + ".join(preds)+" + EntityEffects + TimeEffects"
                 res=PanelOLS.from_formula(formula,data=xg,weights=(xg.wgt if weighting else None),
                     drop_absorbed=True,check_rank=False).fit(cov_type="clustered",cluster_entity=True,cluster_time=True)
-                sens[name]={"pvalues":{k:float(v) for k,v in res.pvalues.items()}}
+                sens[name]={"nobs":int(res.nobs),"params":{k:float(v) for k,v in res.params.items()},"std_errors":{k:float(v) for k,v in res.std_errors.items()},"tstats":{k:float(v) for k,v in res.tstats.items()},"pvalues":{k:float(v) for k,v in res.pvalues.items()},"df_resid":int(res.df_resid),"covariance":"respondent-and-wave two-way clustered","WGT_weighted_least_squares":bool(weighting)}
             (outdir/"two_way_cluster_sensitivity.json").write_text(json.dumps(sens,indent=2),encoding="utf-8")
         except Exception as e:
             (outdir/"two_way_cluster_sensitivity.json").write_text(json.dumps({"status":"not_available","reason":str(e)},indent=2),encoding="utf-8")
