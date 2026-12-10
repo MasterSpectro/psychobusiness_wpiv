@@ -206,7 +206,21 @@ The robustness pipeline replaces the leave-one-out weighted standard deviation w
 
 Neither alternative dispersion coefficient is statistically significant in the weighted primary specification. The unweighted MAD estimate is also not significant at the 5% level. The uncertainty coefficient remains negative and statistically insignificant in both weighted alternative specifications (p = 0.152 for IQR and p = 0.150 for MAD). These results do not provide robust support for H2 under alternative dispersion definitions. Coefficient magnitudes across standard deviation, IQR and MAD specifications are not directly comparable because the measures have different scales.
 
-### 5.5. Magnitude, uncertainty and interpretation
+### 5.5. Sensitivity to removing the lagged outcome control
+
+The dynamic M3 specification includes C6120_i,t as a control for C6120_i,t+1. To assess dependence on this dynamic control, the model was re-estimated without C6120_i,t on the identical M3 complete-case sample (N = 140,352; 13,475 respondents; 77 predictor waves). The estimates are:
+
+| Specification | U_it coefficient (SE) | p-value | D_gt coefficient (SE) | p-value | Within R² |
+|---|---:|---:|---:|---:|---:|
+| Dynamic M3, WGT, respondent-clustered | −0.2548 (0.1784) | 0.1533 | +0.00750 (0.02988) | 0.8019 | 0.02516 |
+| M3 without C6120_i,t, WGT, respondent-clustered | −0.3242 (0.1882) | 0.0849 | +0.02140 (0.03136) | 0.4950 | 0.00112 |
+| M3 without C6120_i,t, WGT, two-way clustered | −0.3242 (0.1902) | 0.0883 | +0.02140 (0.03271) | 0.5130 | 0.00112 |
+
+Removing the lagged outcome makes the U_it coefficient more negative and raises its p-value toward, but not below, the 5% threshold; the two-way clustered result is similar. D_gt remains statistically insignificant. The within R² falls sharply, as expected when the highly predictive lagged outcome is removed. The point-expectation coefficient C1120 increases from +0.0205 (p = 0.214) in dynamic M3 to +0.0446 (p = 0.012) in the no-lag model, illustrating that the conditional interpretation of U_it depends on the dynamic control.
+
+This is a same-sample specification sensitivity, not a correction for Nickell bias. It does not establish that the dynamic fixed-effects estimator is unbiased. A separate difference-GMM assessment is required before the dynamic-model objection can be considered resolved.
+
+### 5.6. Magnitude, uncertainty and interpretation
 
 Statistical insignificance should not be translated into a claim that the effects are zero. Using normal-approximation 95% Wald intervals based on respondent-clustered standard errors, the French H1 estimate is β = −0.2549 with an interval of approximately [−0.605, +0.095]. The H2 estimate is β = +0.00750 with an interval of approximately [−0.051, +0.066]. The corresponding two-way-clustered intervals are approximately [−0.601, +0.091] for H1 and [−0.055, +0.070] for H2. All intervals include zero. These intervals are descriptive approximations; they do not account for uncertainty from specification search or measurement construction.
 
@@ -218,7 +232,7 @@ The predictive holdout provides a second, distinct assessment. The tiny MAE diff
 
 The most defensible interpretation is therefore asymmetric. For the French confirmatory sample, the evidence is insufficient to conclude that either distributional measure adds robust incremental information. For the international exploratory samples, U_it is negatively associated with next-wave spending expectations under several sample and covariance checks, whereas D_gt remains unsupported. This contrast motivates further work on the mechanisms and measurement of individual uncertainty; it does not warrant pooling the confirmatory and exploratory evidence into a single headline claim.
 
-### 5.6. Preliminary interpretation
+### 5.7. Preliminary interpretation
 
 The weighted primary specification does not provide sufficient evidence to support H1 or H2. H1 is sensitive to weighting; H2 is consistently unsupported across the tested standard-deviation, IQR and MAD specifications. The holdout does not show a meaningful improvement in predictive performance. These findings are limited to the French CES sample, the operational definitions and the model set tested here. They are not evidence that the true effects are exactly zero, and they do not refute the broader Psychobusiness framework.
 
