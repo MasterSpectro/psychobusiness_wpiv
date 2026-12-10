@@ -39,7 +39,8 @@ def fit_interaction(d,y,predictor,formula_base,formula_interaction,interaction_p
  base=smf.wls(formula_base,data=d,weights=w).fit()
  inter=smf.wls(formula_interaction,data=d,weights=w).fit(cov_type="HC3")
  partial=(inter.rsquared-base.rsquared)/(1-base.rsquared) if base.rsquared<1 else None
- names=list(inter.params.index);patterns=interaction_pattern if isinstance(interaction_pattern,(list,tuple)) else [interaction_pattern]\n idx=[i for i,n in enumerate(names) if "C(a0020)[T." in n and any(p in n for p in patterns)]
+ names=list(inter.params.index);patterns=interaction_pattern if isinstance(interaction_pattern,(list,tuple)) else [interaction_pattern]
+ idx=[i for i,n in enumerate(names) if "C(a0020)[T." in n and any(p in n for p in patterns)]
  test=None
  if idx:
   R=np.zeros((len(idx),len(names)))
