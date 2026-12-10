@@ -27,7 +27,7 @@ For each of the three ten-bin distributions, two features are constructed:
    ]
    where (P_k) is the cumulative probability through the (k)-th ascending bin. It is normalized by the ten-bin maximum ((K-1)/4=2.25). ERPS respects the ordering of outcome bins and requires no assumption about the distribution within a bin.
 
-The ERPS measure follows Krüger and Pavlova (2023), *Quantifying subjective uncertainty in survey expectations*. Their paper explains that ERPS is well-defined for sparse and multimodal histograms and does not require a parametric distribution fit. The MAM mean remains an approximation, particularly for open-ended outer bins.
+The ERPS measure follows Krüger and Pavlova (2023), [*Quantifying subjective uncertainty in survey expectations*](https://doi.org/10.1016/j.ijforecast.2023.06.001). Their paper explains that ERPS is well-defined for sparse and multimodal histograms and does not require a parametric distribution fit. The MAM mean remains an approximation, particularly for open-ended outer bins.
 
 ## Weighted PCA on six features
 
