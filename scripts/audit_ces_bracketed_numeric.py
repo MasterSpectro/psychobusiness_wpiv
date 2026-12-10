@@ -17,7 +17,7 @@ FILES = [
     "ecb.CES_data_2025_monthly.en.csv",
     "ecb.CES_data_2026_monthly.en.csv",
 ]
-PAIRS = [("c6020", "c6030"), ("c6120", "c6130")]
+PAIRS = [("c6020", "c6030", "c6010"), ("c6120", "c6130", "c6110")]
 SENTINELS = {"-999", "-888", "-777", "-666", "-555"}
 CHUNK = 50000
 
@@ -51,15 +51,18 @@ def main() -> None:
     labels = load_labels()
     results = []
     codebook = {}
-    for numeric_var, bracket_var in PAIRS:
+    for numeric_var, bracket_var, qualitative_var in PAIRS:
         dk_codes = [
             code for code, label in labels.get(numeric_var, {}).items()
             if "don't know" in label.lower() or "don’t know" in label.lower() or "do not know" in label.lower()
         ]
+        if "-999" not in dk_codes:
+            dk_codes.append("-999")  # Explicitly documented in ECB Microdata Guide v10
         codebook[numeric_var] = {
-            "numeric_label": None,
+            "numeric_label": "Open-ended percentage; official valid range -100 to 100; -999 = Don't know",
             "explicit_unknown_codes": dk_codes,
             "bracket_variable": bracket_var,
+            "qualitative_variable": qualitative_var,
             "bracket_categories": labels.get(bracket_var, {}),
         }
 
@@ -68,13 +71,14 @@ def main() -> None:
         if not path.exists():
             continue
         header = pd.read_csv(path, nrows=0).columns.str.lower().tolist()
-        usecols = [c for c in ["a0020", "a0030", "wgt"] + [v for pair in PAIRS for v in pair] if c in header]
+        usecols = [c for c in ["a0020", "a0030"] + [v for pair in PAIRS for v in pair] if c in header]
         for chunk in pd.read_csv(path, usecols=usecols, dtype=str, chunksize=CHUNK, low_memory=False):
             country = chunk["a0020"].astype("string").str.strip().fillna("MISSING_COUNTRY")
             wave = chunk["a0030"].astype("string").str.strip().fillna("MISSING_WAVE")
-            for numeric_var, bracket_var in PAIRS:
+            for numeric_var, bracket_var, qualitative_var in PAIRS:
                 raw_num = chunk[numeric_var].astype("string").str.strip()
                 raw_bracket = chunk[bracket_var].astype("string").str.strip()
+                raw_qualitative = chunk[qualitative_var].astype("string").str.strip()
                 num = pd.to_numeric(raw_num, errors="coerce")
                 dk_codes = set(codebook[numeric_var]["explicit_unknown_codes"])
                 numeric_dk = raw_num.isin(dk_codes)
@@ -94,6 +98,8 @@ def main() -> None:
                     "numeric_zero_with_bracket": ((num == 0) & bracket_valid).astype("int64"),
                     "numeric_nonzero_with_bracket": ((num != 0) & numeric_valid & bracket_valid).astype("int64"),
                     "numeric_negative_with_bracket": ((num < 0) & numeric_valid & bracket_valid).astype("int64"),
+                    "qualitative_unchanged_with_bracket": ((raw_qualitative == "5") & bracket_valid).astype("int64"),
+                    "qualitative_other_with_bracket": ((raw_qualitative.notna()) & (raw_qualitative != "5") & bracket_valid).astype("int64"),
                     "neither": (~numeric_valid & ~bracket_valid & ~numeric_dk).astype("int64"),
                 })
                 agg = group.groupby(["country", "wave"]).sum(numeric_only=True).reset_index()
@@ -109,7 +115,8 @@ def main() -> None:
                             "both_valid", "bracket_with_unknown",
                             "bracket_without_numeric_or_unknown", "numeric_without_bracket",
                             "numeric_zero_with_bracket", "numeric_nonzero_with_bracket",
-                            "numeric_negative_with_bracket", "neither",
+                            "numeric_negative_with_bracket", "qualitative_unchanged_with_bracket",
+                            "qualitative_other_with_bracket", "neither",
                         ]},
                     })
 
@@ -121,7 +128,8 @@ def main() -> None:
         for k in ["rows", "numeric_valid", "numeric_unknown", "bracket_valid", "both_valid", "bracket_with_unknown",
                   "bracket_without_numeric_or_unknown", "numeric_without_bracket",
                   "numeric_zero_with_bracket", "numeric_nonzero_with_bracket",
-                  "numeric_negative_with_bracket", "neither"]:
+                  "numeric_negative_with_bracket", "qualitative_unchanged_with_bracket",
+                  "qualitative_other_with_bracket", "neither"]:
             target[k] = target.get(k, 0) + row[k]
 
     report = {
