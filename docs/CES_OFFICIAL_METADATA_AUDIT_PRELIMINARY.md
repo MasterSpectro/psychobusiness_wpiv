@@ -1,7 +1,7 @@
 # CES official metadata audit — preliminary documentary inventory
 
 **Audit date:** 10 December 2026  
-**Source of truth:** ECB, *Consumer Expectations Survey — Microdata guide, 2026 (version 9)*, published 23 October 2026, plus the ECB CES Data and methodological information page.  
+**Source of truth:** ECB, *Consumer Expectations Survey — Microdata guide, 2026 (version 10)*, published 23 October 2026, plus the ECB CES Data and methodological information page.  
 **Status:** documentary audit started; empirical file-level availability and response distributions remain pending. This is not yet the final variable dictionary or a validation of latent constructs.
 
 ## 1. Official structure and availability rules
@@ -78,6 +78,6 @@ The documentary guide confirms definitions and broad use periods, but it does no
 
 ## 6. Official sources
 
-- ECB, *Consumer Expectations Survey — Microdata guide, 2026 (version 9)*, 23 October 2026, especially pp. 17–20 (release and data-use information), pp. 22–54 (background variables), pp. 55–118 (monthly variables), and pp. 149–170 (quarterly variables).
+- ECB, *Consumer Expectations Survey — Microdata guide, 2026 (version 10)*, 23 October 2026, especially pp. 17–20 (release and data-use information), pp. 22–54 (background variables), pp. 55–118 (monthly variables), and pp. 149–170 (quarterly variables).
 - ECB, *Data and methodological information — CES microdata*, release dated 23 October 2026. The page provides the metadata package, the module-specific microdata files and the microdata guide.
 - Required citation in resulting research: “ECB Consumer Expectations Survey”; include the ECB-required acknowledgement statement. Respect the ECB scientific-use, confidentiality and no-individual-linkage terms.
