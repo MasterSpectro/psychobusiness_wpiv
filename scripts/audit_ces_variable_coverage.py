@@ -118,3 +118,5 @@ def main():
                       "waves":len(v["wave_union"])} for k,v in report["module_summary"].items()},
         "variable_module_pairs":len(report["variables"]),"output":str(out.relative_to(ROOT))}))
 if __name__=="__main__": main()
+
+# Workflow trigger: aggregate-only audit remains isolated from WPIV.
