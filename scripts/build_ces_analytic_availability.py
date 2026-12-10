@@ -401,3 +401,5 @@ if __name__ == "__main__":
 # 2026-12-10: reconcile all monthly columns against ECB Microdata Guide v10.
 
 # 2026-12-10: record guide-vs-workbook provenance for every category label.
+
+# 2026-12-10: retain explicit source provenance for the B5020 category override.
