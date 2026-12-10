@@ -278,7 +278,7 @@ La portée des résultats demeure limitée par les R² modestes, les différence
 2. Tester la sensibilité des deux ponts CCA à d'autres grilles de pénalisation, aux catégories rares et à l'alignement continu des sous-espaces canoniques.
 3. La validation externe ESS Round 11 de la distinction entre confiance institutionnelle et confiance interpersonnelle reste une extension non exécutée ; elle n'est pas nécessaire pour soutenir les résultats empiriques CES présentés ici, mais elle serait nécessaire avant toute prétention à une validité externe de cette structure de confiance.
 4. Une source indépendante contenant simultanément connaissances/attitudes et distributions probabilistes serait nécessaire pour tester le second pont et répliquer la CCA complète ; en son absence, le second pont doit rester explicitement une association interne à la CES.
-5. Les sensibilités SCE contrôlant Q9_cent50 et utilisant log(Q9_var) ont été exécutées avec succès (workflow 48601282449) et sont intégrées à la section 4.11 ; elles renforcent la réplication conceptuelle du pont A sans constituer une validation de la mesure CES.
+5. Les sensibilités SCE contrôlant Q9_cent50 et utilisant log(Q9_var) ont été exécutées avec succès (workflow 48601282449) et sont intégrées à la section 4.12 ; elles renforcent la réplication conceptuelle du pont A sans constituer une validation de la mesure CES.
 6. Étudier l'attrition, la sélection des cas complets, les pondérations et l'inférence tenant compte du plan d'échantillonnage.
 7. Ne proposer aucun indice Psychobusiness global tant que la validité convergente, discriminante, l'invariance et l'incertitude des scores ne sont pas documentées.
 
