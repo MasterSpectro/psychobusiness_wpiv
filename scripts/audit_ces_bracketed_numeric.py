@@ -81,8 +81,8 @@ def main() -> None:
                 raw_qualitative = chunk[qualitative_var].astype("string").str.strip()
                 num = pd.to_numeric(raw_num, errors="coerce")
                 dk_codes = set(codebook[numeric_var]["explicit_unknown_codes"])
-                numeric_dk = raw_num.isin(dk_codes)
-                numeric_valid = num.notna() & (~raw_num.isin(SENTINELS)) & (~numeric_dk)
+                numeric_dk = num.eq(-999)
+                numeric_valid = num.notna() & (~num.isin([-999, -888, -777, -666, -555])) & (~numeric_dk)
                 bracket_valid = raw_bracket.notna() & (~raw_bracket.isin(["", "nan", "NaN", "None"])) & (~raw_bracket.isin(SENTINELS))
                 group = pd.DataFrame({
                     "country": country,
