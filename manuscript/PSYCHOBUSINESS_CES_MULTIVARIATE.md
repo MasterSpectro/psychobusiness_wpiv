@@ -157,9 +157,9 @@ Ces résultats autorisent à conserver deux **ponts statistiques interblocs** : 
 
 Une analyse indépendante a été conduite sur les microdonnées publiques du Survey of Consumer Expectations (SCE) de la Federal Reserve Bank of New York. Les items QNUM de numératie et de littératie financière ne sont posés qu'aux nouveaux entrants ; une première observation complète par répondant est conservée. La dispersion de la distribution subjective d'inflation à un an est mesurée par Q9_iqr, l'écart interquartile de la densité.
 
-Dans le fichier récent (2025–2026 ; 1 551 nouveaux répondants complets), les corrélations de Spearman pondérées sont −0,443 pour le score de numératie (IC bootstrap 95 % [−0,489 ; −0,383]) et −0,341 pour le score de littératie financière ([−0,398 ; −0,282]). Dans l'archive 2020–2024 (8 184 répondants), elles sont respectivement −0,377 ([−0,403 ; −0,351]) et −0,307 ([−0,335 ; −0,281]). Les régressions pondérées conservent le même signe après contrôle de l'âge, de l'éducation, du revenu, de la région et de la médiane anticipée d'inflation Q9_cent50. Les coefficients de numératie sont −1,624 dans l'archive et −1,784 dans le fichier récent ; ceux de littératie financière sont −2,580 et −2,605.
+Dans le fichier récent (2025–2026 ; 1 551 nouveaux répondants complets), les corrélations de Spearman pondérées sont −0,443 pour le score de numératie (IC bootstrap 95 % [−0,489 ; −0,383]) et −0,341 pour le score de littératie financière ([−0,398 ; −0,282]). Dans l'archive 2020–2024 (8 184 répondants), elles sont respectivement −0,377 ([−0,403 ; −0,351]) et −0,307 ([−0,335 ; −0,281]). Les régressions pondérées contrôlant âge, éducation, revenu et région conservent le même signe.
 
-Une sensibilité utilisant le logarithme de la variance Q9_var comme résultat alternatif, avec les mêmes contrôles dont Q9_cent50, confirme le signe négatif pour la numératie (−0,355 en 2020–2024 ; −0,410 en 2025–2026) et la littératie financière (−0,598 ; −0,643) ; les six coefficients des deux périodes et des trois scores ont des IC 95 % excluant zéro. Cette réplication soutient partiellement et de manière robuste le lien conceptuel entre compétences numériques/financières et dispersion anticipative. Elle ne reproduit pas les variables CES exactes : Q9_iqr est un analogue de dispersion, pas le ERPS CES ; l'échantillon est américain et les items QNUM ne sont pas les items Background CES. Le résultat ne valide donc pas la CCA complète, un score global de connaissances ni une relation causale.
+Cette réplication soutient partiellement le lien conceptuel entre compétences numériques/financières et incertitude anticipative. Elle ne reproduit pas les variables CES exactes : Q9_iqr est un analogue de dispersion, pas le ERPS CES ; l'échantillon est américain et les items QNUM ne sont pas les items Background CES. Le résultat ne valide donc pas la CCA complète ni une relation causale.
 
 ## 5. Discussion
 
@@ -175,7 +175,7 @@ La portée des résultats demeure limitée par les R² modestes, les différence
 2. Tester la sensibilité des deux ponts CCA à d'autres grilles de pénalisation, aux catégories rares et à l'alignement continu des sous-espaces canoniques.
 3. Obtenir le fichier ESS Round 11 authentique pour une validation externe partielle de la distinction entre confiance institutionnelle et confiance interpersonnelle ; le pipeline est préparé mais non exécuté.
 4. Chercher une source indépendante contenant simultanément connaissances/attitudes et distributions probabilistes afin de tester le second pont et la CCA complète.
-5. Étendre la validation externe à une autre source indépendante comprenant simultanément connaissances, attitudes et anticipations probabilistes ; la sensibilité SCE avec Q9_cent50 et Q9_var est terminée.
+5. Ajouter la sensibilité SCE contrôlant la médiane d'inflation Q9_cent50 et utilisant Q9_var comme mesure alternative de dispersion ; le workflow est en attente d'exécution.
 6. Étudier l'attrition, la sélection des cas complets, les pondérations et l'inférence tenant compte du plan d'échantillonnage.
 7. Ne proposer aucun indice Psychobusiness global tant que la validité convergente, discriminante, l'invariance et l'incertitude des scores ne sont pas documentées.
 
@@ -183,7 +183,7 @@ Les résultats ne permettent pas d'établir des effets causaux. Une identificati
 
 ## 7. Conclusion
 
-Les données CES fournissent un socle empirique en faveur d'une architecture Psychobusiness multidimensionnelle et relationnelle. Deux ponts statistiques entre réponses Background et anticipations Monthly sont reproduits dans le temps, transportés entre pays et robustes au bootstrap répondant. Le lien connaissances–incertitude reçoit un soutien externe partiel dans le SCE américain, robuste au contrôle de l'anticipation médiane et à l'emploi de la variance comme mesure alternative de dispersion. Ces résultats ne transforment pas les ponts en facteurs psychologiques réflexifs et ne démontrent aucune causalité.
+Les données CES fournissent un socle empirique en faveur d'une architecture Psychobusiness multidimensionnelle et relationnelle. Deux ponts statistiques entre réponses Background et anticipations Monthly sont reproduits dans le temps, transportés entre pays et robustes au bootstrap répondant. Le lien connaissances–incertitude reçoit un soutien externe partiel dans le SCE américain. Ces résultats ne transforment pas les ponts en facteurs psychologiques réflexifs et ne démontrent aucune causalité.
 
 La confiance institutionnelle ne peut pas être résumée par le facteur réflexif unique testé ici : les cinq items restent séparés. La conclusion défendable est donc celle d'un **cadre empirique modulaire de relations entre connaissances, attitudes, perceptions et anticipations économiques**, sans échelle psychologique générale, typologie universelle, indice global ou prétention à l'universalité.
 
