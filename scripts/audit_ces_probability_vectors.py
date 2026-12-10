@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,6 +68,15 @@ def main() -> None:
                 nonnumeric = (present & numeric.isna()).any(axis=1)
                 range_bad = ((numeric < 0) | (numeric > 100)).any(axis=1)
                 row_sum = numeric.sum(axis=1, min_count=len(cols))
+                nonzero_matrix = numeric.fillna(0).gt(0).to_numpy(dtype=bool)
+                nonzero_count = nonzero_matrix.sum(axis=1)
+                bin_positions = np.arange(len(cols))
+                min_position = np.where(nonzero_matrix, bin_positions, len(cols)).min(axis=1)
+                max_position = np.where(nonzero_matrix, bin_positions, -1).max(axis=1)
+                two_nonadjacent = (nonzero_count == 2) & ((max_position - min_position) > 1)
+                two_adjacent = (nonzero_count == 2) & ((max_position - min_position) == 1)
+                strict_valid = complete & (~range_bad) & (row_sum == 100)
+                ecb_eligible = strict_valid & (~two_nonadjacent)
                 base = pd.DataFrame({
                     "country": country,
                     "wave": wave,
@@ -79,6 +89,13 @@ def main() -> None:
                     "sum_99_to_101": ((row_sum >= 99) & (row_sum <= 101)).fillna(False).astype("int64"),
                     "sum_above_101": (row_sum > 101).fillna(False).astype("int64"),
                     "sum_exact_100": (row_sum == 100).fillna(False).astype("int64"),
+                    "nonzero_bins_zero": (nonzero_count == 0).astype("int64"),
+                    "nonzero_bins_one": (nonzero_count == 1).astype("int64"),
+                    "two_adjacent_bins": two_adjacent.astype("int64"),
+                    "two_nonadjacent_bins": two_nonadjacent.astype("int64"),
+                    "nonzero_bins_threeplus": (nonzero_count >= 3).astype("int64"),
+                    "strict_valid": strict_valid.astype("int64"),
+                    "ecb_eligible": ecb_eligible.astype("int64"),
                 })
                 agg = base.groupby(["country", "wave"], dropna=False).agg(
                     rows=("complete", "size"),
@@ -93,6 +110,13 @@ def main() -> None:
                     sum_99_to_101_n=("sum_99_to_101", "sum"),
                     sum_above_101_n=("sum_above_101", "sum"),
                     sum_exact_100_n=("sum_exact_100", "sum"),
+                    nonzero_bins_zero_n=("nonzero_bins_zero", "sum"),
+                    nonzero_bins_one_n=("nonzero_bins_one", "sum"),
+                    two_adjacent_bins_n=("two_adjacent_bins", "sum"),
+                    two_nonadjacent_bins_n=("two_nonadjacent_bins", "sum"),
+                    nonzero_bins_threeplus_n=("nonzero_bins_threeplus", "sum"),
+                    strict_valid_probability_vector_n=("strict_valid", "sum"),
+                    ecb_distribution_eligible_n=("ecb_eligible", "sum"),
                     sum_min=("sum", "min"),
                     sum_mean=("sum", "mean"),
                     sum_median=("sum", "median"),
@@ -107,13 +131,21 @@ def main() -> None:
                         "sum_zero_n": 0, "sum_below_99_n": 0,
                         "sum_99_to_101_n": 0, "sum_above_101_n": 0,
                         "sum_exact_100_n": 0,
-                        "valid_probability_vector_n": 0,
+                        "nonzero_bins_zero_n": 0, "nonzero_bins_one_n": 0,
+                        "two_adjacent_bins_n": 0, "two_nonadjacent_bins_n": 0,
+                        "nonzero_bins_threeplus_n": 0,
+                        "strict_valid_probability_vector_n": 0,
+                        "ecb_distribution_eligible_n": 0,
                         "sum_values": [],
                     })
                     for field in ("rows", "complete_vector_n", "non_numeric_rows", "range_violation_rows",
                                   "sum_within_0_5pp_n", "sum_within_1pp_n", "sum_within_2pp_n",
                                   "sum_zero_n", "sum_below_99_n", "sum_99_to_101_n",
-                                  "sum_above_101_n", "sum_exact_100_n"):
+                                  "sum_above_101_n", "sum_exact_100_n",
+                                  "nonzero_bins_zero_n", "nonzero_bins_one_n",
+                                  "two_adjacent_bins_n", "two_nonadjacent_bins_n",
+                                  "nonzero_bins_threeplus_n",
+                                  "strict_valid_probability_vector_n", "ecb_distribution_eligible_n"):
                         target[field] += int(row[field])
                     # Group statistics are recomputed from complete vector sums.
                     sums = base.loc[
@@ -121,8 +153,7 @@ def main() -> None:
                         (base["wave"] == row["wave"]), "sum"
                     ].dropna()
                     target["sum_values"].extend(sums.astype(float).tolist())
-                    valid_mask = complete & (~range_bad) & ((row_sum - 100).abs() <= 1.0)
-                    target["valid_probability_vector_n"] += int((valid_mask & (country == row["country"]) & (wave == row["wave"])).sum())
+                    
 
                 t = totals[family]
                 t["rows"] += len(chunk)
@@ -137,7 +168,13 @@ def main() -> None:
                 t["sum_99_to_101_n"] = t.get("sum_99_to_101_n", 0) + int(((row_sum >= 99) & (row_sum <= 101)).sum())
                 t["sum_above_101_n"] = t.get("sum_above_101_n", 0) + int((row_sum > 101).sum())
                 t["sum_exact_100_n"] = t.get("sum_exact_100_n", 0) + int((row_sum == 100).sum())
-                t["valid_probability_vector_n"] = t.get("valid_probability_vector_n", 0) + int((complete & (~range_bad) & ((row_sum - 100).abs() <= 1.0)).sum())
+                t["strict_valid_probability_vector_n"] = t.get("strict_valid_probability_vector_n", 0) + int(strict_valid.sum())
+                t["ecb_distribution_eligible_n"] = t.get("ecb_distribution_eligible_n", 0) + int(ecb_eligible.sum())
+                t["nonzero_bins_zero_n"] = t.get("nonzero_bins_zero_n", 0) + int((nonzero_count == 0).sum())
+                t["nonzero_bins_one_n"] = t.get("nonzero_bins_one_n", 0) + int((nonzero_count == 1).sum())
+                t["two_adjacent_bins_n"] = t.get("two_adjacent_bins_n", 0) + int(two_adjacent.sum())
+                t["two_nonadjacent_bins_n"] = t.get("two_nonadjacent_bins_n", 0) + int(two_nonadjacent.sum())
+                t["nonzero_bins_threeplus_n"] = t.get("nonzero_bins_threeplus_n", 0) + int((nonzero_count >= 3).sum())
                 t["sum_values"].extend(row_sum.dropna().astype(float).tolist())
 
         for family, t in totals.items():
@@ -153,7 +190,8 @@ def main() -> None:
                 "sum_median": round(float(vals.median()), 6) if len(vals) else None,
                 "sum_max": float(vals.max()) if len(vals) else None,
                 "sum_within_1pp_pct_of_complete": round(100 * t["sum_within_1pp_n"] / complete_n, 4) if complete_n else None,
-                "valid_probability_vector_pct_of_complete": round(100 * t["valid_probability_vector_n"] / complete_n, 4) if complete_n else None,
+                "strict_valid_probability_vector_pct_of_complete": round(100 * t["strict_valid_probability_vector_n"] / complete_n, 4) if complete_n else None,
+                "ecb_distribution_eligible_pct_of_complete": round(100 * t["ecb_distribution_eligible_n"] / complete_n, 4) if complete_n else None,
             })
 
     for (family, country, wave), item in sorted(group_acc.items()):
@@ -170,7 +208,8 @@ def main() -> None:
             "sum_median": round(float(vals.median()), 6) if len(vals) else None,
             "sum_max": float(vals.max()) if len(vals) else None,
             "sum_within_1pp_pct_of_complete": round(100 * item["sum_within_1pp_n"] / complete_n, 4) if complete_n else None,
-            "valid_probability_vector_pct_of_complete": round(100 * item["valid_probability_vector_n"] / complete_n, 4) if complete_n else None,
+            "strict_valid_probability_vector_pct_of_complete": round(100 * item["strict_valid_probability_vector_n"] / complete_n, 4) if complete_n else None,
+            "ecb_distribution_eligible_pct_of_complete": round(100 * item["ecb_distribution_eligible_n"] / complete_n, 4) if complete_n else None,
         })
 
     report = {
@@ -181,7 +220,8 @@ def main() -> None:
         "file_summaries": file_results,
         "country_wave_summaries": grouped_results,
         "critical_limits": [
-            "A sum-to-100 check does not establish that bins or question wording are comparable across questionnaire versions.",
+            "The ECB method excludes vectors whose probabilities do not sum exactly to 100 and also excludes two-bin allocations to non-adjacent bins.",
+            "A valid vector does not establish that bin wording is comparable across questionnaire versions.",
             "Open-ended tail bins require explicit assumptions before expected-value or variance features are constructed.",
             "No derived expectation score, index, factor or respondent-level output is produced.",
         ],
