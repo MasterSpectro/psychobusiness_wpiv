@@ -218,7 +218,7 @@ The dynamic M3 specification includes C6120_i,t as a control for C6120_i,t+1. To
 
 Removing the lagged outcome makes the U_it coefficient more negative and raises its p-value toward, but not below, the 5% threshold; the two-way clustered result is similar. D_{g,-i,t} remains statistically insignificant. The within R² falls sharply, as expected when the highly predictive lagged outcome is removed. The point-expectation coefficient C1120 increases from +0.0205 (p = 0.214) in dynamic M3 to +0.0446 (p = 0.012) in the no-lag model, illustrating that the conditional interpretation of U_it depends on the dynamic control.
 
-This is a same-sample specification sensitivity, not a correction for Nickell bias. It does not establish that the dynamic fixed-effects estimator is unbiased. A separate difference-GMM assessment is required before the dynamic-model objection can be considered resolved.
+This is a same-sample specification sensitivity, not a correction for Nickell bias (Nickell, 1981). It does not establish that the dynamic fixed-effects estimator is unbiased. A separate difference-GMM assessment is required before the dynamic-model objection can be considered resolved.
 
 ### 5.6. Magnitude, uncertainty and interpretation
 
@@ -418,6 +418,7 @@ The analysis uses public-use CES microdata for scientific research only. Respond
 - European Central Bank. (2026b). *Consumer Expectations Survey: Guide to the Computation of Aggregate Statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
 - Georgarakos, D., & Kenny, G. (2022). Household spending and fiscal support during the COVID-19 pandemic: Insights from a new consumer survey. *Journal of Monetary Economics*, 129, S1–S14. https://doi.org/10.1016/j.jmoneco.2022.02.007
 - Kostyshyna, O., & Petersen, L. (2024; revised July 2026). *The Effect of Inflation Uncertainty on Household Expectations and Spending*. NBER Working Paper No. 32939. https://doi.org/10.3386/w32939
+- Nickell, S. (1981). Biases in dynamic models with fixed effects. *Econometrica*, 49(6), 1417–1426. https://doi.org/10.2307/1911408
 - Krüger, F., & Pavlova, L. (2024). Quantifying subjective uncertainty in survey expectations. *International Journal of Forecasting*, 40(2), 796–810. https://doi.org/10.1016/j.ijforecast.2023.06.001
 - Shannon, C. E. (1948). A mathematical theory of communication. *The Bell System Technical Journal*, 27(3), 379–423. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x; 27(4), 623–656. https://doi.org/10.1002/j.1538-7305.1948.tb00917.x
 - Zhao, Y. (2022). Uncertainty and disagreement of inflation expectations: Evidence from household-level qualitative survey responses. *Journal of Forecasting*, 41(4), 810–828. https://doi.org/10.1002/for.2834
