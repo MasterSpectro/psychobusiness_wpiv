@@ -18,7 +18,7 @@ def main():
       "# Complete CCA structure correlations — CES wave 81",
       "",
       f"**Sample:** {d['complete_linked_n']:,} complete linked observations across {len(d['countries'])} countries ({', '.join(d['countries'])}).",
-      f"**Bootstrap:** {d['bootstrap_replicates_requested']} country-stratified respondent bootstrap replicates; seed {d['seed']}; successful/failed: {d['results']['weighted_WGT']['successful_replicates']}/{d['results']['weighted_WGT']['failed_replicates']}.",
+      f"**Reference split:** 70/30 country-stratified respondent split; seed {d['outer_split_seed']}. **Bootstrap:** {d['bootstrap_replicates_requested']} country-stratified respondent resamples; seed {d['seed']}; successful/failed: {d['results']['weighted_WGT']['successful_replicates']}/{d['results']['weighted_WGT']['failed_replicates']}.",
       "**Interpretation:** entries are held-out structure correlations (correlations between observed features and canonical variates), not canonical weights. Bootstrap intervals are percentile 95% intervals. These are exploratory multivariate associations, not validated latent psychological scales.",
       "",
       "## Held-out canonical correlations",
