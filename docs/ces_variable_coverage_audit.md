@@ -28,22 +28,22 @@ Therefore:
 - column presence is not equivalent to respondent-level availability;
 - blankness can reflect questionnaire routing, sample splits, module applicability, or release design; the codebook and questionnaire must identify which;
 - a pooled completion rate can hide a hard break between questionnaire versions;
-- the audit's special-code list (`-888`, `-999`, `-777`, `-666`, `-555`) is counted separately from valid answers, but the substantive meaning of each code still requires documentation.
+- nonblank cells are not necessarily substantive answers: positive response codes can also mean “Skipped” or “Don’t know”; special labels must be read from the official category workbook and interpreted by variable.
 
 ## 3. Early findings relevant to multivariate discovery
 
 ### Monthly
 
-- `c1150_1` is observed in waves 25–30 and empty in waves 31–81 (pooled valid rate 9.19%).
-- `c1152_1` shows the reverse pattern: empty in waves 25–30 and observed in waves 31–81 (pooled valid rate 90.81%). These must **not** be treated as a single stable indicator until questionnaire/codebook equivalence is verified.
-- `c3010`, `c3110`, `c3210`, `c3220`, `c6020`, and `c6120` have 100% nonblank and valid cells in the released monthly rows. This is a data-quality observation, not proof that they are suitable psychological indicators; response variation, coding, routing, and meaning still need review.
-- `emp_status` has a pooled valid rate of 60.55%. Its wave-level availability is discontinuous (some waves are entirely blank), so it cannot be treated as a uniformly measured control without investigating the questionnaire design.
-- Eleven monthly columns have zero nonblank observations in the pooled files: `c7110`, `c7120`, `c8010_1`–`c8010_4`, and `p1410_1`–`p1410_5`. They are excluded from any candidate matrix unless a later release or documentation resolves this.
+- `c1150_1` is observed in waves 25–30 and empty in waves 31–81; `c1152_1` shows the reverse pattern. These are different questionnaire versions, not a single stable indicator.
+- `c3010`, `c3110`, `c3210`, `c3220`, `c6020`, and `c6120` are 100% nonblank in the released monthly rows. Nonblank is not automatically valid; category semantics, numeric ranges and special responses still require screening.
+- `emp_status` has a pooled nonblank rate of 60.55%, but wave-level availability is discontinuous. Its pooled rate must not be interpreted as ordinary item nonresponse.
+- Eleven monthly columns have zero nonblank observations: `c7110`, `c7120`, `c8010_1`–`c8010_4`, and `p1410_1`–`p1410_5`. The current data instead contain `c7111`/`c7121` and `c8011_1`–`c8011_5`; the latter trust series is administered on a wave-rotation pattern.
 
 ### Background
 
-- `b4020`, `b4050`, `b4100`, `b4150`, `b5010`–`b5050` are highly complete (valid rates approximately 98.64%–100%).
-- `emp_status_b` is 89.97% valid.
+- `b4020`, `b4050`, `b4100`, `b4150`, and `b5010`–`b5050` are 100% nonblank, but category-level screening changes the interpretation: `b5020` has a very large “Skipped” category (code 1) and a “Don’t know” category (code 4). It must not be treated as a 99.9%-complete substantive item.
+- `b5030`, `b5040`, and `b5050` also have explicit “Don’t know” categories. Keep these distinct from correct/incorrect answers; a financial-literacy score may treat them differently from ordinary missingness.
+- `emp_status_b` is 89.97% nonblank.
 - Several background fields are sparse: `b2031_prec` 10.95%, `b2032_prec` 72.61%, `b2050` 6.51%, `b2051` 4.70%, `b2052` 6.52%, `b2053_prec` 53.67%, `b2054_prec` 8.38%. Sparse does not automatically mean unusable; applicability and skip patterns must be checked.
 
 ### Quarterly
@@ -92,7 +92,7 @@ The official ECB variable inventory and category-label workbook were inspected i
 | `b4100` | Trust attitudes | Ordered 0–10 scale candidate |
 | `b4150` | Perceived inequality | Ordered agreement-scale candidate |
 | `b5010` | Financial knowledge: self-assessment | Ordinal candidate; account for `-888 = Skipped` |
-| `b5020`–`b5050` | Financial knowledge questions (compound interest, real rates, diversification) | Categorical knowledge indicators; inspect official codes, including the distinct `b5020` code 1 labelled “Skipped” |
+| `b5020`–`b5050` | Financial knowledge questions (compound interest, real rates, diversification) | Categorical knowledge indicators; retain “Skipped” and “Don’t know” as distinct response classes; do not score before validating the questionnaire rules |
 | `emp_status_b` | Employment situation (recoded) | Categorical control; 89.97% valid in Background |
 | `c1120` | Expectation for prices in general next 12 months — open-ended | Numeric/continuous candidate after parsing, range and outlier checks |
 | `c1150_*`, `c1152_*` | Probabilistic expectations for future price increases | Separate questionnaire-version families until equivalence is documented |
@@ -195,3 +195,17 @@ A respondent-wave panel can now be constructed without guessing the join keys: B
 3. report the country-wave sample and weight diagnostics after merge;
 4. preserve separate instrument versions and module-specific weights;
 5. add official category-label and special-response-code handling before any multivariate model.
+
+
+## 12. Category-level response-code correction
+
+The official category-label workbook has now been integrated into the availability pipeline. This corrects an important weakness of a simple nonblank audit: some positive codes represent “Skipped” or “Don’t know,” not a substantive scale response.
+
+In the Background knowledge block:
+- `b5020` code 1 is labelled “Skipped”; the preliminary category audit counted 134,503 such records (79.22% of the Background rows). Code 4 is “Don’t know” (6,898; 4.06%). An earlier negative-sentinel audit also found 167 `-888` values. These are not ordinary correct/incorrect answers.
+- `b5030` code 4 is “Don’t know” (15,065; 8.87%); `b5040` code 3 is “Don’t know” (39,600; 23.32%); `b5050` code 5 is “Don’t know” (26,029; 15.33%).
+- These counts are not silently deleted or recoded. “Don’t know” may be a meaningful answer category for financial-knowledge analysis, while “Skipped” and structural nonapplicability need different treatment.
+
+The corrected pipeline now reads the official category workbook, retains category labels, counts positive special-response modalities and standard negative sentinel codes, and separates nonresponse, explicit unknown, structural nonapplicability and unresolved special codes. Its latest validation run is [48565333658](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48565333658).
+
+No composite financial-literacy score or latent factor is calculated yet. First we must confirm whether these responses are routed by survey design, whether the item was asked to all respondents, and how the ECB documentation defines the skip logic.
