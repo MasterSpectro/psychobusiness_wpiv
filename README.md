@@ -80,7 +80,7 @@ Le programme exploratoire a désormais dépassé l'inventaire initial : les rapp
 Résultats centraux :
 - ACM Background : N = 165 882 ; reproductibilité split-half des profils de contributions r = 0,994–1,000 sur les cinq premiers axes ; KR-20 des quatre items objectifs de connaissance = 0,462 (échelle non validée).
 - ACM Monthly qualitative : cinq vagues 73, 76, 79, 80 et 81 ; inertie cumulée des cinq axes = 30,37–31,23 % ; profils temporels r = 0,914–0,998.
-- Confiance institutionnelle : vagues 74, 77 et 80 ; alpha standardisé = 0,9392–0,9406 ; réplication temporelle descriptive, pas invariance formelle.
+- Confiance institutionnelle : cinq items observés disponibles aux vagues 74, 77 et 80 ; alpha élevé et PCA descriptive ne suffisent pas à valider une échelle réflexive. La CFA unidimensionnelle est non acceptée après audit d'ajustement robuste.
 - Vague 81 Background–Monthly : 19 272 cas complets, onze pays ; R² pondérés = 3,41–6,95 % ; holdout interne pondéré = 2,15–6,22 %.
 - Réplication inter-blocs sur les vagues 73, 76 et 81 : partial R² des blocs de connaissance pour l'incertitude ERPS = 2,01–3,03 % ; partial R² confiance/inégalité pour l'anticipation des prix = 2,24–2,70 %.
 - Modération pays vague 81 : directions ajustées communes sur les onze pays pour les associations principales, avec un gain explicatif des interactions pays limité (partial R² = 0,33–0,47 %).
@@ -98,7 +98,7 @@ Livrables rédigés :
 - [Protocole de validation multivariée mis à jour](docs/PSYCHOBUSINESS_MULTIVARIATE_VALIDATION.md).
 
 
-Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV et tests d'invariance du bloc de cinq items de confiance institutionnelle CES. Le protocole est [documenté ici](docs/ordinal_cfa_invariance_trust_protocol.md). Les workflows sont en cours ; aucun résultat de CFA/invariance n'est revendiqué avant vérification.
+Audit final : la CFA ordinale WLSMV à un facteur de confiance institutionnelle n'est pas acceptée (RMSEA robuste élevé dans l'ensemble, les pays, les vagues et split-half). Les cinq items restent des variables observées distinctes, sans score latent ni comparaison de moyennes nationales. Voir le [rapport CFA final](docs/monthly_wave80_trust_cfa_invariance.md).
 
 - [Architecture gate et protocole de recherche des dimensions communes entre blocs](docs/PSYCHOBUSINESS_ARCHITECTURE_GATE.md) : hypothèses B1–B4, MFA équilibrée par bloc, validation hors échantillon et règles d'acceptation/refus.
 
@@ -106,7 +106,7 @@ Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV 
 - CCA régularisée hors échantillon et permutations intra-pays : workflow ajouté, résultats en attente ([script](scripts/run_psychobusiness_regularized_cca.py)).
 
 - [Stabilité temporelle des ponts CCA Background–Monthly (vagues 73/76/81)](docs/psychobusiness_regularized_cca_temporal.md) : deux associations interblocs répliquées, sous-espace stable, sans facteur latent global validé.
-- [CFA ordinale et invariance de la confiance institutionnelle](docs/monthly_wave80_trust_cfa_invariance.md) : cohérence forte, comparabilité temporelle encourageante, invariance pays approximative.
+- [CFA ordinale de la confiance institutionnelle](docs/monthly_wave80_trust_cfa_invariance.md) : modèle réflexif unidimensionnel non validé ; cinq items conservés séparément.
 
 - Validation leave-one-country-out de la CCA régularisée (vague 81) : [script](scripts/run_psychobusiness_loco_cca.py) et [workflow](.github/workflows/psychobusiness-loco-cca.yml), exécution en cours.
 
