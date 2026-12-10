@@ -133,6 +133,14 @@ The current Background CSV contains 169,785 distinct non-empty identifiers; the 
 | Main evidence | H1 from M2 and H2 from M3 are not supported at 5% in the French WGT reference analysis | Two regularized canonical associations are reproducible; MFA indicates weak cross-block commonality; one-factor trust CFA is not supported | These findings are not contradictory and do not validate a single global Psychobusiness factor. |
 | External evidence | Quarterly employment-probability extension is secondary/exploratory | SCE external bridge is a separate partial association | Neither is causal validation. |
 
+### CCA estimand reconciliation
+
+The Article 2 CCA results now distinguish two different inferential objects:
+- The primary regularized CCA script [run 48595219038](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48595219038) uses three 70/30 country-stratified partitions. Article 2 reports the median/range of held-out correlations, partition-specific ridge penalties, and raw/Holm-adjusted permutation p-values for both WGT-weighted and unweighted analyses.
+- The 199-replicate bootstrap uses one separate 70/30 reference split (seed 20261233; bootstrap resampling seed 20261210). The three-wave bootstrap table and feature-level structure correlations are conditional on this split; they are not the three-partition medians. The manuscript now states this explicitly, and the complete loading supplement reports the split seed and tuning frequencies.
+
+This separation prevents the bootstrap point estimates from being mistaken for the primary three-partition estimates.
+
 ### Script-to-table traceability
 
 | Manuscript material | Reproducible script | Output/report |
