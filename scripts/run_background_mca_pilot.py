@@ -178,3 +178,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# 2026-12-10: compute MCA from the centered indicator matrix and verify total inertia.
