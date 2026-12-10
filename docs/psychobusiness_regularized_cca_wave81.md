@@ -88,8 +88,8 @@ Ces deux relations sont des **ponts statistiques interblocs**, pas des facteurs 
 
 ## 6. Prochaine validation
 
-Un workflow temporel a été ajouté pour répéter la CCA régularisée sur les vagues 73, 76 et 81, avec les mêmes variables et les mêmes garde-fous. La stabilité des corrélations canoniques et des profils de structure sera examinée avant toute nomination de dimension.
+La réplication temporelle sur les vagues 73, 76 et 81 est terminée. Les deux premières associations sont présentes sur chaque vague et les sous-espaces de chargements à deux dimensions sont très congruents (rapport [CCA temporelle](psychobusiness_regularized_cca_temporal.md)). Les vagues partagent des répondants ; ce résultat constitue une stabilité temporelle interne au CES, pas une validation externe indépendante.
 
-Ensuite seulement : validation leave-one-country-out des directions canoniques, stabilité par bootstrap, et confrontation aux résultats des modèles interblocs déjà estimés.
+Le prochain test est la validation leave-one-country-out des directions canoniques sur la vague 81, suivie de la stabilité bootstrap répondant/pays et de la confrontation aux modèles interblocs déjà estimés.
 
 **Décision actuelle :** deux associations interblocs sont reproduites dans trois partitions de la vague 81 ; aucune dimension psychologique commune générale ni aucun indice Psychobusiness n'est validé.
