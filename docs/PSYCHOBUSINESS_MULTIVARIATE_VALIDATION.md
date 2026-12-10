@@ -233,3 +233,8 @@ Le R² du modèle est positif dans 7/11 pays pour l'anticipation des prix, 9/11 
 - [Rapport Background MCA](background_mca_pilot.md).
 - [Rapport des associations inter-blocs temporelles](background_monthly_temporal_associations.md).
 - [Rapport des interactions pays](country_moderation_interactions_wave81.md).
+
+
+### Validation de mesure ordinale — en cours
+
+Un premier protocole CFA ordinale WLSMV a été préspécifié pour le bloc de cinq items de confiance institutionnelle (c8011_1–c8011_5), distinct de la confiance interpersonnelle Background. Il prévoit l'invariance configural, métrique et scalaire ordinale entre les onze pays en vague 80, ainsi qu'une comparaison temporelle indépendante des vagues 74, 77 et 80 par attribution d'une seule vague par répondant. Script : `scripts/run_psychobusiness_ordinal_cfa_invariance.R`; protocole : [ordinal CFA et invariance](ordinal_cfa_invariance_trust_protocol.md). Les workflows 48591202471 et 48591296076 sont en cours ; aucun résultat CFA n'est encore interprété ni intégré au manuscrit. Les catégories 0–10 ne seront pas fusionnées post-hoc.
