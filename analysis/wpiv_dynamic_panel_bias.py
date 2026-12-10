@@ -131,7 +131,7 @@ def main():
     gmm_data=gmm_data[["entity_id","wave","c6120_next","c1120","u_it","mu_loo","d_loo",
                        "c3010","c3110","income_q"]].copy()
     gmm_results={}
-    for name,window in [("primary_lags_2_3",(2,3)),("sensitivity_lags_2_4",(2,4))]:
+    for name,window in [("primary_lags_2_3",(2,3)),("sensitivity_lags_2_4",(2,4)),("deeper_lags_3_5",(3,5)),("deeper_lags_3_6",(3,6))]:
         try:
             gmm_results[name]=run_gmm(gmm_data,window)
         except Exception as exc:
