@@ -21,10 +21,17 @@ def inspect(name,url):
   wb=load_workbook(tmp.name,read_only=True,data_only=True)
   sheets=[]
   for ws in wb.worksheets:
-   row=next(ws.iter_rows(min_row=1,max_row=1,values_only=True),())
-   headers=[str(x).strip() if x is not None else None for x in row]
+   candidates=[]
+   for row_index,row in enumerate(ws.iter_rows(min_row=1,max_row=20,values_only=True),start=1):
+    values=[str(x).strip() if x is not None else None for x in row]
+    nonempty=[x for x in values if x]
+    text_count=sum(1 for x in nonempty if not x.replace(".","",1).replace("-","",1).isdigit())
+    candidates.append({"row_index":row_index,"nonempty_count":len(nonempty),
+                       "text_count":text_count,"values":values[:250]})
+   header=max(candidates,key=lambda x:(x["text_count"],x["nonempty_count"]))
    sheets.append({"sheet":ws.title,"max_row":ws.max_row,"max_column":ws.max_column,
-                  "headers":headers[:250]})
+                  "header_row_index":header["row_index"],"header_nonempty_count":header["nonempty_count"],
+                  "headers":header["values"]})
   wb.close()
  return {"source":name,"url":url,"bytes":len(raw),"sha256":digest,"sheets":sheets}
 def main():
