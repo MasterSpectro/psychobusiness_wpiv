@@ -6,7 +6,7 @@
 
 ## Sample
 
-The diagnostic contains 19,491 complete linked respondents across all 11 countries. Country Ns range from 925 to 3,248. Predictors are the four-item objective financial-knowledge correct count, generalized social trust (`b4100`, 0–10), and the ordinal response to the perceived-inequality item (`b4150`, 1–7). Outcomes are MAM price expected change and ERPS uncertainty for prices, home prices and income.
+The diagnostic contains 19,491 complete linked respondents across all 11 countries. Country Ns range from 925 to 3,248. Predictors are the four-item objective financial-knowledge correct count, generalized social trust (`b4100`, 0–10), and agreement with the perceived-inequality statement (`b4150`, 1–7): “Differences in income in the country you currently live in are too large”. Outcomes are MAM price expected change and ERPS uncertainty for prices, home prices and income.
 
 ## Country-specific patterns
 
@@ -27,12 +27,12 @@ The diagnostic contains 19,491 complete linked respondents across all 11 countri
 ### What is stable and what is not
 
 - **Generalized trust and price expectations:** the within-country correlation between `b4100` and the MAM price expectation is negative in all 11 countries (range -0.163 to -0.060). This is the most directionally consistent relationship in this diagnostic.
-- **The `b4150` response and price expectations:** the correlation is positive in all 11 countries (0.048 to 0.276). The code is an agreement scale; without interpreting the exact wording of the statement, this should be described only as a response-category association, not as “more inequality causes higher expectations”.
+- **Agreement that income differences are too large and price expectations:** the correlation is positive in all 11 countries (0.048 to 0.276). Stronger agreement with the normative inequality statement is associated with a higher MAM price-expectation approximation. This remains an association, not evidence that perceived inequality causes inflation expectations.
 - **Objective knowledge and uncertainty:** the knowledge-count correlation with price ERPS is negative in 8 of 11 countries and positive in 3; with income ERPS it is negative in 7 and positive in 4. Home-price ERPS is also mixed. The association is therefore not universal across countries.
 - The pooled weighted rank correlations differ from some within-country patterns. This is a warning that cross-country composition can mask or reverse within-country relationships; pooled correlations should not replace country-stratified analysis.
 
 ## Decision
 
-Country heterogeneity is material. Retain generalized trust × price expectation as a promising cross-country descriptive association for formal adjusted testing. Treat knowledge × uncertainty as heterogeneous and investigate country moderation rather than impose one common slope. Do not interpret `b4150` direction substantively until the exact questionnaire statement is verified.
+Country heterogeneity is material. Retain generalized trust × price expectation as a promising cross-country descriptive association for formal adjusted testing. Treat knowledge × uncertainty as heterogeneous and investigate country moderation rather than impose one common slope. The exact `b4150` wording is verified against the ECB Microdata Guide; interpret the scale as stronger agreement that income differences are too large.
 
 These are weighted rank correlations, not causal effects or country-level significance tests. They do not fully account for the CES sampling design and are not a substitute for a multilevel model with appropriate survey-design inference.
