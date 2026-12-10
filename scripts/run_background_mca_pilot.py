@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -46,6 +47,10 @@ def main() -> None:
         if variable in ANSWER_MAPS:
             x[variable] = x[variable].map(ANSWER_MAPS[variable]).astype("string")
 
+    exclude_dk = os.getenv("CES_MCA_EXCLUDE_DK", "0") == "1"
+    if exclude_dk:
+        x = x.replace("dont_know", pd.NA)
+    scenario = "exclude_dont_know" if exclude_dk else "retain_dont_know"
     missing_by_variable = {variable: int(x[variable].isna().sum()) for variable in ACTIVE}
     complete_mask = x.notna().all(axis=1) & country.notna()
     x_complete = x.loc[complete_mask].astype(str).reset_index(drop=True)
@@ -138,6 +143,7 @@ def main() -> None:
     }
     report = {
         "status": "exploratory_background_mca_pilot",
+        "scenario": scenario,
         "scope": "unweighted nominal MCA on Background attitude and financial-knowledge items; row coordinates are used in memory only and are not exported",
         "active_variables": ACTIVE,
         "knowledge_answer_key": ANSWER_MAPS,
@@ -157,17 +163,20 @@ def main() -> None:
         "country_centroids_supplementary": country_centroids,
         "methodological_limits": [
             "This is a nominal MCA baseline; ordered-scale and ordinal-factor sensitivities are still required.",
+            "The exclude_dont_know scenario is a sensitivity check, not a replacement for the baseline that retains explicit unknown responses.",
             "Background has no released sampling weight; this pilot is unweighted.",
             "Country is supplementary and is not used as an active dimension.",
             "No latent construct names, respondent score, composite index, cluster or causal claim is assigned.",
             "The MCA is exploratory and requires split-sample, country and robustness validation.",
         ],
     }
-    output = ROOT / "outputs" / "psychobusiness_background_mca_pilot.json"
+    output_name = "psychobusiness_background_mca_no_dk_sensitivity.json" if exclude_dk else "psychobusiness_background_mca_pilot.json"
+    output = ROOT / "outputs" / output_name
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({
         "status": report["status"],
+        "scenario": scenario,
         "input_rows": report["input_rows"],
         "complete_case_rows": report["complete_case_rows"],
         "categories": k_categories,
