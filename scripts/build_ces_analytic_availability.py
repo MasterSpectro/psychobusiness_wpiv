@@ -301,6 +301,10 @@ def main() -> None:
             "labels_available" if var in category_labels
             else "no_category_labels_in_regular_module_workbook"
         )
+        item["category_metadata_source_status"] = (
+            "ECB Microdata Guide v9/v10 override; local category workbook conflict"
+            if var == "b5020" else "CES_microdata_categories_labels.xlsx"
+        )
         item["weight_role"] = (
             "module survey weight; use only for its documented target estimand"
             if var in WEIGHTS else None
