@@ -15,6 +15,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 VARIABLES_BOOK = ROOT / "data" / "metadata" / "CES_microdata_variables.xlsx"
+CATEGORIES_BOOK = ROOT / "data" / "metadata" / "CES_microdata_categories_labels.xlsx"
 FILES = [
     "ecb.CES_data_background.en.csv",
     "ecb.CES_data_2022_monthly.en.csv",
@@ -36,11 +37,6 @@ SEED = {
     "c3250", "c3251", "c4010", "c4031", "c6010", "c6020", "c6110",
     "c6120", "c7010", "c7111", "c7121", "c8010", "c8011",
     "wgt", "wgt_q", "wgt_t",
-}
-SPECIAL = {
-    "b4020": {"-888"}, "b4050": {"-888"}, "b5010": {"-888"},
-    "b5020": {"-888"}, "b5030": {"-888"}, "b5040": {"-888"},
-    "b5050": {"-888"},
 }
 WEIGHTS = {"wgt": "Monthly", "wgt_q": "Quarterly", "wgt_t": "Topical"}
 CHUNK = 50000
@@ -94,6 +90,44 @@ def load_metadata() -> dict[str, dict]:
             })
     return result
 
+def load_category_labels(variables: set[str]) -> tuple[dict[str, dict[str, str]], dict[str, dict[str, str]]]:
+    """Read official category labels and identify non-substantive response labels."""
+    if not CATEGORIES_BOOK.exists():
+        raise FileNotFoundError(CATEGORIES_BOOK)
+    xls = pd.ExcelFile(CATEGORIES_BOOK, engine="openpyxl")
+    labels: dict[str, dict[str, str]] = {}
+    special: dict[str, dict[str, str]] = {}
+    special_terms = (
+        "skipped", "don't know", "don’t know", "do not know",
+        "prefer not to answer", "not applicable", "never had a paid job",
+        "do not have such payment obligation", "have not submitted any applications",
+    )
+    required = {"module", "variable", "code", "value label"}
+    for sheet in xls.sheet_names:
+        raw = pd.read_excel(xls, sheet_name=sheet, dtype=str, header=None).fillna("")
+        header_idx = None
+        for idx, row in raw.iterrows():
+            if required.issubset({str(value).strip().lower() for value in row.tolist()}):
+                header_idx = idx
+                break
+        if header_idx is None:
+            continue
+        header = [str(value).strip() or f"unnamed_{i}" for i, value in enumerate(raw.iloc[header_idx].tolist())]
+        frame = raw.iloc[header_idx + 1:].copy()
+        frame.columns = header
+        for _, row in frame.iterrows():
+            variable = str(row.get("Variable", "")).strip().lower()
+            code = str(row.get("Code", "")).strip()
+            label = str(row.get("Value label", "")).strip()
+            if variable not in variables or not code or not label:
+                continue
+            labels.setdefault(variable, {})[code] = label
+            lower_label = label.lower()
+            if code.startswith("-") or any(term in lower_label for term in special_terms):
+                special.setdefault(variable, {})[code] = label
+    return labels, special
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="outputs/psychobusiness_ces_analytic_availability.json")
@@ -101,6 +135,8 @@ def main() -> None:
 
     metadata = load_metadata()
     variables = sorted(metadata)
+    category_labels, special_labels = load_category_labels(set(variables))
+    special_codes = {var: set(codes) for var, codes in special_labels.items()}
     availability = {v: {"files": []} for v in variables}
     file_reports = []
     wave_availability = {}
@@ -124,7 +160,7 @@ def main() -> None:
                 blank = s.isna() | s.isin(["", "nan", "NaN", "None"])
                 counts[var]["nonblank_n"] += int((~blank).sum())
                 counts[var]["blank_n"] += int(blank.sum())
-                for code in SPECIAL.get(var, set()):
+                for code in special_codes.get(var, set()):
                     n = int((s == code).sum())
                     if n:
                         counts[var]["special_code_counts"][code] = counts[var]["special_code_counts"].get(code, 0) + n
@@ -172,6 +208,12 @@ def main() -> None:
 
     for var, item in availability.items():
         item.update(metadata[var])
+        item["category_labels"] = category_labels.get(var, {})
+        item["special_response_labels"] = special_labels.get(var, {})
+        item["category_metadata_status"] = (
+            "labels_available" if var in category_labels
+            else "no_category_labels_in_regular_module_workbook"
+        )
         item["weight_role"] = (
             "module survey weight; use only for its documented target estimand"
             if var in WEIGHTS else None
@@ -184,6 +226,10 @@ def main() -> None:
         "status": "aggregate_availability_inventory",
         "scope": "candidate variables and module weights; aggregate counts only; no respondent identifiers or row-level records exported",
         "metadata_source": str(VARIABLES_BOOK.relative_to(ROOT)),
+        "category_metadata_source": str(CATEGORIES_BOOK.relative_to(ROOT)),
+        "metadata_reconciliation_warnings": [
+            "Official category labels contain c7110/c7120, while the regular Monthly variable inventory and released CSVs contain c7111/c7121; this code mismatch requires reconciliation before category-based analysis."
+        ],
         "files": file_reports,
         "wave_availability": wave_availability,
         "variables": availability,
@@ -197,6 +243,7 @@ def main() -> None:
             "Column presence is not proof of response eligibility or valid measurement.",
             "Observed nonblank counts do not establish questionnaire universes or reasons for missingness.",
             "Wave-specific nonblank counts are descriptive only; questionnaire wording, skip logic, fieldwork dates and wave-specific universes remain to be audited.",
+            "Official category labels and identified special-response labels are retained separately; no special response is automatically recoded as missing or substantive.",
             "Topical modules are documented in metadata but no corresponding topical respondent CSV is among the seven files audited.",
             "This inventory does not authorize a merge, factor analysis, ACM, clustering or index construction.",
         ],
