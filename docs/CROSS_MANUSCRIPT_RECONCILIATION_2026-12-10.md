@@ -145,6 +145,10 @@ The Article 2 CCA results now distinguish two different inferential objects:
 
 This separation prevents the bootstrap point estimates from being mistaken for the primary three-partition estimates.
 
+### Bibliographic audit
+
+The previously flagged bibliographic records were checked against publisher or journal issue pages: Hotelling (1936), Holm (1979), Nickell (1981), and both parts of Shannon (1948) have matching titles, issue/volume data and page ranges. The CES overview is attributed to Bańkowska et al. (2021), and Georgarakos and Kenny (2022) is cited in both papers. Unused/incomplete references from the earlier drafts (including Bachmann, Dhaene, Manski and Vinod) are not retained. Bibliographies are alphabetized and in-text citations cross-checked. A final journal-style copyedit and a last publisher-page pass for every remaining citation are still required before submission.
+
 ### Script-to-table traceability
 
 | Manuscript material | Reproducible script | Output/report |
