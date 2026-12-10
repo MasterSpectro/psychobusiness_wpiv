@@ -162,6 +162,15 @@ def run_mode(xraw,yraw,w,country,mode,x_names,y_names,seed):
     test_scores_x=xte@wx;test_scores_y=yte@wy
     train_structure={"background":structure_correlations(xtr,train_scores_x,w[tr],kept_x,12),
                      "monthly_probability":structure_correlations(ytr,train_scores_y,w[tr],kept_y,len(kept_y))}
+    # Orient each pair so its largest absolute Monthly structure loading is positive;
+    # this makes signs comparable across independent split replications.
+    for j in range(k):
+        if train_structure["monthly_probability"][j][0]["correlation"] < 0:
+            wx[:,j]*=-1;wy[:,j]*=-1
+    train_scores_x=xtr@wx;train_scores_y=ytr@wy
+    test_scores_x=xte@wx;test_scores_y=yte@wy
+    train_structure={"background":structure_correlations(xtr,train_scores_x,w[tr],kept_x,12),
+                     "monthly_probability":structure_correlations(ytr,train_scores_y,w[tr],kept_y,len(kept_y))}
     test_structure={"background":structure_correlations(xte,test_scores_x,w[te],kept_x,12),
                     "monthly_probability":structure_correlations(yte,test_scores_y,w[te],kept_y,len(kept_y))}
     train_corr=[wcorr(train_scores_x[:,j],train_scores_y[:,j],w[tr]) for j in range(k)]
