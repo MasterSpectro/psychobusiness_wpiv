@@ -316,6 +316,7 @@ def main() -> None:
         "metadata_source": str(VARIABLES_BOOK.relative_to(ROOT)),
         "category_metadata_source": str(CATEGORIES_BOOK.relative_to(ROOT)),
         "metadata_reconciliation_warnings": [
+            "The local category workbook mislabels B5020 code 1 as Skipped; ECB Microdata Guide v9/v10 defines it as More than EUR 102. The official guide override is applied; -888 is the actual skip code.",
             "The local CES_microdata_variables.xlsx snapshot omits c5014 and c5114 although the ECB Microdata Guide 2026 v10 lists them as Monthly open-ended interest-rate expectations; official guide overrides are applied.",
             "The category workbook includes both older c7110/c7120 and current c7111/c7121 labels. The released files contain both code families; preserve the code-version distinction.",
             "The ECB observation-count workbook's Background total does not match the released Background CSV; retain this discrepancy pending release/version reconciliation."
