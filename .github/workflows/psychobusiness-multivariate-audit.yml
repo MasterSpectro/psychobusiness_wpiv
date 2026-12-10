@@ -1,5 +1,12 @@
 name: Psychobusiness multivariate metadata audit
 on:
+  push:
+    branches: ["research/**"]
+    paths:
+      - "data/metadata/**"
+      - "scripts/audit_multivariate_metadata.py"
+      - ".github/workflows/psychobusiness-multivariate-audit.yml"
+      - "requirements.txt"
   workflow_dispatch:
 permissions:
   contents: read
