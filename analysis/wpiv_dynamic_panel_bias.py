@@ -55,13 +55,19 @@ def parse_summary(summary):
             out[key]=int(val) if key in {"nobs","groups","instruments"} else float(val)
     return out
 
-def run_gmm(df, lag_window):
+def run_gmm(df, lag_window, two_lag=False):
     from pydynpd import regression
     a,b=lag_window
     vars_gmm=["c6120_next","c1120","u_it","mu_loo","d_loo","c3010","c3110","income_q"]
-    instruments=" ".join(f"gmm({v}, {a}:{b})" for v in vars_gmm)
-    command=("c6120_next L1.c6120_next c1120 u_it mu_loo d_loo "
-             "c3010 c3110 income_q | "+instruments+" | timedumm collapse nolevel")
+    if two_lag:
+        instruments=f"gmm(c6120_next, {a}:{b}) "+" ".join(
+            f"gmm({v}, 2:3)" for v in vars_gmm[1:])
+        command=("c6120_next L1.c6120_next L2.c6120_next c1120 u_it mu_loo d_loo "
+                 "c3010 c3110 income_q | "+instruments+" | timedumm collapse nolevel")
+    else:
+        instruments=" ".join(f"gmm({v}, {a}:{b})" for v in vars_gmm)
+        command=("c6120_next L1.c6120_next c1120 u_it mu_loo d_loo "
+                 "c3010 c3110 income_q | "+instruments+" | timedumm collapse nolevel")
     buffer=io.StringIO()
     try:
         with redirect_stdout(buffer):
@@ -136,6 +142,10 @@ def main():
             gmm_results[name]=run_gmm(gmm_data,window)
         except Exception as exc:
             gmm_results[name]={"status":"failed","error":f"{type(exc).__name__}: {exc}"}
+    try:
+        gmm_results["two_lag_outcome_lags_3_5"]=run_gmm(gmm_data,(3,5),two_lag=True)
+    except Exception as exc:
+        gmm_results["two_lag_outcome_lags_3_5"]={"status":"failed","error":f"{type(exc).__name__}: {exc}"}
 
     result={
         "status":"completed_dynamic_panel_bias_sensitivity",
