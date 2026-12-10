@@ -194,3 +194,22 @@ Temporal loading/threshold constraints do not worsen fit (ΔCFI +0.00038; ΔRMSE
 **Decision:** retain institutional trust as a coherent, distinct ordinal measurement block; temporal comparability is encouraging, cross-country comparability is approximate rather than exact. Do not yet compare latent country means. Do not merge institutional trust with generalized trust (Background b4100). Residual dependence and split-half CFA checks remain.
 
 Detailed report: [institutional trust ordinal CFA](monthly_wave80_trust_cfa_invariance.md).
+
+
+## 11. Leave-one-country-out transport of CCA directions
+
+The wave-81 leave-one-country-out workflow [48595757401](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48595757401) completed across all eleven countries. For each fold, the canonical directions and ridge penalty were learned on ten countries only; the held-out country's within-block marginal means were used only to center its test records, not to estimate cross-block covariance or directions.
+
+For the first two components:
+- weighted median test correlations: 0.244 and 0.179;
+- all 11 countries have positive correlations for both;
+- all 11 countries are significant after Holm correction at p < 0.05;
+- the same result holds without weights (median 0.238 and 0.171; all 11 countries significant).
+
+Structure congruence between each held-out country's test loadings and the pooled wave-81 pattern is high: median 0.974 and 0.967 for Background components 1–2, and 0.995 and 0.974 for Monthly components 1–2.
+
+**Decision:** the two statistical bridges pass within-wave respondent holdout, temporal replication (73/76/81) and leave-one-country-out transport of within-country association. This is strong evidence that the relations are not merely between-country mean differences. Because the held-out country is centered using its own marginal block means, this is not prospective individual prediction without local calibration. It still does not establish causal mechanisms or reflective latent psychological factors.
+
+Detailed report: [leave-one-country-out CCA wave 81](psychobusiness_loco_cca_wave81.md).
+
+Remaining validation gates: split-half CFA and local residual diagnostics for institutional trust; bootstrap uncertainty for CCA structure; external replication beyond the CES panel; theoretical and discriminant validation before naming either bridge.
