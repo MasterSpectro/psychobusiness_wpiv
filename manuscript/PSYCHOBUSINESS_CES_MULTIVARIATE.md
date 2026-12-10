@@ -3,6 +3,8 @@
 **Version de travail — 10 décembre 2026**  
 **Statut :** manuscrit exploratoire, à ne pas présenter comme une validation psychométrique finale.
 
+**Mots-clés :** Consumer Expectations Survey; Psychobusiness; analyses multivariées; incertitude subjective; anticipations économiques; confiance institutionnelle.
+
 ## Résumé
 
 Les anticipations économiques des ménages sont souvent étudiées à partir de leurs réponses sur les prix, les revenus, les dépenses ou le logement. Le cadre Psychobusiness propose d'étudier conjointement ces anticipations et les caractéristiques observées qui peuvent leur être associées : connaissances financières, confiance, perceptions distributives, attitudes face au risque, horizon de planification et décisions économiques. Cette étude exploite les microdonnées de la Consumer Expectations Survey (CES) de la Banque centrale européenne pour examiner (i) la structure multivariée de plusieurs blocs de réponses, (ii) leur reproductibilité entre sous-échantillons et vagues, et (iii) leur association avec des anticipations économiques ultérieures.
@@ -293,7 +295,7 @@ La confiance institutionnelle ne peut pas être résumée par le facteur réflex
 
 ## Données, reproductibilité et éthique
 
-Cette étude utilise les microdonnées de la *Consumer Expectations Survey* de la Banque centrale européenne. Les auteurs remercient la BCE pour l'accès aux données de recherche. Les identifiants individuels et les microdonnées ne sont pas redistribués ; les analyses sont conduites dans le respect des conditions d'utilisation de la CES.
+Cette étude utilise les microdonnées de la *Consumer Expectations Survey* de la Banque centrale européenne. Les auteurs remercient la BCE pour l'accès aux données de recherche. Acknowledgement: *This paper uses data from the ECB Consumer Expectations Survey.* Les identifiants individuels et les microdonnées ne sont pas redistribués ; les analyses sont conduites dans le respect des conditions d'utilisation de la CES.
 
 La validation externe utilise les microdonnées publiques du *Survey of Consumer Expectations* de la Federal Reserve Bank of New York. Attribution de la source : **Source: Survey of Consumer Expectations, © 2013–2026 Federal Reserve Bank of New York.** Les résultats et interprétations sont ceux des auteurs et n'engagent pas la Federal Reserve Bank of New York.
 
@@ -304,6 +306,8 @@ Les scripts d'analyse et les rapports agrégés sont versionnés dans le dépôt
 - D'Acunto, F., & Weber, M. (2024). Why Survey-Based Subjective Expectations Are Meaningful and Important. *Annual Review of Economics*, 16, 329–357. https://doi.org/10.1146/annurev-economics-091523-043659
 - Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. *Psychometrika*, 16(3), 297–334. https://doi.org/10.1007/BF02310555
 - European Central Bank. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. Occasional Paper Series No. 287. https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op287~ea7eebc23f.en.pdf
+- European Central Bank. (2024). *Consumer Expectations Survey: Methodological Information on the Survey*. February 2024.
+- Georgarakos, D., & Kenny, G. (2022). Household spending and fiscal support during the COVID-19 pandemic: Insights from a new consumer survey. *Journal of Monetary Economics*, 129, S1–S14. https://doi.org/10.1016/j.jmoneco.2022.02.007
 - European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata Guide*, version 10 (23 October 2026). https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
 - European Central Bank. (2026). *Consumer Expectations Survey: Data and Methodological Information*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html
 - European Central Bank. (2026). *Consumer Expectations Survey: Guide to the Computation of Aggregate Statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
