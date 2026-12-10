@@ -13,9 +13,10 @@ inst <- c("trstep","trstun","trstprl","trstlgl","trstplt","trstprt")
 social <- c("ppltrst","pplfair","pplhlp")
 items <- c(inst,social)
 required <- c("cntry","anweight",items)
-dt <- fread(infile,select=required,showProgress=FALSE)
-missing_cols <- setdiff(required,names(dt))
+header <- names(fread(infile,nrows=0,showProgress=FALSE,check.names=FALSE))
+missing_cols <- setdiff(required,header)
 if(length(missing_cols)) stop(paste("Missing ESS columns:",paste(missing_cols,collapse=", ")))
+dt <- fread(infile,select=required,showProgress=FALSE,check.names=FALSE)
 dt[,cntry:=trimws(as.character(cntry))]
 dt[,anweight:=suppressWarnings(as.numeric(anweight))]
 for(v in items) {
@@ -98,6 +99,11 @@ report <- list(
   "Country statistics are aggregate-only; no respondent identifiers or scores are exported.",
   "No respondent-level linkage between ESS and CES is performed."
  ))
+manifest_path <- file.path(root,"outputs","ess11_download_manifest.json")
+manifest <- if(file.exists(manifest_path)) fromJSON(manifest_path,simplifyVector=FALSE) else list(source_file="user-provided authentic ESS11 edition 4.2 CSV")
+hash_line <- tryCatch(system2("sha256sum",shQuote(infile),stdout=TRUE),error=function(e)character())
+if(length(hash_line)) manifest$sha256 <- strsplit(hash_line[1],"\\\\s+")[[1]][1]
+report$source_metadata <- manifest
 out <- file.path(outdir,"psychobusiness_ess11_external_trust_validation.json")
 writeLines(toJSON(report,auto_unbox=TRUE,pretty=TRUE,null="null",na="null",digits=8),out)
 cat(toJSON(list(status=report$status,n=nrow(cc),countries=length(unique(cc$cntry)),output=out),auto_unbox=TRUE))
