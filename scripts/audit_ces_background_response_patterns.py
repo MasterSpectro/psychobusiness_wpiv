@@ -114,6 +114,12 @@ def main() -> None:
         "variables_audited": [v for v in VARIABLES if v in df.columns],
         "category_label_source": str(LABELS.relative_to(ROOT)),
         "official_guide_overrides": {
+            "financial_knowledge_answer_key": {
+                "b5020": {"correct_code": "1", "rationale": "EUR 100 at 2% compounded annually for 5 years exceeds EUR 102 (approximately EUR 110.41)."},
+                "b5030": {"correct_code": "3", "rationale": "A 1% nominal rate with 2% inflation implies lower purchasing power."},
+                "b5040": {"correct_code": "2", "rationale": "A single-company stock is not usually safer than a diversified mutual fund."},
+                "b5050": {"correct_code": "2", "rationale": "At 20% annual compound interest, EUR 1,000 doubles in about 3.8 years."}
+            },
             "b5020": {
                 "source": "ECB Consumer Expectations Survey Microdata Guide v9/v10",
                 "labels": {
