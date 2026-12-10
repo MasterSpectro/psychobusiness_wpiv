@@ -107,3 +107,5 @@ Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV 
 
 - [Stabilité temporelle des ponts CCA Background–Monthly (vagues 73/76/81)](docs/psychobusiness_regularized_cca_temporal.md) : deux associations interblocs répliquées, sous-espace stable, sans facteur latent global validé.
 - [CFA ordinale et invariance de la confiance institutionnelle](docs/monthly_wave80_trust_cfa_invariance.md) : cohérence forte, comparabilité temporelle encourageante, invariance pays approximative.
+
+- Validation leave-one-country-out de la CCA régularisée (vague 81) : [script](scripts/run_psychobusiness_loco_cca.py) et [workflow](.github/workflows/psychobusiness-loco-cca.yml), exécution en cours.
