@@ -99,3 +99,25 @@ The first nominal MCA and item-level psychometric diagnostics have now been run.
 This is a useful early indication that subjective knowledge, demonstrated knowledge and broader attitudes should remain separate observed blocks until further validation. It is not evidence of a single validated financial-literacy scale or of final Psychobusiness dimensions.
 
 Next gates are split-sample stability, country-specific stability, ordinal-method sensitivity, and then the repeated Monthly expectations block. Only after these checks should the empirical dimensions be named.
+
+
+## 8. Completed stability gate and Monthly wave-81 pilot
+
+The Background MCA now passed a reproducible split-half test: the two country-stratified halves reproduce pooled variable-contribution profiles at correlations of 0.994–1.000 for the first five axes. Country-specific fits show more consistent profiles for the first three axes than for later axes. This supports retaining the pooled Background MCA as an exploratory map, not as a validated cross-country scale. Full results: [Background MCA report](background_mca_pilot.md), [stability workflow run 48574138020](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48574138020).
+
+A separate nominal MCA was then run on the 13 qualitative Monthly items in wave 81, using the CES blended sampling weights in the primary fit:
+- 20,035 observations, 11 countries, 100% complete on the selected variables.
+- 60 observed categories; first five axes explain 30.77% of inertia.
+- Weighted and unweighted contribution profiles are very similar (axis correlations 0.903–0.998).
+- Country-stratified split halves reproduce pooled contribution profiles at 0.989–0.999.
+- Country-specific profiles are broadly similar after matching axes for reordering, but this is not a formal measurement-invariance test.
+- The selected wave has no explicit `-999` unknown responses, so the nominal no-DK sensitivity is identical to the baseline and provides no additional robustness evidence.
+
+The selected Monthly block includes past and expected prices, home prices, household financial situation, income, economic outlook, spending, liquidity and credit access. It deliberately excludes probabilistic vectors, open-ended numeric answers, institutional trust ratings (0–10) and multiple-response grids; those require separate analytical methods. No factor names, index or respondent scores are proposed. Full report: [Monthly wave-81 MCA pilot](monthly_wave81_mca_pilot.md), [workflow run 48576202233](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48576202233).
+
+### Updated next gates
+
+1. **Temporal validation:** repeat the Monthly qualitative-block MCA on earlier compatible waves, audit category coding and questionnaire changes, then compare profiles across waves before any pooled longitudinal model.
+2. **Separate measurement blocks:** analyse institutional trust ratings and probability-vector expectations with methods suited to their scales and distributions.
+3. **Integration:** only after block-level stability, evaluate FAMD or a carefully specified latent-variable integration; do not merge all CES columns indiscriminately.
+4. **Construct proposal:** name empirical dimensions only after temporal, country and method sensitivity checks. Keep observed measures, latent constructs and any later index conceptually distinct.
