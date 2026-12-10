@@ -4,8 +4,6 @@ on:
     branches: ["research/**"]
     paths:
       - "data/external/ESS11e04_2.csv"
-      - "scripts/run_ess11_external_trust_validation.R"
-      - ".github/workflows/psychobusiness-ess11-external-validation.yml"
   workflow_dispatch:
 jobs:
   ess11-external-validation:
