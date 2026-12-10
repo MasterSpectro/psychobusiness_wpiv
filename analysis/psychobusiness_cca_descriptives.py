@@ -153,11 +153,17 @@ def main():
             "background_active_variables": BG_ITEMS,
             "objective_knowledge_answer_keys": KEYS,
             "special_codes": {
-                "-888": "missing/skip",
-                "-999": "Don't know (where the item supports it)",
-                "-666": "prefer not to answer",
-                "-777": "not applicable / unresolved",
-                "-555": "special unresolved",
+                "non_knowledge_background_items": {
+                    "-888": "missing/skip",
+                    "-999": "Don't know",
+                    "-666": "prefer not to answer",
+                    "-777": "not applicable / unresolved",
+                    "-555": "special unresolved",
+                },
+                "objective_knowledge_items": {
+                    "-999": "Don't know, retained as its own response category",
+                    "other unrecognised/special values": "mapped to missing by the item-specific official answer-key recode",
+                },
             },
             "monthly_probability_features": MONTHLY_LABELS,
             "MAM_midpoints": [-14, -10, -6, -3, -1, 1, 3, 6, 10, 14],
