@@ -169,3 +169,50 @@ Le workflow combiné `48547512405` s'est terminé avec succès sur le commit `7e
 **Validation de confidentialité.** Le rapport exporte seulement les nombres agrégés ci-dessus. Les identifiants sont utilisés en mémoire pour les calculs et ne sont ni sérialisés ni publiés. Le même workflow a exécuté avec succès l'audit de provenance ECB, avec dépendances `pandas` et `openpyxl`; la comparaison live reproduit l'incohérence antérieure entre le CSV Background (169 785) et le tableau numobs des métadonnées (157 951).
 
 **Décision.** La liaison technique par `A0010` et le contrôle de cohérence pays franchissent leur test agrégé initial. La porte autorisant les méthodes multivariées reste néanmoins fermée. La prochaine étape est l'audit des univers et de la disponibilité par module/vague, des pondérations (`WGT`, `WGT_Q`, `WGT_T`), des dates de référence et de la structure individu-vague. Une matrice analytique variable × module × vague × univers × poids devra être livrée avant toute ACP, ACM, analyse factorielle ou classification. WPIV demeure inchangé et séparé.
+
+
+## 14. Résultats multivariés réalisés — mise à jour du 10 décembre 2026
+
+Les analyses ont maintenant franchi plusieurs portes exploratoires décrites ci-dessus. Les sections antérieures qui indiquaient que la porte multivariée était entièrement fermée décrivent l'état historique au moment de l'audit ; elles sont remplacées, pour le statut courant, par les résultats ci-dessous et par la synthèse empirique dédiée : [PSYCHOBUSINESS_EMPIRICAL_SYNTHESIS.md](PSYCHOBUSINESS_EMPIRICAL_SYNTHESIS.md).
+
+### 14.1 Structures par blocs
+
+- Background : ACM à dix variables, 165 882 cas complets ; cinq premiers axes = 18,44 % d'inertie. Les profils de contributions split-half sont corrélés de 0,994 à 1,000. Les axes tardifs sont moins stables entre pays. Les modalités « Don't know » influencent les premiers axes.
+- Monthly qualitatif : ACM pondérée sur treize items, cinq vagues (73, 76, 79, 80, 81), 19 268–20 111 cas par vague ; cinq premiers axes = 30,37–31,23 % d'inertie ; corrélations des profils temporels = 0,914–0,998.
+- Confiance institutionnelle : cinq items sur les vagues 74, 77 et 80 ; alpha standardisé = 0,9392–0,9406 et PC1 = 80,56–80,91 % de variance des rangs. La redondance des items et l'invariance ordinale restent à tester.
+- Probabilités : bloc MAM–ERPS à six caractéristiques sur la vague 81 ; le premier axe est principalement un axe d'incertitude ERPS commune. MAM reste une approximation par milieux de classes ; ERPS est une mesure ordinale non paramétrique.
+
+### 14.2 Associations inter-blocs et réplication
+
+- Vague 81 : 19 272 cas complets dans onze pays ; R² pondérés de 3,41 % à 6,95 %. Le bloc confiance/inégalité contribue le plus à l'anticipation des prix (partial R² = 2,70 %). Le bloc connaissances contribue le plus aux trois issues d'incertitude ERPS (partial R² = 2,57–2,99 %).
+- Holdout aléatoire 70/30 stratifié par pays, toujours dans la vague 81 : R² pondérés de test de 2,15 % à 6,22 %. Ce résultat est un contrôle interne, pas une validation temporelle.
+- Réplication sur les vagues 73, 76 et 81 : partial R² confiance/inégalité = 2,24–2,70 % pour l'anticipation des prix ; partial R² connaissances = 2,01–3,03 % pour l'incertitude ERPS. Les R² globaux restent modestes.
+- Modération pays sur la vague 81 : les pentes ajustées de confiance vers l'anticipation des prix sont négatives dans les onze pays ; celles d'accord avec l'énoncé sur l'inégalité sont positives dans les onze pays ; les pentes ajustées du score descriptif de connaissance vers les trois ERPS sont négatives dans les onze pays. Les interactions n'ajoutent que 0,33–0,47 % de R² partiel. Les erreurs-types HC3 ne remplacent pas l'inférence tenant compte du plan de sondage.
+
+### 14.3 Interprétation permise et interdite
+
+L'ensemble constitue un soutien empirique initial à l'idée que les anticipations économiques déclarées sont associées à plusieurs caractéristiques observées des répondants, et que certains profils multivariés se reproduisent dans les blocs et périodes testés.
+
+Il ne valide pas :
+- une échelle unidimensionnelle de connaissances financières (KR-20 = 0,462) ;
+- des facteurs psychologiques latents sans CFA/IRT ;
+- une invariance de mesure formelle entre pays ou vagues ;
+- une typologie de ménages ou un indice Psychobusiness global ;
+- une prédiction individuelle forte ou une relation causale.
+
+### 14.4 Test temporel strict ajouté
+
+Le script `scripts/run_psychobusiness_temporal_holdout.py` et le workflow `.github/workflows/psychobusiness-temporal-holdout.yml` entraînent les modèles sur la vague 73 et les évaluent sur la vague 81. Les performances sont calculées pour l'ensemble de test, puis pour les répondants de la vague 81 absents de la vague d'entraînement. Cette seconde évaluation réduit le risque de fuite liée à la répétition des mêmes répondants. Les résultats ne sont pas considérés comme acquis avant le succès du workflow et l'inspection de l'artefact agrégé.
+
+### 14.5 Prochaines portes obligatoires
+
+1. Vérifier le run temporel strict et ses métriques sur l'échantillon complet et sur les nouveaux répondants.
+2. Estimer des modèles de mesure ordinaux adaptés (CFA/IRT ou modèles latents catégoriels) par bloc.
+3. Tester l'invariance configurationnelle, métrique puis scalaire, entre pays et vagues avant toute comparaison des moyennes latentes.
+4. Réaliser une validation externe/prédictive sur des variables ou vagues non utilisées pour construire les dimensions, avec comparaison à un modèle de référence.
+5. Seulement après ces étapes, tester des profils/classes latentes et la stabilité bootstrap.
+6. Ne construire aucun indice global avant validation de mesure, invariance suffisante, validité convergente/discriminante et documentation de l'incertitude.
+
+## 15. Référentiel méthodologique
+
+Les décisions d'analyse factorielle exploratoire, de sélection des dimensions, de validation indépendante et d'invariance doivent suivre des recommandations explicites et être rapportées sans sélection opportuniste des résultats. Voir notamment Watkins (2018), *Exploratory Factor Analysis: A Guide to Best Practice* (https://doi.org/10.1177/0095798418771807), les recommandations récentes de développement et validation des mesures (https://doi.org/10.3389/fpsyg.2024.1494261), et les travaux sur l'invariance de mesure (https://pmc.ncbi.nlm.nih.gov/articles/PMC5145197/).
