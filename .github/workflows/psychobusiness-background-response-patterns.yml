@@ -1,0 +1,35 @@
+name: Psychobusiness CES Background response patterns
+on:
+  push:
+    branches: ["research/**"]
+    paths:
+      - "data/raw/ecb.CES_data_background.en.csv"
+      - "data/metadata/CES_microdata_categories_labels.xlsx"
+      - "scripts/audit_ces_background_response_patterns.py"
+      - ".github/workflows/psychobusiness-background-response-patterns.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  background-response-patterns:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install analysis dependencies
+        run: python -m pip install --upgrade pip && pip install pandas openpyxl
+      - name: Audit Background response patterns by country
+        run: python scripts/audit_ces_background_response_patterns.py
+      - name: Upload aggregate response-pattern audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-ces-background-response-patterns
+          path: outputs/psychobusiness_ces_background_response_patterns.json
+          if-no-files-found: error
+          retention-days: 7
