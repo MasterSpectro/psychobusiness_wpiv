@@ -12,7 +12,7 @@
 |---|---|---|
 | Background — attitudes et décisions | Structure catégorielle multidimensionnelle ; les axes MCA sont descriptifs et ne sont pas présumés réflexifs. | Conserver comme bloc exploratoire, sans score psychologique unique. |
 | Connaissances objectives | KR-20 = 0,462 ; réponses correctes, incorrectes et « Don't know » doivent rester distinguées. | Ne pas présenter comme échelle unidimensionnelle de littératie financière ; conserver les profils d'items. |
-| Confiance institutionnelle | CFA ordinale WLSMV ; charges élevées ; seuils + charges comparables approximativement dans le temps et entre pays, avec réserve sur l'ajustement configurationnel et le test exact pays. | Conserver comme bloc ordinal distinct ; ne pas comparer les moyennes latentes nationales à ce stade. |
+| Confiance institutionnelle | CFA ordinale WLSMV, identification Wu–Estabrook ; RMSEA robuste très élevé dans l'ensemble, les pays, le temps et split-half malgré CFI/SRMR favorables. | Facteur réflexif unique non validé ; conserver les cinq items séparément, sans score latent ni comparaison de moyennes nationales. |
 | Confiance institutionnelle — validité externe | Corrélations intra-pays modérées avec la confiance généralisée (r ≈ 0,28–0,31) ; faibles et négatives avec l'inégalité perçue (r ≈ −0,02 à −0,10). | Soutien convergent/discriminant externe préliminaire ; les ancrages restent des items uniques. |
 | Anticipations probabilistes | MAM et ERPS construits à partir des distributions de probabilités ; ERPS capte la dispersion/incertitude et présente une structure temporelle exploitable. | Conserver les caractéristiques par domaine ; ne pas assimiler ERPS à un trait psychologique. |
 | MFA Background–Monthly | N = 19 272, vague 81 ; premier axe faiblement partagé (r = 0,168 pondéré) ; axes suivants dominés par un bloc. | Pas de facteur global commun dominant dans la MFA. |
@@ -52,8 +52,8 @@ Aucun facteur général unique, indice global, typologie de ménage ou score ind
 
 ## 5. Portes encore ouvertes
 
-1. **Confiance institutionnelle :** split-half CFA en cours ; puis résidus standardisés et dépendances locales entre institutions.
-2. **CCA :** bootstrap répondant/pays pour quantifier l'incertitude des directions ; test de robustesse aux choix de pénalisation et aux catégories rares.
+1. **Confiance institutionnelle :** CFA unidimensionnelle non acceptée ; les cinq items restent séparés. Une exploration multidimensionnelle devra être préspécifiée avant toute nouvelle estimation.
+2. **CCA :** bootstrap répondant terminé sur trois vagues ; les deux premières composantes passent les intervalles bootstrap. La robustesse à d'autres grilles de pénalisation et aux catégories rares reste une sensibilité complémentaire.
 3. **Validité discriminante :** tester les ponts contre des modèles de contexte/pays seul et des blocs isolés ; confirmer les libellés officiels des modalités b4020 et b4150 avant de nommer les patterns.
 4. **Externe :** répliquer sur une source indépendante du panel CES avant toute prétention à l'universalité.
 5. **Manuscrit :** intégrer uniquement les résultats dont le protocole, le code, l'artefact agrégé et la décision scientifique sont archivés.
@@ -71,3 +71,11 @@ Aucun facteur général unique, indice global, typologie de ménage ou score ind
 ## 7. Règle de publication
 
 Aucun construit ne sera nommé « validé » sur la seule base d'une convergence ou d'une corrélation significative. Les formulations acceptables doivent préciser le niveau de preuve : exploratoire, cohérence interne, ajustement factoriel, comparabilité, validité externe, transportabilité ou validation indépendante. Les limites et résultats négatifs restent dans le manuscrit.
+
+
+## Mise à jour finale — 10 décembre 2026
+
+- **CFA confiance institutionnelle :** modèle réflexif unique non accepté ; les cinq items restent distincts. Voir [rapport CFA révisé](monthly_wave80_trust_cfa_invariance.md).
+- **CCA :** bootstrap 199 réplications par vague et pondération terminé ; les deux premières composantes ont des intervalles de corrélation test entièrement positifs sur les vagues 73, 76 et 81. Voir [rapport bootstrap](psychobusiness_cca_bootstrap_validation.md).
+- **Validation externe :** le NY Fed SCE fournit une réplication partielle indépendante du lien connaissances–incertitude sur deux périodes. Voir [rapport SCE](psychobusiness_nyfed_sce_external_bridge_validation.md). La validation indépendante de la confiance via ESS11 reste bloquée sur l'obtention du fichier authentique.
+- **Architecture :** deux ponts statistiques CCA conservés ; aucune dimension psychologique générale ni score institutionnel unique n'est validé.

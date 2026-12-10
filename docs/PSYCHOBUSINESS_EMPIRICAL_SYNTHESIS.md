@@ -212,3 +212,12 @@ Après alignement des directions à la structure de référence, les profils dom
 **Décision :** la robustesse des deux ponts est renforcée par l'incertitude bootstrap, sans transformer ces associations en facteurs latents ou en relations causales. Le bootstrap conditionne sur les onze pays CES et ne constitue pas une validation externe indépendante.
 
 Rapport : [bootstrap CCA sur trois vagues](psychobusiness_cca_bootstrap_validation.md).
+
+
+## 16. Décision CFA révisée et validation externe NY Fed SCE
+
+L'audit final CFA à un groupe et multigroupe ne valide pas le facteur réflexif unique de confiance institutionnelle : les RMSEA robustes restent très élevés (médiane nationale 0,287 ; groupes temporels 0,313 ; split-half 0,321), malgré des CFI/TLI élevés et des SRMR faibles. Les résidus restent modestes, mais l'ajustement absolu est contradictoire. Les cinq évaluations institutionnelles sont donc conservées comme variables observées distinctes, sans score latent ni comparaison de moyennes nationales.
+
+À l'inverse, le pont « connaissances objectives ↔ incertitude anticipative » reçoit un soutien externe partiel dans le NY Fed SCE. Dans les périodes 2020–2024 et 2025–2026, les corrélations pondérées entre scores de numératie/littératie et l'IQR des anticipations d'inflation sont négatives, avec IC bootstrap 95 % entièrement négatifs. Les régressions pondérées avec contrôles âge, éducation, revenu et région confirment le signe. Cette analyse ne reproduit pas la CCA CES exacte et ne démontre aucune causalité.
+
+Rapport : [validation externe NY Fed SCE](psychobusiness_nyfed_sce_external_bridge_validation.md).

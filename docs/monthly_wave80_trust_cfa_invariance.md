@@ -102,3 +102,28 @@ La forte cohérence ne prouve pas que les cinq items soient non redondants. Les 
 2. Tester la robustesse sur une séparation split-half CFA, sans modifier les catégories.
 3. Tester une invariance partielle uniquement si des paramètres locaux précis échouent et si le modèle partiel est justifié théoriquement.
 4. Intégrer ce bloc comme dimension institutionnelle distincte dans les tests de convergente/discriminante validité avec la confiance généralisée et les attitudes sociales.
+
+
+## Décision finale après audit des modèles à un groupe — 10 décembre 2026
+
+Workflow corrigé : [48599386585](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48599386585). L'identification catégorielle Wu–Estabrook a été appliquée et les modèles à un groupe ont été estimés séparément pour l'échantillon global, chacun des onze pays, les groupes temporels et les deux moitiés indépendantes.
+
+| Échantillon | N | CFI robuste | TLI robuste | RMSEA robuste | SRMR |
+|---|---:|---:|---:|---:|---:|
+| Ensemble vague 80 | 18 679 | 0,987 | 0,973 | 0,322 | 0,029 |
+| Pays — médiane des 11 modèles | — | 0,989 | 0,979 | 0,287 | 0,026 |
+| Groupes temporels — médiane | — | 0,986 | 0,971 | 0,313 | 0,029 |
+| Split-half — médiane | — | 0,987 | 0,974 | 0,321 | 0,029 |
+
+Pour les onze modèles nationaux, le RMSEA robuste varie de 0,200 à 0,352. Les CFI/TLI et SRMR sont plus favorables, mais les indices sont contradictoires et le RMSEA reste très élevé, y compris dans les modèles estimés séparément. Le modèle réflexif à un facteur ne franchit donc pas notre règle d'acceptation.
+
+Les contraintes de seuils et de charges produisent des CFI robustes proches de 0,994 et des SRMR proches de 0,029 dans les modèles multigroupes. Les tests robustes de différences rejettent plusieurs contraintes, notamment entre pays. Les modèles configurationnels ont eux-mêmes un RMSEA robuste très élevé. Il serait donc abusif de déclarer une invariance suffisante pour comparer des moyennes latentes. Les corrélations résiduelles multigroupes restent modestes (maximum inférieur à 0,08 ; aucune supérieure à 0,10), mais cela ne compense pas l'insuffisance d'ajustement global.
+
+**Décision scientifique :**
+1. Le facteur réflexif unique « confiance institutionnelle » n'est pas validé.
+2. Les cinq items `c8011_1` à `c8011_5` restent cinq variables observées distinctes, sans score latent commun.
+3. Les associations externes avec la confiance généralisée restent des résultats relationnels au niveau des items, pas une preuve d'unidimensionnalité.
+4. Aucune moyenne latente nationale, aucun classement de pays et aucun score psychologique institutionnel ne seront publiés.
+5. Une structure multidimensionnelle ne sera proposée qu'après analyse exploratoire préspécifiée, justification théorique et réplication indépendante.
+
+**Statut final :** CFA unidimensionnelle non acceptée pour insuffisance d'ajustement absolu ; variables institutionnelles conservées séparément.

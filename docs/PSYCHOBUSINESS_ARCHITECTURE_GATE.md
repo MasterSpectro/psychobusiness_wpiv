@@ -254,3 +254,14 @@ Après alignement des composantes à la structure de référence, les variables 
 **Décision :** les deux ponts CCA passent désormais le bootstrap répondant/estimation, en plus des partitions holdout, de la réplication temporelle et du leave-one-country-out. Cette preuve est conditionnelle aux onze pays CES et à la partition externe ; les pays ne sont pas rééchantillonnés. Elle ne valide ni causalité ni facteurs psychologiques réflexifs.
 
 Rapport : [validation bootstrap CCA](psychobusiness_cca_bootstrap_validation.md).
+
+
+## 16. Décision finale sur la confiance institutionnelle et validation externe indépendante
+
+Le workflow CFA corrigé [48599386585](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48599386585) a estimé les modèles à un facteur séparément. Le RMSEA robuste médian est de 0,287 entre les onze pays, 0,313 entre groupes temporels et 0,321 en split-half ; l'ajustement global est donc insuffisant malgré des CFI/TLI élevés et des SRMR faibles. Les résidus multigroupes sont modestes (maximum inférieur à 0,08), mais ne réparent pas ce défaut.
+
+**Décision :** le facteur réflexif unique de confiance institutionnelle n'est pas accepté. Les cinq items restent cinq variables observées distinctes ; aucune moyenne latente, aucun classement national et aucun score psychologique commun ne sont autorisés. Les résultats d'ancrage externe antérieurs s'interprètent au niveau des items seulement.
+
+En revanche, le pont « connaissances objectives ↔ incertitude anticipative » reçoit un soutien externe partiel indépendant. Le workflow NY Fed SCE [48600387689](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48600387689) trouve, dans deux périodes américaines indépendantes, des corrélations pondérées négatives entre numératie/littératie et l'IQR des anticipations d'inflation, avec intervalles bootstrap entièrement négatifs. Cette réplication concerne un analogue conceptuel de l'ERPS, non le ERPS CES exact, et ne valide pas la CCA entière.
+
+Rapport : [validation externe NY Fed SCE](psychobusiness_nyfed_sce_external_bridge_validation.md). La validation externe de la confiance institutionnelle par ESS Round 11 reste en attente du fichier microdonnées authentique.
