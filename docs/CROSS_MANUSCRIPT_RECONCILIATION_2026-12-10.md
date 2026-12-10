@@ -121,6 +121,19 @@ The current Background CSV contains 169,785 distinct non-empty identifiers; the 
 3. Article 1's French reference analysis does not support H1 or H2 at the 5% level in the completed run-81 baseline. Article 2's two CCA bridges remain exploratory statistical associations, not validated reflective psychological factors and not causal effects.
 4. Do not create a pooled headline conclusion, global Psychobusiness score or causal narrative by combining the two manuscripts.
 
+### Cross-paper comparison table
+
+| Dimension | Article 1 — WPIV | Article 2 — Psychobusiness multivariate | Required interpretation |
+|---|---|---|---|
+| Geography and period | France; 78 raw monthly waves (4–81), April 2020–September 2026 | Eleven CES countries; principal linked multivariate analysis at wave 81 | Different populations and designs; sample sizes must not be equated. |
+| Main analytical sample | M2/M3: 140,352 respondent-wave observations, 13,475 respondents; M3 predictor waves 4–80 | Wave-81 linked sample: 20,035 records; 19,272 complete cases for the multiblock/CCA analysis | Report each sample definition alongside its table. |
+| Individual uncertainty | U_it: normalized Shannon entropy over six harmonized probability bins | price_erps, home_price_erps, income_erps: separate ordinal uncertainty features from ten-bin distributions | Related conceptual family, but not the same variable or scale. Article 2 is not a direct replication of the WPIV entropy coefficient. |
+| Group-level measure | D_g,-i,t: leave-one-out SD of point inflation expectations within income-quintile-by-wave cells | CCA/MFA components combine Background and Monthly feature blocks | No direct one-to-one equivalence between D_g,-i,t and a canonical component. |
+| Outcome | Next-wave household spending expectation C6120(t+1) | Multivariate association structure; external SCE bridge to expectations | Article 2 does not estimate the WPIV spending equation. |
+| Main evidence | H1 from M2 and H2 from M3 are not supported at 5% in the French WGT reference analysis | Two regularized canonical associations are reproducible; MFA indicates weak cross-block commonality; one-factor trust CFA is not supported | These findings are not contradictory and do not validate a single global Psychobusiness factor. |
+| External evidence | Quarterly employment-probability extension is secondary/exploratory | SCE external bridge is a separate partial association | Neither is causal validation. |
+
+
 ## 5. Release gate — remaining work
 
 - [ ] Retrieve the latest full WPIV pipeline artifact from run [48649474019](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48649474019); the earlier run 48642938791 is superseded. Run 48649474019 remains in progress.
