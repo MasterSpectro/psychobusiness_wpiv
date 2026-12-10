@@ -31,28 +31,28 @@ The knowledge items must retain “Skipped,” “Don’t know,” and structura
 
 ### B. Monthly economic expectations and perceptions
 
-- Inflation: qualitative, open-ended and probabilistic measures, including 3-year expectations.
-- Housing: home-price expectations, including probabilistic bins.
+- Inflation: qualitative, open-ended and probabilistic measures, including 3-year and 5-year expectations.
+- Housing: qualitative, open-ended and probabilistic home-price expectations.
 - Household income: qualitative, open-ended and probabilistic expectations.
 - Household spending: qualitative, open-ended and bracketed answers. In particular, the ECB combines `c6020` with `c6030`, and `c6120` with `c6130`; the open-ended fields must not be analysed alone.
 - Economic outlook and unemployment: `c4010`, `c4020`, `c4030`, `c4031`.
-- Housing finance: mortgage-rate expectations, credit access, liquidity and institutional trust.
+- Housing finance: mortgage-rate expectations, credit access, liquidity and institutional trust; savings-account and mortgage-rate open-ended expectations (`c5014`, `c5114`) appear only in wave 81 of the current release.
 - Employment and household controls: age, income quintile, employment status and other relevant characteristics.
 
 ### C. Quarterly behaviours and vulnerability
 
 - Job-search status, job-search intensity, job offers and job satisfaction.
-- Probabilities of finding a job, losing a job and looking for a job.
+- Probabilities of finding a job, losing a job and looking for a job. These have different employment-status filters and must not be compared as if they shared a common respondent universe.
 - Credit applications and application type.
 - Late-payment experience and expectations.
-- Stock-market expectations and uncertainty.
+- Stock-market expectation (`q5013`) and its conditional uncertainty item (`q5022`); the latter is currently blank in the released Quarterly file and is excluded pending reconciliation.
 
 Multi-response grids must remain multiple-response/binary indicators; do not force them into a single ordinal scale.
 
 ## 3. Feature engineering rules
 
 1. Preserve original variables and codes. Every derived feature must have a reproducible transformation record.
-2. Use official response labels to distinguish substantive answers, explicit unknowns, refusals/skips and structural nonapplicability.
+2. Use official response labels and filtering rules to distinguish substantive answers, explicit unknowns, refusals/skips, structural nonapplicability and conditional universes.
 3. For probabilistic bins, apply the ECB eligibility rules: complete vector; component values in range; exact sum of 100; exclude two non-adjacent selected bins. Then estimate implied respondent-level distributions using the documented triangular/generalised-beta procedure. Keep old and new bin systems separate at wave 31.
 4. For open-ended spending measures, follow the ECB's conditional combination of numeric and bracketed responses; inspect outliers and winsorisation sensitivity.
 5. For qualitative items, preserve ordered categories and direction. Net balances may be produced for descriptive benchmarking but must not replace the original categories in exploratory measurement.
