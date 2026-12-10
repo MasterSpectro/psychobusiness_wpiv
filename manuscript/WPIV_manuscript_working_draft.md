@@ -251,6 +251,52 @@ Temporal estimates are less stable. In the six-country cohort, the median split 
 A formal pooled interaction test of equality of the early- and late-period U_it slopes was estimated successfully in GitHub Actions [run 74](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48401636269). For each cohort, the model uses the same strict M3 sample as the full-period sensitivity, WGT weights, respondent and country × wave fixed effects, and respondent-clustered standard errors. The coefficient on U_it × late-period is the directly estimated late-minus-early slope difference. In the six-country cohort (split at wave 46; N = 659,711; 60,351 respondents), the difference is +0.5504 (SE = 0.1402, p = 0.000087). The baseline early-period U_it coefficient is −0.5904; the implied late-period slope is approximately −0.0400 (= −0.5904 + 0.5504). This is evidence that the conditional U_it association is substantially weaker in the later period within this six-country pooled sample. In the eleven-country cohort (split at wave 55; N = 568,239; 66,946 respondents), the slope difference is −0.0397 (SE = 0.1463, p = 0.786); the early-period coefficient is −0.2105 and the implied late-period slope is approximately −0.2502. There is no evidence of a period difference in the eleven-country cohort. The contrast between cohorts means that temporal heterogeneity is not a general result across the two international samples. The split points are cohort-specific median predictor waves, so the two interaction estimates are not a common-date comparison. These are exploratory stability diagnostics, not tests of a causal structural break; they do not alter the weighted full-period primary estimates or the French confirmatory benchmark.
 
 Taken together, the robustness audit strengthens the evidence that the pooled negative U_it association is insensitive to the weighting choice within the strict international samples, but it qualifies any claim of temporal stability. The pooled D_gt result remains unsupported. International estimates remain exploratory and separate from the French confirmatory benchmark; all coefficients are conditional associations, not causal effects.
+### 7.5. Temporal-cutoff and leave-one-country-out sensitivity (run 77)
+
+GitHub Actions [run 77](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48410824397) completed the common-cutoff and LOCO analyses on the strict M3 complete-case samples. The cutoff rule uses common absolute predictor-wave cutoffs (40, 46, 55 and 65) and requires at least eight distinct waves in each period. The tested cutoffs are sensitivity choices, not data-selected break dates.
+
+| Cohort | Cutoff wave | Early / late waves | Early / late N | Late-minus-early U_it slope difference (SE) | p-value |
+|---|---:|---:|---:|---:|---:|
+| Six countries | 40 | 37 / 40 | 279,146 / 380,565 | +0.6499 (0.1517) | <0.001 |
+| Six countries | 46 | 43 / 34 | 330,793 / 328,918 | +0.5504 (0.1402) | <0.001 |
+| Six countries | 55 | 52 / 25 | 418,076 / 241,635 | +0.1906 (0.1356) | 0.160 |
+| Six countries | 65 | 62 / 15 | 523,836 / 135,875 | +0.0574 (0.1616) | 0.722 |
+| Eleven countries | 40 | 13 / 40 | 132,816 / 435,423 | +0.2739 (0.1626) | 0.092 |
+| Eleven countries | 46 | 19 / 34 | 195,544 / 372,695 | +0.2292 (0.1586) | 0.148 |
+| Eleven countries | 55 | 28 / 25 | 290,406 / 277,833 | −0.0397 (0.1463) | 0.786 |
+| Eleven countries | 65 | 38 / 15 | 413,647 / 154,592 | −0.1309 (0.1692) | 0.439 |
+
+The six-country results show a significant positive late-minus-early slope difference for cutoffs 40 and 46, but not for 55 or 65. Thus, the evidence of attenuation depends on where the temporal split is placed. In the eleven-country cohort, none of the four differences is statistically significant. The 13-wave early period at cutoff 40 also makes that comparison less balanced than the six-country cutoff-40 split. These results do not identify a unique structural-break date.
+
+The LOCO exercise re-estimates the interaction at each cohort's median cutoff (wave 46 for six countries; wave 55 for eleven countries), excluding one country at a time:
+
+| Six-country cohort: country excluded | Late-minus-early difference | p-value |
+|---|---:|---:|
+| Belgium | +0.5345 | <0.001 |
+| Germany | +0.3359 | 0.050 |
+| Spain | +0.5840 | <0.001 |
+| France | +0.5825 | <0.001 |
+| Italy | +0.6738 | <0.001 |
+| Netherlands | +0.5730 | <0.001 |
+
+| Eleven-country cohort: country excluded | Late-minus-early difference | p-value |
+|---|---:|---:|
+| Austria | −0.0621 | 0.674 |
+| Belgium | −0.0449 | 0.762 |
+| Germany | −0.0840 | 0.640 |
+| Greece | −0.0376 | 0.797 |
+| Spain | −0.0037 | 0.982 |
+| Finland | −0.0472 | 0.749 |
+| France | −0.0769 | 0.621 |
+| Ireland | −0.0470 | 0.749 |
+| Italy | +0.0871 | 0.587 |
+| Netherlands | −0.0671 | 0.659 |
+| Portugal | −0.0426 | 0.771 |
+
+In the six-country cohort, the interaction remains positive and statistically significant after each single-country exclusion (Germany is borderline at p = 0.0496 before rounding). This indicates that the result at the median split is not driven by one country. In the eleven-country cohort, no LOCO interaction is statistically significant. The LOCO evidence therefore reinforces the cohort-specific nature of the temporal result; it does not establish that the result generalizes to a broader set of countries.
+
+Overall, run 77 qualifies the earlier median-split finding: temporal attenuation is robust to single-country deletion in the six-country sample, but its significance is not robust to all tested cutoff dates, and it is not detected in the eleven-country sample. These are exploratory stability diagnostics based on the strict M3 sample, not causal tests or proof of a structural break. The weighted full-period pooled estimates, the null pooled D_gt result, and the French confirmatory benchmark remain unchanged.
+
 ## 8. Limitations
 
 Several limitations constrain interpretation. First, the CES is an online panel combining probabilistic and non-probabilistic components. Survey weights address observed calibration dimensions but cannot guarantee the absence of unobserved selection. Second, all key measures are self-reported and may be affected by measurement error, rounding and response behaviour. Third, U_it is entropy over six harmonized categorical scenarios, not the variance of a continuous subjective inflation distribution. Fourth, C6120 is an expectation and not realized spending. Fifth, D_gt measures dispersion in point expectations within an income group and wave; it is not a polarization index or a causal social-influence measure. Sixth, the fixed-effects model estimates conditional within-person associations and does not establish causality.
