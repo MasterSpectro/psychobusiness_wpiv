@@ -177,3 +177,18 @@ The first pattern links objective knowledge-item response profiles with the ERPS
 **Decision:** the CCA identifies two reproducible cross-block association patterns within wave 81, despite the weak shared axis in MFA. The result supports a modular architecture with multiple bridges, not one general Psychobusiness factor. The canonical directions still require temporal and leave-one-country-out validation before any substantive naming.
 
 Detailed report: [regularized CCA Background–Monthly wave 81](psychobusiness_regularized_cca_wave81.md). Temporal replication on waves 73, 76 and 81 has been launched.
+
+
+## 10. Institutional trust — ordinal CFA gate
+
+The corrected threshold-first ordinal CFA completed in run [48593757423](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48593757423). The five institutional-trust items have high, stable standardized loadings (country ranges by item: 0.767–0.968; temporal ranges: 0.806–0.942).
+
+The thresholds-plus-loadings model has acceptable approximate fit:
+- across eleven countries: CFI scaled 0.99399, TLI 0.99866, RMSEA scaled 0.07394, SRMR 0.02851;
+- across three disjoint wave-assignment groups (74, 77, 80): CFI scaled 0.99396, TLI 0.99824, RMSEA scaled 0.07791, SRMR 0.02925.
+
+Temporal loading/threshold constraints do not worsen fit (ΔCFI +0.00038; ΔRMSEA −0.00572; WLSMV difference p = 0.329). Across countries, approximate fit changes are negligible (ΔCFI −0.00009; ΔRMSEA −0.00261), but the exact WLSMV test rejects strict equality (p = 1.22 × 10⁻³³). The unconstrained configural model also has a high scaled RMSEA (~0.316), despite favorable CFI/SRMR, so this remains a visible caveat.
+
+**Decision:** retain institutional trust as a coherent, distinct ordinal measurement block; temporal comparability is encouraging, cross-country comparability is approximate rather than exact. Do not yet compare latent country means. Do not merge institutional trust with generalized trust (Background b4100). Residual dependence and split-half CFA checks remain.
+
+Detailed report: [institutional trust ordinal CFA](monthly_wave80_trust_cfa_invariance.md).
