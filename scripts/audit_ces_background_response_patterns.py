@@ -123,7 +123,7 @@ def main() -> None:
                     "4": "Don't know",
                     "-888": "Skipped",
                 },
-                "note": "Local category workbook incorrectly labels code 1 as Skipped; official guide takes precedence."
+                "note": "Local category workbook incorrectly labels code 1 as Skipped; official guide identifies it as the correct answer and takes precedence."
             }
         },
         "distributions": results,
@@ -152,6 +152,6 @@ if __name__ == "__main__":
 
 # 2026-12-10: keep country-level response modalities separate for empirical screening.
 
-# 2026-12-10: treat B5020 code 1 as a substantive wrong answer, not a skip.
+# 2026-12-10: treat B5020 code 1 as the substantive correct answer, not a skip.
 
 # 2026-12-10: map standard CES negative sentinels before country frequency summaries.
