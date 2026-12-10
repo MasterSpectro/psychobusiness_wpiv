@@ -59,7 +59,7 @@ Les associations sont répétées sur les vagues 73, 76 et 81 lorsque les famill
 
 Un test leave-one-country-out est effectué sur la vague 81 : chaque pays est retiré entièrement de l'entraînement, puis prédit à partir des dix autres pays. Le modèle utilise les caractéristiques Background sans indicatrice du pays exclu. La référence est la moyenne pondérée des dix pays d'entraînement.
 
-### 3.6 Évaluation prédictive temporelle
+### 3.5 Évaluation prédictive temporelle
 
 Un modèle est entraîné sur la vague 73 et évalué sur la vague 81. Les résultats sont calculés sur l'ensemble du test, puis séparément sur les répondants de vague 81 absents de la vague 73. Le modèle complet, fondé sur les catégories Background et le pays, est comparé à une référence comprenant le pays seul. Cette évaluation constitue un test de transport temporel au sein de la CES, et non une validation externe indépendante.
 
