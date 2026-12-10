@@ -141,7 +141,8 @@ The current Background CSV contains 169,785 distinct non-empty identifiers; the 
 | Article 1 M3 descriptive table | `analysis/wpiv_m3_descriptives.py` | `wpiv_m3_descriptives.json` |
 | Article 1 no-lag FE and dynamic-panel GMM diagnostics | `analysis/wpiv_dynamic_panel_bias.py` | `wpiv_dynamic_panel_bias.json` |
 | Article 2 variable coding, linked sample and descriptive statistics | `analysis/psychobusiness_cca_descriptives.py` | `psychobusiness_cca_descriptives_wave81.json` |
-| Article 2 regularized CCA and bootstrap structure correlations | `scripts/run_psychobusiness_cca_bootstrap.py`; `analysis/export_cca_full_loadings.py` | `psychobusiness_cca_bootstrap_wave81.json`; full loading supplement in `docs/psychobusiness_cca_wave81_full_loadings.md` |
+| Article 2 primary regularized CCA (three 70/30 partitions) | `scripts/run_psychobusiness_regularized_cca.py` | `psychobusiness_regularized_cca_wave81.json`; three-split medians/ranges and Holm tests reported separately from bootstrap results |
+| Article 2 bootstrap structure correlations (one separate 70/30 reference split, seed 20261233) | `scripts/run_psychobusiness_cca_bootstrap.py`; `analysis/export_cca_full_loadings.py` | `psychobusiness_cca_bootstrap_wave81.json`; full loading supplement in `docs/psychobusiness_cca_wave81_full_loadings.md` |
 | Article 2 leave-one-country-out CCA | `scripts/run_psychobusiness_loco_cca.py` | `psychobusiness_loco_cca_wave81.json` |
 | Article 2 block-balanced MFA | `scripts/run_psychobusiness_block_balanced_mfa.py` | `psychobusiness_block_balanced_mfa_wave81.json` |
 | Article 2 ordinal trust CFA/invariance | `scripts/run_psychobusiness_ordinal_cfa_invariance.R` | `psychobusiness_ordinal_cfa_invariance_trust.json` |
