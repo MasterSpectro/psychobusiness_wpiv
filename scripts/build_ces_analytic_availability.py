@@ -146,7 +146,7 @@ def load_category_labels(variables: set[str]) -> tuple[dict[str, dict[str, str]]
     # Negative sentinel codes may be present in the data even when omitted
     # from a category-label sheet. Retain them as unmapped special codes.
     # Current ECB Microdata Guide v9/v10 overrides a stale local label:
-    # B5020 code 1 is "More than EUR 102" (substantive incorrect answer),
+    # B5020 code 1 is "More than EUR 102" (substantive correct answer),
     # while -888 is the hidden "Skipped" nonresponse code.
     labels["b5020"] = {
         "1": "More than €102",
