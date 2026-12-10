@@ -400,7 +400,7 @@ The results contribute by separating two dimensions of belief distributions that
 
 The data source must be cited as **ECB Consumer Expectations Survey**.
 
-The paper must include the following acknowledgement:
+Acknowledgement:
 
 > This paper uses data from the ECB Consumer Expectations Survey.
 
