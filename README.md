@@ -137,3 +137,10 @@ Audit final : la CFA ordinale WLSMV à un facteur de confiance institutionnelle 
 ### ESS Round 11 — acquisition API
 
 Le pipeline ESS11 peut être lancé manuellement via GitHub Actions. Après connexion au portail ESS, enregistrer l'identifiant utilisateur du portail dans le secret de dépôt `ESS_API_USER_ID`, puis lancer le workflow `Psychobusiness ESS11 independent external trust validation`. L'API ESS bêta accepte le DOI `10.21338/ess11e04_2` et les formats CSV/Parquet/SPSS/Stata ; le paramètre `userId` sert au suivi statistique, pas à l'authentification. Certains fichiers volumineux peuvent ne pas être servis par l'API : en cas d'échec, télécharger le fichier depuis le portail et utiliser le pipeline local décrit dans [le plan ESS11](docs/PSYCHOBUSINESS_EXTERNAL_VALIDATION_ESS11_PLAN.md). Les microdonnées ne sont jamais committées ni exportées comme artefact ; seuls le rapport agrégé et le manifeste SHA-256 le sont.
+
+
+## Manuscrits et clôture éditoriale
+
+- [Manuscrit WPIV](manuscript/WPIV_manuscript_working_draft.md) — article confirmatoire français avec extensions internationales exploratoires.
+- [Manuscrit Psychobusiness multivarié](manuscript/PSYCHOBUSINESS_CES_MULTIVARIATE.md) — architecture empirique modulaire, deux ponts interblocs et validation externe partielle NY Fed SCE.
+- [Audit de préparation à la publication des deux articles](docs/PUBLICATION_READINESS_TWO_ARTICLES.md) — critères de fermeture scientifique, reproductibilité, données et soumission. Les manuscrits restent des versions de travail tant que les portes indiquées ne sont pas toutes franchies.
