@@ -50,7 +50,7 @@ def main():
         usecols=[c for c in ["a0010","a0020","a0030","wgt","wgt_q"] if c in header]
         usecols += [c for c in candidates if c not in usecols]
         # Aggregate per country x round and per-variable valid counts in bounded chunks.
-        totals={c:{"valid":0,"missing":0,"values":{}} for c in candidates}
+        totals={c:{"nonblank":0,"blank":0,"negative_codes":{},"values":{}} for c in candidates}
         groups={}
         row_count=0
         id_key_dupes=0
@@ -60,37 +60,58 @@ def main():
             for c in candidates:
                 s=chunk[c].astype("string").str.strip()
                 s=s.replace({"":pd.NA,"nan":pd.NA,"NaN":pd.NA,"None":pd.NA})
-                valid=int(s.notna().sum()); totals[c]["valid"]+=valid
-                totals[c]["missing"]+=int(len(s)-valid)
-                if valid:
-                    vc=s.value_counts(dropna=True)
+                blank=s.isna() | s.isin(["","nan","NaN","None"])
+                nonblank=int((~blank).sum())
+                totals[c]["nonblank"]+=nonblank
+                totals[c]["blank"]+=int(blank.sum())
+                if nonblank:
+                    present=s[~blank]
+                    vc=present.value_counts(dropna=True)
                     dest=totals[c]["values"]
                     for k,v in vc.items():
-                        # Cap categorical frequency maps to keep the artifact compact.
+                        # Cap frequency maps; explicitly mark the cap below.
                         if len(dest)<80 or str(k) in dest: dest[str(k)]=dest.get(str(k),0)+int(v)
+                    neg=present[present.str.match(r"^-\\d+(?:\\.\\d+)?$",na=False)].value_counts()
+                    for k,v in neg.items():
+                        nk=str(k); totals[c]["negative_codes"][nk]=totals[c]["negative_codes"].get(nk,0)+int(v)
             if "a0020" in chunk.columns:
                 country=chunk["a0020"].fillna("NA").astype(str)
                 wave=chunk["a0030"].fillna("NA").astype(str) if "a0030" in chunk.columns else pd.Series(["NA"]*len(chunk),index=chunk.index)
                 frame=pd.DataFrame({"country":country,"wave":wave})
                 if "a0010" in chunk.columns:
                     frame["id"]=chunk["a0010"].fillna("NA").astype(str)
-                for (co,wa),g in frame.groupby(["country","wave"],dropna=False):
+                for (co,wa),idx in frame.groupby(["country","wave"],dropna=False).groups.items():
                     key=f"{co}|{wa}"
-                    entry=groups.setdefault(key,{"country":str(co),"wave":str(wa),"n":0,"id_unique":set()})
-                    entry["n"]+=len(g)
-                    if "id" in g:
-                        entry["id_unique"].update(g["id"].unique().tolist())
+                    entry=groups.setdefault(key,{"country":str(co),"wave":str(wa),"n":0,"id_unique":set(),
+                        "variable_nonblank":{c:0 for c in candidates},"sum_w":0.0,"sum_w2":0.0})
+                    entry["n"]+=len(idx)
+                    if "id" in frame.columns:
+                        entry["id_unique"].update(frame.loc[idx,"id"].unique().tolist())
+                    for var in candidates:
+                        if var in chunk.columns:
+                            sv=chunk.loc[idx,var].astype("string").str.strip()
+                            entry["variable_nonblank"][var]+=int((sv.notna() & ~sv.isin(["","nan","NaN","None"])).sum())
+                    weight_col="wgt_q" if "wgt_q" in chunk.columns else ("wgt" if "wgt" in chunk.columns else None)
+                    if weight_col:
+                        weights=pd.to_numeric(chunk.loc[idx,weight_col],errors="coerce").dropna()
+                        entry["sum_w"]+=float(weights.sum())
+                        entry["sum_w2"]+=float((weights**2).sum())
         variable_report={}
         for c,v in totals.items():
-            variable_report[c]={"valid_n":v["valid"],"missing_n":v["missing"],
-                "missing_pct":round(100*v["missing"]/row_count,4) if row_count else None,
-                "distinct_values_observed":len(v["values"]),
+            variable_report[c]={"nonblank_n":v["nonblank"],"blank_n":v["blank"],
+                "blank_pct":round(100*v["blank"]/row_count,4) if row_count else None,
+                "distinct_values_captured":len(v["values"]),
+                "value_counts_truncated_at_80":len(v["values"])>=80,
+                "negative_code_counts":dict(sorted(v["negative_codes"].items())),
                 "value_counts":dict(sorted(v["values"].items(),key=lambda x:(-x[1],x[0]))[:80])}
         group_report=[]
         for key,g in sorted(groups.items()):
             # Number of distinct IDs is a diagnostic only; IDs themselves are discarded.
+            effective_n=(g["sum_w"]**2/g["sum_w2"]) if g["sum_w2"]>0 else None
             group_report.append({"country":g["country"],"wave":g["wave"],"n_rows":g["n"],
-                                 "n_distinct_ids":len(g["id_unique"]) if g["id_unique"] else None})
+                "n_distinct_ids":len(g["id_unique"]) if g["id_unique"] else None,
+                "effective_n_from_weights":round(effective_n,2) if effective_n is not None else None,
+                "variable_nonblank_n":g["variable_nonblank"]})
         report["files"].append({"file":name,"status":"audited","sha256":sha256(p),
             "n_rows":row_count,"n_columns":len(header),"columns":header,
             "candidate_variables":candidates,"variable_coverage":variable_report,
