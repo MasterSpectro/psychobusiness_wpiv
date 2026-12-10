@@ -40,6 +40,7 @@ SEED = {
 }
 WEIGHTS = {"wgt": "Monthly", "wgt_q": "Quarterly", "wgt_t": "Topical"}
 CHUNK = 50000
+NEGATIVE_SENTINELS = ("-888", "-999", "-777", "-666", "-555")
 
 
 def family_match(name: str) -> bool:
@@ -187,24 +188,37 @@ def main() -> None:
         wave_counts: dict[str, dict] = {}
         for chunk in pd.read_csv(path, usecols=read_cols, dtype=str, chunksize=CHUNK, low_memory=False):
             rows += len(chunk)
+            normalized_matrix = chunk[present].astype("string").apply(lambda col: col.str.strip())
+            blank_matrix = normalized_matrix.isna() | normalized_matrix.isin(["", "nan", "NaN", "None"])
+            nonblank_counts = (~blank_matrix).sum()
+            blank_counts = blank_matrix.sum()
             for var in present:
-                s = chunk[var].astype("string").str.strip()
-                blank = s.isna() | s.isin(["", "nan", "NaN", "None"])
-                counts[var]["nonblank_n"] += int((~blank).sum())
-                counts[var]["blank_n"] += int(blank.sum())
-                for code in special_codes.get(var, set()):
-                    n = int((s == code).sum())
+                counts[var]["nonblank_n"] += int(nonblank_counts[var])
+                counts[var]["blank_n"] += int(blank_counts[var])
+
+            # Count standard negative sentinels in vectorized passes across the full module matrix.
+            for code in NEGATIVE_SENTINELS:
+                code_counts = normalized_matrix.eq(code).sum()
+                for var, n in code_counts.items():
+                    if n:
+                        counts[var]["special_code_counts"][code] = counts[var]["special_code_counts"].get(code, 0) + int(n)
+
+            # Positive special categories (e.g. "Skipped", "Don't know") are variable-specific.
+            for var, codes in special_codes.items():
+                if var not in present:
+                    continue
+                for code in codes:
+                    if code.startswith("-"):
+                        continue
+                    n = int(normalized_matrix[var].eq(code).sum())
                     if n:
                         counts[var]["special_code_counts"][code] = counts[var]["special_code_counts"].get(code, 0) + n
-            # Aggregate the entire candidate matrix by survey round in one pass.
-            # Only per-wave row and nonblank counts are retained; no respondent rows are exported.
-            if "a0030" in chunk.columns:
-                wave_labels = chunk["a0030"].astype("string").str.strip().fillna("MISSING_WAVE")
+
+            # Aggregate the full variable matrix by survey round; only counts are retained.
+            if "a0030" in normalized_matrix.columns:
+                wave_labels = normalized_matrix["a0030"].fillna("MISSING_WAVE")
                 row_counts = wave_labels.value_counts(dropna=False)
-                value_matrix = chunk[present].astype("string").apply(lambda col: col.str.strip())
-                value_matrix = value_matrix.replace(["", "nan", "NaN", "None"], pd.NA)
-                if "a0030" in value_matrix.columns:
-                    value_matrix = value_matrix.drop(columns=["a0030"])
+                value_matrix = normalized_matrix.drop(columns=["a0030"])
                 grouped = value_matrix.groupby(wave_labels).count()
                 for label, row_n in row_counts.items():
                     label = str(label)
