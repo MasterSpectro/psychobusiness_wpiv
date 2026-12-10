@@ -1,0 +1,39 @@
+name: Psychobusiness CCA country-stratified bootstrap
+on:
+  push:
+    branches: ["research/**"]
+    paths:
+      - "data/raw/ecb.CES_data_background.en.csv"
+      - "data/raw/ecb.CES_data_2026_monthly.en.csv"
+      - "scripts/run_psychobusiness_regularized_cca.py"
+      - "scripts/run_psychobusiness_cca_bootstrap.py"
+      - ".github/workflows/psychobusiness-cca-bootstrap.yml"
+  workflow_dispatch:
+jobs:
+  cca-bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        wave: ["73","76","81"]
+    env:
+      CES_WAVE: ${{ matrix.wave }}
+      CCA_BOOTSTRAPS: "199"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade numpy pandas
+      - name: Run country-stratified CCA bootstrap
+        run: python scripts/run_psychobusiness_cca_bootstrap.py
+      - name: Upload aggregate-only bootstrap report
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-cca-bootstrap-wave-${{ matrix.wave }}
+          path: outputs/psychobusiness_cca_bootstrap_wave${{ matrix.wave }}.json
+          if-no-files-found: error
+          retention-days: 7
