@@ -35,11 +35,12 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--out", default="outputs/psychobusiness_ces_variable_coverage.json")
     args=ap.parse_args()
-    files=sorted(RAW.glob("*.csv"))
+    files=sorted(RAW.glob("ecb.CES_data_*.csv"))
     if not files: raise FileNotFoundError(f"No CSV files in {RAW}")
     report={"status":"incomplete","scope":"aggregate-only; no respondent identifiers or row-level records exported",
             "files":[],"module_summary":{},"variables":[],"wave_coverage":[],"limitations":[
-            "Availability means a column exists in a released file; non-missing rates are computed from observed cells.",
+            "Availability means a column exists in a released CES file; non-missing rates are computed from observed cells.",
+            "Background files have no A0030 wave field; their availability is reported at module/file level, not assigned an invented wave.",
             "Special codes are counted separately and are not treated as valid answers.",
             "The report does not establish measurement validity, questionnaire-universe equivalence or cross-country invariance.",
             "Files with different release dates may overlap; row counts must not be summed as unique respondents."
@@ -55,8 +56,9 @@ def main():
                   "rows":rows,"columns_detected":len(cols),"wave_min":None,"wave_max":None,
                   "waves":[]}
         module_files.setdefault(mod,[]).append(file_rec)
-        if "A0030" in df:
-            waves=sorted({str(x) for x in clean_col(df["A0030"]).dropna().unique()},
+        wave_col=next((x for x in df.columns if x.lower()=="a0030"), None)
+        if wave_col:
+            waves=sorted({str(x) for x in clean_col(df[wave_col]).dropna().unique()},
                          key=lambda x: float(x) if re.fullmatch(r"-?\d+(\.\d+)?",x) else x)
             file_rec["waves"]=waves
             file_rec["wave_min"]=waves[0] if waves else None
@@ -74,8 +76,8 @@ def main():
             rec["files"].append(path.name); rec["rows"]+=rows
             rec["nonblank"]+=n_valid; rec["valid"]+=valid; rec["file_presence"]+=1
             for code,count in specials.items(): rec["special"][code]+=count
-            if "A0030" in df:
-                wave=clean_col(df["A0030"])
+            if wave_col:
+                wave=clean_col(df[wave_col])
                 for w, idx in wave.groupby(wave, dropna=True).groups.items():
                     sw=s.loc[idx]; wn=len(sw)
                     wspecial={code:int((sw==code).sum()) for code in SPECIAL}
