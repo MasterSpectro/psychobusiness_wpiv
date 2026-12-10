@@ -390,7 +390,7 @@ The analysis uses public-use CES microdata for scientific research only. Respond
 - Georgarakos, D., & Kenny, G. (2022). Household spending and fiscal support during the COVID-19 pandemic: Insights from a new consumer survey. *Journal of Monetary Economics*, 129, S1–S14. https://doi.org/10.1016/j.jmoneco.2022.02.007
 - Kostyshyna, O., & Petersen, L. (2024; revised July 2026). *The Effect of Inflation Uncertainty on Household Expectations and Spending*. NBER Working Paper No. 32939. https://doi.org/10.3386/w32939
 - Krüger, F., & Pavlova, L. (2024). Quantifying subjective uncertainty in survey expectations. *International Journal of Forecasting*, 40(2), 796–810. https://doi.org/10.1016/j.ijforecast.2023.06.001
-- Shannon, C. E. (1948). A mathematical theory of communication. *The Bell System Technical Journal*, 27(3), 379–423; 27(4), 623–656. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
+- Shannon, C. E. (1948). A mathematical theory of communication. *The Bell System Technical Journal*, 27(3), 379–423. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x; 27(4), 623–656. https://doi.org/10.1002/j.1538-7305.1948.tb00917.x
 - Zhao, Y. (2022). Uncertainty and disagreement of inflation expectations: Evidence from household-level qualitative survey responses. *Journal of Forecasting*, 41(4), 810–828. https://doi.org/10.1002/for.2834
 
 ## 10. Quarterly labour-market expectations: secondary extension
