@@ -96,3 +96,6 @@ Livrables rédigés :
 - [Synthèse empirique Psychobusiness](docs/PSYCHOBUSINESS_EMPIRICAL_SYNTHESIS.md).
 - [Manuscrit exploratoire CES multivarié](manuscript/PSYCHOBUSINESS_CES_MULTIVARIATE.md).
 - [Protocole de validation multivariée mis à jour](docs/PSYCHOBUSINESS_MULTIVARIATE_VALIDATION.md).
+
+
+Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV et tests d'invariance du bloc de cinq items de confiance institutionnelle CES. Le protocole est [documenté ici](docs/ordinal_cfa_invariance_trust_protocol.md). Les workflows sont en cours ; aucun résultat de CFA/invariance n'est revendiqué avant vérification.
