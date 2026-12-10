@@ -32,16 +32,16 @@ Les six intervalles sont entièrement négatifs.
 
 ## Régressions pondérées avec contrôles
 
-Les modèles contrôlent âge, éducation, revenu et région. Coefficients sur Q9_iqr :
+Les modèles contrôlent âge, éducation, revenu, région **et la médiane de l'anticipation d'inflation (Q9_cent50)**. Coefficients sur Q9_iqr :
 
 | Période | Score | Coefficient | SE HC3 | p-value | R² |
 |---|---|---:|---:|---:|---:|
-| 2025–26 | Numératie | −1,769 | 0,160 | 2,6e−28 | 0,290 |
-| 2025–26 | Littératie | −2,577 | 0,459 | 1,9e−8 | 0,229 |
-| 2025–26 | Total exploratoire | −1,540 | 0,141 | 9,1e−28 | 0,302 |
-| 2020–24 | Numératie | −1,608 | 0,093 | 2,0e−66 | 0,222 |
-| 2020–24 | Littératie | −2,489 | 0,218 | 3,1e−30 | 0,187 |
-| 2020–24 | Total exploratoire | −1,417 | 0,076 | 7,6e−78 | 0,236 |
+| 2025–26 | Numératie | −1,784 | 0,163 | 8,0e−28 | 0,294 |
+| 2025–26 | Littératie | −2,605 | 0,466 | 2,2e−8 | 0,232 |
+| 2025–26 | Total exploratoire | −1,555 | 0,144 | 3,6e−27 | 0,307 |
+| 2020–24 | Numératie | −1,624 | 0,093 | 1,9e−68 | 0,227 |
+| 2020–24 | Littératie | −2,580 | 0,220 | 1,1e−31 | 0,193 |
+| 2020–24 | Total exploratoire | −1,443 | 0,075 | 3,0e−82 | 0,242 |
 
 ## Décision
 
@@ -61,4 +61,24 @@ Ce résultat ne valide ni la CCA CES exacte, ni un facteur psychologique génér
 
 Les dimensions brutes du classeur indiquées par le lecteur Excel incluaient des lignes vides ; les nombres ci-dessus correspondent aux lignes effectivement importées par pandas. Les fichiers complets ne sont pas copiés dans le dépôt : seul le rapport agrégé est archivé.
 
-**Sensibilité supplémentaire en attente :** un nouveau run ajoute le contrôle de la médiane de l'anticipation d'inflation (Q9_cent50) et remplace l'IQR par la variance Q9_var en résultat alternatif. Les coefficients ci-dessus sont ceux des modèles contrôlant âge, éducation, revenu et région ; ils ne doivent pas être présentés comme ajustés pour Q9_cent50 tant que le run 48601282449 n'a pas terminé.
+## Sensibilités complémentaires exécutées — run 48601282449
+
+Le run [48601282449](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48601282449) a terminé avec succès. Les régressions ci-dessus ajoutent désormais le contrôle de la médiane anticipée d'inflation Q9_cent50. Le signe négatif et la précision statistique des associations sont conservés dans les deux périodes.
+
+### Résultat alternatif : variance de la densité d'inflation
+
+Les modèles pondérés utilisent le logarithme de Q9_var comme résultat, avec les mêmes contrôles sociodémographiques et Q9_cent50.
+
+| Période | Score | Coefficient log-variance | SE HC3 | p-value | R² |
+|---|---|---:|---:|---:|---:|
+| 2025–26 | Numératie | −0,410 | 0,036 | 1,3e−29 | 0,297 |
+| 2025–26 | Littératie | −0,643 | 0,091 | 1,9e−12 | 0,246 |
+| 2025–26 | Total exploratoire | −0,363 | 0,031 | 1,0e−31 | 0,312 |
+| 2020–24 | Numératie | −0,355 | 0,018 | 2,6e−83 | 0,225 |
+| 2020–24 | Littératie | −0,598 | 0,041 | 3,9e−47 | 0,200 |
+| 2020–24 | Total exploratoire | −0,320 | 0,015 | 2,6e−106 | 0,242 |
+
+Les six coefficients sont négatifs et leurs IC 95 % excluent zéro. Cette convergence entre IQR et variance renforce la robustesse du lien connaissances–dispersion anticipative, sans établir de causalité ni valider une échelle globale de connaissances.
+
+Le run a réussi son étape d'analyse et a exporté uniquement des résultats agrégés. L'artefact contient les résultats, sans identifiants ni données individuelles. Le bootstrap des corrélations est de 499 réplications réussies par score et période.
+

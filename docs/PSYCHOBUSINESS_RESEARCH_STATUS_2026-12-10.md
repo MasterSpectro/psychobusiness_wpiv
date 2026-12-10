@@ -79,3 +79,10 @@ Aucun construit ne sera nommé « validé » sur la seule base d'une convergence
 - **CCA :** bootstrap 199 réplications par vague et pondération terminé ; les deux premières composantes ont des intervalles de corrélation test entièrement positifs sur les vagues 73, 76 et 81. Voir [rapport bootstrap](psychobusiness_cca_bootstrap_validation.md).
 - **Validation externe :** le NY Fed SCE fournit une réplication partielle indépendante du lien connaissances–incertitude sur deux périodes. Voir [rapport SCE](psychobusiness_nyfed_sce_external_bridge_validation.md). La validation indépendante de la confiance via ESS11 reste bloquée sur l'obtention du fichier authentique.
 - **Architecture :** deux ponts statistiques CCA conservés ; aucune dimension psychologique générale ni score institutionnel unique n'est validé.
+
+
+## Sensibilités NY Fed SCE terminées — 10 décembre 2026
+
+Le workflow [48601282449](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48601282449) est terminé avec succès. Les modèles pondérés contrôlant âge, éducation, revenu, région et médiane anticipée d'inflation Q9_cent50 conservent des coefficients négatifs pour la numératie et la littératie financière dans les périodes 2020–2024 et 2025–2026. La sensibilité utilisant log(Q9_var) comme résultat alternatif confirme le signe dans les six modèles. Les résultats détaillés, IC bootstrap, coefficients et limites sont consignés dans [le rapport NY Fed SCE](psychobusiness_nyfed_sce_external_bridge_validation.md).
+
+**Décision mise à jour :** soutien externe partiel indépendant et robuste à deux mesures de dispersion (IQR et variance) pour le lien connaissances objectives–incertitude anticipative. Cela reste une réplication conceptuelle américaine, non une reproduction de la CCA CES, non causale et non une validation d'un score psychologique général.
