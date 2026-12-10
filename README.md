@@ -124,3 +124,5 @@ Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV 
 - [Pipeline bootstrap CCA](scripts/run_psychobusiness_cca_bootstrap.py) et [workflow multi-vagues](.github/workflows/psychobusiness-cca-bootstrap.yml) : incertitude des corrélations test et stabilité des structures sur les vagues 73/76/81.
 - [Pipeline CFA ordinale corrigée](scripts/run_psychobusiness_ordinal_cfa_invariance.R) : identification catégorielle Wu–Estabrook et diagnostics des corrélations résiduelles.
 - [Pipeline ESS11](scripts/run_ess11_external_trust_validation.R) : prêt à exécuter lorsque le fichier ESS Round 11 authentique est ajouté dans `data/external/`.
+
+- [Validation bootstrap CCA — vagues 73/76/81](docs/psychobusiness_cca_bootstrap_validation.md) : 199 réplications par vague et pondération, intervalles positifs pour les deux premières composantes, troisième composante non retenue.
