@@ -1,0 +1,35 @@
+name: Psychobusiness Background Monthly country heterogeneity
+on:
+  push:
+    branches: ["research/**"]
+    paths:
+      - "data/raw/ecb.CES_data_background.en.csv"
+      - "data/raw/ecb.CES_data_2026_monthly.en.csv"
+      - "scripts/audit_cross_block_country_heterogeneity.py"
+      - ".github/workflows/psychobusiness-cross-block-country-heterogeneity.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  country-heterogeneity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install analysis dependencies
+        run: python -m pip install --upgrade pip && pip install pandas numpy
+      - name: Run country-specific cross-block correlations
+        run: python scripts/audit_cross_block_country_heterogeneity.py
+      - name: Upload aggregate country diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-cross-block-country-heterogeneity
+          path: outputs/psychobusiness_cross_block_country_heterogeneity.json
+          if-no-files-found: error
+          retention-days: 7
