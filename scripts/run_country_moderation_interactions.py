@@ -39,7 +39,7 @@ def fit_interaction(d,y,predictor,formula_base,formula_interaction,interaction_p
  base=smf.wls(formula_base,data=d,weights=w).fit()
  inter=smf.wls(formula_interaction,data=d,weights=w).fit(cov_type="HC3")
  partial=(inter.rsquared-base.rsquared)/(1-base.rsquared) if base.rsquared<1 else None
- names=list(inter.params.index);idx=[i for i,n in enumerate(names) if interaction_pattern in n]
+ names=list(inter.params.index);patterns=interaction_pattern if isinstance(interaction_pattern,(list,tuple)) else [interaction_pattern]\n idx=[i for i,n in enumerate(names) if "C(a0020)[T." in n and any(p in n for p in patterns)]
  test=None
  if idx:
   R=np.zeros((len(idx),len(names)))
@@ -91,7 +91,7 @@ def main():
  controls="C(b4010)+C(b4020)+C(b4050)+C(b5010)+C(knowledge_dk)"
  price_base=f"price_mam_mean ~ C({COUNTRY}) + trust_rank + inequality_rank + knowledge_rank + {controls}"
  price_int=f"price_mam_mean ~ C({COUNTRY}) + trust_rank*C({COUNTRY}) + inequality_rank*C({COUNTRY}) + knowledge_rank + {controls}"
- price=fit_interaction(d,"price_mam_mean","trust_rank",price_base,price_int,":trust_rank")
+ price=fit_interaction(d,"price_mam_mean","trust_rank",price_base,price_int,["trust_rank","inequality_rank"])
  # Also report inequality slopes from the same fitted interaction model.
  def slopes_from_model(model_result,predictor):
   names=list(model_result.params.index);out={}
@@ -111,7 +111,7 @@ def main():
  for y in ["price_erps","home_price_erps","income_erps"]:
   base=f"{y} ~ C({COUNTRY}) + knowledge_rank + trust_rank + inequality_rank + {controls}"
   inter=f"{y} ~ C({COUNTRY}) + knowledge_rank*C({COUNTRY}) + trust_rank + inequality_rank + {controls}"
-  erps[y]=fit_interaction(d,y,"knowledge_rank",base,inter,":knowledge_rank")
+  erps[y]=fit_interaction(d,y,"knowledge_rank",base,inter,["knowledge_rank"])
  report={"status":"country_moderation_interaction_models","wave":81,"n":len(d),
   "countries":sorted([str(x) for x in d[COUNTRY].unique()]),
   "ordinal_predictor_scaling":"Within-country weighted midranks on [0,1]; interaction slopes describe the change across the within-country ordinal distribution.",
