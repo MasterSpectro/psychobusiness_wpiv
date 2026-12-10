@@ -2,6 +2,7 @@
 """Out-of-sample regularized CCA bridge between CES Background and Monthly wave 81."""
 from __future__ import annotations
 import json
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -10,6 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 BG=ROOT/"data"/"raw"/"ecb.CES_data_background.en.csv"
 MO=ROOT/"data"/"raw"/"ecb.CES_data_2026_monthly.en.csv"
 ID,COUNTRY,WAVE,WEIGHT="a0010","a0020","a0030","wgt"
+WAVE_TO_RUN=os.getenv("CES_WAVE","81").strip()
 BG_ITEMS=["b4010","b4020","b4050","b4100","b4150","b5010","b5020","b5030","b5040","b5050"]
 KEYS={"b5020":{"1":"correct","2":"incorrect","3":"incorrect","4":"dont_know"},
       "b5030":{"1":"incorrect","2":"incorrect","3":"correct","4":"dont_know"},
@@ -214,7 +216,7 @@ def main():
     mo_cols=[ID,COUNTRY,WAVE,WEIGHT]+[c for z in FAMILIES.values() for c in z]
     mo=pd.read_csv(MO,usecols=mo_cols,dtype=str,low_memory=False)
     mo[ID]=mo[ID].map(clean_id);mo[WAVE]=mo[WAVE].astype(str).str.strip()
-    mo=mo.loc[mo[WAVE].eq("81")].copy()
+    mo=mo.loc[mo[WAVE].eq(WAVE_TO_RUN)].copy()
     if mo[ID].duplicated().any():raise ValueError("Duplicate Monthly wave-81 respondent IDs")
     mo[WEIGHT]=pd.to_numeric(mo[WEIGHT],errors="coerce")
     prob=make_prob(mo);mo=pd.concat([mo.reset_index(drop=True),prob],axis=1)
@@ -248,7 +250,7 @@ def main():
         }
     report={
         "status":"psychobusiness_regularized_cca_background_monthly_wave81",
-        "wave":81,"monthly_raw_n":int(len(mo)),"linked_n":int(len(linked)),
+        "wave":int(WAVE_TO_RUN),"monthly_raw_n":int(len(mo)),"linked_n":int(len(linked)),
         "complete_linked_n":int(len(x)),"complete_linked_pct_monthly":round(100*len(x)/len(mo),5),
         "countries":sorted(np.unique(country).tolist()),"background_variables":BG_ITEMS,
         "background_one_hot_columns":int(bgx.shape[1]),"monthly_probability_features":ycols,
@@ -267,7 +269,7 @@ def main():
             "Only aggregate results are exported; no respondent-level scores or coordinates are saved."
         ]
     }
-    out=ROOT/"outputs"/"psychobusiness_regularized_cca_wave81.json"
+    out=ROOT/"outputs"/f"psychobusiness_regularized_cca_wave{WAVE_TO_RUN}.json"
     out.parent.mkdir(exist_ok=True);out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps({"status":report["status"],"n":len(x),"countries":len(report["countries"]),"output":str(out.relative_to(ROOT))}))
 
