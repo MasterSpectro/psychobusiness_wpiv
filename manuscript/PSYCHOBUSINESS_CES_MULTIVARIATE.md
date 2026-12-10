@@ -192,6 +192,15 @@ Les données CES fournissent un socle empirique en faveur d'une architecture Psy
 
 La confiance institutionnelle ne peut pas être résumée par le facteur réflexif unique testé ici : les cinq items restent séparés. La conclusion défendable est donc celle d'un **cadre empirique modulaire de relations entre connaissances, attitudes, perceptions et anticipations économiques**, sans échelle psychologique générale, typologie universelle, indice global ou prétention à l'universalité.
 
+
+## Données, reproductibilité et éthique
+
+Cette étude utilise les microdonnées de la *Consumer Expectations Survey* de la Banque centrale européenne. Les auteurs remercient la BCE pour l'accès aux données de recherche. Les identifiants individuels et les microdonnées ne sont pas redistribués ; les analyses sont conduites dans le respect des conditions d'utilisation de la CES.
+
+La validation externe utilise les microdonnées publiques du *Survey of Consumer Expectations* de la Federal Reserve Bank of New York. Attribution de la source : **Source: Survey of Consumer Expectations, © 2013–2026 Federal Reserve Bank of New York.** Les résultats et interprétations sont ceux des auteurs et n'engagent pas la Federal Reserve Bank of New York.
+
+Les scripts d'analyse et les rapports agrégés sont versionnés dans le dépôt de recherche. Le dépôt étant actuellement privé, son ouverture ou le dépôt d'une archive reproductible publique constitue une condition préalable à la soumission finale. Les fichiers individuels CES et SCE ne sont pas inclus dans le dépôt ; les sources officielles et leurs conditions d'accès doivent être utilisées pour reproduire les analyses.
+
 ## Références
 
 - D'Acunto, F., & Weber, M. (2024). Why Survey-Based Subjective Expectations Are Meaningful and Important. *Annual Review of Economics*, 16, 329–357. https://doi.org/10.1146/annurev-economics-091523-043659
