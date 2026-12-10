@@ -109,3 +109,6 @@ Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV 
 - [CFA ordinale et invariance de la confiance institutionnelle](docs/monthly_wave80_trust_cfa_invariance.md) : cohérence forte, comparabilité temporelle encourageante, invariance pays approximative.
 
 - Validation leave-one-country-out de la CCA régularisée (vague 81) : [script](scripts/run_psychobusiness_loco_cca.py) et [workflow](.github/workflows/psychobusiness-loco-cca.yml), exécution en cours.
+
+- [Résultats leave-one-country-out CCA (11 pays)](docs/psychobusiness_loco_cca_wave81.md) : deux ponts interblocs positifs et significatifs dans les onze pays, avec centrage intra-pays.
+- [Architecture scientifique modulaire — synthèse des validations](docs/PSYCHOBUSINESS_ARCHITECTURE_GATE.md) et [synthèse empirique](docs/PSYCHOBUSINESS_EMPIRICAL_SYNTHESIS.md).
