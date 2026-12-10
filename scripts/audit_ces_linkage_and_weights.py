@@ -36,7 +36,7 @@ def main() -> None:
     module_id_countries = defaultdict(lambda: defaultdict(set))
     module_id_waves = defaultdict(lambda: defaultdict(set))
     country_wave = defaultdict(lambda: {
-        "rows": 0, "unique_respondents": 0, "weight_n": 0,
+        "rows": 0, "unique_respondents": 0, "weight_n": 0, "weight_positive_n": 0,
         "weight_missing_n": 0, "weight_nonpositive_n": 0,
         "sum_weight": 0.0, "sum_weight_sq": 0.0,
     })
@@ -105,8 +105,10 @@ def main() -> None:
                         group["weight_n"] += 1
                         if value <= 0:
                             group["weight_nonpositive_n"] += 1
-                        group["sum_weight"] += value
-                        group["sum_weight_sq"] += value * value
+                        else:
+                            group["weight_positive_n"] += 1
+                            group["sum_weight"] += value
+                            group["sum_weight_sq"] += value * value
 
         reports.append({
             "module": module,
@@ -128,6 +130,21 @@ def main() -> None:
         "background_monthly_intersection": len(module_ids["Background"] & module_ids["Monthly"]),
         "background_quarterly_intersection": len(module_ids["Background"] & module_ids["Quarterly"]),
         "monthly_quarterly_intersection": len(module_ids["Monthly"] & module_ids["Quarterly"]),
+        "monthly_quarterly_same_wave_id_pairs": len(module_pairs["Monthly"] & module_pairs["Quarterly"]),
+        "monthly_respondent_wave_keys": len(module_pairs["Monthly"]),
+        "quarterly_respondent_wave_keys": len(module_pairs["Quarterly"]),
+        "background_monthly_country_mismatches": sum(
+            module_id_countries["Background"][rid] != module_id_countries["Monthly"][rid]
+            for rid in module_ids["Background"] & module_ids["Monthly"]
+        ),
+        "background_quarterly_country_mismatches": sum(
+            module_id_countries["Background"][rid] != module_id_countries["Quarterly"][rid]
+            for rid in module_ids["Background"] & module_ids["Quarterly"]
+        ),
+        "monthly_quarterly_country_mismatches": sum(
+            module_id_countries["Monthly"][rid] != module_id_countries["Quarterly"][rid]
+            for rid in module_ids["Monthly"] & module_ids["Quarterly"]
+        ),
         "monthly_ids_in_multiple_waves": sum(len(v) > 1 for v in module_id_waves["Monthly"].values()),
         "quarterly_ids_in_multiple_waves": sum(len(v) > 1 for v in module_id_waves["Quarterly"].values()),
         "monthly_ids_in_multiple_countries": sum(len(v) > 1 for v in module_id_countries["Monthly"].values()),
@@ -146,6 +163,7 @@ def main() -> None:
             "unique_respondents": item["unique_respondents"],
             "weight_column": {"Monthly": "wgt", "Quarterly": "wgt_q"}.get(module),
             "weight_n": item["weight_n"],
+            "weight_positive_n": item["weight_positive_n"],
             "weight_missing_n": item["weight_missing_n"],
             "weight_nonpositive_n": item["weight_nonpositive_n"],
             "weight_sum": round(sum_w, 6) if item["weight_n"] else None,
