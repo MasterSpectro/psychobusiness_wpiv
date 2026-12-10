@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Out-of-sample regularized CCA bridge between CES Background and Monthly wave 81."""
+from __future__ import annotations
+import json
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+ROOT=Path(__file__).resolve().parents[1]
+BG=ROOT/"data"/"raw"/"ecb.CES_data_background.en.csv"
+MO=ROOT/"data"/"raw"/"ecb.CES_data_2026_monthly.en.csv"
+ID,COUNTRY,WAVE,WEIGHT="a0010","a0020","a0030","wgt"
+BG_ITEMS=["b4010","b4020","b4050","b4100","b4150","b5010","b5020","b5030","b5040","b5050"]
+KEYS={"b5020":{"1":"correct","2":"incorrect","3":"incorrect","4":"dont_know"},
+      "b5030":{"1":"incorrect","2":"incorrect","3":"correct","4":"dont_know"},
+      "b5040":{"1":"incorrect","2":"correct","3":"dont_know"},
+      "b5050":{"1":"incorrect","2":"correct","3":"incorrect","4":"incorrect","5":"dont_know"}}
+SPECIAL={"-888":None,"-999":"dont_know","-666":"prefer_not_to_answer",
+         "-777":"not_applicable_unresolved","-555":"special_unresolved"}
+FAMILIES={"price":[f"c1152_{i}" for i in range(1,11)],
+          "home_price":[f"c2151_{i}" for i in range(1,11)],
+          "income":[f"c3251_{i}" for i in range(1,11)]}
+ASC=[10,9,8,7,6,5,4,3,2,1]
+MID=np.array([-14.,-10.,-6.,-3.,-1.,1.,3.,6.,10.,14.])
+ERPS_MAX=2.25
+RIDGE_GRID=[0.01,0.03,0.1,0.3,1.0,3.0]
+N_COMPONENTS=3
+N_PERMUTATIONS=499
+SEED=20261210
+
+def clean_id(x):
+    if pd.isna(x): return None
+    s=str(x).strip()
+    try:
+        f=float(s)
+        if np.isfinite(f) and f.is_integer(): return str(int(f))
+    except (ValueError,TypeError): pass
+    return s
+
+def make_prob(frame):
+    out={}
+    for fam,cols in FAMILIES.items():
+        mat=frame[[cols[i-1] for i in ASC]].apply(pd.to_numeric,errors="coerce").to_numpy(float)
+        valid=np.isfinite(mat).all(axis=1)&((mat>=0)&(mat<=100)).all(axis=1)&np.isclose(mat.sum(axis=1),100,atol=1e-8,rtol=0)
+        mam=np.full(len(frame),np.nan);erps=np.full(len(frame),np.nan)
+        for i in np.flatnonzero(valid):
+            p=mat[i]/100.;mam[i]=float(p@MID);cdf=np.cumsum(p)[:-1]
+            erps[i]=float(np.sum(cdf*(1-cdf))/ERPS_MAX)
+        out[f"{fam}_mam"]=mam;out[f"{fam}_erps"]=erps
+    return pd.DataFrame(out)
+
+def wmean_sd(x,w):
+    mu=np.average(x,axis=0,weights=w)
+    var=np.average((x-mu)**2,axis=0,weights=w)
+    return mu,np.sqrt(np.maximum(var,0))
+
+def transform_fit(x,w):
+    mu,sd=wmean_sd(x,w)
+    keep=sd>1e-10
+    if not keep.any():raise ValueError("No variable variance in training block")
+    return {"mu":mu[keep],"sd":sd[keep],"keep":keep}
+
+def transform_apply(x,pars):
+    return (x[:,pars["keep"]]-pars["mu"])/pars["sd"]
+
+def inv_sqrt(mat):
+    vals,vecs=np.linalg.eigh(mat)
+    vals=np.maximum(vals,1e-10)
+    return (vecs*(1/np.sqrt(vals)))@vecs.T
+
+def fit_cca(x,y,w,ridge):
+    sw=w.sum()
+    cxx=(x.T*w)@x/sw
+    cyy=(y.T*w)@y/sw
+    cxy=(x.T*w)@y/sw
+    ix=inv_sqrt(cxx+ridge*np.eye(cxx.shape[0]))
+    iy=inv_sqrt(cyy+ridge*np.eye(cyy.shape[0]))
+    u,s,vt=np.linalg.svd(ix@cxy@iy,full_matrices=False)
+    k=min(N_COMPONENTS,len(s))
+    wx=ix@u[:,:k];wy=iy@vt.T[:,:k]
+    return wx,wy,s[:k].tolist()
+
+def wcorr(a,b,w):
+    ma=np.average(a,weights=w);mb=np.average(b,weights=w)
+    va=np.average((a-ma)**2,weights=w);vb=np.average((b-mb)**2,weights=w)
+    if va<=1e-14 or vb<=1e-14:return 0.0
+    return float(np.average((a-ma)*(b-mb),weights=w)/np.sqrt(va*vb))
+
+def stratified_split(country,frac,seed):
+    rng=np.random.default_rng(seed);train=[];test=[]
+    for code in sorted(pd.Series(country).astype(str).unique()):
+        ix=np.flatnonzero(np.asarray(country).astype(str)==code)
+        rng.shuffle(ix);n=max(1,min(len(ix)-1,int(round(len(ix)*frac))))
+        train.extend(ix[:n]);test.extend(ix[n:])
+    return np.array(sorted(train)),np.array(sorted(test))
+
+def fit_transform_pair(xraw,yraw,w):
+    px=transform_fit(xraw,w);py=transform_fit(yraw,w)
+    return transform_apply(xraw,px),transform_apply(yraw,py),px,py
+
+def tune_ridge(xraw,yraw,w,country):
+    tr,va=stratified_split(country,0.8,SEED+11)
+    scores={}
+    for lam in RIDGE_GRID:
+        xtr,ytr,px,py=fit_transform_pair(xraw[tr],yraw[tr],w[tr])
+        xva=transform_apply(xraw[va],px);yva=transform_apply(yraw[va],py)
+        wx,wy,_=fit_cca(xtr,ytr,w[tr],lam)
+        scores[str(lam)]=wcorr(xva@wx[:,0],yva@wy[:,0],w[va])
+    best=max(RIDGE_GRID,key=lambda z:scores[str(z)])
+    return best,scores
+
+def holm(p):
+    p=np.asarray(p,float);m=len(p);order=np.argsort(p);adj=np.empty(m);running=0.
+    for rank,ix in enumerate(order):
+        val=min(1.,(m-rank)*p[ix]);running=max(running,val);adj[ix]=running
+    return adj.tolist()
+
+def run_mode(xraw,yraw,w,country,mode):
+    tr,te=stratified_split(country,0.7,SEED+23)
+    ridge,tuning=tune_ridge(xraw[tr],yraw[tr],w[tr],np.asarray(country)[tr])
+    xtr,ytr,px,py=fit_transform_pair(xraw[tr],yraw[tr],w[tr])
+    xte=transform_apply(xraw[te],px);yte=transform_apply(yraw[te],py)
+    wx,wy,train_singular=fit_cca(xtr,ytr,w[tr],ridge)
+    k=wx.shape[1]
+    train_scores_x=xtr@wx;train_scores_y=ytr@wy
+    test_scores_x=xte@wx;test_scores_y=yte@wy
+    train_corr=[wcorr(train_scores_x[:,j],train_scores_y[:,j],w[tr]) for j in range(k)]
+    test_corr=[wcorr(test_scores_x[:,j],test_scores_y[:,j],w[te]) for j in range(k)]
+    rng=np.random.default_rng(SEED+101)
+    null=np.zeros((N_PERMUTATIONS,k))
+    countries=np.asarray(country)[te].astype(str)
+    for b in range(N_PERMUTATIONS):
+        perm=np.arange(len(te))
+        for code in sorted(np.unique(countries)):
+            ix=np.flatnonzero(countries==code)
+            perm[ix]=rng.permutation(ix)
+        for j in range(k):
+            null[b,j]=wcorr(test_scores_x[:,j],test_scores_y[perm,j],w[te])
+    pvals=[float((1+np.sum(null[:,j]>=test_corr[j]))/(N_PERMUTATIONS+1)) for j in range(k)]
+    return {
+        "mode":mode,"train_n":int(len(tr)),"test_n":int(len(te)),
+        "train_countries":len(np.unique(np.asarray(country)[tr])),
+        "test_countries":len(np.unique(np.asarray(country)[te])),
+        "selected_ridge":float(ridge),"inner_validation_first_component_correlations":tuning,
+        "training_canonical_correlations":train_corr,
+        "test_canonical_correlations":test_corr,
+        "permutation_p_values_within_country":pvals,
+        "holm_adjusted_permutation_p_values":holm(pvals),
+        "permutation_replicates":N_PERMUTATIONS,
+        "training_singular_values":train_singular,
+        "guardrail":"Only outer-test canonical correlations are used to assess cross-block generalization; training correlations are descriptive."
+    }
+
+def main():
+    bg=pd.read_csv(BG,usecols=[ID]+BG_ITEMS,dtype=str,low_memory=False)
+    bg[ID]=bg[ID].map(clean_id)
+    if bg[ID].duplicated().any():raise ValueError("Duplicate Background respondent IDs")
+    for v in BG_ITEMS:
+        s=bg[v].astype("string").str.strip()
+        if v in KEYS:
+            mapped=s.map(KEYS[v]);mapped=mapped.mask(s.eq("-999"),"dont_know");bg[v]=mapped
+        else:bg[v]=s.replace(SPECIAL)
+    mo_cols=[ID,COUNTRY,WAVE,WEIGHT]+[c for z in FAMILIES.values() for c in z]
+    mo=pd.read_csv(MO,usecols=mo_cols,dtype=str,low_memory=False)
+    mo[ID]=mo[ID].map(clean_id);mo[WAVE]=mo[WAVE].astype(str).str.strip()
+    mo=mo.loc[mo[WAVE].eq("81")].copy()
+    if mo[ID].duplicated().any():raise ValueError("Duplicate Monthly wave-81 respondent IDs")
+    mo[WEIGHT]=pd.to_numeric(mo[WEIGHT],errors="coerce")
+    prob=make_prob(mo);mo=pd.concat([mo.reset_index(drop=True),prob],axis=1)
+    linked=mo.merge(bg,on=ID,how="inner",validate="one_to_one")
+    ycols=list(prob.columns)
+    complete=linked[BG_ITEMS+ycols+[COUNTRY,WEIGHT]].notna().all(axis=1)&linked[WEIGHT].gt(0)
+    x=linked.loc[complete].copy().reset_index(drop=True)
+    if len(x)<2000:raise ValueError(f"Too few linked complete cases: {len(x)}")
+    # Fixed one-hot vocabulary is created before the outer split; only train data estimate centering/scaling.
+    bgx=pd.get_dummies(x[BG_ITEMS].astype(str),columns=BG_ITEMS,dtype=float)
+    yx=x[ycols].astype(float)
+    country=x[COUNTRY].astype(str).to_numpy()
+    w=x[WEIGHT].astype(float).to_numpy()
+    results={
+        "weighted":run_mode(bgx.to_numpy(float),yx.to_numpy(float),w,country,"weighted_WGT"),
+        "unweighted":run_mode(bgx.to_numpy(float),yx.to_numpy(float),np.ones(len(x)),country,"unweighted")
+    }
+    report={
+        "status":"psychobusiness_regularized_cca_background_monthly_wave81",
+        "wave":81,"monthly_raw_n":int(len(mo)),"linked_n":int(len(linked)),
+        "complete_linked_n":int(len(x)),"complete_linked_pct_monthly":round(100*len(x)/len(mo),5),
+        "countries":sorted(np.unique(country).tolist()),"background_variables":BG_ITEMS,
+        "background_one_hot_columns":int(bgx.shape[1]),"monthly_probability_features":ycols,
+        "outer_split":"70/30 respondent-level split stratified by country; all centering/scaling and penalty tuning occur inside training data",
+        "inner_tuning":"80/20 country-stratified split within outer training data; ridge selected by first canonical correlation in inner validation",
+        "ridge_grid":RIDGE_GRID,"permutation":"499 permutations of Monthly canonical scores within country in the untouched outer test sample",
+        "results":results,
+        "interpretation_limits":[
+            "Background indicators are heterogeneous categorical responses, not a validated reflective scale.",
+            "MAM expected changes are bin-midpoint approximations; ERPS is a distributional ordinal uncertainty statistic.",
+            "Regularized CCA detects predictive association between blocks, not a common latent psychological construct.",
+            "The outer test is a within-wave holdout from the same CES release, not external validation.",
+            "Permutation tests preserve country strata but do not replace full design-based survey inference.",
+            "No causal interpretation, global index, household typology or individual prediction is produced.",
+            "Only aggregate results are exported; no respondent-level scores or coordinates are saved."
+        ]
+    }
+    out=ROOT/"outputs"/"psychobusiness_regularized_cca_wave81.json"
+    out.parent.mkdir(exist_ok=True);out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+    print(json.dumps({"status":report["status"],"n":len(x),"countries":len(report["countries"]),"output":str(out.relative_to(ROOT))}))
+
+if __name__=="__main__":main()
