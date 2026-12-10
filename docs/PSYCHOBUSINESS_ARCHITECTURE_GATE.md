@@ -174,9 +174,11 @@ The same two associations appear without weights (median test correlations 0.282
 
 The first pattern links objective knowledge-item response profiles with the ERPS uncertainty features across prices, housing and income. The second links social-attitude/planning response patterns with a contrast between price/housing and income expectations. These are provisional statistical bridges; the four-item knowledge block still has KR-20 = 0.462, and no reflective latent construct is implied.
 
-**Decision:** the CCA identifies two reproducible cross-block association patterns within wave 81, despite the weak shared axis in MFA. The result supports a modular architecture with multiple bridges, not one general Psychobusiness factor. The canonical directions still require temporal and leave-one-country-out validation before any substantive naming.
+**Decision:** the CCA identifies two reproducible cross-block association patterns within wave 81, despite the weak shared axis in MFA. The result supports a modular architecture with multiple bridges, not one general Psychobusiness factor. The first two canonical associations have now been replicated on waves 73, 76 and 81. Weighted median test correlations are 0.273/0.179 (wave 73), 0.236/0.150 (wave 76) and 0.258/0.175 (wave 81); both first components remain significant in all three split replications per wave (p ≤ 0.002; Holm-adjusted p ≤ 0.006). The two-dimensional loading subspaces are highly congruent across waves (principal cosines: Background 0.937–0.975; Monthly 0.964–0.999). Individual axes redistribute somewhat at wave 76, so interpretation is based on the stable two-dimensional subspace, not on axis numbers alone.
 
-Detailed report: [regularized CCA Background–Monthly wave 81](psychobusiness_regularized_cca_wave81.md). Temporal replication on waves 73, 76 and 81 has been launched.
+**Decision:** retain two provisional cross-block statistical bridges with temporal stability evidence. They are not validated latent psychological factors. Leave-one-country-out validation, respondent/country bootstrap and discriminant validity remain required before substantive naming.
+
+Detailed reports: [regularized CCA Background–Monthly wave 81](psychobusiness_regularized_cca_wave81.md) and [temporal CCA stability waves 73/76/81](psychobusiness_regularized_cca_temporal.md).
 
 
 ## 10. Institutional trust — ordinal CFA gate
