@@ -43,9 +43,8 @@ def within_support(x, variables):
           "respondents_with_within_person_change":int((nu>1).sum()),
           "share_repeated_respondents_with_change":float((nu>1).mean()) if len(nu) else None,
           "median_within_person_sd":float(sd2.median()) if len(sd2) else None,
-          "pooled_within_person_sd":float(np.sqrt(np.average(
-              [float(((grp-grp.mean())**2).sum()) for _,grp in g if len(grp)>1],
-              weights=[len(grp)-1 for _,grp in g if len(grp)>1]))) if any(len(grp)>1 for _,grp in g) else None
+          "pooled_within_person_sd":float(np.sqrt(sum(float(((grp-grp.mean())**2).sum()) for _,grp in g if len(grp)>1) /
+              sum(len(grp)-1 for _,grp in g if len(grp)>1))) if any(len(grp)>1 for _,grp in g) else None
         }
     return out
 
@@ -133,13 +132,15 @@ def main():
     }
 
     # Residualize U and C1120 against each other and the complete control/FE set.
-    controls=BASE
-    ru=residualize("u_it",["c1120"]+controls,sample)
-    rc=residualize("c1120",["u_it"]+controls,sample)
+    other_controls=["c6120","c3010","c3110","income_q","age_2","age_3","age_4"]
+    ru=residualize("u_it",["c1120"]+other_controls,sample)
+    rc=residualize("c1120",["u_it"]+other_controls,sample)
+    ru_common=residualize("u_it",other_controls,sample)
+    rc_common=residualize("c1120",other_controls,sample)
     partial={
       "residual_sd_U_after_C1120_controls_respondent_FE_wave_FE":float(ru.std()),
       "residual_sd_C1120_after_U_controls_respondent_FE_wave_FE":float(rc.std()),
-      "weighted_partial_corr_U_C1120_after_controls_and_two_way_FE":weighted_corr(ru,rc,sample.wgt),
+      "weighted_partial_corr_U_C1120_after_controls_and_two_way_FE":weighted_corr(ru_common,rc_common,sample.wgt),
       "within_weighted_corr_raw_U_C1120":weighted_corr(sample.u_it,sample.c1120,sample.wgt)
     }
     # Remaining identifying variation in D after respondent and wave effects.
