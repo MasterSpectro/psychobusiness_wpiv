@@ -120,3 +120,7 @@ Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV 
 - [État scientifique consolidé de Psychobusiness au 10 décembre 2026](docs/PSYCHOBUSINESS_RESEARCH_STATUS_2026-12-10.md) : décisions par bloc, deux ponts interblocs, preuves et portes restantes.
 
 - [Plan de validation externe ESS Round 11](docs/PSYCHOBUSINESS_EXTERNAL_VALIDATION_ESS11_PLAN.md) : source indépendante identifiée, correspondance exacte partielle des items et limites de réplication.
+
+- [Pipeline bootstrap CCA](scripts/run_psychobusiness_cca_bootstrap.py) et [workflow multi-vagues](.github/workflows/psychobusiness-cca-bootstrap.yml) : incertitude des corrélations test et stabilité des structures sur les vagues 73/76/81.
+- [Pipeline CFA ordinale corrigée](scripts/run_psychobusiness_ordinal_cfa_invariance.R) : identification catégorielle Wu–Estabrook et diagnostics des corrélations résiduelles.
+- [Pipeline ESS11](scripts/run_ess11_external_trust_validation.R) : prêt à exécuter lorsque le fichier ESS Round 11 authentique est ajouté dans `data/external/`.
