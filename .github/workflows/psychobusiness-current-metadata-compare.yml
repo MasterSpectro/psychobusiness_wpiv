@@ -23,6 +23,7 @@ jobs:
           mkdir -p /tmp/ecb_metadata_latest
           curl --fail --location --retry 3 --retry-delay 5 "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_metadata.en.zip?f52b9c0847fdd529d872404691cddfa3=" -o /tmp/ecb_CES_metadata_latest.zip
           unzip -q /tmp/ecb_CES_metadata_latest.zip -d /tmp/ecb_metadata_latest
+          curl --fail --location --retry 3 --retry-delay 5 "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_data_background.en.csv?3f8542b73da9bab0e9b94b5b5c8ae338=" -o /tmp/ecb_CES_background_latest.csv
           find /tmp/ecb_metadata_latest -maxdepth 3 -type f -print
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -31,7 +32,7 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pandas openpyxl
       - name: Compare current CSV and metadata vintages
-        run: python analysis/compare_ecb_metadata_versions.py --metadata-dir /tmp/ecb_metadata_latest
+        run: python analysis/compare_ecb_metadata_versions.py --metadata-dir /tmp/ecb_metadata_latest --background-csv /tmp/ecb_CES_background_latest.csv
       - name: Upload aggregate-only metadata reconciliation
         uses: actions/upload-artifact@v4
         with:
