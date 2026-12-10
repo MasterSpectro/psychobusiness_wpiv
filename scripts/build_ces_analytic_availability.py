@@ -330,3 +330,5 @@ if __name__ == "__main__":
 # 2026-12-10: keep explicit unknown, nonresponse and structural skip codes distinct.
 
 # 2026-12-10: inventory every official variable in Background, Monthly and Quarterly files.
+
+# 2026-12-10: vectorized response-code counting across all official CES module fields.
