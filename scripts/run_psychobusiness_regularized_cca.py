@@ -184,6 +184,8 @@ def run_mode(xraw,yraw,w,country,mode,x_names,y_names):
         "selected_ridge":float(ridge),"inner_validation_first_component_correlations":tuning,
         "training_canonical_correlations":train_corr,
         "test_canonical_correlations":test_corr,
+        "training_structure_correlations_top_features":train_structure,
+        "test_structure_correlations_top_features":test_structure,
         "permutation_p_values_within_country":pvals,
         "holm_adjusted_permutation_p_values":holm(pvals),
         "permutation_replicates":N_PERMUTATIONS,
@@ -218,8 +220,8 @@ def main():
     country=x[COUNTRY].astype(str).to_numpy()
     w=x[WEIGHT].astype(float).to_numpy()
     results={
-        "weighted":run_mode(bgx.to_numpy(float),yx.to_numpy(float),w,country,"weighted_WGT"),
-        "unweighted":run_mode(bgx.to_numpy(float),yx.to_numpy(float),np.ones(len(x)),country,"unweighted")
+        "weighted":run_mode(bgx.to_numpy(float),yx.to_numpy(float),w,country,"weighted_WGT",list(bgx.columns),ycols),
+        "unweighted":run_mode(bgx.to_numpy(float),yx.to_numpy(float),np.ones(len(x)),country,"unweighted",list(bgx.columns),ycols)
     }
     report={
         "status":"psychobusiness_regularized_cca_background_monthly_wave81",
