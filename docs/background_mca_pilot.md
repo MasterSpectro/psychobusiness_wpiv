@@ -53,3 +53,23 @@
 ## Limits
 
 This is a pilot on the Background module, not the full Psychobusiness model. It is unweighted because the released Background file contains no sampling weight. It does not establish measurement invariance, construct validity, causality, a score or clusters. The ordinal items were treated nominally in this first baseline.
+
+
+## Sensitivity: exclude explicit “Don’t know” answers
+
+A second MCA was fitted after removing explicit “Don’t know” responses from the active matrix (listwise deletion). This is a sensitivity analysis, not a preferred replacement:
+
+| Statistic | DK retained (baseline) | DK excluded |
+|---|---:|---:|
+| Complete cases | 165,882 (97.70%) | 109,309 (64.38%) |
+| Observed categories | 51 | 47 |
+| First five dimensions, cumulative inertia | 18.44% | 18.27% |
+
+The baseline's first axis is strongly influenced by the “Don’t know” modalities. When those responses are excluded:
+- Dimension 1 remains dominated by objective knowledge items: `b5030` (22.5%), `b5040` (19.7%) and `b5020` (15.9%).
+- Dimension 2 shifts toward trust (`b4100`, 23.6%), perceived inequality (`b4150`, 25.4%) and planning horizon (`b4020`, 18.7%).
+- Dimension 3 is strongly influenced by self-assessed financial knowledge (`b5010`, 38.7%) and trust (`b4100`, 22.4%).
+
+This supports the preliminary view that the Background block contains more than one empirical pattern: objective financial knowledge and a separate set of trust/inequality/planning responses. The similar first-five inertia (18.44% vs 18.27%) suggests the broad multidimensional structure is not solely an artefact of the “Don’t know” categories. However, excluding “Don’t know” removes 34% of the sample and may create selection bias; both scenarios must be retained for interpretation.
+
+The paired baseline/sensitivity artifact is available from [GitHub Actions run 48571024837](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48571024837).
