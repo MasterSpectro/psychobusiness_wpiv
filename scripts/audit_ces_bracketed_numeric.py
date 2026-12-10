@@ -151,3 +151,5 @@ if __name__ == "__main__":
 # 2026-12-10: verify official ECB routing for numeric and bracketed spending questions.
 
 # 2026-12-10: test whether zero is the numeric sentinel for bracket-routed Don’t know responses.
+
+# 2026-12-10: export zero/nonzero values for bracketed spending cases.
