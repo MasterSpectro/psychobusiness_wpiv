@@ -1,0 +1,33 @@
+name: WPIV French M3 descriptive statistics
+on:
+  push:
+    branches: ["research/**"]
+    paths:
+      - "analysis/wpiv_m3_descriptives.py"
+      - "scripts/run_wpiv.py"
+      - "config/study.yml"
+      - ".github/workflows/wpiv-m3-descriptives.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  m3-descriptives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade numpy pandas scipy pyyaml linearmodels
+      - name: Build aggregate-only M3 descriptives
+        run: python analysis/wpiv_m3_descriptives.py
+      - name: Upload aggregate-only descriptive report
+        uses: actions/upload-artifact@v4
+        with:
+          name: wpiv-french-m3-descriptives
+          path: outputs/wpiv_m3_descriptives.json
+          if-no-files-found: error
+          retention-days: 30
