@@ -21,7 +21,7 @@ jobs:
           r-version: "4.4"
       - name: Install R packages
         run: |
-          Rscript -e 'install.packages(c("data.table","lavaan","jsonlite"), repos="https://cloud.r-project.org")'
+          Rscript -e 'install.packages(c("data.table","lavaan","semTools","jsonlite"), repos="https://cloud.r-project.org")'
       - name: Run ordinal CFA and invariance diagnostics
         run: Rscript scripts/run_psychobusiness_ordinal_cfa_invariance.R
       - name: Upload aggregate-only report
