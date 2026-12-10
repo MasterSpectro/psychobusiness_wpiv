@@ -50,3 +50,15 @@ La relation « connaissances objectives ↔ incertitude anticipative » reçoit 
 Ce résultat ne valide ni la CCA CES exacte, ni un facteur psychologique général, ni une causalité. Le SCE est américain ; Q9_iqr n'est pas le ERPS CES ; le bootstrap ne reproduit pas le plan de sondage complet. Les variables Q24_iqr et C1_iqr sont réservées aux répondants récurrents, alors que les QNUM sont posées aux nouveaux entrants.
 
 **Attribution obligatoire :** Source: Survey of Consumer Expectations, © 2013–2026 Federal Reserve Bank of New York. Les données sont accessibles gratuitement selon les conditions de licence SCE ; FRBNY décline toute responsabilité quant à cette analyse.
+
+
+## Provenance des fichiers
+
+| Fichier | Lignes effectivement lues | SHA-256 |
+|---|---:|---|
+| SCE récent | 13 726 | `91ed17a541aea463158a38dee9f3f2a5613a432dd5d5b458962b31224ba05d65` |
+| SCE archive 2020–2024 | 71 976 | `1b57ffb75c2170d767f46a001002db8c40c228fe5691f6dd19e39777ffe469c6` |
+
+Les dimensions brutes du classeur indiquées par le lecteur Excel incluaient des lignes vides ; les nombres ci-dessus correspondent aux lignes effectivement importées par pandas. Les fichiers complets ne sont pas copiés dans le dépôt : seul le rapport agrégé est archivé.
+
+**Sensibilité supplémentaire en attente :** un nouveau run ajoute le contrôle de la médiane de l'anticipation d'inflation (Q9_cent50) et remplace l'IQR par la variance Q9_var en résultat alternatif. Les coefficients ci-dessus sont ceux des modèles contrôlant âge, éducation, revenu et région ; ils ne doivent pas être présentés comme ajustés pour Q9_cent50 tant que le run 48601282449 n'a pas terminé.
