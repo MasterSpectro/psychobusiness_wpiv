@@ -115,7 +115,7 @@ Group disagreement is the WGT-weighted standard deviation of C1120 within that c
 D_{gt}=\sqrt{\frac{\sum_{i\in g,t}w_{it}(C1120_{it}-\mu_{gt})^2}{\sum_{i\in g,t}w_{it}}}.
 \]
 
-For each respondent-level model observation, the group mean and standard deviation are recomputed leave-one-out, excluding respondent i from the cell. This prevents the respondent's own point expectation from contributing mechanically to the contextual regressor. Group-wave cells with effective sample size below 100 are excluded from reference H2 estimation. In the audited data, all five income-quintile cells per wave exceed this threshold; the minimum effective cell size is approximately 167.
+For each respondent-level model observation, the group mean and standard deviation are recomputed leave-one-out, excluding respondent i from the cell. This prevents the respondent's own point expectation from contributing mechanically to the contextual regressor. Group-wave cells with effective sample size below 100 are excluded from primary H2 estimation. In the audited data, all five income-quintile cells per wave exceed this threshold; the minimum effective cell size is approximately 167.
 
 Two alternative dispersion proxies are estimated in separate M3 specifications on the same complete-case sample. The leave-one-out weighted IQR is the difference between the 75th and 25th weighted inverse-empirical-CDF quantiles after excluding respondent i. The leave-one-out weighted MAD is the weighted median of absolute deviations after excluding respondent i from the deviation distribution; the common center is the full-cell weighted median. This fixed-center convention is stated explicitly because recomputing a separate center for every respondent would define a different estimator. Neither alternative replaces the primary leave-one-out weighted standard deviation.
 
@@ -284,7 +284,7 @@ The strict country-specific estimates for Greece and Portugal are especially imp
 
 ### 7.3. Interpretation
 
-The international evidence is now more complete: the pooled negative association for individual uncertainty is stable under the strict M3 support rule, while the pooled disagreement measure remains unsupported. The strict sensitivity addresses the previously identified low-effective-N complete-case cells, but does not convert the international extension into reference evidence. Differences in cohort composition, country-level precision, survey design and measurement remain relevant. These estimates must remain separate from the French reference benchmark and must not be interpreted causally.
+The international evidence is now more complete: the pooled negative association for individual uncertainty is stable under the strict M3 support rule, while the pooled disagreement measure remains unsupported. The strict sensitivity addresses the previously identified low-effective-N complete-case cells, but does not convert the international extension into primary evidence. Differences in cohort composition, country-level precision, survey design and measurement remain relevant. These estimates must remain separate from the French reference benchmark and must not be interpreted causally.
  
 ### 7.4. Additional robustness audit: weighting and temporal stability
 
@@ -354,7 +354,7 @@ GitHub Actions [run 78](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/
 
 The run-78 strict M3 results reproduce the previously reported estimates and support counts: six-country strict M3 N = 659,711 (60,351 respondents), with U_it β = −0.3678 (SE = 0.0931, p < 0.001) and D_gt β = −0.00715 (SE = 0.01376, p = 0.604); eleven-country strict M3 N = 568,239 (66,946 respondents), with U_it β = −0.2285 (SE = 0.1086, p = 0.035) and D_gt β = −0.01184 (SE = 0.01451, p = 0.414). The reference M3 samples remain 706,243 and 649,581 observations, respectively; the strict rule excludes 46,532 rows across 311 cells in the six-country cohort and 81,342 rows across 638 cells in the eleven-country cohort. The rerun therefore confirms, rather than changes, the strict-support results: the pooled negative U_it association persists in both cohorts, while pooled D_gt remains statistically insignificant.
 
-The French reference benchmark is also reproduced: weighted H1 U_it β = −0.2549 (p = 0.154) and H2 D_gt β = +0.00750 (p = 0.802). No change to the reference interpretation is warranted. Run 78 is a reproducibility and integration check, not a new independent sample or a new hypothesis test. International findings remain exploratory, all reported coefficients are conditional associations rather than causal effects, and the French benchmark remains the reference reference.
+The French reference benchmark is also reproduced: weighted H1 U_it β = −0.2549 (p = 0.154) and H2 D_gt β = +0.00750 (p = 0.802). No change to the reference interpretation is warranted. Run 78 is a reproducibility and integration check, not a new independent sample or a new hypothesis test. International findings remain exploratory, all reported coefficients are conditional associations rather than causal effects, and the French benchmark remains the primary reference.
 
 ### 7.6. End-to-end replication and two-way clustered inference (run 81)
 
