@@ -43,7 +43,7 @@ This framework motivates two separate incremental-information tests. H1 asks whe
 
 ### 2.1. ECB Consumer Expectations Survey
 
-The CES is an online survey of adult consumers covering inflation, consumption, income, housing, labour-market conditions and other economic topics (Bańkowska et al., 2021; Georgarakos & Kenny, 2022). The monthly microdata include respondent identifiers and wave identifiers that permit panel linkage (European Central Bank, 2026a). The official guide identifies A0010 as the respondent identifier, A0020 as country, A0030 as wave, and WGT as the monthly weight.
+The CES is an online survey of adult consumers covering inflation, consumption, income, housing, labour-market conditions and other economic topics (Bańkowska et al., 2021; Georgarakos & Kenny, 2022; European Central Bank, 2024). The monthly microdata include respondent identifiers and wave identifiers that permit panel linkage (European Central Bank, 2026a). The official guide identifies A0010 as the respondent identifier, A0020 as country, A0030 as wave, and WGT as the monthly weight.
 
 The main analysis is restricted to France. The automated pipeline downloads the official monthly files for 2020 and 2021 at execution time and combines them with the 2022–2026 monthly files already held in the project repository. The current audited coverage runs from wave 4 (April 2020) through wave 81 (September 2026), covering 78 waves.
 
