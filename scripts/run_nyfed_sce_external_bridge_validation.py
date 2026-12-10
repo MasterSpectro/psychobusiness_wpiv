@@ -83,15 +83,27 @@ def summarize_dataset(name,url):
  # Weighted linear sensitivity with categorical age/education/income/region controls.
  regressions={}
  for score in ["numeracy_score","financial_literacy_score","knowledge_score_7"]:
-  cols=[score,"_AGE_CAT","_EDU_CAT","_HH_INC_CAT","_REGION_CAT"]
+  cols=[score,"Q9_cent50","_AGE_CAT","_EDU_CAT","_HH_INC_CAT","_REGION_CAT"]
   d=entry[["Q9_iqr","weight"]+cols].dropna().copy()
-  X=pd.get_dummies(d[cols].astype({score:float}),columns=cols[1:],drop_first=True,dtype=float)
+  X=pd.get_dummies(d[cols].astype({score:float,"Q9_cent50":float}),columns=cols[2:],drop_first=True,dtype=float)
   X=sm.add_constant(X,has_constant="add")
   fit=sm.WLS(d["Q9_iqr"].astype(float),X,weights=d["weight"].astype(float)).fit(cov_type="HC3")
   regressions[score]={"n":int(len(d)),"coefficient":float(fit.params[score]),
                      "robust_se_HC3":float(fit.bse[score]),"pvalue":float(fit.pvalues[score]),
                      "ci95":[float(fit.conf_int().loc[score,0]),float(fit.conf_int().loc[score,1])],
-                     "r_squared":float(fit.rsquared)}
+                     "r_squared":float(fit.rsquared),"control_Q9_cent50":True}
+ variance_models={}
+ for score in ["numeracy_score","financial_literacy_score","knowledge_score_7"]:
+  cols=[score,"Q9_cent50","_AGE_CAT","_EDU_CAT","_HH_INC_CAT","_REGION_CAT"]
+  d=entry[["Q9_var","weight"]+cols].dropna().copy()
+  d=d.loc[d["Q9_var"].ge(0)&d["weight"].gt(0)].copy()
+  X=pd.get_dummies(d[cols].astype({score:float,"Q9_cent50":float}),columns=cols[2:],drop_first=True,dtype=float)
+  X=sm.add_constant(X,has_constant="add")
+  fit=sm.WLS(np.log1p(d["Q9_var"].astype(float)),X,weights=d["weight"].astype(float)).fit(cov_type="HC3")
+  variance_models[score]={"n":int(len(d)),"log_variance_coefficient":float(fit.params[score]),
+    "robust_se_HC3":float(fit.bse[score]),"pvalue":float(fit.pvalues[score]),
+    "ci95":[float(fit.conf_int().loc[score,0]),float(fit.conf_int().loc[score,1])],
+    "r_squared":float(fit.rsquared),"control_Q9_cent50":True}
  item_rates={item:{"correct_rate_weighted":wmean(entry[item+"_correct"],w),
                    "n_nonmissing":int(entry[item+"_correct"].notna().sum())}
              for item in list(NUM_ITEMS)+list(FIN_ITEMS)}
@@ -100,7 +112,7 @@ def summarize_dataset(name,url):
          "date_min":str(entry["date"].min()),"date_max":str(entry["date"].max()),
          "weighted_mean_Q9_inflation_density_IQR":wmean(y,w),
          "item_correct_rates":item_rates,"weighted_correlations":corr,
-         "bootstrap":boot,"weighted_regressions_HC3":regressions,
+         "bootstrap":boot,"weighted_regressions_HC3":regressions,"log_variance_sensitivity_HC3":variance_models,
          "scoring":{"numeracy_items":NUM_ITEMS,"financial_literacy_items":FIN_ITEMS,
                     "total_score":"Exploratory only; no unidimensional scale claim.",
                     "correct_coding":"QNUM8=3 (less purchasing power); QNUM9=2 (false)."},
@@ -109,7 +121,7 @@ def summarize_dataset(name,url):
           "Q9_iqr is the SCE one-year-ahead inflation density interquartile range, a conceptual analogue of dispersion, not the CES ERPS formula.",
           "The SCE is a U.S. national panel; this is external module-level replication, not cross-country invariance.",
           "No exact CES Background–Monthly CCA replication is claimed.",
-          "Weighted regressions use SCE weight with HC3 robust standard errors; this does not fully reproduce the SCE complex sample design.",
+          "Weighted regressions use SCE weight with HC3 robust standard errors and control for median inflation forecast Q9_cent50; this does not fully reproduce the SCE complex sample design.",
           "No respondent IDs or row-level records are exported."
          ]}
 
