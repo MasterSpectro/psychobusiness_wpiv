@@ -139,6 +139,23 @@ The evidence currently supports a **modular, multidimensional empirical architec
 5. planning, risk and financial decision indicators;
 6. socio-economic and country context as moderators/stratifiers, not psychological factors by default.
 
-The only currently visible candidate for a common dimension is the ERPS uncertainty axis across price, home-price and income distributions **within the probabilistic expectations block**. It must not yet be promoted to a cross-block psychological factor. Cross-block bridges B1–B4 remain hypotheses pending the block-balanced linked-sample analysis.
+The ERPS uncertainty axis across price, home-price and income distributions is currently supported **within the probabilistic expectations block**. The first Background–Monthly block-balanced MFA (wave 81, N = 19,272) found only weak coupling on its first shared axis (projected-score r = 0.168 weighted; 0.191 unweighted); axes 2–5 were dominated by one block. No strong common Background–probability dimension is established by this pilot. Cross-block bridges B1–B4 remain hypotheses pending regularized CCA, permutation tests and independent holdout validation.
 
 **No global index, household typology or causal psychological claim is authorized by this architecture gate.**
+
+
+## 8. First empirical cross-block MFA result — wave 81
+
+The first block-balanced MFA completed successfully in GitHub Actions run [48593858030](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48593858030). It links ten Background categorical indicators to six probability-derived Monthly features on 19,272 complete respondent records in eleven countries.
+
+- The first five axes explain 19.24% of combined inertia.
+- The first axis receives 29.7% of its variance from the Background block, 56.5% from the Monthly probability block and 13.8% from cross-block covariance.
+- The Background–Monthly projected-score correlation on that axis is 0.168 weighted and 0.191 unweighted.
+- Axes 2–5 are largely dominated by one block; their cross-block covariance shares are small or negative.
+- The weighted and unweighted solutions are similar.
+
+**Decision:** the two blocks remain modular. The first axis is a weak shared statistical component, not a common latent psychological factor. This does not negate the predictive associations already observed in the separate cross-block regressions; it means those associations do not collapse into a dominant shared axis in this MFA representation.
+
+Report: [MFA Background–Monthly wave 81](psychobusiness_block_balanced_mfa_wave81.md).
+
+The next gate is regularized canonical correlation with penalty tuning inside training data, test-set canonical correlations, within-country permutation tests, and comparison with country/context-only and single-block baselines. No common dimension will be named before that out-of-sample gate is passed.
