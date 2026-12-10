@@ -80,3 +80,11 @@ La Phase B ne commence qu'après livraison de l'audit des instruments. La classi
 ## 7. Premier livrable attendu
 
 Un inventaire reproductible des variables CES, avec codes, libellés exacts, modalités, échelles, vagues disponibles, taux de couverture, données manquantes, ruptures et rôle analytique proposé. Il devra distinguer clairement les variables disponibles de celles qui restent à confirmer dans les questionnaires.
+
+## 8. Disponibilité des microdonnées et audit de couverture
+
+L'inventaire du dépôt a identifié les fichiers CES mensuels 2022–2026, le fichier trimestriel 2026 et le fichier Background. Les fichiers mensuels inventoriés contiennent chacun 147 colonnes ; les volumes observés dans l'inventaire sont respectivement de 223 417, 240 099, 252 744, 247 347 et 176 090 lignes. Le fichier trimestriel 2026 compte 57 908 lignes et le fichier Background 169 785 lignes. Ces volumes décrivent les fichiers présents dans le dépôt, pas nécessairement des individus uniques ni une couverture homogène.
+
+Une première version du scanner de métadonnées a lu les CSV pour relever leur schéma et leur nombre de lignes, sans exporter de lignes individuelles. Cette ambiguïté de périmètre a été corrigée : le scanner de métadonnées exclut désormais explicitement les fichiers répondants `ecb.CES_data_*.csv`. Un workflow distinct réalise les diagnostics de couverture par agrégats uniquement : effectifs pays × vague, non-réponses par variable, distributions de modalités et empreintes SHA-256. Aucun identifiant individuel ni enregistrement individuel n'est exporté.
+
+**Porte de validation avant méthodes multivariées :** vérifier les clés de liaison, les effectifs pays × vague, les distributions et valeurs manquantes, les ruptures de codage et les univers de réponse. Le fait qu'un fichier soit présent ou qu'une variable figure dans son en-tête ne suffit pas à autoriser son inclusion dans une ACP, une ACM ou un modèle latent.
