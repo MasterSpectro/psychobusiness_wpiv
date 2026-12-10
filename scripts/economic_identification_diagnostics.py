@@ -143,6 +143,28 @@ def main():
       "weighted_partial_corr_U_C1120_after_controls_and_two_way_FE":weighted_corr(ru_common,rc_common,sample.wgt),
       "within_weighted_corr_raw_U_C1120":weighted_corr(sample.u_it,sample.c1120,sample.wgt)
     }
+    # Rank/conditioning of the two-way-FE-transformed regressor matrix.
+    transformed={}
+    for v in ["c6120","c3010","c3110","income_q","age_2","age_3","age_4","c1120","u_it","mu_loo","d_loo"]:
+        transformed[v]=residualize(v,[],sample).to_numpy(float)
+    matrix=np.column_stack([transformed[v] for v in transformed])
+    sw=np.sqrt(sample.wgt.to_numpy(float))
+    centered=matrix-np.average(matrix,axis=0,weights=sample.wgt.to_numpy(float))
+    norms=np.sqrt(np.average(centered**2,axis=0,weights=sample.wgt.to_numpy(float)))
+    valid=norms>1e-12
+    standardized=centered[:,valid]/norms[valid]
+    weighted_matrix=standardized*sw[:,None]
+    singular=np.linalg.svd(weighted_matrix,compute_uv=False)
+    tol=(singular.max()*max(weighted_matrix.shape)*np.finfo(float).eps) if len(singular) else 0.0
+    rank=int((singular>tol).sum())
+    conditioning={
+      "regressors":int(standardized.shape[1]),"numerical_rank":rank,
+      "full_column_rank":bool(rank==standardized.shape[1]),
+      "condition_number":float(singular.max()/singular.min()) if len(singular) and singular.min()>0 else None,
+      "smallest_singular_value":float(singular.min()) if len(singular) else None,
+      "method":"weighted SVD of individually two-way-FE-residualized and standardized regressors; diagnostic approximation to transformed design conditioning"
+    }
+
     # Remaining identifying variation in D after respondent and wave effects.
     rd=residualize("d_loo",[],sample)
     partial["residual_sd_D_after_respondent_FE_wave_FE"]=float(rd.std())
@@ -176,7 +198,7 @@ def main():
         "same_complete_case_sample_for_all_M0_M3":True},
       "same_sample_models":models,"incremental_tests":incremental,
       "within_person_support":support,"cell_support":cell_count,
-      "U_vs_point_expectation":partial,"cell_level_inference":cell_cluster,
+      "U_vs_point_expectation":partial,"transformed_design_conditioning":conditioning,"cell_level_inference":cell_cluster,
       "interpretation":"Exploratory conditional-identification diagnostics, not causal estimates. Aggregate statistics only; no respondent-level records exported."
     }
     out.write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
