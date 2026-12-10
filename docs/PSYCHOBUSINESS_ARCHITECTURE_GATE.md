@@ -235,14 +235,14 @@ Report: [LOCO CCA across waves 73/76/81](psychobusiness_loco_cca_temporal.md).
 
 The wave-80 external-anchor audit [48596460570](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48596460570) used 19,268 complete linked records across eleven countries. Weighted within-country rank correlations between the five institutional-trust items and generalized trust (b4100) are consistently positive (r = 0.283–0.310; bootstrap intervals positive). Correlations with perceived income inequality (b4150) are much smaller and negative (r = −0.023 to −0.102).
 
-**Decision:** preliminary convergent/discriminant external-anchor evidence supports keeping institutional trust as a distinct measurement block that is related to, but not identical with, generalized trust. The anchors are single observed items, not latent factors; this is not a full latent discriminant-validity test.
+**Decision:** the five institution-specific trust ratings remain separate observed variables. Their item-level associations with generalized trust are moderate, while those with perceived inequality are weak. The anchors are single observed items, not latent factors; this is not a full latent discriminant-validity test and does not establish a common reflective scale.
 
 Report: [institutional trust external-anchor validity](monthly_wave80_trust_external_anchor_validity.md).
 
 
-## 14. Réserve CFA — le premier run n'est pas accepté
+## 14. CFA confiance institutionnelle — décision finale
 
-Le run initial [48595867070](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48595867070) a terminé avec succès informatique, mais les RMSEA robustes du modèle configurationnel sont proches de 0,32 pour les groupes pays, temporels et split-half. Ce niveau ne permet pas de considérer l'ajustement comme acceptable. Les tests d'invariance issus de cette spécification ne sont donc pas retenus comme preuve. Le script a été repris avec l'identification ordinale explicite Wu–Estabrook via semTools, ainsi que des diagnostics de corrélations résiduelles. La décision psychométrique reste suspendue au nouvel artefact agrégé.
+Le workflow initial [48595867070](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48595867070) a convergé, mais ses conclusions d'invariance ont été suspendues. Le workflow corrigé [48599386585](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48599386585) a appliqué l'identification ordinale Wu–Estabrook et estimé les modèles à un groupe. Les RMSEA robustes restent très élevés (médiane pays 0,287 ; temps 0,313 ; split-half 0,321), malgré des CFI/TLI élevés et des SRMR faibles. Le modèle réflexif unidimensionnel n'est donc pas accepté. Les cinq items restent séparés ; aucun score latent ni comparaison de moyennes nationales n'est autorisé.
 
 
 ## 15. Bootstrap des structures CCA — trois vagues

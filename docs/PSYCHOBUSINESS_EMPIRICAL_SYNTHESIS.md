@@ -163,15 +163,15 @@ Les deux premières associations sont significatives dans les trois partitions d
 
 Rapport : [stabilité temporelle de la CCA, vagues 73/76/81](psychobusiness_regularized_cca_temporal.md).
 
-## 11. Confiance institutionnelle — CFA ordinale
+## 11. Confiance institutionnelle — CFA ordinale : facteur non validé
 
-Le run threshold-first [48593757423](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48593757423) a estimé le modèle ordinal à cinq items sur 18 679 cas complets de la vague 80 et comparé onze pays, puis trois groupes temporels disjoints (vagues 74/77/80 attribuées à chaque répondant).
+Le workflow corrigé [48599386585](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48599386585) a appliqué l'identification Wu–Estabrook et estimé séparément les modèles à un facteur. Le RMSEA robuste est de 0,322 dans l'ensemble vague 80, avec une médiane de 0,287 entre pays, 0,313 entre groupes temporels et 0,321 en split-half. Les CFI/TLI sont relativement élevés et les SRMR faibles, mais les indices d'ajustement absolu sont contradictoires ; le RMSEA reste très élevé dans chaque groupe national.
 
-Le modèle seuils + charges présente un ajustement approximatif favorable : pays CFI scaled = 0,99399, TLI = 0,99866, RMSEA scaled = 0,07394, SRMR = 0,02851 ; temps CFI scaled = 0,99396, TLI = 0,99824, RMSEA scaled = 0,07791, SRMR = 0,02925. La contrainte de charges ne détériore pas les indices approximatifs. Le test exact rejette l'égalité stricte entre pays (p = 1,22 × 10⁻³³) mais pas entre groupes temporels (p = 0,329). Le modèle configurationnel libre conserve un RMSEA scaled élevé, réserve explicitée dans le rapport.
+Les tests d'invariance rejettent plusieurs contraintes, notamment entre pays. Les résidus multigroupes sont modestes (maximum inférieur à 0,08), sans toutefois compenser l'insuffisance d'ajustement global.
 
-**Décision :** conserver un bloc institutionnel cohérent, distinct de la confiance généralisée ; comparabilité temporelle encourageante et comparabilité entre pays approximative, sans autoriser la comparaison de moyennes latentes nationales à ce stade.
+**Décision :** le facteur réflexif unique de confiance institutionnelle n'est pas validé. Les cinq items c8011_1 à c8011_5 sont conservés comme variables observées distinctes, sans score latent, classement national ou comparaison de moyennes latentes.
 
-Rapport : [CFA ordinale et invariance de la confiance institutionnelle](monthly_wave80_trust_cfa_invariance.md).
+Rapport : [CFA ordinale révisée et décision finale](monthly_wave80_trust_cfa_invariance.md).
 
 
 ## 12. Transportabilité interculturelle des ponts CCA

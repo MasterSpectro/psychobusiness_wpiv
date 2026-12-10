@@ -1,4 +1,4 @@
-> **Mise à jour critique du 10 décembre 2026 :** le premier run CFA (48595867070) a convergé, mais l'ajustement robuste du modèle configurationnel était insuffisant (RMSEA scaled ≈ 0,32 dans les trois analyses). Il est donc exclu des preuves de validation et d'invariance. Une réestimation utilisant l'identification ordinale explicite Wu–Estabrook (semTools) et des résidus de corrélation est en cours. Jusqu'à validation de ce nouveau run, la confiance institutionnelle reste un bloc candidat, non validé psychométriquement.
+ > **Décision finale du 10 décembre 2026 :** le CFA ordinal à un facteur de confiance institutionnelle n'est pas accepté après identification Wu–Estabrook et diagnostics à un groupe/multigroupes (RMSEA robuste très élevé). Les cinq items restent des variables observées distinctes ; aucun score latent ni comparaison de moyennes nationales n'est autorisé.
 
 # Psychobusiness — état scientifique consolidé au 10 décembre 2026
 
