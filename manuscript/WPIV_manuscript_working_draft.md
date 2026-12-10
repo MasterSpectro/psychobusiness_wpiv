@@ -419,6 +419,7 @@ The analysis uses public-use CES microdata for scientific research only. Respond
 
 ## References
 
+- Arellano, M., & Bond, S. (1991). Some tests of specification for panel data: Monte Carlo evidence and an application to employment equations. *The Review of Economic Studies*, 58(2), 277–297. https://doi.org/10.2307/2297968
 - Bańkowska, K., Borlescu, A. M., Charalambakis, E., Dias Da Silva, A., Di Laurea, D., Dossche, M., Georgarakos, D., Honkkila, J., Kennedy, N., Kenny, G., Kolndrekaj, A., Meyer, J., Rusinova, D., Teppa, F., & Törmälehto, V. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. ECB Occasional Paper Series No. 287. https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op287~ea7eebc23f.en.pdf
 - D'Acunto, F., & Weber, M. (2024). Why Survey-Based Subjective Expectations Are Meaningful and Important. *Annual Review of Economics*, 16, 329–357. https://doi.org/10.1146/annurev-economics-091523-043659
 - Dimou, M., Dossche, M., Hütten, T., & Kocharkov, G. (2026). Consumption and saving amid uncertainty: Recent insights from the CES. *ECB Economic Bulletin*, Issue 1/2026. https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202601_03~e3719ab7bf.en.html
@@ -427,10 +428,9 @@ The analysis uses public-use CES microdata for scientific research only. Respond
 - European Central Bank. (2026b). *Consumer Expectations Survey: Guide to the Computation of Aggregate Statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
 - Georgarakos, D., & Kenny, G. (2022). Household spending and fiscal support during the COVID-19 pandemic: Insights from a new consumer survey. *Journal of Monetary Economics*, 129, S1–S14. https://doi.org/10.1016/j.jmoneco.2022.02.007
 - Kostyshyna, O., & Petersen, L. (2024; revised July 2026). *The Effect of Inflation Uncertainty on Household Expectations and Spending*. NBER Working Paper No. 32939. https://doi.org/10.3386/w32939
-- Arellano, M., & Bond, S. (1991). Some tests of specification for panel data: Monte Carlo evidence and an application to employment equations. *The Review of Economic Studies*, 58(2), 277–297. https://doi.org/10.2307/2297968
-- Roodman, D. (2009). How to do xtabond2: An introduction to difference and system GMM in Stata. *The Stata Journal*, 9(1), 86–136. https://doi.org/10.1177/1536867X0900900106
 - Krüger, F., & Pavlova, L. (2024). Quantifying subjective uncertainty in survey expectations. *International Journal of Forecasting*, 40(2), 796–810. https://doi.org/10.1016/j.ijforecast.2023.06.001
 - Nickell, S. (1981). Biases in dynamic models with fixed effects. *Econometrica*, 49(6), 1417–1426. https://doi.org/10.2307/1911408
+- Roodman, D. (2009). How to do xtabond2: An introduction to difference and system GMM in Stata. *The Stata Journal*, 9(1), 86–136. https://doi.org/10.1177/1536867X0900900106
 - Shannon, C. E. (1948). A mathematical theory of communication. *The Bell System Technical Journal*, 27(3), 379–423. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x; 27(4), 623–656. https://doi.org/10.1002/j.1538-7305.1948.tb00917.x
 - Zhao, Y. (2022). Uncertainty and disagreement of inflation expectations: Evidence from household-level qualitative survey responses. *Journal of Forecasting*, 41(4), 810–828. https://doi.org/10.1002/for.2834
 
