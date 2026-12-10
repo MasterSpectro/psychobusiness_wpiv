@@ -1,7 +1,7 @@
 # Complete CCA structure correlations — CES wave 81
 
 **Sample:** 19,272 complete linked observations across 11 countries (AT, BE, DE, EL, ES, FI, FR, IE, IT, NL, PT).
-**Bootstrap:** 199 country-stratified respondent bootstrap replicates; seed 20261210; successful/failed: 199/0.
+**Reference split:** 70/30 country-stratified respondent split; seed 20261233. **Bootstrap:** 199 country-stratified respondent resamples; seed 20261210; successful/failed: 199/0.
 **Interpretation:** entries are held-out structure correlations (correlations between observed features and canonical variates), not canonical weights. Bootstrap intervals are percentile 95% intervals. These are exploratory multivariate associations, not validated latent psychological scales.
 
 ## Held-out canonical correlations
