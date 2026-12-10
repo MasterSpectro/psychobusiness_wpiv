@@ -33,7 +33,7 @@ Trois précautions guident l'étude. Premièrement, les variables observées ne 
 
 La CES de la BCE comprend des réponses répétées sur les anticipations de prix, revenus, dépenses, logement et situation économique, ainsi que des modules Background et Quarterly. Le module Background contient notamment des items sur l'horizon de planification, le risque, la confiance interpersonnelle, l'inégalité perçue, les décisions financières et les connaissances financières. Le module Monthly contient des mesures qualitatives, ouvertes et probabilistes des anticipations.
 
-Les analyses mobilisent les onze pays de la diffusion 2026 lorsque les variables et vagues sont disponibles. Les poids sont spécifiques aux modules ; les poids Monthly ne sont pas interchangeables avec ceux des modules Quarterly ou Topical.
+Les analyses mobilisent les onze pays de la diffusion 2026 lorsque les variables et vagues sont disponibles : Autriche (AT), Belgique (BE), Allemagne (DE), Grèce (EL), Espagne (ES), Finlande (FI), France (FR), Irlande (IE), Italie (IT), Pays-Bas (NL) et Portugal (PT). Cette liste est identique à la cohorte CES à onze pays utilisée dans l'article WPIV ; l'analyse multivariée principale est conduite à la vague 81. Les poids sont spécifiques aux modules ; les poids Monthly ne sont pas interchangeables avec ceux des modules Quarterly ou Topical.
 
 Les dix variables Background actives de l'ACM sont documentées dans le guide officiel CES 2026, version 10 :
 
