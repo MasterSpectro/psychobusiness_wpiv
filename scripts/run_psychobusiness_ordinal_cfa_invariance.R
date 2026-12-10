@@ -128,6 +128,19 @@ temporal <- temporal[as.character(temporal$wave)==temporal$assigned_wave,]
 if (anyDuplicated(temporal[[id]])>0) stop("Temporal assignment did not produce one record per respondent.")
 temporal$assigned_wave <- factor(temporal$assigned_wave,levels=waves)
 temporal_result <- fit_group_models(temporal,"assigned_wave","temporal_independent_assignment")
+# Independent respondent split-half within each country, preserving country composition.
+set.seed(20261210)
+w80$split_half <- NA_character_
+for (g in levels(w80$country)) {
+  ids_g <- unique(as.character(w80[[id]][w80$country==g]))
+  ids_g <- sample(ids_g,length(ids_g))
+  n_a <- floor(length(ids_g)/2)
+  ids_a <- ids_g[seq_len(n_a)]
+  w80$split_half[w80$country==g & as.character(w80[[id]]) %in% ids_a] <- "A"
+  w80$split_half[w80$country==g & !(as.character(w80[[id]]) %in% ids_a)] <- "B"
+}
+w80$split_half <- factor(w80$split_half,levels=c("A","B"))
+split_half_result <- fit_group_models(w80,"split_half","split_half_wave80")
 # Aggregate response and missingness diagnostics by wave/country.
 response_counts <- lapply(waves,function(ww) {
   d <- dt[get(wave)==ww]
@@ -145,11 +158,13 @@ report <- list(
  response_diagnostics=response_counts,
  country_wave80=country_result,
  temporal_wave_groups=temporal_result,
+ split_half_wave80=split_half_result,
  guardrails=c(
   "This is a one-factor candidate model for a narrow institutional-trust block, not a global Psychobusiness factor.",
   "No item parcels, post-hoc category collapsing, or data-driven modifications are used.",
   "Country invariance is tested in wave 80 only; temporal groups use one randomly assigned observation per respondent to avoid repeated-person duplication.",
   "No survey weights are applied to WLSMV CFA; results are unweighted measurement diagnostics and not design-based population estimates.",
+  "Split-half groups are independently sampled within each country; this assesses internal stability, not external replication.",
   "If category support fails, the model is reported as not estimable rather than silently merging response categories.",
   "Measurement invariance is not established merely by model convergence; fit, nested comparisons, parameter stability and sensitivity must all be reviewed.",
   "The high prior alpha may reflect item redundancy; inspect residual dependence and discriminant validity before naming a latent construct.",
