@@ -125,7 +125,21 @@ def load_category_labels(variables: set[str]) -> tuple[dict[str, dict[str, str]]
             lower_label = label.lower()
             if code.startswith("-") or any(term in lower_label for term in special_terms):
                 special.setdefault(variable, {})[code] = label
+    # Negative sentinel codes may be present in the data even when omitted
+    # from a category-label sheet. Retain them as unmapped special codes.
+    for variable in variables:
+        for code in ("-999", "-888", "-777", "-666", "-555"):
+            special.setdefault(variable, {}).setdefault(code, "Unmapped negative special code")
     return labels, special
+
+
+def classify_special_label(label: str) -> str:
+    lower = label.lower()
+    if any(term in lower for term in ("skipped", "don't know", "don’t know", "do not know", "prefer not to answer")):
+        return "nonresponse"
+    if any(term in lower for term in ("not applicable", "never had a paid job", "do not have such payment obligation", "have not submitted any applications")):
+        return "structural_nonapplicability"
+    return "unclassified_special_code"
 
 
 def main() -> None:
@@ -137,6 +151,10 @@ def main() -> None:
     variables = sorted(metadata)
     category_labels, special_labels = load_category_labels(set(variables))
     special_codes = {var: set(codes) for var, codes in special_labels.items()}
+    special_types = {
+        var: {code: classify_special_label(label) for code, label in labels.items()}
+        for var, labels in special_labels.items()
+    }
     availability = {v: {"files": []} for v in variables}
     file_reports = []
     wave_availability = {}
@@ -199,10 +217,20 @@ def main() -> None:
         })
         for var in present:
             item = counts[var]
+            special_counts = item["special_code_counts"]
+            nonresponse_n = sum(n for code, n in special_counts.items() if special_types.get(var, {}).get(code) == "nonresponse")
+            structural_n = sum(n for code, n in special_counts.items() if special_types.get(var, {}).get(code) == "structural_nonapplicability")
+            unclassified_n = sum(n for code, n in special_counts.items() if special_types.get(var, {}).get(code) == "unclassified_special_code")
+            substantive_n = max(0, item["nonblank_n"] - nonresponse_n - structural_n - unclassified_n)
             availability[var]["files"].append({
                 "file": filename,
                 "rows": rows,
                 **item,
+                "nonresponse_n": nonresponse_n,
+                "structural_nonapplicability_n": structural_n,
+                "unclassified_special_code_n": unclassified_n,
+                "substantive_n": substantive_n,
+                "substantive_pct": round(100 * substantive_n / rows, 4) if rows else None,
                 "nonblank_pct": round(100 * item["nonblank_n"] / rows, 4) if rows else None,
             })
 
@@ -210,6 +238,7 @@ def main() -> None:
         item.update(metadata[var])
         item["category_labels"] = category_labels.get(var, {})
         item["special_response_labels"] = special_labels.get(var, {})
+        item["special_response_types"] = special_types.get(var, {})
         item["category_metadata_status"] = (
             "labels_available" if var in category_labels
             else "no_category_labels_in_regular_module_workbook"
@@ -228,7 +257,7 @@ def main() -> None:
         "metadata_source": str(VARIABLES_BOOK.relative_to(ROOT)),
         "category_metadata_source": str(CATEGORIES_BOOK.relative_to(ROOT)),
         "metadata_reconciliation_warnings": [
-            "Official category labels contain c7110/c7120, while the regular Monthly variable inventory and released CSVs contain c7111/c7121; this code mismatch requires reconciliation before category-based analysis."
+            "The category workbook includes both older c7110/c7120 and current c7111/c7121 labels. The released files contain c7111/c7121; retain the code-version distinction and use the matching current labels."
         ],
         "files": file_reports,
         "wave_availability": wave_availability,
@@ -243,7 +272,7 @@ def main() -> None:
             "Column presence is not proof of response eligibility or valid measurement.",
             "Observed nonblank counts do not establish questionnaire universes or reasons for missingness.",
             "Wave-specific nonblank counts are descriptive only; questionnaire wording, skip logic, fieldwork dates and wave-specific universes remain to be audited.",
-            "Official category labels and identified special-response labels are retained separately; no special response is automatically recoded as missing or substantive.",
+            "Official category labels and identified special-response labels are retained separately; nonresponse, structural nonapplicability and unmapped negative sentinel codes are counted separately from substantive answers.",
             "Topical modules are documented in metadata but no corresponding topical respondent CSV is among the seven files audited.",
             "This inventory does not authorize a merge, factor analysis, ACM, clustering or index construction.",
         ],
