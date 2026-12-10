@@ -229,3 +229,12 @@ The first component is positive and Holm-significant in all 11 countries in all 
 **Decision:** the two statistical bridges pass repeated respondent holdouts, temporal replication and leave-one-country-out transport in all three waves. This is strong empirical support for two modular cross-block associations within the CES, not evidence of two universal reflective psychological traits. Held-out-country centering uses local marginal means, so the estimand is transport of within-country association, not prospective individual prediction without local calibration.
 
 Report: [LOCO CCA across waves 73/76/81](psychobusiness_loco_cca_temporal.md).
+
+
+## 13. Institutional trust — external-anchor validity
+
+The wave-80 external-anchor audit [48596460570](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48596460570) used 19,268 complete linked records across eleven countries. Weighted within-country rank correlations between the five institutional-trust items and generalized trust (b4100) are consistently positive (r = 0.283–0.310; bootstrap intervals positive). Correlations with perceived income inequality (b4150) are much smaller and negative (r = −0.023 to −0.102).
+
+**Decision:** preliminary convergent/discriminant external-anchor evidence supports keeping institutional trust as a distinct measurement block that is related to, but not identical with, generalized trust. The anchors are single observed items, not latent factors; this is not a full latent discriminant-validity test.
+
+Report: [institutional trust external-anchor validity](monthly_wave80_trust_external_anchor_validity.md).
