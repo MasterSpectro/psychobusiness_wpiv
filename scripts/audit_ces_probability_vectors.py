@@ -202,3 +202,5 @@ if __name__ == "__main__":
     main()
 
 # 2026-12-10: validate all probability-bin vectors before deriving expectation moments.
+
+# 2026-12-10: summarize zero, sub-100 and over-100 probability-vector totals.
