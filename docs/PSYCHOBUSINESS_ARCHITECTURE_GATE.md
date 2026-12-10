@@ -243,3 +243,14 @@ Report: [institutional trust external-anchor validity](monthly_wave80_trust_exte
 ## 14. Réserve CFA — le premier run n'est pas accepté
 
 Le run initial [48595867070](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48595867070) a terminé avec succès informatique, mais les RMSEA robustes du modèle configurationnel sont proches de 0,32 pour les groupes pays, temporels et split-half. Ce niveau ne permet pas de considérer l'ajustement comme acceptable. Les tests d'invariance issus de cette spécification ne sont donc pas retenus comme preuve. Le script a été repris avec l'identification ordinale explicite Wu–Estabrook via semTools, ainsi que des diagnostics de corrélations résiduelles. La décision psychométrique reste suspendue au nouvel artefact agrégé.
+
+
+## 15. Bootstrap des structures CCA — trois vagues
+
+Le workflow [48598729686](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48598729686) a terminé 199 réplications par vague et par régime de pondération, sans échec. Les intervalles bootstrap 95 % des deux premières corrélations canoniques test sont entièrement positifs dans les vagues 73, 76 et 81, en pondéré comme en non pondéré. La troisième composante est faible et son intervalle pondéré recouvre zéro à chaque vague.
+
+Après alignement des composantes à la structure de référence, les variables dominantes de connaissance et les dimensions probabilistes d'anticipation présentent des intervalles de structure cohérents et des fréquences de signe élevées. Les catégories secondaires restent plus incertaines et ne doivent pas servir à baptiser les ponts.
+
+**Décision :** les deux ponts CCA passent désormais le bootstrap répondant/estimation, en plus des partitions holdout, de la réplication temporelle et du leave-one-country-out. Cette preuve est conditionnelle aux onze pays CES et à la partition externe ; les pays ne sont pas rééchantillonnés. Elle ne valide ni causalité ni facteurs psychologiques réflexifs.
+
+Rapport : [validation bootstrap CCA](psychobusiness_cca_bootstrap_validation.md).
