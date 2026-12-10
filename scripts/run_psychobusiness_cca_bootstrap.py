@@ -88,7 +88,7 @@ def main():
         for b in range(B):
             try:
                 btr=stratified_resample(tr,country,rng);bte=stratified_resample(te,country,rng)
-                bfit=fit_bootstrap(x[btr],y[btr],weights[btr],country[btr],SEED+1000+b)
+                bfit=fit_bootstrap(x[btr],y[btr],weights[btr],country[btr],xnames,ynames,SEED+1000+b)
                 bc,bx,by=score_test(x[bte],y[bte],weights[bte],country[bte],bfit,xnames,ynames)
                 corr_draws.append(bc);ridge_draws.append(bfit[0])
                 x_draws.append(bx);y_draws.append(by)
