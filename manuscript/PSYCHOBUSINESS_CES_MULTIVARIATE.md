@@ -310,7 +310,6 @@ Les scripts d'analyse et les rapports agrégés sont versionnés dans le dépôt
 - European Central Bank. (2024). *Consumer Expectations Survey: Methodological Information on the Survey*. February 2024.
 - European Central Bank. (2026a). *ECB Consumer Expectations Survey — Microdata Guide*, version 10 (23 October 2026). https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
 - European Central Bank. (2026b). *Consumer Expectations Survey: Data and Methodological Information*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html
-- European Central Bank. (2026c). *Consumer Expectations Survey: Guide to the Computation of Aggregate Statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
 - Federal Reserve Bank of New York. (2026). *Survey of Consumer Expectations: Public Microdata and Core Questionnaire*. https://www.newyorkfed.org/microeconomics/sce
 - Georgarakos, D., & Kenny, G. (2022). Household spending and fiscal support during the COVID-19 pandemic: Insights from a new consumer survey. *Journal of Monetary Economics*, 129, S1–S14. https://doi.org/10.1016/j.jmoneco.2022.02.007
 - Greenacre, M. (2017). *Correspondence Analysis in Practice* (3rd ed.). Chapman & Hall/CRC.
