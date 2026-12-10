@@ -194,3 +194,19 @@ The trust/inequality block's partial R² for expected price change is 2.24%, 2.4
 This passes a **descriptive temporal replication gate** for the main cross-block associations. It does not constitute independent external validation because the CES panel may contain recurring respondents, and it does not justify causal or high-accuracy prediction claims. Overall weighted R² remains modest (approximately 3.4%–8.8%). Full report: [Background × Monthly temporal replication](background_monthly_temporal_associations.md), [workflow run 48582033857](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48582033857).
 
 The research now has an empirical bridge between Background behavioural/attitudinal information and economic expectation distributions, replicated across three waves. The next validation is a formal country-moderation test with survey-design-aware inference, followed by prospective replication when new CES waves become available.
+
+
+## 13. Country moderation — adjusted cross-block models
+
+A weighted interaction analysis was run on the 19,272 complete wave-81 linked cases. Generalized trust, agreement that income differences are too large, and objective knowledge count were transformed to within-country weighted midranks. Country-specific slopes were then estimated with country fixed effects and HC3 robust covariance.
+
+After adjustment, all 11 country-specific slopes have the same direction:
+- generalized trust is negatively associated with MAM expected price changes (slope range −1.94 to −0.67);
+- stronger agreement that income differences are too large is positively associated with MAM expected price changes (+0.95 to +5.11);
+- objective knowledge count is negatively associated with ERPS uncertainty in prices (−0.260 to −0.061), home prices (−0.221 to −0.055) and income (−0.239 to −0.054).
+
+Country interaction terms are jointly detectable under HC3 covariance (p-values 0.00047 or smaller), but incremental partial R² is modest (0.33%–0.47%). Thus direction is broadly common while magnitude varies by country. The earlier unadjusted mixed knowledge–uncertainty correlations were affected by covariate and country composition; adjusted within-country rank slopes are negative in every country.
+
+These p-values are exploratory and not design-based CES survey inference. The results do not establish causal effects or national psychological types. Full report: [country moderation interactions](country_moderation_interactions_wave81.md), [workflow run 48583003623](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48583003623).
+
+The evidence now supports a preliminary Psychobusiness empirical architecture with separate blocks and cross-block associations, but not a composite score. Next gates are prospective wave replication, survey-design-aware uncertainty estimates, and a formal multiblock measurement model with country moderation.
