@@ -1,0 +1,35 @@
+name: Psychobusiness strict temporal holdout wave 73 to 81
+on:
+  push:
+    branches: ["research/**"]
+    paths:
+      - "data/raw/ecb.CES_data_background.en.csv"
+      - "data/raw/ecb.CES_data_2026_monthly.en.csv"
+      - "scripts/run_psychobusiness_temporal_holdout.py"
+      - ".github/workflows/psychobusiness-temporal-holdout.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  temporal-holdout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install analysis dependencies
+        run: python -m pip install --upgrade pip && pip install pandas numpy statsmodels
+      - name: Run strict temporal holdout
+        run: python scripts/run_psychobusiness_temporal_holdout.py
+      - name: Upload aggregate-only report
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-temporal-holdout-wave73-to-81
+          path: outputs/psychobusiness_temporal_holdout_wave73_to_81.json
+          if-no-files-found: error
+          retention-days: 7
