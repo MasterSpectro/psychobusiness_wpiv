@@ -173,3 +173,5 @@ if __name__ == "__main__":
 # 2026-12-10: treat B5020 code 1 as the substantive correct answer, not a skip.
 
 # 2026-12-10: map standard CES negative sentinels before country frequency summaries.
+
+# 2026-12-10: report item-level correctness separately from explicit unknowns and skips.
