@@ -159,3 +159,21 @@ The first block-balanced MFA completed successfully in GitHub Actions run [48593
 Report: [MFA Background–Monthly wave 81](psychobusiness_block_balanced_mfa_wave81.md).
 
 The next gate is regularized canonical correlation with penalty tuning inside training data, test-set canonical correlations, within-country permutation tests, and comparison with country/context-only and single-block baselines. No common dimension will be named before that out-of-sample gate is passed.
+
+
+## 9. Regularized CCA — first within-wave cross-block associations
+
+The first country-adjusted regularized CCA completed in workflow [48594747444](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48594747444). It uses three country-stratified 70/30 respondent splits, weighted within-country centering learned from training data, ridge tuning within training data and 499 within-country permutations in each untouched test sample.
+
+Two canonical associations generalize across all three partitions:
+- weighted test canonical correlation median 0.258 (range 0.233–0.259) for component 1;
+- weighted test canonical correlation median 0.175 (range 0.167–0.177) for component 2;
+- both have permutation p ≤ 0.002 and Holm-adjusted p ≤ 0.006 in every split.
+
+The same two associations appear without weights (median test correlations 0.282 and 0.185). A third component is very small and is not robust in the weighted analysis.
+
+The first pattern links objective knowledge-item response profiles with the ERPS uncertainty features across prices, housing and income. The second links social-attitude/planning response patterns with a contrast between price/housing and income expectations. These are provisional statistical bridges; the four-item knowledge block still has KR-20 = 0.462, and no reflective latent construct is implied.
+
+**Decision:** the CCA identifies two reproducible cross-block association patterns within wave 81, despite the weak shared axis in MFA. The result supports a modular architecture with multiple bridges, not one general Psychobusiness factor. The canonical directions still require temporal and leave-one-country-out validation before any substantive naming.
+
+Detailed report: [regularized CCA Background–Monthly wave 81](psychobusiness_regularized_cca_wave81.md). Temporal replication on waves 73, 76 and 81 has been launched.
