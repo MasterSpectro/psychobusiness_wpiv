@@ -13,6 +13,12 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw" / "ecb.CES_data_background.en.csv"
 ITEMS = {"b5020": "1", "b5030": "3", "b5040": "2", "b5050": "2"}
 DONT_KNOW = {"b5020": "4", "b5030": "4", "b5040": "3", "b5050": "5"}
+VALID_CODES = {
+    "b5020": {"1", "2", "3", "4"},
+    "b5030": {"1", "2", "3", "4"},
+    "b5040": {"1", "2", "3"},
+    "b5050": {"1", "2", "3", "4", "5"},
+}
 SELF_LABELS = {
     "1": "Not knowledgeable",
     "2": "More or less knowledgeable",
@@ -43,13 +49,13 @@ def main() -> None:
         raw[f"{variable}_correct"] = (raw[variable] == correct_code).astype("int8")
         raw[f"{variable}_dont_know"] = (raw[variable] == DONT_KNOW[variable]).astype("int8")
         raw[f"{variable}_skip"] = (raw[variable] == SKIP).astype("int8")
-        valid_codes = {correct_code, DONT_KNOW[variable]}
-        # Every other official substantive answer is an incorrect answer.
+        valid_codes = VALID_CODES[variable]
+        # Only documented substantive answer codes are classified as incorrect.
         raw[f"{variable}_incorrect"] = (
-            raw[variable].notna()
-            & (~raw[variable].isin(valid_codes))
-            & (raw[variable] != SKIP)
+            raw[variable].isin(valid_codes)
+            & (~raw[variable].isin({correct_code, DONT_KNOW[variable]}))
         ).astype("int8")
+        raw[f"{variable}_valid"] = raw[variable].isin(valid_codes).astype("int8")
 
     correct_cols = [f"{v}_correct" for v in ITEMS]
     dk_cols = [f"{v}_dont_know" for v in ITEMS]
@@ -59,14 +65,15 @@ def main() -> None:
     raw["dont_know_n"] = raw[dk_cols].sum(axis=1)
     raw["skip_n"] = raw[skip_cols].sum(axis=1)
     raw["incorrect_n"] = raw[incorrect_cols].sum(axis=1)
-    raw["attempted_n"] = 4 - raw["dont_know_n"] - raw["skip_n"]
+    raw["valid_item_n"] = raw[[f"{v}_valid" for v in ITEMS]].sum(axis=1)
+    raw["attempted_n"] = raw["valid_item_n"] - raw["dont_know_n"]
     raw["accuracy_attempted"] = np.where(
         raw["attempted_n"] > 0,
         raw["correct_n"] / raw["attempted_n"],
         np.nan,
     )
 
-    complete = raw["b5010"].isin(SELF_LABELS) & (raw["skip_n"] == 0)
+    complete = raw["b5010"].isin(SELF_LABELS) & (raw["valid_item_n"] == 4) & (raw["skip_n"] == 0)
     analysis = raw.loc[complete].copy()
     if len(analysis) < 1000:
         raise ValueError(f"Too few complete knowledge cases: {len(analysis)}")
