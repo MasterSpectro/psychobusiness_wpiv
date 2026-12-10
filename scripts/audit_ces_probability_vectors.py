@@ -28,6 +28,7 @@ CHUNK = 50000
 def main() -> None:
     grouped_results = []
     file_results = []
+    group_acc = {}
     for filename in FILES:
         path = RAW / filename
         if not path.exists():
@@ -55,7 +56,6 @@ def main() -> None:
             }
             for family in available
         }
-        group_acc = {}
         for chunk in pd.read_csv(path, usecols=usecols, dtype=str, chunksize=CHUNK, low_memory=False):
             country = chunk["a0020"].astype("string").str.strip().fillna("MISSING_COUNTRY")
             wave = chunk["a0030"].astype("string").str.strip().fillna("MISSING_WAVE")
@@ -105,6 +105,8 @@ def main() -> None:
                         (base["wave"] == row["wave"]), "sum"
                     ].dropna()
                     target["sum_values"].extend(sums.astype(float).tolist())
+                    valid_mask = complete & (~range_bad) & ((row_sum - 100).abs() <= 1.0)
+                    target["valid_probability_vector_n"] += int((valid_mask & (country == row["country"]) & (wave == row["wave"])).sum())
 
                 t = totals[family]
                 t["rows"] += len(chunk)
@@ -114,6 +116,7 @@ def main() -> None:
                 t["sum_within_0_5pp_n"] += int(((row_sum - 100).abs() <= 0.5).sum())
                 t["sum_within_1pp_n"] += int(((row_sum - 100).abs() <= 1.0).sum())
                 t["sum_within_2pp_n"] += int(((row_sum - 100).abs() <= 2.0).sum())
+                t["valid_probability_vector_n"] = t.get("valid_probability_vector_n", 0) + int((complete & (~range_bad) & ((row_sum - 100).abs() <= 1.0)).sum())
                 t["sum_values"].extend(row_sum.dropna().astype(float).tolist())
 
         for family, t in totals.items():
@@ -129,6 +132,7 @@ def main() -> None:
                 "sum_median": round(float(vals.median()), 6) if len(vals) else None,
                 "sum_max": float(vals.max()) if len(vals) else None,
                 "sum_within_1pp_pct_of_complete": round(100 * t["sum_within_1pp_n"] / complete_n, 4) if complete_n else None,
+                "valid_probability_vector_pct_of_complete": round(100 * t["valid_probability_vector_n"] / complete_n, 4) if complete_n else None,
             })
 
     for (family, country, wave), item in sorted(group_acc.items()):
@@ -145,6 +149,7 @@ def main() -> None:
             "sum_median": round(float(vals.median()), 6) if len(vals) else None,
             "sum_max": float(vals.max()) if len(vals) else None,
             "sum_within_1pp_pct_of_complete": round(100 * item["sum_within_1pp_n"] / complete_n, 4) if complete_n else None,
+            "valid_probability_vector_pct_of_complete": round(100 * item["valid_probability_vector_n"] / complete_n, 4) if complete_n else None,
         })
 
     report = {
