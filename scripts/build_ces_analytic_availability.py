@@ -128,23 +128,24 @@ def main() -> None:
                     n = int((s == code).sum())
                     if n:
                         counts[var]["special_code_counts"][code] = counts[var]["special_code_counts"].get(code, 0) + n
-            # Aggregate nonblank counts by survey round; no row-level values are retained.
+            # Aggregate the entire candidate matrix by survey round in one pass.
+            # Only per-wave row and nonblank counts are retained; no respondent rows are exported.
             if "a0030" in chunk.columns:
-                wave = chunk["a0030"].astype("string").str.strip()
-                wave_labels = wave.fillna("MISSING_WAVE")
-                for label, row_index in wave_labels.groupby(wave_labels).groups.items():
-                    target = wave_counts.setdefault(str(label), {"rows": 0, "variables": {}})
-                    target["rows"] += len(row_index)
-                for var in present:
-                    if var == "a0030":
-                        continue
-                    s = chunk[var].astype("string").str.strip()
-                    blank = s.isna() | s.isin(["", "nan", "NaN", "None"])
-                    grouped = pd.DataFrame({"wave": wave_labels, "valid": (~blank).astype("int64")}).groupby("wave")["valid"].agg(["size", "sum"])
-                    for label, agg in grouped.iterrows():
-                        target = wave_counts.setdefault(str(label), {"rows": int(agg["size"]), "variables": {}})
-                        item = target["variables"].setdefault(var, {"nonblank_n": 0})
-                        item["nonblank_n"] += int(agg["sum"])
+                wave_labels = chunk["a0030"].astype("string").str.strip().fillna("MISSING_WAVE")
+                row_counts = wave_labels.value_counts(dropna=False)
+                value_matrix = chunk[present].astype("string").apply(lambda col: col.str.strip())
+                value_matrix = value_matrix.replace(["", "nan", "NaN", "None"], pd.NA)
+                if "a0030" in value_matrix.columns:
+                    value_matrix = value_matrix.drop(columns=["a0030"])
+                grouped = value_matrix.groupby(wave_labels).count()
+                for label, row_n in row_counts.items():
+                    label = str(label)
+                    target = wave_counts.setdefault(label, {"rows": 0, "variables": {}})
+                    target["rows"] += int(row_n)
+                    if label in grouped.index:
+                        for var, count in grouped.loc[label].items():
+                            item = target["variables"].setdefault(var, {"nonblank_n": 0})
+                            item["nonblank_n"] += int(count)
         weight_name = next((w for w in WEIGHTS if w in header), None)
         if wave_counts:
             for wave_label, wave_item in wave_counts.items():
