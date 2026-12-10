@@ -50,6 +50,7 @@ def main():
   raw[v]=raw[v].map(clean)
   unexpected=sorted(set(raw[v].dropna().unique())-set(ORDER)-DROP)
   if unexpected:raise ValueError(f"{v}: unexpected values {unexpected}")
+  raw[f"{v}_dk"]=raw[v].eq("-999")
   raw[v]=raw[v].replace(list(DROP),pd.NA)
  models=[]
  for wave in WAVES:
@@ -58,8 +59,8 @@ def main():
   x=r.loc[ok,ITEMS].reset_index(drop=True);w=r.loc[ok,WEIGHT].to_numpy(float)
   m=fit(x,w,f"wave_{wave}_weighted")
   m.update({"wave":wave,"raw_n":int(len(r)),"complete_case_pct":round(100*len(x)/len(r),5),
-   "dk_counts":{v:int((r[v]=="-999").sum()) for v in ITEMS},
-   "dk_rows_any":int(r[ITEMS].eq("-999").any(axis=1).sum()),
+   "dk_counts":{v:int(r[f"{v}_dk"].sum()) for v in ITEMS},
+   "dk_rows_any":int(r[[f"{v}_dk" for v in ITEMS]].any(axis=1).sum()),
    "countries":sorted([str(v) for v in r.loc[ok,COUNTRY].unique()])})
   models.append(m)
  ref=next(m for m in models if m["wave"]=="80")
