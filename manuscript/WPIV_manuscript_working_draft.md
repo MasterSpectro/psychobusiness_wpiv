@@ -123,9 +123,9 @@ Two alternative dispersion proxies are estimated in separate M3 specifications o
 
 ### 4.1. Primary outcome
 
-The primary dependent variable is C6120 observed at the next consecutive monthly wave, t+1. It records the respondent's expected percentage change in total household spending over the next twelve months. It is an expectation, not realized consumption or observed transactions.
+The primary dependent variable is C6120 observed at the next consecutive monthly wave, t+1. It records the respondent's expected percentage change in total household spending over the next twelve months. It is an expectation, not realized consumption or observed transactions (European Central Bank, 2026a).
 
-C6020 at t+12, which records retrospective household spending perceptions over the previous twelve months, is a secondary outcome and is not substituted for C6120.
+C6020 at t+12, which records retrospective household spending perceptions over the previous twelve months, is a secondary outcome and is not substituted for C6120 (European Central Bank, 2026a).
 
 ### 4.2. Primary hypotheses
 
