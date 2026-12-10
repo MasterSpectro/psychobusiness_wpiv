@@ -98,12 +98,34 @@ def fit_transform_pair(xraw,yraw,w):
     px=transform_fit(xraw,w);py=transform_fit(yraw,w)
     return transform_apply(xraw,px),transform_apply(yraw,py),px,py
 
+def country_center_fit(x,y,w,country):
+    means={}
+    country=np.asarray(country).astype(str)
+    for code in sorted(np.unique(country)):
+        ix=np.flatnonzero(country==code)
+        means[code]=(np.average(x[ix],axis=0,weights=w[ix]),
+                     np.average(y[ix],axis=0,weights=w[ix]))
+    return means
+
+def country_center_apply(x,y,country,means):
+    xc=np.empty_like(x,dtype=float);yc=np.empty_like(y,dtype=float)
+    country=np.asarray(country).astype(str)
+    for code in sorted(np.unique(country)):
+        if code not in means:raise ValueError(f"Country {code} absent from training sample")
+        ix=np.flatnonzero(country==code)
+        xc[ix]=x[ix]-means[code][0]
+        yc[ix]=y[ix]-means[code][1]
+    return xc,yc
+
 def tune_ridge(xraw,yraw,w,country):
     tr,va=stratified_split(country,0.8,SEED+11)
     scores={}
     for lam in RIDGE_GRID:
-        xtr,ytr,px,py=fit_transform_pair(xraw[tr],yraw[tr],w[tr])
-        xva=transform_apply(xraw[va],px);yva=transform_apply(yraw[va],py)
+        means=country_center_fit(xraw[tr],yraw[tr],w[tr],np.asarray(country)[tr])
+        xtr0,ytr0=country_center_apply(xraw[tr],yraw[tr],np.asarray(country)[tr],means)
+        xva0,yva0=country_center_apply(xraw[va],yraw[va],np.asarray(country)[va],means)
+        xtr,ytr,px,py=fit_transform_pair(xtr0,ytr0,w[tr])
+        xva=transform_apply(xva0,px);yva=transform_apply(yva0,py)
         wx,wy,_=fit_cca(xtr,ytr,w[tr],lam)
         scores[str(lam)]=wcorr(xva@wx[:,0],yva@wy[:,0],w[va])
     best=max(RIDGE_GRID,key=lambda z:scores[str(z)])
@@ -118,8 +140,11 @@ def holm(p):
 def run_mode(xraw,yraw,w,country,mode):
     tr,te=stratified_split(country,0.7,SEED+23)
     ridge,tuning=tune_ridge(xraw[tr],yraw[tr],w[tr],np.asarray(country)[tr])
-    xtr,ytr,px,py=fit_transform_pair(xraw[tr],yraw[tr],w[tr])
-    xte=transform_apply(xraw[te],px);yte=transform_apply(yraw[te],py)
+    means=country_center_fit(xraw[tr],yraw[tr],w[tr],np.asarray(country)[tr])
+    xtr0,ytr0=country_center_apply(xraw[tr],yraw[tr],np.asarray(country)[tr],means)
+    xte0,yte0=country_center_apply(xraw[te],yraw[te],np.asarray(country)[te],means)
+    xtr,ytr,px,py=fit_transform_pair(xtr0,ytr0,w[tr])
+    xte=transform_apply(xte0,px);yte=transform_apply(yte0,py)
     wx,wy,train_singular=fit_cca(xtr,ytr,w[tr],ridge)
     k=wx.shape[1]
     train_scores_x=xtr@wx;train_scores_y=ytr@wy
@@ -187,7 +212,7 @@ def main():
         "complete_linked_n":int(len(x)),"complete_linked_pct_monthly":round(100*len(x)/len(mo),5),
         "countries":sorted(np.unique(country).tolist()),"background_variables":BG_ITEMS,
         "background_one_hot_columns":int(bgx.shape[1]),"monthly_probability_features":ycols,
-        "outer_split":"70/30 respondent-level split stratified by country; all centering/scaling and penalty tuning occur inside training data",
+        "outer_split":"70/30 respondent-level split stratified by country; country fixed effects are removed by weighted within-country centering; all centering/scaling and penalty tuning occur inside training data",
         "inner_tuning":"80/20 country-stratified split within outer training data; ridge selected by first canonical correlation in inner validation",
         "ridge_grid":RIDGE_GRID,"permutation":"499 permutations of Monthly canonical scores within country in the untouched outer test sample",
         "results":results,
@@ -197,6 +222,7 @@ def main():
             "Regularized CCA detects predictive association between blocks, not a common latent psychological construct.",
             "The outer test is a within-wave holdout from the same CES release, not external validation.",
             "Permutation tests preserve country strata but do not replace full design-based survey inference.",
+            "Within-country centering removes between-country mean differences before CCA; the analysis targets within-country cross-block association.",
             "No causal interpretation, global index, household typology or individual prediction is produced.",
             "Only aggregate results are exported; no respondent-level scores or coordinates are saved."
         ]
