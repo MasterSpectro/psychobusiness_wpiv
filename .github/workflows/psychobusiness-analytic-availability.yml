@@ -5,6 +5,7 @@ on:
     paths:
       - "data/raw/**"
       - "data/metadata/CES_microdata_variables.xlsx"
+      - "data/metadata/CES_microdata_categories_labels.xlsx"
       - "scripts/build_ces_analytic_availability.py"
       - ".github/workflows/psychobusiness-analytic-availability.yml"
   workflow_dispatch:
