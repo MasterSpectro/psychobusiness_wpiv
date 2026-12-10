@@ -335,3 +335,15 @@ The ECB aggregate guide also states that only households completing the Backgrou
 
 
 The validated bracket-routing audit is reproducible in [GitHub Actions run 48568856397](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48568856397); its artifact contains aggregate country-wave counts only.
+
+
+## 18. First exploratory multivariate evidence
+
+A nominal MCA pilot on ten Background items (`b4010`, `b4020`, `b4050`, `b4100`, `b4150`, `b5010`–`b5050`) was completed. It uses 165,882 complete cases (97.70%) and is unweighted because the Background release contains no sampling weight.
+
+- The first five axes explain 18.44% of total inertia; there is no dominant one-factor structure.
+- The first two axes are mainly driven by objective financial-knowledge items and their “Don’t know” modalities.
+- After excluding “Don’t know” responses, the first five axes still explain 18.27%; Dimension 1 remains knowledge-dominated, while Dimension 2 shifts toward trust, perceived inequality and planning horizon.
+- A separate four-item objective knowledge diagnostic gives KR-20 = 0.462 and a modest positive Spearman association (0.204) between objective correct-count and self-assessed knowledge. This supports treating perceived knowledge and demonstrated knowledge as related but distinct observed measures.
+
+These findings are preliminary evidence for a multidimensional Background structure, not validation of named Psychobusiness constructs. See [Background MCA pilot report](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/blob/research/psychobusiness-multivariate-validation/docs/background_mca_pilot.md), [MCA baseline/sensitivity run 48571024837](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48571024837) and [financial-knowledge diagnostics run 48571219249](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48571219249).
