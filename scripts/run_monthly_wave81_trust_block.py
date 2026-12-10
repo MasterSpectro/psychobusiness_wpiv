@@ -8,7 +8,7 @@ import pandas as pd
 
 ROOT=Path(__file__).resolve().parents[1]
 RAW=ROOT/"data"/"raw"/"ecb.CES_data_2026_monthly.en.csv"
-WAVE="81"; COUNTRY="a0020"; ROUND="a0030"; WEIGHT="wgt"
+WAVE="80"; COUNTRY="a0020"; ROUND="a0030"; WEIGHT="wgt"
 ITEMS=["c8011_1","c8011_2","c8011_3","c8011_4","c8011_5"]
 ORDER=[str(i) for i in range(11)]
 DROP={"-888","-666","-777","-555","-999"}
@@ -66,7 +66,7 @@ def main():
   ix=np.flatnonzero(c.eq(code).to_numpy());rng.shuffle(ix);half[ix[:len(ix)//2]]=True
  a=fit(x.loc[half].reset_index(drop=True),w[half],"split_half_A_weighted")
  b=fit(x.loc[~half].reset_index(drop=True),w[~half],"split_half_B_weighted")
- report={"status":"monthly_wave81_institutional_trust_block","wave":81,"raw_n":len(raw),"complete_case_n":len(x),
+ report={"status":"monthly_wave80_institutional_trust_block","wave":81,"raw_n":len(raw),"complete_case_n":len(x),
   "complete_case_pct":round(100*len(x)/len(raw),5),"countries":sorted([str(v) for v in c.unique()]),
   "items":ITEMS,"scale_order":ORDER,"special_code_counts":{v:{code:int((raw[v]==code).sum()) for code in DROP if (raw[v]==code).any()} for v in ITEMS},
   "weighted":weighted,"unweighted":unweighted,"country_models":countries,"split_half_models":[a,b],
@@ -76,7 +76,7 @@ def main():
    "Standardized alpha is descriptive reliability, not proof of unidimensionality or construct validity.",
    "Country-specific and split-half fits are exploratory; formal measurement invariance is not tested."
   ]}
- out=ROOT/"outputs"/"psychobusiness_monthly_wave81_trust_block.json";out.parent.mkdir(exist_ok=True)
+ out=ROOT/"outputs"/"psychobusiness_monthly_wave80_trust_block.json";out.parent.mkdir(exist_ok=True)
  out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
  print(json.dumps({"status":report["status"],"raw_n":len(raw),"complete_case_n":len(x),"countries":len(report["countries"]),"output":str(out.relative_to(ROOT))}))
 if __name__=="__main__":main()
