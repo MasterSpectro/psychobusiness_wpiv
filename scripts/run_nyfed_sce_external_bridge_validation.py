@@ -119,7 +119,7 @@ def main():
   try:results.append(summarize_dataset(name,url))
   except Exception as exc:results.append({"source":name,"url":url,"error":repr(exc)})
  OUT.parent.mkdir(exist_ok=True)
- OUT.write_text(json.dumps({"status":"nyfed_sce_external_partial_bridge_validation",
+ OUT.write_text(json.dumps({"status":"nyfed_sce_external_partial_bridge_validation","method_version":"1.0",
   "downloaded_at_utc":pd.Timestamp.now(tz="UTC").isoformat(),"results":results,
   "attribution":"Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at newyorkfed.org and may be used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis and interpretation of SCE data."},indent=2),encoding="utf-8")
  print(json.dumps({"status":"nyfed_sce_external_partial_bridge_validation",
