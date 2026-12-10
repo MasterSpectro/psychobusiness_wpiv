@@ -66,7 +66,7 @@ The audit identifies 231,240 French respondent-wave records and 15,110 distinct 
 
 ### 2.2. Survey weights and sample limitations
 
-The main specifications use WGT as analytical weights and cluster standard errors by respondent. The CES weights combine probabilistic and non-probabilistic panel components and are calibrated on observed demographic characteristics. They should not be interpreted as eliminating all selection bias. The weighted least-squares implementation is not a full design-based estimator incorporating all possible survey design features.
+The main specifications use WGT as analytical weights and cluster standard errors by respondent. The CES weights combine probabilistic and non-probabilistic panel components and are calibrated on observed demographic characteristics (European Central Bank, 2026b). They should not be interpreted as eliminating all selection bias. The weighted least-squares implementation is not a full design-based estimator incorporating all possible survey design features.
 
 The main time-varying control set uses C3010, C3110, B7040_QUINTILE and the four-category A1010_AGE_PREC variable (1 = 18–34, 2 = 35–49, 3 = 50–70, 4 = 71+). The background module is linked on A0010 and A0020 to obtain gender, household size, education, risk attitudes and trust. Gender, education and household size are time-invariant in this file and are absorbed by respondent fixed effects. B4050 and B4100 are reserved for exploratory respondent-level associations. EMP_STATUS is not included in the full-period main specification because the harmonized monthly recode begins at wave 32; it is reserved for post-wave-32 sensitivity analysis.
 
