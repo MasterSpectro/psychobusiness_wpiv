@@ -200,3 +200,5 @@ if __name__ == "__main__":
     main()
 
 # 2026-12-10: audit respondent linkage, country-wave coverage and module weights.
+
+# 2026-12-10: extend audit with cross-module same-wave and country consistency checks.
