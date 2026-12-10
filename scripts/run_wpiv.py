@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """WPIV CES pipeline v0.2: audit, six-bin entropy, leave-one-out disagreement,
-panel models M0-M3, temporal holdout, robustness and aggregate-only reports.
+panel models M0-M3, temporal holdout, and aggregate-only reports.
+Robustness includes respondent-specific leave-one-out weighted IQR/MAD
+alternatives, with low-effective-support group cells excluded by the frozen gate.
 """
 from __future__ import annotations
 import argparse, hashlib, json, math, platform, sys
