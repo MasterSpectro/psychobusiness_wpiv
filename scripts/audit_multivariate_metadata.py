@@ -77,6 +77,10 @@ def inspect_frame(frame: pd.DataFrame, source: str, sheet: str) -> dict:
         "candidate_rows_returned": min(len(matched), 1000),
         "candidate_rows_total": len(matched),
         "candidate_rows_truncated": len(matched) > 1000,
+        "all_rows": [
+            [scalar(value) for value in row]
+            for row in frame.itertuples(index=False, name=None)
+        ] if "numobs" in source.lower() else None,
     }
 
 
@@ -180,6 +184,7 @@ def main() -> None:
         )
 
     seen = set()
+    seen_archive_hashes = set()
     for directory in existing_dirs:
         for path in sorted(directory.glob("*.xlsx")):
             if path in seen:
@@ -215,6 +220,18 @@ def main() -> None:
             if path in seen:
                 continue
             seen.add(path)
+            digest = sha256_path(path)
+            if digest in seen_archive_hashes:
+                report.setdefault("duplicate_archives", []).append({
+                    "file": str(path.relative_to(ROOT)),
+                    "sha256": digest,
+                    "duplicate_of": next(
+                        item["file"] for item in report["archives"]
+                        if item["sha256"] == digest
+                    ),
+                })
+                continue
+            seen_archive_hashes.add(digest)
             report["archives"].append(inspect_archive(path))
 
     parsed_tables = (
