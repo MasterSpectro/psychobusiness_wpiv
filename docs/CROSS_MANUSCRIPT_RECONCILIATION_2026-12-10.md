@@ -110,7 +110,7 @@ The SCE external-bridge coefficients and HC3 standard errors were checked agains
 
 ### 3.4 Background identifier-count discrepancy
 
-The current Background CSV contains 169,785 distinct non-empty identifiers; the metadata archive's count is 157,951. The difference is 1,834. The manuscript acknowledges that the mismatch persists but does not explain it. This is not safely resolvable by arithmetic: the exact file release, timestamp, country/wave scope, identifier normalization and archive counting rule must be traced. Until then, report both counts and label the discrepancy unresolved; do not silently replace one denominator with the other.
+The current Background CSV contains 169,785 distinct non-empty identifiers; the metadata archive's count is 157,951. The difference is 11,834. The manuscript acknowledges that the mismatch persists but does not explain it. This is not safely resolvable by arithmetic: the exact file release, timestamp, country/wave scope, identifier normalization and archive counting rule must be traced. Until then, report both counts and label the discrepancy unresolved; do not silently replace one denominator with the other.
 
 ## 4. Cross-paper concordance rules
 
