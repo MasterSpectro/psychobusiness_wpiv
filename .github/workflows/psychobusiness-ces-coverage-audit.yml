@@ -33,4 +33,4 @@ jobs:
           name: psychobusiness-ces-aggregate-coverage
           path: outputs/psychobusiness_ces_microdata_coverage.json
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 1
