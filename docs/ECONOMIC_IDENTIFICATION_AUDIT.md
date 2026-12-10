@@ -75,3 +75,17 @@ These should be added as a **separate exploratory diagnostic stage**, not silent
 **Current conclusion:** M0–M3 distinguish the constructs at the level of their definitions and estimate incremental conditional associations, but the existing run-81 evidence does not demonstrate that `U_it` and `D_gt` are empirically orthogonal, independently varying causal exposures. Respondent and wave fixed effects are useful controls, not a complete identification strategy. Retain the non-causal language in the manuscript. The French primary evidence currently does not support H1/H2 at 5%; international U_it associations are exploratory.
 
 **Next technical action:** implement the diagnostic outputs listed in §6 in a separate script/report, run them on the exact French M3 sample, and publish only aggregate diagnostics. Preserve the frozen model formulas and PR #1 draft status.
+
+
+## 8. Exploratory diagnostic implementation added
+
+A separate script, `scripts/economic_identification_diagnostics.py`, is now wired into the GitHub Actions workflow after the French monthly pipeline. It reconstructs the frozen French M3 complete-case sample and re-estimates M0–M3 on that **same sample**, then exports aggregate-only diagnostics:
+
+- nested incremental Wald tests and within-R² changes for C1120, U_it, and the joint group terms;
+- respondent-level repeated-observation support, within-person change shares and within-person standard deviations;
+- weighted partial correlation between U_it and C1120 after common controls and respondent/wave effects, plus residual SDs when each is conditioned on the other;
+- within-cell and between-cell support for the leave-one-out dispersion measure;
+- weighted SVD rank/conditioning diagnostics for the individually two-way-FE-residualized regressor matrix;
+- a two-way respondent × income-quintile-wave-cell clustered covariance sensitivity, with explicit cluster counts and failure reporting.
+
+The workflow artifact includes `economic_identification_diagnostics.json`. No respondent identifiers, microdata, or row-level residuals are exported. The frozen primary pipeline, model formulas, sample gates and confirmatory estimates are not altered. This is a separate exploratory diagnostic stage; its outputs must be reviewed before any manuscript interpretation is changed.
