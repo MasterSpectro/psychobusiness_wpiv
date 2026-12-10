@@ -107,7 +107,9 @@ def main() -> None:
                         **{k: int(row[k]) for k in [
                             "rows", "numeric_valid", "numeric_unknown", "bracket_valid",
                             "both_valid", "bracket_with_unknown",
-                            "bracket_without_numeric_or_unknown", "numeric_without_bracket", "neither",
+                            "bracket_without_numeric_or_unknown", "numeric_without_bracket",
+                            "numeric_zero_with_bracket", "numeric_nonzero_with_bracket",
+                            "numeric_negative_with_bracket", "neither",
                         ]},
                     })
 
