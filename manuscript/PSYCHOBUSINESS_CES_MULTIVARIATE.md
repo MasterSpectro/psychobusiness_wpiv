@@ -54,7 +54,7 @@ Les six caractéristiques probabilistes Monthly sont construites à partir des d
 
 Le fichier Background courant audité contient 169 785 identifiants distincts non vides. Les 158 347 identifiants observés dans les fichiers Monthly 2022–2026 sont retrouvés dans Background, avec cohérence du pays. L'unité d'observation des analyses répétées est l'individu-vague ; la présence d'un même répondant dans plusieurs vagues est conservée comme structure de panel et non traitée comme une duplication erronée.
 
-Un écart persistant existe entre le CSV Background courant (169 785 répondants) et le tableau de dénombrement de l'archive de métadonnées (157 951), soit 1 834 identifiants. Cet écart est reproduit lors du rapprochement avec la diffusion BCE en ligne, mais son origine n'est pas établie. Les analyses utilisent donc le périmètre du CSV effectivement audité et signalent cette discordance documentaire ; les deux dénombrements ne doivent pas être présentés comme des périmètres interchangeables tant que la version, la date d'extraction et la règle de comptage ne sont pas réconciliées.
+Un écart persistant existe entre le CSV Background courant (169 785 répondants) et le tableau de dénombrement de l'archive de métadonnées (157 951), soit 11 834 identifiants. Cet écart est reproduit lors du rapprochement avec la diffusion BCE en ligne, mais son origine n'est pas établie. Les analyses utilisent donc le périmètre du CSV effectivement audité et signalent cette discordance documentaire ; les deux dénombrements ne doivent pas être présentés comme des périmètres interchangeables tant que la version, la date d'extraction et la règle de comptage ne sont pas réconciliées.
 
 ### 2.3 Construction des caractéristiques
 
