@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate-only CES microdata coverage audit; never exports respondent rows."""
+"""Aggregate-only CES coverage audit. Never exports respondent-level identifiers or rows."""
 from __future__ import annotations
 import argparse, hashlib, json
 from pathlib import Path
@@ -16,14 +16,27 @@ FILES = [
     "ecb.CES_data_2026_quarterly.en.csv",
     "ecb.CES_data_background.en.csv",
 ]
-CORE = ["a0010", "a0020", "a0030", "wgt", "wgt_q", "b7040_quintile",
-        "b7040_quintile_q", "a1010_age_prec", "a1010_age_prec_q",
-        "emp_status", "emp_status_q", "emp_status_b",
-        "c1120", "c3010", "c3110", "c3210", "c3220", "c6020", "c6120",
-        "b4020", "b4050", "b4100", "b4150", "b5010", "b5020", "b5030",
-        "b5040", "b5050"]
+CORE = [
+    "a0020", "a0030", "a1010_age_prec", "a1010_age_prec_q",
+    "b7040_quintile", "b7040_quintile_q", "emp_status", "emp_status_q",
+    "emp_status_b", "c1120", "c3010", "c3110", "c3210", "c3220",
+    "c6020", "c6120", "b4020", "b4050", "b4100", "b4150",
+    "b5010", "b5020", "b5030", "b5040", "b5050",
+]
 BIN_PREFIXES = ("c1150_", "c1152_", "c3250_", "c3251_")
+CATEGORICAL = {
+    "a0020", "a0030", "a1010_age_prec", "a1010_age_prec_q",
+    "b7040_quintile", "b7040_quintile_q", "emp_status", "emp_status_q",
+    "emp_status_b", "c3010", "c3110", "c3210", "b4020", "b4050",
+    "b4100", "b4150", "b5010", "b5020", "b5030", "b5040", "b5050",
+}
+NUMERIC = {"c1120", "c3220", "c6020", "c6120"}
 CHUNK = 50000
+SPECIAL_CODES = {
+    "b4020": {"-888"}, "b4050": {"-888"}, "b5010": {"-888"},
+    "b5020": {"-888"}, "b5030": {"-888"}, "b5040": {"-888"}, "b5050": {"-888"},
+    "c6020": {"-999"}, "c6120": {"-999"},
+}
 
 def sha256(path):
     h=hashlib.sha256()
@@ -35,11 +48,18 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--out",default="outputs/psychobusiness_ces_microdata_coverage.json")
     args=ap.parse_args()
-    report={"status":"incomplete","scope":"aggregate-only coverage and data-quality diagnostics; no respondent-level records exported",
-            "files":[],"privacy_note":"Only aggregate counts, codebook-level value frequencies, hashes and schema are written. No respondent IDs or row-level data are exported.",
-            "limitations":["Coverage diagnostics do not establish construct validity or measurement invariance.",
-                          "Survey-round to calendar-time mapping must be verified against official fieldwork documentation.",
-                          "This audit does not perform factor analysis, ACM, clustering or index construction."]}
+    report={
+        "status":"incomplete",
+        "scope":"aggregate-only coverage diagnostics; no respondent identifiers, identifier frequencies or row-level records exported",
+        "files":[],
+        "privacy_note":"Respondent IDs are used only in memory to count distinct respondents and assess panel overlap. They are never serialized.",
+        "limitations":[
+            "Coverage diagnostics do not establish construct validity or measurement invariance.",
+            "Survey-round to calendar-time mapping must be verified against official fieldwork documentation.",
+            "Special-value treatment is limited to codes documented in the current metadata audit; confirm each code against the final codebook before modeling.",
+            "This audit does not perform factor analysis, ACM, clustering or index construction."
+        ]
+    }
     for name in FILES:
         p=RAW/name
         if not p.exists():
@@ -47,33 +67,43 @@ def main():
             continue
         header=pd.read_csv(p,nrows=0).columns.tolist()
         candidates=[c for c in header if c in CORE or c.startswith(BIN_PREFIXES)]
-        usecols=[c for c in ["a0010","a0020","a0030","wgt","wgt_q"] if c in header]
-        usecols += [c for c in candidates if c not in usecols]
-        # Aggregate per country x round and per-variable valid counts in bounded chunks.
-        totals={c:{"nonblank":0,"blank":0,"negative_codes":{},"values":{}} for c in candidates}
+        # ID is read only for distinct-ID and overlap counts; it is deliberately not a candidate variable.
+        keycols=[c for c in ["a0010","a0020","a0030","wgt","wgt_q"] if c in header]
+        usecols=list(dict.fromkeys(keycols+[c for c in candidates if c not in keycols]))
+        totals={c:{"nonblank":0,"blank":0,"special":{},"values":{},"num_n":0,"num_min":None,"num_max":None,"num_sum":0.0,"num_sum_sq":0.0} for c in candidates}
         groups={}
         row_count=0
-        id_key_dupes=0
-        seen_keys=set()
         for chunk in pd.read_csv(p,usecols=usecols,dtype=str,chunksize=CHUNK,low_memory=False):
             row_count += len(chunk)
             for c in candidates:
                 s=chunk[c].astype("string").str.strip()
-                s=s.replace({"":pd.NA,"nan":pd.NA,"NaN":pd.NA,"None":pd.NA})
                 blank=s.isna() | s.isin(["","nan","NaN","None"])
-                nonblank=int((~blank).sum())
-                totals[c]["nonblank"]+=nonblank
+                present=s[~blank]
+                totals[c]["nonblank"]+=int(len(present))
                 totals[c]["blank"]+=int(blank.sum())
-                if nonblank:
-                    present=s[~blank]
-                    vc=present.value_counts(dropna=True)
+                if c in SPECIAL_CODES and len(present):
+                    for code,n in present[present.isin(SPECIAL_CODES[c])].value_counts().items():
+                        totals[c]["special"][str(code)]=totals[c]["special"].get(str(code),0)+int(n)
+                if c in CATEGORICAL and len(present):
+                    freq=present.value_counts(dropna=True)
                     dest=totals[c]["values"]
-                    for k,v in vc.items():
-                        # Cap frequency maps; explicitly mark the cap below.
-                        if len(dest)<80 or str(k) in dest: dest[str(k)]=dest.get(str(k),0)+int(v)
-                    neg=present[present.str.match(r"^-\d+(?:\.\d+)?$",na=False)].value_counts()
-                    for k,v in neg.items():
-                        nk=str(k); totals[c]["negative_codes"][nk]=totals[c]["negative_codes"].get(nk,0)+int(v)
+                    for value,n in freq.items():
+                        key=str(value)
+                        if len(dest)<80 or key in dest:
+                            dest[key]=dest.get(key,0)+int(n)
+                if (c in NUMERIC or c.startswith(BIN_PREFIXES)) and len(present):
+                    numeric=pd.to_numeric(present,errors="coerce")
+                    if c in SPECIAL_CODES:
+                        numeric=numeric[~present.isin(SPECIAL_CODES[c]).to_numpy()]
+                    numeric=numeric.dropna()
+                    if len(numeric):
+                        t=totals[c]
+                        t["num_n"]+=int(len(numeric))
+                        mn=float(numeric.min()); mx=float(numeric.max())
+                        t["num_min"]=mn if t["num_min"] is None else min(t["num_min"],mn)
+                        t["num_max"]=mx if t["num_max"] is None else max(t["num_max"],mx)
+                        t["num_sum"]+=float(numeric.sum())
+                        t["num_sum_sq"]+=float((numeric**2).sum())
             if "a0020" in chunk.columns:
                 country=chunk["a0020"].fillna("NA").astype(str)
                 wave=chunk["a0030"].fillna("NA").astype(str) if "a0030" in chunk.columns else pd.Series(["NA"]*len(chunk),index=chunk.index)
@@ -82,11 +112,10 @@ def main():
                     frame["id"]=chunk["a0010"].fillna("NA").astype(str)
                 for (co,wa),idx in frame.groupby(["country","wave"],dropna=False).groups.items():
                     key=f"{co}|{wa}"
-                    entry=groups.setdefault(key,{"country":str(co),"wave":str(wa),"n":0,"id_unique":set(),
-                        "variable_nonblank":{c:0 for c in candidates},"sum_w":0.0,"sum_w2":0.0})
+                    entry=groups.setdefault(key,{"country":str(co),"wave":str(wa),"n":0,"ids":set(),"variable_nonblank":{c:0 for c in candidates},"sum_w":0.0,"sum_w2":0.0})
                     entry["n"]+=len(idx)
                     if "id" in frame.columns:
-                        entry["id_unique"].update(frame.loc[idx,"id"].unique().tolist())
+                        entry["ids"].update(frame.loc[idx,"id"].unique().tolist())
                     for var in candidates:
                         if var in chunk.columns:
                             sv=chunk.loc[idx,var].astype("string").str.strip()
@@ -98,27 +127,53 @@ def main():
                         entry["sum_w2"]+=float((weights**2).sum())
         variable_report={}
         for c,v in totals.items():
-            variable_report[c]={"nonblank_n":v["nonblank"],"blank_n":v["blank"],
+            item={
+                "nonblank_n":v["nonblank"],"blank_n":v["blank"],
                 "blank_pct":round(100*v["blank"]/row_count,4) if row_count else None,
-                "distinct_values_captured":len(v["values"]),
-                "value_counts_truncated_at_80":len(v["values"])>=80,
-                "negative_code_counts":dict(sorted(v["negative_codes"].items())),
-                "value_counts":dict(sorted(v["values"].items(),key=lambda x:(-x[1],x[0]))[:80])}
+                "documented_special_code_counts":dict(sorted(v["special"].items())),
+                "valid_after_documented_special_codes_n":v["nonblank"]-sum(v["special"].values()),
+            }
+            if c in CATEGORICAL:
+                item["category_counts_truncated_at_80"]=len(v["values"])>=80
+                item["category_counts"]=dict(sorted(v["values"].items(),key=lambda x:(-x[1],x[0]))[:80])
+            elif c in NUMERIC or c.startswith(BIN_PREFIXES):
+                item["numeric_summary"]={
+                    "n":v["num_n"],"min":v["num_min"],"max":v["num_max"],
+                    "mean":round(v["num_sum"]/v["num_n"],6) if v["num_n"] else None,
+                    "sd_population":round(max(0,v["num_sum_sq"]/v["num_n"]-(v["num_sum"]/v["num_n"])**2)**0.5,6) if v["num_n"] else None
+                }
+            variable_report[c]=item
         group_report=[]
-        for key,g in sorted(groups.items()):
-            # Number of distinct IDs is a diagnostic only; IDs themselves are discarded.
+        by_country={}
+        for g in groups.values():
             effective_n=(g["sum_w"]**2/g["sum_w2"]) if g["sum_w2"]>0 else None
-            group_report.append({"country":g["country"],"wave":g["wave"],"n_rows":g["n"],
-                "n_distinct_ids":len(g["id_unique"]) if g["id_unique"] else None,
+            group_report.append({
+                "country":g["country"],"wave":g["wave"],"n_rows":g["n"],
+                "n_distinct_ids":len(g["ids"]) if g["ids"] else None,
                 "effective_n_from_weights":round(effective_n,2) if effective_n is not None else None,
-                "variable_nonblank_n":g["variable_nonblank"]})
-        report["files"].append({"file":name,"status":"audited","sha256":sha256(p),
-            "n_rows":row_count,"n_columns":len(header),"columns":header,
-            "candidate_variables":candidates,"variable_coverage":variable_report,
-            "country_wave_counts":group_report})
+                "variable_nonblank_n":g["variable_nonblank"]
+            })
+            by_country.setdefault(g["country"],[]).append(g)
+        # Adjacent-round panel overlap is reported as counts only; no ID values leave memory.
+        overlap=[]
+        for co,items in by_country.items():
+            items=sorted([x for x in items if x["wave"].isdigit()],key=lambda x:int(x["wave"]))
+            for prev,nxt in zip(items,items[1:]):
+                a,b=prev["ids"],nxt["ids"]
+                if a and b:
+                    inter=len(a & b)
+                    overlap.append({"country":co,"wave_from":prev["wave"],"wave_to":nxt["wave"],
+                        "n_shared_ids":inter,"retention_from_previous_pct":round(100*inter/len(a),2) if a else None,
+                        "jaccard_pct":round(100*inter/len(a|b),2) if (a|b) else None})
+        report["files"].append({
+            "file":name,"status":"audited","sha256":sha256(p),"n_rows":row_count,
+            "n_columns":len(header),"columns":header,"candidate_variables":candidates,
+            "variable_coverage":variable_report,"country_wave_counts":group_report,
+            "adjacent_wave_panel_overlap":overlap
+        })
     report["status"]="aggregate_coverage_audited" if any(x.get("status")=="audited" for x in report["files"]) else "blocked_no_microdata_files"
     out=ROOT/args.out; out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps({"status":report["status"],"files_audited":sum(x.get("status")=="audited" for x in report["files"]),
-                      "rows_scanned":sum(x.get("n_rows",0) for x in report["files"]),"output":str(out.relative_to(ROOT))}))
+        "rows_scanned":sum(x.get("n_rows",0) for x in report["files"]),"output":str(out.relative_to(ROOT))}))
 if __name__=="__main__": main()
