@@ -245,6 +245,23 @@ The most defensible interpretation is therefore asymmetric. For the French refer
 
 The weighted primary specification does not provide sufficient evidence to support H1 or H2. H1 is sensitive to weighting; H2 is consistently unsupported across the tested standard-deviation, IQR and MAD specifications. The holdout does not show a meaningful improvement in predictive performance. These findings are limited to the French CES sample, the operational definitions and the model set tested here. They are not evidence that the true effects are exactly zero, and they do not refute the broader Psychobusiness framework.
 
+### 5.6. Exploratory within-person support and identification diagnostics
+
+A separate diagnostic audit was conducted on the same frozen French M3 complete-case sample (N = 140,352; 13,475 respondents; 77 predictor waves). It re-estimated M0–M3 on one identical sample and examined incremental fit, within-person variation, transformed-design conditioning and inference clustered at both respondent and quintile-wave-cell levels. These are exploratory diagnostics, not additional causal-identification tests.
+
+| Diagnostic | Result | Interpretation |
+|---|---:|---|
+| Incremental contribution of C1120 given M0 | Wald χ²(1) = 1.766, p = 0.184; Δwithin R² = 0.000376 | Small incremental fit |
+| Incremental contribution of U_it given M1 | Wald χ²(1) = 2.036, p = 0.154; Δwithin R² = 0.000059 | No statistically detectable incremental fit |
+| Joint contribution of μ_g,−i,t and D_g,−i,t given M2 | Wald χ²(2) = 0.081, p = 0.960; Δwithin R² = 0.000008 | No joint incremental fit |
+| Respondents with within-person change in U_it | 9,586 / 11,111 repeated respondents (86.3%) | U_it is not constant for most repeated respondents |
+| Respondents with within-person change in D_g,−i,t | 11,111 / 11,111 repeated respondents (100%) | Group disagreement varies within respondents over time |
+| Weighted partial correlation of U_it and C1120 after controls and respondent/time effects | −0.132 | Related, but not redundant |
+| Transformed design matrix | Rank 11/11; condition number 3.55 | No evidence of severe linear dependence in this diagnostic |
+| Two-way respondent × quintile-wave-cell clustered p-values | U_it: 0.161; D_g,−i,t: 0.785; μ_g,−i,t: 0.984 | The null conclusions are unchanged under cell-level clustering |
+
+The diagnostic sample covers 385 quintile-wave cells. Every cell has within-cell variation in D_g,−i,t. The minimum effective sample size recalculated within the complete-case analytic subset is 88.8; this is distinct from the full-cell effective-N threshold (minimum approximately 167) used before constructing the leave-one-out group statistics, as explained in Section 3.2. The diagnostics therefore do not support attributing the null H1/H2 results simply to absent within-person variation or severe collinearity. They do not, however, resolve the dynamic-panel bias concern described in Section 5.5 or establish causal identification.
+
 ## 6. Secondary analyses and robustness status
 
 The automated linkage identifies 57,449 potential respondent-wave links for C6020 at t+12, covering 5,745 respondents. After complete-case restrictions, the secondary fixed-effects panel contains 48,006 observations and 5,547 respondents. In M2, the coefficient on U_it is −0.550 (p = 0.146); in M3, it is −0.554 (p = 0.143). The M3 coefficient on D_gt is −0.0679 (p = 0.264). These secondary estimates do not provide statistically significant evidence for either distributional measure. The outcome is retrospective spending perception and should not be interpreted as observed transactions.
