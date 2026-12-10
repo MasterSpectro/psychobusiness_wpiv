@@ -224,7 +224,7 @@ Les associations entre les blocs Background et Monthly ont été estimées par C
 
 Les pénalités ridge retenues dans les trois partitions sont respectivement 3 ; 0,01 ; 1 en pondéré et 0,3 ; 0,01 ; 0,1 en non pondéré. Les deux premières composantes passent donc la correction de Holm dans chacune des trois partitions de référence.
 
-Un bootstrap stratifié par pays (199 réplications par vague et par régime de pondération) a été conduit séparément sur une partition externe 70/30 de référence (graine de partition 20261233 ; graine de rééchantillonnage 20261210). Le tableau suivant rapporte la corrélation de test de cette partition de référence et son intervalle percentile bootstrap ; ces valeurs ne remplacent pas les médianes des trois partitions principales :
+Un bootstrap stratifié par pays (199 réplications par vague et par régime de pondération) a été conduit séparément sur une partition externe 70/30 de référence (graine de partition 20261233 ; graine de rééchantillonnage 20261210). Le tableau suivant rapporte la corrélation de test de cette partition de référence et son intervalle percentile bootstrap ; ces valeurs ne remplacent pas les médianes des trois partitions principales : Dans cette partition bootstrap, la pénalité ridge de base est λ = 0,3 en pondéré et en non pondéré ; les fréquences de sélection de λ parmi les 199 réplications figurent dans le supplément.
 
 | Vague | Régime | Composante 1 | IC 95 % | Composante 2 | IC 95 % |
 |---|---|---:|---:|---:|---:|
