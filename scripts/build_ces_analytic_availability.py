@@ -145,6 +145,18 @@ def load_category_labels(variables: set[str]) -> tuple[dict[str, dict[str, str]]
                 special.setdefault(variable, {})[code] = label
     # Negative sentinel codes may be present in the data even when omitted
     # from a category-label sheet. Retain them as unmapped special codes.
+    # Current ECB Microdata Guide v9/v10 overrides a stale local label:
+    # B5020 code 1 is "More than EUR 102" (substantive incorrect answer),
+    # while -888 is the hidden "Skipped" nonresponse code.
+    labels["b5020"] = {
+        "1": "More than €102",
+        "2": "Exactly €102",
+        "3": "Less than €102",
+        "4": "Don't know",
+        "-888": "Skipped",
+    }
+    special["b5020"] = {"4": "Don't know", "-888": "Skipped"}
+
     default_sentinels = {
         "-888": "Skipped (standard CES sentinel; confirm variable-specific label)",
         "-999": "Do not know (standard CES sentinel; confirm variable-specific label)",
