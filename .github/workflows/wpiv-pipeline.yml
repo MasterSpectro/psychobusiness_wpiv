@@ -1,7 +1,7 @@
 name: WPIV reproducible pipeline
 on:
   push:
-    branches: [main, "automation/**"]
+    branches: [main, "automation/**", "research/psychobusiness-multivariate-validation"]
     paths:
       - "config/**"
       - "scripts/**"
