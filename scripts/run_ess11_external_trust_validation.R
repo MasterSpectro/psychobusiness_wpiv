@@ -102,7 +102,10 @@ report <- list(
 manifest_path <- file.path(root,"outputs","ess11_download_manifest.json")
 manifest <- if(file.exists(manifest_path)) fromJSON(manifest_path,simplifyVector=FALSE) else list(source_file="user-provided authentic ESS11 edition 4.2 CSV")
 hash_line <- tryCatch(system2("sha256sum",shQuote(infile),stdout=TRUE),error=function(e)character())
-if(length(hash_line)) manifest$sha256 <- strsplit(hash_line[1],"\\\\s+")[[1]][1]
+if(length(hash_line)) manifest$sha256 <- sub(" .*","",hash_line[1])
+manifest$complete_case_n <- nrow(cc)
+manifest$countries <- sort(unique(cc$cntry))
+writeLines(toJSON(manifest,auto_unbox=TRUE,pretty=TRUE),manifest_path)
 report$source_metadata <- manifest
 out <- file.path(outdir,"psychobusiness_ess11_external_trust_validation.json")
 writeLines(toJSON(report,auto_unbox=TRUE,pretty=TRUE,null="null",na="null",digits=8),out)

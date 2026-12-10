@@ -132,3 +132,8 @@ Audit final : la CFA ordinale WLSMV à un facteur de confiance institutionnelle 
 - [Validation externe NY Fed SCE — QNUM et incertitude d'inflation](scripts/run_nyfed_sce_external_bridge_validation.py) : test indépendant partiel sur les nouveaux entrants du panel, avec score de numératie/littératie et Q9_iqr.
 
 - [Validation externe NY Fed SCE — résultats agrégés](docs/psychobusiness_nyfed_sce_external_bridge_validation.md) : réplication partielle indépendante du lien numératie/littératie–incertitude d'inflation, avec sensibilité Q9_cent50 et variance Q9_var terminée (run [48601282449](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48601282449)).
+
+
+### ESS Round 11 — acquisition API
+
+Le pipeline ESS11 peut être lancé manuellement via GitHub Actions. Après connexion au portail ESS, enregistrer l'identifiant utilisateur du portail dans le secret de dépôt `ESS_API_USER_ID`, puis lancer le workflow `Psychobusiness ESS11 independent external trust validation`. L'API ESS bêta accepte le DOI `10.21338/ess11e04_2` et les formats CSV/Parquet/SPSS/Stata ; le paramètre `userId` sert au suivi statistique, pas à l'authentification. Certains fichiers volumineux peuvent ne pas être servis par l'API : en cas d'échec, télécharger le fichier depuis le portail et utiliser le pipeline local décrit dans [le plan ESS11](docs/PSYCHOBUSINESS_EXTERNAL_VALIDATION_ESS11_PLAN.md). Les microdonnées ne sont jamais committées ni exportées comme artefact ; seuls le rapport agrégé et le manifeste SHA-256 le sont.
