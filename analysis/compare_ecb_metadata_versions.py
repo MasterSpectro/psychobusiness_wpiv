@@ -74,11 +74,11 @@ def main():
         z["_source_year"]=p.name.split("_")[2]
         monthly_parts.append(z)
     monthly=pd.concat(monthly_parts,ignore_index=True)
-    monthly_country_sets=monthly.groupby(ID)[COUNTRY].agg(lambda s:set(str(v).strip() for v in s.dropna()))
+    monthly_country_sets=monthly.groupby(ID)[COUNTRY].agg(lambda s:set(str(v).strip().replace("GR","EL") for v in s.dropna()))
     monthly_ids=set(monthly_country_sets.index)
     bg_data=pd.read_csv(BG,usecols=[ID,COUNTRY],dtype=str,low_memory=False)
     bg_data[ID]=bg_data[ID].map(clean_id)
-    bg_country_map=dict(zip(bg_data[ID],bg_data[COUNTRY].astype(str).str.strip()))
+    bg_country_map=dict(zip(bg_data[ID],bg_data[COUNTRY].astype(str).str.strip().replace({"GR":"EL"})))
     missing_monthly_ids=monthly_ids-set(bg_country_map)
     country_mismatch_ids=[]
     for rid,codes in monthly_country_sets.items():
