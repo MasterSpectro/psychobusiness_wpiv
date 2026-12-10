@@ -6,8 +6,8 @@
 Independent Researcher, Togo  
 Psychobusiness Research Programme
 
-**Working manuscript — version 0.5 (9 December 2026)**  
-**Status:** empirical working draft; the French confirmatory pipeline and specified secondary analyses have passed end-to-end validation. The six- and eleven-country CES replications, strict M3 support sensitivity, weighting/temporal robustness and formal early/late interaction tests passed GitHub Actions runs 70, 73 and 74. International findings remain exploratory; the French benchmark is unchanged. The quarterly employment-probability extension remains secondary and exploratory.
+**Working manuscript — version 0.6 (10 December 2026)**  
+**Status:** empirical working draft; the French confirmatory pipeline and specified secondary analyses have passed end-to-end validation. The six- and eleven-country CES replications, strict M3 support sensitivity, weighting/temporal robustness, formal early/late interaction tests, temporal-cutoff sensitivity and leave-one-country-out checks passed GitHub Actions runs 70, 73, 74 and 77. International findings remain exploratory; the French benchmark is unchanged. The quarterly employment-probability extension remains secondary and exploratory.
 
 ---
 
