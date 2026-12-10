@@ -4,6 +4,7 @@
 suppressPackageStartupMessages({
   library(data.table)
   library(lavaan)
+  library(semTools)
 })
 root <- normalizePath(file.path(getwd()), winslash="/", mustWork=TRUE)
 raw_path <- file.path(root,"data","raw","ecb.CES_data_2026_monthly.en.csv")
@@ -41,16 +42,20 @@ fit_group_models <- function(dat, group_var, label) {
   }
   absent_any <- any(vapply(category_audit,function(z)length(z$absent)>0,logical(1)))
   if (absent_any) return(list(status="category_support_failure",reason="At least one group-item cell lacks one or more 0-10 response categories; no post-hoc collapsing was performed.",group_counts=counts,category_audit=category_audit))
-  fit_one <- function(equal=NULL) {
-    args <- list(model=model,data=dat,group=group_var,ordered=items,estimator="WLSMV",
-                 parameterization="theta",std.lv=TRUE,missing="listwise")
-    if (!is.null(equal)) args$group.equal <- equal
-    do.call(cfa,args)
+  fit_one <- function(equal=character(0)) {
+    # Explicit Wu-Estabrook categorical identification. Do not rely on lavaan's
+    # implicit defaults for the configural model or on a continuous-item template.
+    syntax <- semTools::measEq.syntax(
+      configural.model=model, data=dat, ordered=items,
+      parameterization="theta", ID.fac="std.lv",
+      ID.cat="Wu.Estabrook.2016", group=group_var,
+      group.equal=equal
+    )
+    cfa(as.character(syntax), data=dat, group=group_var, ordered=items,
+        estimator="WLSMV", parameterization="theta", missing="listwise")
   }
-  # For ordinal indicators, test threshold equality before adding loading equality.
-  # The conventional continuous-item sequence (loadings, then intercepts/thresholds)
-  # is not a valid nested sequence under the default ordinal identification.
-  fits <- list(configural=fit_one(),
+  # Wu-Estabrook sequence: configural -> thresholds -> thresholds + loadings.
+  fits <- list(configural=fit_one(character(0)),
                thresholds=fit_one("thresholds"),
                thresholds_loadings=fit_one(c("thresholds","loadings")))
   summarize <- function(fit) {
@@ -80,9 +85,32 @@ fit_group_models <- function(dat, group_var, label) {
   configural_solution <- configural_solution[configural_solution$op=="=~",]
   loading_ranges <- lapply(split(configural_solution,configural_solution$rhs),
     function(z)list(min=min(z$est.std),max=max(z$est.std),mean=mean(z$est.std)))
-  list(status="estimated",method="ordinal CFA, WLSMV, theta parameterization; thresholds constrained before loadings (ordinal identification sequence)",
+  residual_diagnostics <- tryCatch({
+    rr <- lavResiduals(fits$configural,type="cor.bentler",se=FALSE,zstat=FALSE,
+                      summary=FALSE,drop.list.single.group=FALSE)
+    collect_mats <- function(x) {
+      if (is.list(x) && is.matrix(x$cov)) return(list(x$cov))
+      if (is.list(x)) return(unlist(lapply(x,collect_mats),recursive=FALSE))
+      list()
+    }
+    mats <- collect_mats(rr)
+    lapply(seq_along(mats),function(i) {
+      m <- mats[[i]]
+      vals <- m[upper.tri(m,diag=FALSE)]
+      pairs <- which(upper.tri(m,diag=FALSE),arr.ind=TRUE)
+      ord <- order(abs(vals),decreasing=TRUE)
+      top <- head(ord,10)
+      list(group_index=i,max_abs_residual_correlation=max(abs(vals),na.rm=TRUE),
+           count_abs_residual_gt_0_05=sum(abs(vals)>0.05,na.rm=TRUE),
+           count_abs_residual_gt_0_10=sum(abs(vals)>0.10,na.rm=TRUE),
+           largest_pairs=lapply(top,function(j)list(item_1=rownames(m)[pairs[j,1]],
+             item_2=colnames(m)[pairs[j,2]],residual=unname(vals[j]))))
+    })
+  },error=function(e)list(error=conditionMessage(e)))
+  list(status="estimated",method="ordinal CFA, WLSMV, theta parameterization; semTools Wu-Estabrook categorical identification; thresholds constrained before loadings",
        group_variable=group_var,group_counts=counts,category_audit=category_audit,
        models=lapply(fits,summarize),configural_loading_ranges_by_item=loading_ranges,
+       residual_correlation_diagnostics=residual_diagnostics,
        fit_index_changes=fit_delta,scaled_difference_tests=comparison,
        decision_rules=list(
          configural="Acceptable approximate fit is a prerequisite; inspect CFI/TLI, RMSEA and SRMR jointly.",
