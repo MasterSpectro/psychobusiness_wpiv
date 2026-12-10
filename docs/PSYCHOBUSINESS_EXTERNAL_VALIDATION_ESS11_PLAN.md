@@ -26,7 +26,7 @@ Cette asymétrie interdit de déclarer que l'ESS réplique intégralement la CFA
 
 ## 3. Hypothèses et analyses préspécifiées
 
-- **E1 — Structure institutionnelle :** les six items institutionnels ESS forment-ils une structure ordinale cohérente, avec ajustement global et résidus locaux acceptables ?
+- **E1 — Structure institutionnelle :** les six items institutionnels ESS forment-ils, à eux seuls, une structure ordinale cohérente, avec ajustement global et résidus locaux acceptables ?
 - **E2 — Distinction interpersonnelle :** un modèle à deux facteurs corrélés (institutionnel / interpersonnel) s'ajuste-t-il mieux et se distingue-t-il empiriquement d'un modèle à facteur unique ?
 - **E3 — Convergence des items communs :** les deux items strictement communs CES–ESS (Parlement européen, ONU) présentent-ils des profils de distribution et des associations comparables après harmonisation des populations et des pondérations ?
 - **E4 — Hétérogénéité nationale :** les directions des associations restent-elles cohérentes entre pays, sans confondre les différences de niveaux nationaux avec les associations individuelles ?
@@ -36,7 +36,7 @@ Cette asymétrie interdit de déclarer que l'ESS réplique intégralement la CFA
 1. Vérifier l'édition, les libellés, les pays, la couverture et les catégories observées.
 2. Traiter 77 (refus), 88 (ne sait pas) et 99 (sans réponse) comme valeurs manquantes.
 3. Utiliser `anweight` comme poids principal pour les analyses multi-pays, conformément au guide ESS ; présenter les résultats non pondérés et, en sensibilité, `pspwght`. Conserver `stratum` et `psu` pour les diagnostics tenant compte du plan de sondage. Ne pas remplacer `anweight` par `pspwght` seul dans les estimations européennes agrégées.
-4. Estimer séparément un CFA ordinal WLSMV un facteur institutionnel et un modèle à deux facteurs corrélés institutionnel/interpersonnel.
+4. Estimer trois CFA ordinaux WLSMV distincts : (a) un facteur institutionnel sur les six items institutionnels, (b) un facteur général de confiance sur les neuf items, et (c) deux facteurs corrélés institutionnel/interpersonnel sur les mêmes neuf items.
 5. Examiner CFI/TLI, RMSEA robuste, SRMR, résidus de corrélation, charges, intervalles et comparaisons de modèles.
 6. Répéter les diagnostics par pays uniquement lorsque les effectifs et la couverture catégorielle le permettent.
 7. Ne jamais fusionner les variables ESS et CES au niveau répondant : ce sont deux enquêtes indépendantes.
