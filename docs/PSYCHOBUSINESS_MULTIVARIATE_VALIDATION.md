@@ -216,3 +216,20 @@ Le script `scripts/run_psychobusiness_temporal_holdout.py` et le workflow `.gith
 ## 15. Référentiel méthodologique
 
 Les décisions d'analyse factorielle exploratoire, de sélection des dimensions, de validation indépendante et d'invariance doivent suivre des recommandations explicites et être rapportées sans sélection opportuniste des résultats. Voir notamment Watkins (2018), *Exploratory Factor Analysis: A Guide to Best Practice* (https://doi.org/10.1177/0095798418771807), les recommandations récentes de développement et validation des mesures (https://doi.org/10.3389/fpsyg.2024.1494261), et les travaux sur l'invariance de mesure (https://pmc.ncbi.nlm.nih.gov/articles/PMC5145197/).
+
+
+### 14.6 Validation hors pays — leave-one-country-out
+
+Le workflow `.github/workflows/psychobusiness-leave-one-country-out.yml` a réussi (run [48588712241](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48588712241)). Sur les 19 272 cas complets de vague 81, chaque pays a été retiré à tour de rôle et prédit à partir des dix autres pays, sans indicatrice du pays tenu à l'écart. La référence est la moyenne pondérée des dix pays d'entraînement.
+
+Les R² pondérés agrégés hors pays du modèle Background sont : anticipation des prix 2,43 % ; incertitude des prix 3,24 % ; anticipation des prix immobiliers −1,94 % ; incertitude immobilière 2,26 % ; anticipation des revenus −0,34 % ; incertitude des revenus 2,28 %. Les gains par rapport à la référence sont positifs pour cinq issues sur six, mais la généralisation échoue pour l'anticipation immobilière et l'anticipation des revenus.
+
+Le R² du modèle est positif dans 7/11 pays pour l'anticipation des prix, 9/11 pour l'incertitude des prix, 2/11 pour l'anticipation immobilière, 9/11 pour l'incertitude immobilière, 4/11 pour l'anticipation des revenus et 7/11 pour l'incertitude des revenus. Les résultats d'incertitude se transportent donc mieux que certaines approximations de changement attendu. Cette validation est un test de transport interne à la CES et à la vague 81, pas une validation externe indépendante.
+
+### 14.7 Livrables de synthèse
+
+- [Synthèse empirique et limites](PSYCHOBUSINESS_EMPIRICAL_SYNTHESIS.md).
+- [Manuscrit exploratoire CES multivarié](../manuscript/PSYCHOBUSINESS_CES_MULTIVARIATE.md).
+- [Rapport Background MCA](background_mca_pilot.md).
+- [Rapport des associations inter-blocs temporelles](background_monthly_temporal_associations.md).
+- [Rapport des interactions pays](country_moderation_interactions_wave81.md).
