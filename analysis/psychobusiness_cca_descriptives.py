@@ -3,6 +3,7 @@
 from __future__ import annotations
 import json
 import sys
+import hashlib
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -54,7 +55,7 @@ def weighted_quantile(values, weights, quantiles):
                                         left=values[0], right=values[-1])]
 
 def main():
-    bg = pd.read_csv(BG, usecols=[ID] + BG_ITEMS, dtype=str, low_memory=False)
+    bg = pd.read_csv(BG, usecols=[ID, COUNTRY] + BG_ITEMS, dtype=str, low_memory=False)
     bg[ID] = bg[ID].map(clean_id)
     if bg[ID].duplicated().any():
         raise ValueError("Duplicate Background respondent IDs")
@@ -130,6 +131,43 @@ def main():
     country_counts = {
         str(k): int(v) for k, v in x[COUNTRY].value_counts().sort_index().items()
     }
+
+    # Reconcile the current respondent-level Background CSV to the published
+    # official numobs workbook snapshot; retain country-level differences.
+    metadata_path = ROOT / "data/metadata/CES_microdata_numobs.xlsx"
+    metadata_table = pd.read_excel(metadata_path, sheet_name="Background file",
+                                   header=None, dtype=str, engine="openpyxl")
+    published_counts = {}
+    for _, row in metadata_table.iterrows():
+        if len(row) < 2:
+            continue
+        country = str(row.iloc[0]).strip()
+        count = str(row.iloc[1]).strip()
+        if country in {"All countries","AT","BE","DE","EL","ES","FI","FR","IE","IT","NL","PT"} and count.isdigit():
+            published_counts[country] = int(count)
+    current_by_country = {str(k):int(v) for k,v in bg.groupby(COUNTRY)[ID].nunique().sort_index().items()}
+    current_by_country["All countries"] = int(bg[ID].nunique())
+    count_reconciliation = {
+        "current_background_file": BG.name,
+        "current_background_sha256": hashlib.sha256(BG.read_bytes()).hexdigest(),
+        "published_metadata_file": str(metadata_path.relative_to(ROOT)),
+        "published_metadata_sha256": hashlib.sha256(metadata_path.read_bytes()).hexdigest(),
+        "current_unique_ids": int(bg[ID].nunique()),
+        "published_unique_ids": published_counts.get("All countries"),
+        "difference_current_minus_published": (
+            int(bg[ID].nunique()) - published_counts["All countries"]
+            if "All countries" in published_counts else None
+        ),
+        "current_by_country": current_by_country,
+        "published_by_country": {k:v for k,v in published_counts.items() if k!="All countries"},
+        "difference_by_country": {
+            k: current_by_country.get(k,0)-v
+            for k,v in published_counts.items() if k!="All countries"
+        },
+        "duplicate_a0010_ids": int(bg[ID].duplicated().sum()),
+        "missing_country_rows": int(bg[COUNTRY].isna().sum()),
+        "interpretation": "Counts refer to two separately hashed source files. A difference is established, but its cause is not assigned without release-date and universe documentation."
+    }
     report = {
         "status": "psychobusiness_cca_wave81_descriptive_audit",
         "wave": WAVE_ID,
@@ -137,6 +175,7 @@ def main():
             "background": BG.name,
             "monthly": MO.name,
         },
+        "background_count_reconciliation": count_reconciliation,
         "sample": {
             "background_unique_ids": int(bg[ID].nunique()),
             "monthly_wave_records": int(len(mo)),
