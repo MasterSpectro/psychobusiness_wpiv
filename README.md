@@ -108,7 +108,7 @@ Audit final : la CFA ordinale WLSMV à un facteur de confiance institutionnelle 
 - [Stabilité temporelle des ponts CCA Background–Monthly (vagues 73/76/81)](docs/psychobusiness_regularized_cca_temporal.md) : deux associations interblocs répliquées, sous-espace stable, sans facteur latent global validé.
 - [CFA ordinale de la confiance institutionnelle](docs/monthly_wave80_trust_cfa_invariance.md) : modèle réflexif unidimensionnel non validé ; cinq items conservés séparément.
 
-- Validation leave-one-country-out de la CCA régularisée (vague 81) : [script](scripts/run_psychobusiness_loco_cca.py) et [workflow](.github/workflows/psychobusiness-loco-cca.yml), exécution en cours.
+- Validation leave-one-country-out de la CCA régularisée (vague 81) : [script](scripts/run_psychobusiness_loco_cca.py) et [workflow](.github/workflows/psychobusiness-loco-cca.yml), terminée ; voir également les rapports de stabilité temporelle et LOCO.
 
 - [Résultats leave-one-country-out CCA (11 pays)](docs/psychobusiness_loco_cca_wave81.md) : deux ponts interblocs positifs et significatifs dans les onze pays, avec centrage intra-pays.
 - [Architecture scientifique modulaire — synthèse des validations](docs/PSYCHOBUSINESS_ARCHITECTURE_GATE.md) et [synthèse empirique](docs/PSYCHOBUSINESS_EMPIRICAL_SYNTHESIS.md).
@@ -131,4 +131,4 @@ Audit final : la CFA ordinale WLSMV à un facteur de confiance institutionnelle 
 
 - [Validation externe NY Fed SCE — QNUM et incertitude d'inflation](scripts/run_nyfed_sce_external_bridge_validation.py) : test indépendant partiel sur les nouveaux entrants du panel, avec score de numératie/littératie et Q9_iqr.
 
-- [Validation externe NY Fed SCE — résultats agrégés](docs/psychobusiness_nyfed_sce_external_bridge_validation.md) : réplication partielle indépendante du lien numératie/littératie–incertitude d'inflation.
+- [Validation externe NY Fed SCE — résultats agrégés](docs/psychobusiness_nyfed_sce_external_bridge_validation.md) : réplication partielle indépendante du lien numératie/littératie–incertitude d'inflation, avec sensibilité Q9_cent50 et variance Q9_var terminée (run [48601282449](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48601282449)).
