@@ -54,7 +54,7 @@ Les six caractéristiques probabilistes Monthly sont construites à partir des d
 
 Le fichier Background courant audité contient 169 785 identifiants distincts non vides. Les 158 347 identifiants observés dans les fichiers Monthly 2022–2026 sont retrouvés dans Background, avec cohérence du pays. L'unité d'observation des analyses répétées est l'individu-vague ; la présence d'un même répondant dans plusieurs vagues est conservée comme structure de panel et non traitée comme une duplication erronée.
 
-Un écart persistant existe entre le CSV Background courant (169 785 répondants) et le tableau de dénombrement de l'archive de métadonnées (157 951). Cet écart est reproduit lors du rapprochement avec la diffusion BCE en ligne. Les analyses utilisent donc le périmètre du CSV effectivement audité et signalent cette discordance documentaire.
+Un écart persistant existe entre le CSV Background courant (169 785 répondants) et le tableau de dénombrement de l'archive de métadonnées (157 951), soit 1 834 identifiants. Cet écart est reproduit lors du rapprochement avec la diffusion BCE en ligne, mais son origine n'est pas établie. Les analyses utilisent donc le périmètre du CSV effectivement audité et signalent cette discordance documentaire ; les deux dénombrements ne doivent pas être présentés comme des périmètres interchangeables tant que la version, la date d'extraction et la règle de comptage ne sont pas réconciliées.
 
 ### 2.3 Construction des caractéristiques
 
@@ -72,11 +72,11 @@ Les items qualitatifs Monthly sont étudiés par ACM pondérée par WGT, sépar�
 
 ### 3.2 Associations inter-blocs et analyse canonique
 
-Les variables Background sont reliées aux observations Monthly par identifiant répondant, avec contrôle de l'unicité de la clé, du pays et de la complétude des six caractéristiques probabilistes. Les relations inter-blocs sont étudiées par analyse canonique régularisée, dans la tradition de Hotelling (1936), avec pénalisation ridge des matrices de covariance (Tenenhaus & Tenenhaus, 2011 ; Tenenhaus et al., 2017). Les réponses Background sont codées en indicatrices ; les six caractéristiques Monthly sont conservées comme variables numériques.
+Les variables Background sont reliées aux observations Monthly par identifiant répondant, avec contrôle de l'unicité de la clé, du pays et de la complétude des six caractéristiques probabilistes. Les relations inter-blocs sont étudiées par analyse canonique régularisée, dans la tradition de Hotelling (1936), avec pénalisation ridge des matrices de covariance (Tenenhaus & Tenenhaus, 2011 ; Tenenhaus et al., 2017). Les réponses Background sont codées en indicatrices ; les six caractéristiques Monthly sont conservées comme variables numériques. Les dix variables Background de la CCA sont `b4010`, `b4020`, `b4050`, `b4100`, `b4150`, `b5010`, `b5020`, `b5030`, `b5040` et `b5050`. Les six caractéristiques Monthly sont `price_mam`, `price_erps`, `home_price_mam`, `home_price_erps`, `income_mam` et `income_erps`. Les quatre items objectifs (`b5020`, `b5030`, `b5040`, `b5050`) sont recodés selon les clés officielles en réponses correctes, incorrectes et « Don't know » ; les codes spéciaux (`-888`, `-999`, `-666`, `-777`, `-555`) restent distincts dans le traitement. Les réponses catégorielles Background produisent 51 indicatrices observées.
 
-Pour chaque vague, l'échantillon complet est divisé en trois partitions répondant 70/30, stratifiées par pays. Dans chaque partition, les moyennes de pays sont retirées par centrage pondéré, puis les variables sont centrées-réduites à partir du seul échantillon d'entraînement. Le paramètre ridge est choisi dans la grille 0,01 ; 0,03 ; 0,1 ; 0,3 ; 1 et 3, au moyen d'une validation interne 80/20 stratifiée par pays, en maximisant la première corrélation canonique hors échantillon. Les corrélations canoniques de test sont évaluées uniquement sur les 30 % répondants tenus à l'écart. Leur significativité est examinée par 499 permutations des scores Monthly à l'intérieur des pays, avec correction de Holm pour les composantes.
+Pour chaque vague, l'échantillon complet est divisé en trois partitions répondant 70/30, stratifiées par pays. Dans chaque partition, les moyennes de pays sont retirées par centrage pondéré, puis les variables sont centrées-réduites à partir du seul échantillon d'entraînement. Le paramètre ridge est choisi dans la grille 0,01 ; 0,03 ; 0,1 ; 0,3 ; 1 et 3, au moyen d'une validation interne 80/20 stratifiée par pays, en maximisant la première corrélation canonique hors échantillon. Pour la vague 81, les valeurs retenues dans les trois partitions pondérées sont 3 ; 0,01 ; 1 ; les valeurs non pondérées sont 0,3 ; 0,01 ; 0,1. Les corrélations canoniques de test sont évaluées uniquement sur les 30 % répondants tenus à l'écart. Leur significativité est examinée par 499 permutations des scores Monthly à l'intérieur des pays, avec correction de Holm pour les composantes.
 
-L'incertitude des corrélations et des structures de chargement est évaluée par bootstrap stratifié par pays, 199 réplications pour chaque vague et régime de pondération. Les répondants des ensembles d'entraînement et de test sont rééchantillonnés séparément dans chaque pays ; le centrage, la standardisation, la sélection ridge et l'ajustement canonique sont réestimés à chaque réplication. Les composantes sont alignées sur la structure de référence par permutation et concordance de signe. Ce bootstrap ne rééchantillonne pas les pays et ne résout pas entièrement les rotations continues lorsque des valeurs singulières sont proches.
+L'incertitude des corrélations et des structures de chargement est évaluée par bootstrap stratifié par pays, 199 réplications pour chaque vague et régime de pondération. Les répondants des ensembles d'entraînement et de test sont rééchantillonnés séparément dans chaque pays ; le centrage, la standardisation, la sélection ridge et l'ajustement canonique sont réestimés à chaque réplication. Les composantes sont alignées sur la structure de référence par permutation et concordance de signe. Ce bootstrap ne rééchantillonne pas les pays et ne résout pas entièrement les rotations continues lorsque des valeurs singulières sont proches. Pour la vague 81, les p-values pondérées avant correction de Holm pour les composantes 1/2/3 sont (0,002 ; 0,002 ; 0,100), (0,002 ; 0,002 ; 0,132) et (0,002 ; 0,002 ; 0,012) dans les trois partitions ; après Holm, elles deviennent (0,006 ; 0,006 ; 0,100), (0,006 ; 0,006 ; 0,132) et (0,006 ; 0,006 ; 0,012). La résolution minimale étant 1/500, les valeurs 0,002 doivent être lues comme p ≤ 0,002. La troisième composante reste faible et n'est pas retenue substantivement.
 
 Les modèles de régression complémentaires incluent des effets fixes pays et utilisent les poids Monthly WGT. Les contributions conditionnelles des blocs sont résumées par le R² partiel ; les erreurs-types HC3 sont rapportées, mais ne constituent pas une estimation complète de variance tenant compte de toutes les strates et grappes du plan CES.
 
@@ -95,7 +95,7 @@ Un modèle est entraîné sur la vague 73 et évalué sur la vague 81. Les résu
 
 ### 4.1 Structure Background
 
-L'ACM de dix variables Background comprend 165 882 cas complets. Les cinq premiers axes expliquent 18,44 % de l'inertie. Les items objectifs de connaissance financière et leurs modalités « Don't know » contribuent fortement aux premiers axes. La confiance, l'inégalité perçue, l'horizon de planification et les décisions financières contribuent davantage à d'autres axes.
+L'ACM de dix variables Background comprend 165 882 cas complets. L'inertie totale est 4,10 ; les cinq premières valeurs propres sont 0,2249 ; 0,1620 ; 0,1331 ; 0,1255 et 0,1105, correspondant à 5,48 %, 3,95 %, 3,25 %, 3,06 % et 2,70 % de l'inertie (18,44 % cumulés). Les contributions détaillées par variable figurent dans le rapport technique Background. Les items objectifs de connaissance financière et leurs modalités « Don't know » contribuent fortement aux premiers axes. La confiance, l'inégalité perçue, l'horizon de planification et les décisions financières contribuent davantage à d'autres axes.
 
 Les profils de contributions des deux moitiés stratifiées par pays présentent des corrélations de 0,994 à 1,000 sur les cinq premiers axes. Les axes ultérieurs sont moins stables entre pays. L'exclusion des modalités « Don't know » conserve une inertie cumulée proche (18,27 %), mais élimine environ un tiers des observations et peut entraîner un biais de sélection.
 
@@ -103,7 +103,7 @@ Le KR-20 des quatre items objectifs de connaissance financière est de 0,462. La
 
 ### 4.2 Structure des anticipations qualitatives
 
-L'ACM pondérée de treize items qualitatifs Monthly est reproduite sur les vagues 73, 76, 79, 80 et 81. Chaque vague comprend 19 268 à 20 111 cas complets, onze pays et les mêmes soixante catégories observées. Les cinq premiers axes expliquent 30,37 % à 31,23 % de l'inertie. Les corrélations des profils de contributions par rapport à la vague 81 vont de 0,914 à 0,998.
+L'ACM pondérée de treize items qualitatifs Monthly est reproduite sur les vagues 73, 76, 79, 80 et 81. Chaque vague comprend 19 268 à 20 111 cas complets, onze pays et les mêmes soixante catégories observées. Pour la vague 81, l'inertie totale est 3,6154 ; les cinq premières valeurs propres sont 0,36625 ; 0,23128 ; 0,19673 ; 0,17408 et 0,14396, soit 10,13 %, 6,40 %, 5,44 %, 4,82 % et 3,98 % (30,77 % cumulés). Sur l'ensemble des vagues, les cinq premiers axes expliquent 30,37 % à 31,23 % de l'inertie. Les corrélations des profils de contributions par rapport à la vague 81 vont de 0,914 à 0,998.
 
 Cette stabilité est descriptive ; elle ne remplace pas un test d'invariance longitudinale des seuils et charges factorielles. Les comparaisons entre groupes et périodes exigent de vérifier l'équivalence de mesure avant toute comparaison de niveaux latents (Putnick & Bornstein, 2016).
 
@@ -113,7 +113,7 @@ Cinq items de confiance institutionnelle sont disponibles aux vagues 74, 77 et 8
 
 ### 4.4 Distributions probabilistes
 
-Sur la vague 81, le bloc MAM–ERPS à six caractéristiques présente un premier axe principalement porté par les trois mesures d'incertitude ERPS. Les composantes suivantes distinguent les anticipations de prix, de prix immobiliers et de revenus. Les profils de contributions sont très proches entre analyses pondérées et non pondérées et se reproduisent entre moitiés stratifiées.
+Sur la vague 81, le bloc MAM–ERPS à six caractéristiques présente un premier axe principalement porté par les trois mesures d'incertitude ERPS. L'ACP pondérée présente les valeurs propres 2,8616 ; 1,2601 ; 0,9987 ; 0,6130 et 0,1601, soit 47,69 %, 21,00 %, 16,64 %, 10,22 % et 2,67 % de variance expliquée (98,22 % cumulés). Les composantes suivantes distinguent les anticipations de prix, de prix immobiliers et de revenus. Les profils de contributions sont très proches entre analyses pondérées et non pondérées et se reproduisent entre moitiés stratifiées.
 
 Ces caractéristiques décrivent la structure des distributions d'anticipations. Elles ne sont pas des facteurs psychologiques latents.
 
@@ -176,6 +176,27 @@ Les associations entre les blocs Background et Monthly ont été estimées par C
 | 81 | Non pondéré | 0,291 | [0,250 ; 0,313] | 0,191 | [0,153 ; 0,206] |
 
 Les intervalles des deux premières composantes sont entièrement positifs dans les six configurations. La troisième composante est faible et son intervalle pondéré contient zéro dans les trois vagues ; elle n'est pas retenue. Après alignement des signes et de l'ordre des composantes, les structures dominantes de connaissances et d'anticipations probabilistes présentent des intervalles cohérents. Les catégories secondaires plus instables ne sont pas utilisées pour nommer les dimensions.
+
+Les charges ci-dessous sont des corrélations de structure entre variables et scores canoniques sur les observations test, résumées par la médiane et l'intervalle percentile à 95 % de 199 réplications bootstrap stratifiées par pays. Elles ne sont pas les coefficients canoniques bruts ; le signe absolu reste conventionnel après alignement.
+
+| Composante | Bloc | Variable/modalité | Médiane bootstrap | IC 95 % |
+|---|---|---|---:|---:|
+| 1 | Background | b5030_correct | +0,662 | [0,532 ; 0,781] |
+| 1 | Background | b5030_incorrect | −0,699 | [−0,782 ; −0,584] |
+| 1 | Background | b5040_incorrect | −0,511 | [−0,602 ; −0,324] |
+| 1 | Background | b5020_correct | +0,386 | [0,244 ; 0,535] |
+| 1 | Monthly | price_erps | −0,880 | [−0,939 ; −0,716] |
+| 1 | Monthly | income_erps | −0,871 | [−0,927 ; −0,701] |
+| 1 | Monthly | home_price_erps | −0,856 | [−0,934 ; −0,693] |
+| 1 | Monthly | price_mam | +0,638 | [0,468 ; 0,828] |
+| 2 | Background | b4150_7 | −0,509 | [−0,614 ; −0,390] |
+| 2 | Background | b4100_0 | −0,418 | [−0,519 ; −0,321] |
+| 2 | Background | b4020_1 | −0,340 | [−0,444 ; −0,224] |
+| 2 | Background | b5040_correct | +0,354 | [0,247 ; 0,452] |
+| 2 | Monthly | price_mam | −0,617 | [−0,786 ; −0,361] |
+| 2 | Monthly | income_mam | +0,415 | [0,231 ; 0,575] |
+| 2 | Monthly | price_erps | −0,414 | [−0,697 ; −0,168] |
+| 2 | Monthly | income_erps | −0,351 | [−0,583 ; −0,144] |
 
 Le leave-one-country-out entraîne les directions sur dix pays puis les teste dans le onzième. Les médianes des corrélations test pondérées des composantes 1/2 sont 0,228/0,184 (vague 73), 0,231/0,178 (vague 76) et 0,244/0,179 (vague 81). La première composante est positive et significative après Holm dans les onze pays aux trois vagues ; la deuxième est positive dans les onze pays et significative dans dix ou onze pays selon la vague. Le centrage du pays test utilise ses moyennes marginales de blocs : il s'agit d'un test de transport des associations intra-pays, non d'une prédiction individuelle sans calibration locale.
 
