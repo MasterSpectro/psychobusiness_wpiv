@@ -1,6 +1,6 @@
 # Psychobusiness — protocole CFA ordinale et invariance du bloc de confiance institutionnelle
 
-**Statut au 10 décembre 2026 :** script et workflow ajoutés ; exécution GitHub Actions et interprétation des estimations encore en attente. Aucun résultat CFA ou d'invariance n'est revendiqué à ce stade.
+**Statut au 10 décembre 2026 :** une première exécution a produit des modèles convergents, mais son ordre de comparaison était inadéquat pour des indicateurs ordinaux : lavaan a signalé que le modèle « scalaire » n'était pas imbriqué dans le modèle « métrique ». Ses tests de différence ne sont donc pas interprétés. Le script a été corrigé pour suivre l'identification ordinale de Wu–Estabrook : seuils d'abord, puis seuils + charges. Le run de cette séquence corrigée doit être examiné avant toute conclusion.
 
 ## 1. Pourquoi commencer par ce bloc ?
 
