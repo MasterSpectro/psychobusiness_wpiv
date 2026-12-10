@@ -101,9 +101,28 @@ def main():
   models[y]={"n":int(fit.nobs),"weighted_r2":round(float(fit.rsquared),6),
    "adjusted_r2":round(float(fit.rsquared_adj),6),"partial_r2_by_block":reduced,
    "coefficients":coef}
+ # Country-stratified 70/30 holdout to check whether the association signal generalizes.
+ rng=np.random.default_rng(20261210)
+ train_mask=np.zeros(len(d),dtype=bool)
+ for code in sorted(d[COUNTRY].unique()):
+  ix=np.flatnonzero(d[COUNTRY].eq(code).to_numpy())
+  rng.shuffle(ix)
+  train_mask[ix[:int(round(.70*len(ix)))]]=True
+ train=d.loc[train_mask].copy();test=d.loc[~train_mask].copy()
+ holdout={}
+ for y in outcomes:
+  ftrain=smf.wls(f"{y} ~ {formula_rhs}",data=train,weights=train[WEIGHT].astype(float)).fit()
+  pred=np.asarray(ftrain.predict(test),dtype=float)
+  actual=test[y].to_numpy(float);wt=test[WEIGHT].to_numpy(float)
+  mean=float(np.average(actual,weights=wt))
+  sse=float(np.sum(wt*(actual-pred)**2));sst=float(np.sum(wt*(actual-mean)**2))
+  holdout[y]={"train_n":int(len(train)),"test_n":int(len(test)),
+   "train_weighted_r2":round(float(ftrain.rsquared),6),
+   "test_weighted_r2":round(float(1-sse/sst),6) if sst>0 else None,
+   "test_weighted_mae":round(float(np.average(np.abs(actual-pred),weights=wt)),6)}
  report={"status":"background_monthly_wave81_cross_block_associations","wave":81,
   "background_rows":int(len(bg)),"monthly_wave_rows":int(len(mo)),"linked_rows":int(len(merged)),
-  "complete_model_n":int(len(d)),"countries":sorted([str(x) for x in d[COUNTRY].unique()]),
+  "complete_model_n":int(len(d)),"holdout_split":{"seed":20261210,"train_share":0.70,"train_n":int(len(train)),"test_n":int(len(test)),"metrics":holdout},"countries":sorted([str(x) for x in d[COUNTRY].unique()]),
   "outcomes":outcomes,"predictor_blocks":block_terms,"models":models,
   "method_notes":[
    "Weighted least squares uses the CES monthly blended weight and country fixed effects.",
