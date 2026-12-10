@@ -71,7 +71,7 @@ def main():
                     for k,v in vc.items():
                         # Cap frequency maps; explicitly mark the cap below.
                         if len(dest)<80 or str(k) in dest: dest[str(k)]=dest.get(str(k),0)+int(v)
-                    neg=present[present.str.match(r"^-\\d+(?:\\.\\d+)?$",na=False)].value_counts()
+                    neg=present[present.str.match(r"^-\d+(?:\.\d+)?$",na=False)].value_counts()
                     for k,v in neg.items():
                         nk=str(k); totals[c]["negative_codes"][nk]=totals[c]["negative_codes"].get(nk,0)+int(v)
             if "a0020" in chunk.columns:
