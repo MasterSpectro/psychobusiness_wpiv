@@ -6,6 +6,8 @@ from contextlib import redirect_stdout
 from pathlib import Path
 import numpy as np
 import pandas as pd
+if int(np.__version__.split(".")[0]) >= 2:
+    raise RuntimeError(f"pydynpd compatibility requires NumPy 1.x; found {np.__version__}")
 from linearmodels.panel import PanelOLS
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -137,6 +139,7 @@ def main():
 
     result={
         "status":"completed_dynamic_panel_bias_sensitivity",
+        "runtime":{"numpy_version":np.__version__,"pandas_version":pd.__version__},
         "protocol_status":"Exploratory sensitivity; the frozen WPIV M0-M3 specification is not changed.",
         "sample":{
             "nobs":int(len(sample)),
