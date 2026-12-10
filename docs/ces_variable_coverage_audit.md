@@ -209,7 +209,17 @@ The current ECB guide therefore takes precedence. The pipeline and country-respo
 - Codes 2 and 3: 28,217 incorrect substantive responses (16.62%).
 - Code 4: 6,898 explicit “Don’t know” responses (4.06%).
 - Code `-888`: 167 genuine skipped/nonresponse records (0.10%).
-- Among the 162,720 substantive responses, 82.65% are correct. This is a single-item result, not a validated financial-literacy scale.
+- Among the 162,720 substantive responses, 82.65% are correct.
+
+The same official answer-key audit gives these pooled unweighted item-level rates:
+| Item | Correct | Incorrect | Don’t know | Skipped |
+|---|---:|---:|---:|---:|
+| `b5020` compound interest (1) | 79.22% | 16.62% | 4.06% | 0.10% |
+| `b5030` real rates | 73.18% | 17.53% | 8.87% | 0.41% |
+| `b5040` risk diversification | 62.94% | 13.46% | 23.32% | 0.28% |
+| `b5050` compound interest (2) | 34.41% | 50.06% | 15.33% | 0.20% |
+
+These are unweighted Background proportions, not population estimates. The four objective items can be tested as an empirical financial-knowledge block, but no composite scale or latent factor is assumed.
 
 For the other financial-knowledge items, the current local labels indicate “Don’t know” at `b5030` code 4 (15,065; 8.87%), `b5040` code 3 (39,600; 23.32%) and `b5050` code 5 (26,029; 15.33%). These categories must remain separate from correct/incorrect responses. Their labels should also be cross-checked against the current guide before any scoring.
 
@@ -229,16 +239,16 @@ The Background discrepancy is unresolved. It may reflect a metadata snapshot tha
 
 ## 14. Background response distributions by country
 
-The corrected country-level report [48569525134](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48569525134) applies the official ECB `b5020` labels and separates hidden negative sentinels from substantive answers:
+The corrected country-level report [48570063803](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48570063803) applies the official ECB answer key and separates hidden negative sentinels from substantive answers. Country ranges for correct responses are:
 
-- `b5020` code 1 (“More than €102”, correct answer) ranges from 69.64% to 84.06% of country samples; code 4 (“Don’t know”) ranges from 2.50% to 6.50%; the true `-888` skip rate is only 0.06%–0.14%.
-- `b5030` “Don’t know” ranges from 6.39% to 12.21%; `-888` skips are approximately 0.32%–0.56%.
-- `b5040` “Don’t know” ranges from 16.04% to 28.88%; `-888` skips are approximately 0.15%–0.43%.
-- `b5050` “Don’t know” ranges from 8.13% to 19.58%; `-888` skips are approximately 0.12%–0.29%.
+- `b5020` compound interest (1): 69.64%–84.06%.
+- `b5030` real rates: 66.42%–78.07%.
+- `b5040` risk diversification: 50.75%–72.35%.
+- `b5050` compound interest (2): 27.83%–42.26%.
 
 The old report [48566203186](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48566203186) is superseded because it misclassified `b5020` code 1. Do not use its reported skip rates. The corrected rates are unweighted country proportions because no Background weight is present in the released CSV; they are descriptive, not population estimates.
 
-The corrected script now maps the standard negative CES sentinels separately: `-888` skipped, `-999` do not know, `-666` prefer not to answer, while `-777` and `-555` remain unresolved unless variable-specific documentation defines them.
+The corrected script maps standard negative CES sentinels separately: `-888` skipped, `-999` do not know, `-666` prefer not to answer, while `-777` and `-555` remain unresolved unless variable-specific documentation defines them. The official answer key is stored in the aggregate audit artifact.
 ## 15. Probabilistic expectations: strict ECB validity rules
 
 The ECB's March 2026 *Guide to the computation of aggregate statistics* confirms that respondents allocate 100 percentage points across mutually exclusive bins. The ECB excludes distributions whose total is not exactly 100 and does not estimate distributions when exactly two non-adjacent bins are selected. For eligible responses, it fits a triangular distribution for one or two adjacent bins and a generalised beta distribution for three or more selected bins. See the [ECB aggregate-statistics guide](https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.et.pdf) and the [ECB microdata guide for C1152](https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf).
