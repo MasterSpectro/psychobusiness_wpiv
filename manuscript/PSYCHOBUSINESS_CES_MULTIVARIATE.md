@@ -249,6 +249,8 @@ Les charges ci-dessous sont des corrélations de structure entre variables et sc
 | 2 | Monthly | price_erps | −0,414 | [−0,697 ; −0,168] |
 | 2 | Monthly | income_erps | −0,351 | [−0,583 ; −0,144] |
 
+Pour la vague 81, le tableau exhaustif des corrélations de structure pour toutes les variables des deux blocs, en pondéré et non pondéré, avec intervalles bootstrap et stabilité de signe, est fourni dans le [supplément complet des charges](../docs/psychobusiness_cca_wave81_full_loadings.md).
+
 Le leave-one-country-out entraîne les directions sur dix pays puis les teste dans le onzième. Les médianes des corrélations test pondérées des composantes 1/2 sont 0,228/0,184 (vague 73), 0,231/0,178 (vague 76) et 0,244/0,179 (vague 81). La première composante est positive et significative après Holm dans les onze pays aux trois vagues ; la deuxième est positive dans les onze pays et significative dans dix ou onze pays selon la vague. Le centrage du pays test utilise ses moyennes marginales de blocs : il s'agit d'un test de transport des associations intra-pays, non d'une prédiction individuelle sans calibration locale.
 
 Ces résultats autorisent à conserver deux **ponts statistiques interblocs** : (i) profils de réponses de connaissance associés à l'incertitude des anticipations ; (ii) profils d'attitudes/confiance/connaissance associés à des contrastes entre domaines d'anticipation. Ils ne démontrent ni facteurs psychologiques réflexifs, ni causalité. Le bootstrap ne rééchantillonne pas les pays et reste conditionnel aux onze pays CES et à la partition externe retenue.
