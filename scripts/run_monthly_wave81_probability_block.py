@@ -81,7 +81,7 @@ def main():
    stat,diag=summarize_vector(row)
    if diag["valid"]:valid_count+=1
    else:bad_range+=1
-   if diag["valid"] and diag["sum"]==0:zero_count+=1
+   if np.all(row==0):zero_count+=1
    if diag.get("two_nonadjacent"):nonadj_two_count+=1
    if stat is not None:eligible_count+=1
    rows.append(stat)
