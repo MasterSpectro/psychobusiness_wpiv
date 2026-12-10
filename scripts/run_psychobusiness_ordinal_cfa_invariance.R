@@ -17,6 +17,9 @@ special <- c("-888","-666","-777","-555","-999")
 clean_code <- function(x) {
   x <- trimws(as.character(x))
   x[x %in% c("", "NA")] <- NA_character_
+  # CES CSV exports may serialize integer response codes as e.g. "1.0".
+  # Canonicalize only integer-valued numeric strings; preserve all other tokens.
+  x <- sub("^(-?[0-9]+)\\.0+$", "\\1", x)
   x
 }
 fit_group_models <- function(dat, group_var, label) {
