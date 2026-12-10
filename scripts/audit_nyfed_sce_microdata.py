@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Download public NY Fed SCE workbooks and export schema only (never respondent rows)."""
 from __future__ import annotations
-import hashlib,json,os,tempfile,urllib.request
+import hashlib,json,os,tempfile,urllib.request\nfrom datetime import datetime,timezone
 from pathlib import Path
 from openpyxl import load_workbook
 
@@ -32,7 +32,7 @@ def main():
   try:results.append(inspect(name,url))
   except Exception as exc:results.append({"source":name,"url":url,"error":repr(exc)})
  OUT.parent.mkdir(exist_ok=True)
- OUT.write_text(json.dumps({"status":"schema_only_audit","sources":results,
+ OUT.write_text(json.dumps({"status":"schema_only_audit","downloaded_at_utc":datetime.now(timezone.utc).isoformat(),"sources":results,
    "privacy":"No respondent-level rows or values are exported."},indent=2),encoding="utf-8")
  print(json.dumps({"status":"schema_only_audit","sources":[{"source":x["source"],"error":x.get("error"),"sheets":len(x.get("sheets",[]))} for x in results]}))
 if __name__=="__main__":main()
