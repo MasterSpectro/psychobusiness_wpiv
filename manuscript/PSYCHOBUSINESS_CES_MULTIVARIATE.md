@@ -7,9 +7,9 @@
 
 Les anticipations économiques des ménages sont souvent étudiées à partir de leurs réponses sur les prix, les revenus, les dépenses ou le logement. Le cadre Psychobusiness propose d'étudier conjointement ces anticipations et les caractéristiques observées qui peuvent leur être associées : connaissances financières, confiance, perceptions distributives, attitudes face au risque, horizon de planification et décisions économiques. Cette étude exploite les microdonnées de la Consumer Expectations Survey (CES) de la Banque centrale européenne pour examiner (i) la structure multivariée de plusieurs blocs de réponses, (ii) leur reproductibilité entre sous-échantillons et vagues, et (iii) leur association avec des anticipations économiques ultérieures.
 
-Les analyses séparées par type de mesure révèlent plusieurs structures descriptives reproductibles. L'ACM du module Background est stable en split-half, tandis que les blocs qualitatifs Monthly et de confiance institutionnelle présentent une forte stabilité descriptive temporelle. Les caractéristiques Background sont associées à différentes dimensions des anticipations : le bloc confiance/inégalité contribue davantage à l'anticipation des prix, tandis que les connaissances financières sont davantage associées à l'incertitude subjective ERPS. Ces relations se reproduisent sur plusieurs vagues et présentent des directions ajustées similaires dans les onze pays, avec des amplitudes hétérogènes. Un test temporel strict entraîné sur la vague 73 et évalué sur la vague 81 conserve un pouvoir explicatif positif chez les répondants non observés dans la vague d'entraînement, mais le gain par rapport au modèle pays seul varie fortement selon l'issue.
+Les analyses séparées par type de mesure révèlent plusieurs structures descriptives reproductibles. L'ACM du module Background est stable en split-half. Les associations Background–Monthly font apparaître deux premières composantes canoniques modestes, reproduites sur les vagues 73, 76 et 81, positives dans les onze pays en leave-one-country-out et robustes au bootstrap répondant. La première composante relie principalement des profils de réponses de connaissance aux mesures de dispersion des anticipations ; la seconde combine des modalités d'attitudes/confiance/connaissance avec des contrastes entre domaines d'anticipation. Le facteur réflexif unidimensionnel de confiance institutionnelle n'est toutefois pas accepté par la CFA ordinale, dont le RMSEA robuste reste très élevé ; les cinq items sont donc conservés séparément.
 
-Les résultats soutiennent une proposition limitée : les anticipations économiques déclarées sont associées à plusieurs caractéristiques psychologiques et cognitives observées, et certaines structures sont reproductibles dans les blocs CES étudiés. Ils ne valident ni une échelle psychologique générale, ni une typologie universelle, ni un indice Psychobusiness global, ni une relation causale. La recherche doit être prolongée par des modèles latents ordinaux, des tests formels d'invariance et des validations externes.
+Une validation externe partielle dans le Survey of Consumer Expectations de la Federal Reserve Bank of New York retrouve, sur deux périodes américaines, une association négative entre numératie/littératie financière et dispersion des anticipations d'inflation. Cette analyse soutient le lien conceptuel connaissances–incertitude, sans reproduire la CCA CES exacte. Les résultats défendent une architecture empirique multidimensionnelle et relationnelle, non une échelle psychologique générale, une typologie universelle, un indice Psychobusiness global ou une relation causale.
 
 **Mots-clés :** anticipations économiques ; perceptions ; confiance ; connaissances financières ; incertitude subjective ; analyse des correspondances multiples ; données de panel ; Psychobusiness ; Consumer Expectations Survey.
 
@@ -81,7 +81,7 @@ Cette stabilité est descriptive ; elle ne remplace pas un test d'invariance lon
 
 ### 4.3 Confiance institutionnelle
 
-Cinq items de confiance institutionnelle sont disponibles aux vagues 74, 77 et 80. L'alpha standardisé varie de 0,9392 à 0,9406 et la première composante explique 80,56 % à 80,91 % de la variance des rangs. Les matrices de corrélations et contributions se reproduisent fortement entre vagues. La cohérence élevée peut néanmoins refléter une redondance des items.
+Cinq items de confiance institutionnelle sont disponibles aux vagues 74, 77 et 80. L'alpha standardisé varie de 0,9392 à 0,9406 et la première composante explique 80,56 % à 80,91 % de la variance des rangs ; ces résultats restent descriptifs et ne suffisent pas à valider une échelle réflexive. La CFA ordinale WLSMV avec identification Wu–Estabrook donne un RMSEA robuste de 0,322 sur l'échantillon global ; la médiane des onze modèles nationaux est 0,287, celle des groupes temporels 0,313 et celle du split-half 0,321. Malgré des CFI/TLI élevés et des SRMR faibles, l'ajustement absolu est contradictoire. Le facteur unidimensionnel n'est donc pas accepté. Les cinq items restent cinq variables observées distinctes, sans score latent ni comparaison de moyennes nationales.
 
 ### 4.4 Distributions probabilistes
 
@@ -134,31 +134,58 @@ Le test leave-one-country-out comprend 19 272 cas complets et onze pays. Les R²
 
 Le R² du modèle est positif dans 7/11 pays pour l'anticipation des prix, 9/11 pour l'incertitude des prix, 2/11 pour l'anticipation immobilière, 9/11 pour l'incertitude immobilière, 4/11 pour l'anticipation des revenus et 7/11 pour l'incertitude des revenus. Cette analyse confirme que la transférabilité entre pays est partielle et dépend fortement de l'issue. Le modèle pays seul est une référence simple (moyenne pondérée des dix pays), et le test n'est pas une validation externe à la CES.
 
+### 4.10 CCA régularisée, transportabilité et bootstrap
+
+Les associations entre les blocs Background et Monthly ont été estimées par CCA régularisée avec pénalisation sélectionnée dans l'échantillon d'entraînement. Les deux premières corrélations canoniques hors échantillon sont modestes mais se reproduisent sur les trois vagues. Le bootstrap stratifié par pays (199 réplications par vague et par régime de pondération) donne les résultats suivants :
+
+| Vague | Régime | Composante 1 | IC 95 % | Composante 2 | IC 95 % |
+|---|---|---:|---:|---:|---:|
+| 73 | Pondéré | 0,292 | [0,208 ; 0,359] | 0,234 | [0,148 ; 0,282] |
+| 73 | Non pondéré | 0,282 | [0,236 ; 0,311] | 0,213 | [0,162 ; 0,235] |
+| 76 | Pondéré | 0,238 | [0,192 ; 0,275] | 0,148 | [0,098 ; 0,173] |
+| 76 | Non pondéré | 0,237 | [0,197 ; 0,262] | 0,165 | [0,125 ; 0,181] |
+| 81 | Pondéré | 0,264 | [0,210 ; 0,293] | 0,177 | [0,138 ; 0,203] |
+| 81 | Non pondéré | 0,291 | [0,250 ; 0,313] | 0,191 | [0,153 ; 0,206] |
+
+Les intervalles des deux premières composantes sont entièrement positifs dans les six configurations. La troisième composante est faible et son intervalle pondéré contient zéro dans les trois vagues ; elle n'est pas retenue. Après alignement des signes et de l'ordre des composantes, les structures dominantes de connaissances et d'anticipations probabilistes présentent des intervalles cohérents. Les catégories secondaires plus instables ne sont pas utilisées pour nommer les dimensions.
+
+Le leave-one-country-out entraîne les directions sur dix pays puis les teste dans le onzième. Les médianes des corrélations test pondérées des composantes 1/2 sont 0,228/0,184 (vague 73), 0,231/0,178 (vague 76) et 0,244/0,179 (vague 81). La première composante est positive et significative après Holm dans les onze pays aux trois vagues ; la deuxième est positive dans les onze pays et significative dans dix ou onze pays selon la vague. Le centrage du pays test utilise ses moyennes marginales de blocs : il s'agit d'un test de transport des associations intra-pays, non d'une prédiction individuelle sans calibration locale.
+
+Ces résultats autorisent à conserver deux **ponts statistiques interblocs** : (i) profils de réponses de connaissance associés à l'incertitude des anticipations ; (ii) profils d'attitudes/confiance/connaissance associés à des contrastes entre domaines d'anticipation. Ils ne démontrent ni facteurs psychologiques réflexifs, ni causalité. Le bootstrap ne rééchantillonne pas les pays et reste conditionnel aux onze pays CES et à la partition externe retenue.
+
+### 4.11 Validation externe partielle du pont connaissances–incertitude
+
+Une analyse indépendante a été conduite sur les microdonnées publiques du Survey of Consumer Expectations (SCE) de la Federal Reserve Bank of New York. Les items QNUM de numératie et de littératie financière ne sont posés qu'aux nouveaux entrants ; une première observation complète par répondant est conservée. La dispersion de la distribution subjective d'inflation à un an est mesurée par Q9_iqr, l'écart interquartile de la densité.
+
+Dans le fichier récent (2025–2026 ; 1 551 nouveaux répondants complets), les corrélations de Spearman pondérées sont −0,443 pour le score de numératie (IC bootstrap 95 % [−0,489 ; −0,383]) et −0,341 pour le score de littératie financière ([−0,398 ; −0,282]). Dans l'archive 2020–2024 (8 184 répondants), elles sont respectivement −0,377 ([−0,403 ; −0,351]) et −0,307 ([−0,335 ; −0,281]). Les régressions pondérées contrôlant âge, éducation, revenu et région conservent le même signe.
+
+Cette réplication soutient partiellement le lien conceptuel entre compétences numériques/financières et incertitude anticipative. Elle ne reproduit pas les variables CES exactes : Q9_iqr est un analogue de dispersion, pas le ERPS CES ; l'échantillon est américain et les items QNUM ne sont pas les items Background CES. Le résultat ne valide donc pas la CCA complète ni une relation causale.
+
 ## 5. Discussion
 
-Les résultats apportent un soutien empirique initial à l'idée que les anticipations économiques déclarées sont associées à plusieurs caractéristiques observées du rapport des ménages à l'économie. Le test temporel sur de nouveaux répondants montre une transférabilité interne positive pour les six issues, mais le test leave-one-country-out révèle une généralisation transnationale inégale : les issues d'incertitude se transportent mieux que certaines approximations de changement attendu. Ce soutien repose sur plusieurs formes de preuve : reproductibilité split-half, stabilité descriptive entre vagues, associations conditionnelles inter-blocs, directions ajustées communes dans plusieurs pays et test temporel sur des répondants non observés dans la vague d'entraînement.
+Les résultats soutiennent une architecture empirique multidimensionnelle et relationnelle plutôt qu'une échelle psychologique générale. Deux ponts statistiques Background–Monthly résistent aux partitions hors échantillon, aux vagues 73/76/81, au retrait d'un pays et au bootstrap répondant. Le premier pont, reliant profils de connaissances et dispersion des anticipations, reçoit en outre un soutien externe partiel dans le SCE américain. Le second pont, qui associe attitudes/confiance/connaissance à des contrastes d'anticipations entre domaines, reste pour l'instant validé uniquement à l'intérieur du panel CES.
 
-La contribution la plus importante n'est pas l'existence d'un score unique, mais la différenciation empirique des relations : confiance et inégalité perçue sont davantage liées à certaines anticipations de prix, tandis que les connaissances financières sont davantage associées à l'incertitude subjective des distributions. Cette différenciation est cohérente avec une conception multidimensionnelle de Psychobusiness.
+La confiance institutionnelle illustre l'importance de ne pas confondre cohérence descriptive et validité psychométrique : l'alpha et la première composante sont élevés, mais la CFA unidimensionnelle présente un RMSEA robuste très élevé et n'est pas acceptée. Les cinq évaluations institutionnelles restent des variables observées distinctes.
 
-La force de ces résultats doit cependant être appréciée à l'aune de leur pouvoir explicatif limité. Les R² restent modestes et les gains temporels sont inégaux selon les issues. Les mesures MAM sont approximatives, le score de connaissances est peu cohérent en interne et les erreurs-types HC3 ne représentent pas l'inférence complète du plan de sondage.
+La portée des résultats demeure limitée par les R² modestes, les différences de formulations entre CES et SCE, la non-équivalence de Q9_iqr et ERPS, l'absence de validation externe du second pont et l'impossibilité de déduire une causalité.
 
 ## 6. Limites et travaux nécessaires
 
-1. Estimer des modèles latents ordinaux ou CFA/IRT adaptés aux distributions de réponses, sans supposer une structure unidimensionnelle.
-2. Tester l'invariance configurationnelle, métrique et scalaire entre pays et vagues avant toute comparaison de moyennes latentes.
-3. Répliquer les résultats sur de nouvelles vagues CES et, si possible, sur une autre enquête indépendante.
-4. Comparer les prédictions à des modèles de référence plus riches et effectuer des évaluations prospectives pré-spécifiées.
-5. Étudier l'attrition, la sélection des cas complets, les pondérations et l'inférence tenant compte du plan d'échantillonnage.
-6. Ne construire des profils ou classes latentes qu'après validation des dimensions, avec bootstrap et réplication hors échantillon.
+1. La CFA unidimensionnelle de confiance institutionnelle n'étant pas acceptée, conserver les cinq items séparément ; toute exploration multidimensionnelle future doit être préspécifiée et justifiée théoriquement.
+2. Tester la sensibilité des deux ponts CCA à d'autres grilles de pénalisation, aux catégories rares et à l'alignement continu des sous-espaces canoniques.
+3. Obtenir le fichier ESS Round 11 authentique pour une validation externe partielle de la distinction entre confiance institutionnelle et confiance interpersonnelle ; le pipeline est préparé mais non exécuté.
+4. Chercher une source indépendante contenant simultanément connaissances/attitudes et distributions probabilistes afin de tester le second pont et la CCA complète.
+5. Ajouter la sensibilité SCE contrôlant la médiane d'inflation Q9_cent50 et utilisant Q9_var comme mesure alternative de dispersion ; le workflow est en attente d'exécution.
+6. Étudier l'attrition, la sélection des cas complets, les pondérations et l'inférence tenant compte du plan d'échantillonnage.
 7. Ne proposer aucun indice Psychobusiness global tant que la validité convergente, discriminante, l'invariance et l'incertitude des scores ne sont pas documentées.
 
 Les résultats ne permettent pas d'établir des effets causaux. Une identification causale exigerait un dessin de recherche distinct.
 
 ## 7. Conclusion
 
-Les données CES fournissent un premier socle empirique à Psychobusiness : plusieurs blocs de réponses présentent des structures multivariées reproductibles, et les anticipations économiques sont associées à des caractéristiques observées telles que la confiance, les perceptions d'inégalité et les connaissances financières. Certaines associations sont répliquées sur plusieurs vagues et conservent un signal sur des répondants nouveaux dans le test temporel.
+Les données CES fournissent un socle empirique en faveur d'une architecture Psychobusiness multidimensionnelle et relationnelle. Deux ponts statistiques entre réponses Background et anticipations Monthly sont reproduits dans le temps, transportés entre pays et robustes au bootstrap répondant. Le lien connaissances–incertitude reçoit un soutien externe partiel dans le SCE américain. Ces résultats ne transforment pas les ponts en facteurs psychologiques réflexifs et ne démontrent aucune causalité.
 
-La conclusion défendable est celle d'un **cadre empirique multidimensionnel d'analyse des relations entre attitudes, connaissances, perceptions et anticipations économiques**. La recherche n'a pas encore établi une échelle psychologique générale, une typologie universelle, un indice global ou une causalité.
+La confiance institutionnelle ne peut pas être résumée par le facteur réflexif unique testé ici : les cinq items restent séparés. La conclusion défendable est donc celle d'un **cadre empirique modulaire de relations entre connaissances, attitudes, perceptions et anticipations économiques**, sans échelle psychologique générale, typologie universelle, indice global ou prétention à l'universalité.
 
 ## Références
 
