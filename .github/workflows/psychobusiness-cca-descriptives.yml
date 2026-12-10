@@ -7,6 +7,7 @@ on:
       - "scripts/run_psychobusiness_regularized_cca.py"
       - "data/raw/ecb.CES_data_background.en.csv"
       - "data/raw/ecb.CES_data_2026_monthly.en.csv"
+      - "data/metadata/CES_microdata_numobs.xlsx"
       - ".github/workflows/psychobusiness-cca-descriptives.yml"
   workflow_dispatch:
 permissions:
@@ -22,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: python -m pip install --upgrade numpy pandas
+        run: python -m pip install --upgrade numpy pandas openpyxl
       - name: Build aggregate-only linked-sample descriptives
         run: python analysis/psychobusiness_cca_descriptives.py
       - name: Upload aggregate-only report
