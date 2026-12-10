@@ -379,17 +379,16 @@ The analysis uses public-use CES microdata for scientific research only. Respond
 
 ## References
 
-- European Central Bank. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. Occasional Paper Series No. 287.
-- European Central Bank. (2024). *ECB Consumer Expectations Survey: Methodological information on the survey*. February 2024.
-- European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata Guide*, version 10.
-- European Central Bank. (2026). *Consumer Expectations Survey: Data and Methodological Information*.
-- Georgarakos, D., & Kenny, G. (2022). Household Spending and Fiscal Support During the COVID-19 Pandemic: Insights from a New Consumer Survey. *Journal of Monetary Economics*, 129, 1–14.
+- Bańkowska, K., Borlescu, A. M., Charalambakis, E., Dias Da Silva, A., Di Laurea, D., Dossche, M., Georgarakos, D., Honkkila, J., Kennedy, N., Kenny, G., Kolndrekaj, A., Meyer, J., Rusinova, D., Teppa, F., & Törmälehto, V. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. ECB Occasional Paper Series No. 287. https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op287~ea7eebc23f.en.pdf
 - D'Acunto, F., & Weber, M. (2024). Why Survey-Based Subjective Expectations Are Meaningful and Important. *Annual Review of Economics*, 16, 329–357. https://doi.org/10.1146/annurev-economics-091523-043659
-- Dimou, M., Dossche, M., Hütten, T., & Kocharkov, G. (2026). Consumption and saving amid uncertainty: recent insights from the CES. *ECB Economic Bulletin*, Issue 1/2026. https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202601_03~e3719ab7bf.en.html
+- Dimou, M., Dossche, M., Hütten, T., & Kocharkov, G. (2026). Consumption and saving amid uncertainty: Recent insights from the CES. *ECB Economic Bulletin*, Issue 1/2026. https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202601_03~e3719ab7bf.en.html
+- European Central Bank. (2024). *Consumer Expectations Survey: Methodological Information on the Survey*. February 2024.
+- European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata Guide*, version 10.
+- European Central Bank. (2026). *Consumer Expectations Survey: Guide to the Computation of Aggregate Statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
+- Georgarakos, D., & Kenny, G. (2022). Household spending and fiscal support during the COVID-19 pandemic: Insights from a new consumer survey. *Journal of Monetary Economics*, 129, S1–S14. https://doi.org/10.1016/j.jmoneco.2022.02.007
 - Kostyshyna, O., & Petersen, L. (2024; revised July 2026). *The Effect of Inflation Uncertainty on Household Expectations and Spending*. NBER Working Paper No. 32939. https://doi.org/10.3386/w32939
-- Krüger, F., & Pavlova, L. (2024). Quantifying subjective uncertainty in survey expectations. *International Journal of Forecasting*, 40(2), 796–810.
+- Krüger, F., & Pavlova, L. (2024). Quantifying subjective uncertainty in survey expectations. *International Journal of Forecasting*, 40(2), 796–810. https://doi.org/10.1016/j.ijforecast.2023.06.001
 - Zhao, Y. (2022). Uncertainty and disagreement of inflation expectations: Evidence from household-level qualitative survey responses. *Journal of Forecasting*, 41(4), 810–828. https://doi.org/10.1002/for.2834
-
 
 ## 10. Quarterly labour-market expectations: secondary extension
 
