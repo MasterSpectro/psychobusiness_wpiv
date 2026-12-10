@@ -78,10 +78,12 @@ def main():
         s=mo[v].astype("string").str.strip().mask(mo[v].astype("string").str.strip().isin(SPECIAL))
         mo[v]=pd.to_numeric(s,errors="coerce")
     x=mo.merge(bg,on=ID,how="inner",validate="one_to_one",suffixes=("_monthly","_background"))
-    country=x[f"{COUNTRY}_monthly"].fillna(x[f"{COUNTRY}_background"]).astype(str)
+    country_raw=x[f"{COUNTRY}_monthly"].fillna(x[f"{COUNTRY}_background"])
     w=x[WEIGHT].to_numpy(float)
-    complete=x[TRUST+ANCHORS].notna().all(axis=1)&np.isfinite(w)&(w>0)&country.notna()
-    x=x.loc[complete].reset_index(drop=True);country=country.loc[complete].to_numpy();w=x[WEIGHT].to_numpy(float)
+    complete=x[TRUST+ANCHORS].notna().all(axis=1)&np.isfinite(w)&(w>0)&country_raw.notna()
+    x=x.loc[complete].reset_index(drop=True)
+    country=country_raw.loc[complete].astype(str).to_numpy()
+    w=x[WEIGHT].to_numpy(float)
     results=[]
     for item in TRUST:
         row={"institution_item":item}
