@@ -183,3 +183,14 @@ The next gate is to verify the exact wording of `b4150`, estimate country intera
 
 
 The exact wording of `b4150` has now been verified in the ECB Microdata Guide: “Differences in income in the country you currently live in are too large.” Thus the consistently positive within-country correlation (0.048–0.276) with the MAM price-expectation approximation means that stronger agreement with this normative inequality statement is associated with higher expected price changes. This remains non-causal and should be tested in an adjusted interaction model. The prior wording ambiguity is resolved.
+
+
+## 12. Temporal replication of cross-block associations
+
+The Background × Monthly models were repeated on waves 73, 76 and 81, each linked to the same Background respondent file and using the same three 10-bin probability families. Complete model Ns are 19,364, 19,422 and 19,272 respectively.
+
+The trust/inequality block's partial R² for expected price change is 2.24%, 2.43% and 2.70% across waves 73, 76 and 81. Generalized trust's category-10 coefficient versus category 0 is negative in every wave; the b4150 strongest-agreement coefficient versus strongest-disagreement is positive in every wave. The financial-knowledge block is the largest conditional predictor block for price, home-price and income ERPS uncertainty in all three waves, with partial R² from 2.01% to 3.03%. The correct-count categories 3 and 4 have negative coefficients for the uncertainty outcomes across all three waves.
+
+This passes a **descriptive temporal replication gate** for the main cross-block associations. It does not constitute independent external validation because the CES panel may contain recurring respondents, and it does not justify causal or high-accuracy prediction claims. Overall weighted R² remains modest (approximately 3.4%–8.8%). Full report: [Background × Monthly temporal replication](background_monthly_temporal_associations.md), [workflow run 48582033857](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48582033857).
+
+The research now has an empirical bridge between Background behavioural/attitudinal information and economic expectation distributions, replicated across three waves. The next validation is a formal country-moderation test with survey-design-aware inference, followed by prospective replication when new CES waves become available.
