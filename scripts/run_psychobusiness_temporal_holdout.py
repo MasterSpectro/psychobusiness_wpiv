@@ -93,11 +93,12 @@ def main():
     test_new=test.loc[~test[ID].astype(str).isin(overlap)].copy()
     # Dummies are formed with a shared, explicit column schema; model fitting uses training rows only.
     combined=pd.concat([train[CAT],test[CAT]],ignore_index=True)
-    Xall=pd.get_dummies(combined,columns=CAT,dtype=float)
+    Xall=pd.get_dummies(combined,columns=CAT,dtype=float,drop_first=True)
     Xtrain=Xall.iloc[:len(train)].copy()
     Xtest=Xall.iloc[len(train):].copy()
-    baseline_cols=[c for c in Xall.columns if c.startswith(f"{COUNTRY}_")]
-    full_cols=list(Xall.columns)
+    # Remove levels absent from training; they cannot be estimated and would make X'WX rank deficient.
+    full_cols=[c for c in Xtrain.columns if float(Xtrain[c].sum())>0]
+    baseline_cols=[c for c in full_cols if c.startswith(f"{COUNTRY}_")]
     outputs={}
     for y in OUTCOMES:
         outcome={}
@@ -116,6 +117,9 @@ def main():
         base=outcome["country_only"]["test_all"]["weighted_r2"]
         full=outcome["background_plus_country"]["test_all"]["weighted_r2"]
         outcome["incremental_test_r2_vs_country_only"]=float(full-base) if base is not None and full is not None else None
+        base_new=outcome["country_only"]["test_new_respondents"]["weighted_r2"] if outcome["country_only"]["test_new_respondents"] else None
+        full_new=outcome["background_plus_country"]["test_new_respondents"]["weighted_r2"] if outcome["background_plus_country"]["test_new_respondents"] else None
+        outcome["incremental_new_respondent_test_r2_vs_country_only"]=float(full_new-base_new) if base_new is not None and full_new is not None else None
         outputs[y]=outcome
     report={
       "status":"strict_temporal_holdout_wave73_to_wave81",
