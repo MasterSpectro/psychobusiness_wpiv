@@ -31,6 +31,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: psychobusiness-ces-analytic-availability
-          path: outputs/psychobusiness_ces_analytic_availability.json
+          path: |
+            outputs/psychobusiness_ces_analytic_availability.json
+            outputs/psychobusiness_ces_variable_inventory.csv
           if-no-files-found: error
           retention-days: 7
