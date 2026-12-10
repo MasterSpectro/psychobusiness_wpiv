@@ -35,13 +35,20 @@ The repository and latest official Background CSVs have identical country counts
 
 The country-level differences sum exactly to the file-level difference. Every one of the eleven countries has a positive difference. The Greece code is harmonized from GR in the CSV to EL in the metadata workbook before comparison.
 
-## 3. What is established, and what is not
+## 3. Monthly-module cross-check
+
+The 2022–2026 Monthly files contain **158,347 distinct A0010 identifiers**. All 158,347 are present in the current official Background CSV, with no country mismatch. This Monthly subset alone exceeds the metadata workbook's “All countries” Background count by **396 identifiers**.
+
+The ECB Microdata Guide states that the Background file is cumulative and includes respondents who completed the Background module and replied to at least one core or quarterly module; it also states that Monthly and Quarterly files begin at wave 4. Under that documented definition, a Background total lower than the distinct respondent count in the Monthly files is internally inconsistent. The current official Background CSV itself contains 169,785 IDs and includes all 158,347 Monthly IDs.
+
+## 4. What is established, and what is not
 
 **Established**
 - Both source files were hashed independently and the counts are reproducible.
 - The difference is not caused by duplicate A0010 values in the current Background CSV.
 - It is not caused by missing country codes.
 - The discrepancy is distributed across all eleven countries, rather than being concentrated in one country.
+- The 2022–2026 Monthly files contain 158,347 distinct respondents; all are present in the current official Background CSV, with no country mismatch. This is 396 more than the metadata workbook's reported total.
 - The 158,347 unique respondents in the Monthly 2022–2026 files are all matched to Background with country consistency; this is a separate linked-sample check.
 
 **Not established**
@@ -49,4 +56,4 @@ The country-level differences sum exactly to the file-level difference. Every on
 - Whether the metadata workbook and current CSV use the same inclusion universe, respondent eligibility rules or revision vintage.
 - Whether the CSV was updated after the metadata workbook was produced.
 
-The official-source comparison rules out a stale local copy as the explanation. The discrepancy is an inconsistency between the current official Background CSV and the current official metadata workbook. A counting-universe/definition mismatch or metadata error is plausible, but neither is proven without an ECB clarification. The manuscript must report both denominators, state the +11,834 discrepancy, and avoid treating the counts as interchangeable until the ECB release history or an official clarification establishes the reason.
+The official-source comparison rules out a stale local copy as the explanation. The discrepancy is an inconsistency between the current official Background CSV and the current official metadata workbook. More importantly, the metadata total is 396 below the distinct respondent count in the 2022–2026 Monthly files, even though the ECB guide defines Background as cumulative and inclusive of respondents who answered at least one core or quarterly module. The metadata workbook therefore appears to undercount the current documented microdata universe; whether this is a workbook error or an undocumented counting rule requires ECB clarification. The manuscript must report both denominators, state the +11,834 discrepancy, and avoid treating the counts as interchangeable until the ECB release history or an official clarification establishes the reason.
