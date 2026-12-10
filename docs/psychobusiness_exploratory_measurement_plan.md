@@ -86,3 +86,16 @@ The current evidence establishes that the CES offers a rich repeated measurement
 ## Official reference
 
 European Central Bank (March 2026), *Consumer Expectations Survey: Guide to the computation of aggregate statistics*. The guide documents the CES modules, weights, question families, treatment of quantitative/bracketed responses and the method for probabilistic-bin distributions.
+
+
+## 7. Initial empirical signal from the Background pilot
+
+The first nominal MCA and item-level psychometric diagnostics have now been run. They suggest that:
+- Objective financial-knowledge responses and their “Don’t know” modalities dominate the first two MCA axes.
+- Trust, perceived inequality and planning horizon contribute more strongly to later axes.
+- Excluding “Don’t know” responses preserves a similar five-axis cumulative inertia but changes the contribution pattern.
+- Self-assessed financial knowledge is positively but modestly associated with the four objective items (Spearman rho 0.204); the four-item KR-20 is 0.462.
+
+This is a useful early indication that subjective knowledge, demonstrated knowledge and broader attitudes should remain separate observed blocks until further validation. It is not evidence of a single validated financial-literacy scale or of final Psychobusiness dimensions.
+
+Next gates are split-sample stability, country-specific stability, ordinal-method sensitivity, and then the repeated Monthly expectations block. Only after these checks should the empirical dimensions be named.
