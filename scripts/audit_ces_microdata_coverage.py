@@ -159,6 +159,8 @@ def main():
         for co,items in by_country.items():
             items=sorted([x for x in items if x["wave"].isdigit()],key=lambda x:int(x["wave"]))
             for prev,nxt in zip(items,items[1:]):
+                if int(nxt["wave"]) != int(prev["wave"])+1:
+                    continue
                 a,b=prev["ids"],nxt["ids"]
                 if a and b:
                     inter=len(a & b)
