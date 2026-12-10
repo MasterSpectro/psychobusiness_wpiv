@@ -183,3 +183,12 @@ La congruence médiane entre les profils de structure des pays exclus et le prof
 **Décision :** les deux ponts statistiques interblocs passent les tests de partition, de temps et de transportabilité entre pays. Ils ne deviennent pas pour autant des facteurs psychologiques réflexifs ou des relations causales. La validation externe indépendante et la théorie des construits restent nécessaires.
 
 Rapport : [validation leave-one-country-out CCA](psychobusiness_loco_cca_wave81.md).
+
+
+## 13. Transport interculturel et temporel combiné
+
+Le workflow [48596078524](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48596078524) a répliqué le leave-one-country-out dans les vagues 73, 76 et 81. Pour la première composante, les médianes des corrélations test par pays sont 0,228, 0,231 et 0,244 ; les onze pays sont positifs et significatifs après correction de Holm à chaque vague. Pour la deuxième composante, les médianes sont 0,184, 0,178 et 0,179 ; les onze pays sont positifs et dix ou onze sont significatifs selon la vague.
+
+**Décision :** les deux ponts interblocs sont transportables entre pays et stables dans le temps au sein du panel CES, sous réserve du centrage local des blocs dans le pays test. La troisième composante n'est pas retenue. Il s'agit de relations statistiques robustes, pas de facteurs psychologiques universels.
+
+Rapport : [LOCO CCA sur les vagues 73/76/81](psychobusiness_loco_cca_temporal.md).
