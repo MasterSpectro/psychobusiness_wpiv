@@ -160,7 +160,7 @@ def main() -> None:
 
     report = {
         "status": "incomplete",
-        "scope": "official CES metadata only; no respondent microdata loaded",
+        "scope": "official CES metadata inventory only; respondent-level CES CSVs are explicitly excluded from this metadata scan",
         "metadata_search_directories": [
             str(path.relative_to(ROOT)) for path in METADATA_DIRS
         ],
@@ -168,6 +168,7 @@ def main() -> None:
         "candidate_keyword_search": list(KEYWORDS),
         "workbooks": [],
         "standalone_csv": [],
+        "excluded_microdata_files": [],
         "archives": [],
         "limitations": [
             "Keyword matches are candidate discovery only, not evidence of construct validity.",
@@ -201,6 +202,13 @@ def main() -> None:
             if path in seen:
                 continue
             seen.add(path)
+            if path.name.startswith("ecb.CES_data_"):
+                report["excluded_microdata_files"].append({
+                    "file": str(path.relative_to(ROOT)),
+                    "sha256": sha256_path(path),
+                    "note": "Respondent microdata excluded from metadata-only inventory; audited separately with aggregate-only diagnostics.",
+                })
+                continue
             try:
                 report["standalone_csv"].append({
                     "file": str(path.relative_to(ROOT)),
