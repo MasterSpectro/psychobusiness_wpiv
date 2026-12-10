@@ -41,7 +41,7 @@ Therefore:
 
 ### Background
 
-- `b4020`, `b4050`, `b4100`, `b4150`, and `b5010`–`b5050` are 100% nonblank. The local category workbook mislabels `b5020` code 1 as “Skipped”; the current ECB Microdata Guide says it is “More than €102” (a substantive incorrect answer). Code 4 is “Don’t know” and `-888` is the true skip code. The pipeline now overrides the stale local label.
+- `b4020`, `b4050`, `b4100`, `b4150`, and `b5010`–`b5050` are 100% nonblank. The local category workbook mislabels `b5020` code 1 as “Skipped”; the current ECB Microdata Guide says it is “More than €102” (the correct answer to the compound-interest question). Code 4 is “Don’t know” and `-888` is the true skip code. The pipeline now overrides the stale local label.
 - `b5030`, `b5040`, and `b5050` also have explicit “Don’t know” categories. Keep these distinct from correct/incorrect answers; a financial-literacy score may treat them differently from ordinary missingness.
 - `emp_status_b` is 89.97% nonblank.
 - Several background fields are sparse: `b2031_prec` 10.95%, `b2032_prec` 72.61%, `b2050` 6.51%, `b2051` 4.70%, `b2052` 6.52%, `b2053_prec` 53.67%, `b2054_prec` 8.38%. Sparse does not automatically mean unusable; applicability and skip patterns must be checked.
@@ -205,10 +205,11 @@ The local category-label workbook is not fully aligned with the current ECB Micr
 - ECB Microdata Guide v9/v10: code 1 = “More than €102”; code 2 = “Exactly €102”; code 3 = “Less than €102”; code 4 = “Don’t know”; hidden nonresponse code `-888` = “Skipped”.
 
 The current ECB guide therefore takes precedence. The pipeline and country-response audit now override the local `b5020` labels. This changes the interpretation substantially:
-- Code 1: 134,503 responses (79.22%) are substantive incorrect answers, not skips.
+- Code 1 (“More than €102”): 134,503 correct responses (79.22% of all Background records).
+- Codes 2 and 3: 28,217 incorrect substantive responses (16.62%).
 - Code 4: 6,898 explicit “Don’t know” responses (4.06%).
 - Code `-888`: 167 genuine skipped/nonresponse records (0.10%).
-- After separating explicit unknown and true skip, 162,720 records (95.84%) contain a substantive answer category.
+- Among the 162,720 substantive responses, 82.65% are correct. This is a single-item result, not a validated financial-literacy scale.
 
 For the other financial-knowledge items, the current local labels indicate “Don’t know” at `b5030` code 4 (15,065; 8.87%), `b5040` code 3 (39,600; 23.32%) and `b5050` code 5 (26,029; 15.33%). These categories must remain separate from correct/incorrect responses. Their labels should also be cross-checked against the current guide before any scoring.
 
@@ -230,7 +231,7 @@ The Background discrepancy is unresolved. It may reflect a metadata snapshot tha
 
 The corrected country-level report [48569525134](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48569525134) applies the official ECB `b5020` labels and separates hidden negative sentinels from substantive answers:
 
-- `b5020` code 1 (“More than €102”, substantive incorrect answer) ranges from 69.64% to 84.06% of country samples; code 4 (“Don’t know”) ranges from 2.50% to 6.50%; the true `-888` skip rate is only 0.06%–0.14%.
+- `b5020` code 1 (“More than €102”, correct answer) ranges from 69.64% to 84.06% of country samples; code 4 (“Don’t know”) ranges from 2.50% to 6.50%; the true `-888` skip rate is only 0.06%–0.14%.
 - `b5030` “Don’t know” ranges from 6.39% to 12.21%; `-888` skips are approximately 0.32%–0.56%.
 - `b5040` “Don’t know” ranges from 16.04% to 28.88%; `-888` skips are approximately 0.15%–0.43%.
 - `b5050` “Don’t know” ranges from 8.13% to 19.58%; `-888` skips are approximately 0.12%–0.29%.
