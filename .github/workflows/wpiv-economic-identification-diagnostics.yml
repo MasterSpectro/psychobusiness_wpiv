@@ -1,0 +1,41 @@
+name: WPIV economic identification diagnostics (aggregate only)
+on:
+  push:
+    branches: ["research/psychobusiness-multivariate-validation"]
+    paths:
+      - "scripts/economic_identification_diagnostics.py"
+      - "scripts/run_wpiv.py"
+      - "config/study.yml"
+      - "requirements.txt"
+      - ".github/workflows/wpiv-economic-identification-diagnostics.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download official ECB CES monthly microdata 2020–2021
+        run: |
+          mkdir -p data/raw
+          curl --fail --location --retry 3 --retry-delay 5 "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_data_2020_monthly.en.csv" -o data/raw/ecb.CES_data_2020_monthly.en.csv
+          curl --fail --location --retry 3 --retry-delay 5 "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_data_2021_monthly.en.csv" -o data/raw/ecb.CES_data_2021_monthly.en.csv
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Run frozen-sample exploratory identification diagnostics
+        run: python scripts/economic_identification_diagnostics.py --out outputs/economic_identification_diagnostics.json
+      - name: Upload aggregate-only diagnostic report
+        uses: actions/upload-artifact@v4
+        with:
+          name: wpiv-economic-identification-diagnostics
+          path: outputs/economic_identification_diagnostics.json
+          if-no-files-found: error
+          retention-days: 30
