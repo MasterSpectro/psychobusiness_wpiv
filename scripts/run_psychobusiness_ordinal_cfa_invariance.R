@@ -42,7 +42,7 @@ fit_group_models <- function(dat, group_var, label) {
   }
   absent_any <- any(vapply(category_audit,function(z)length(z$absent)>0,logical(1)))
   if (absent_any) return(list(status="category_support_failure",reason="At least one group-item cell lacks one or more 0-10 response categories; no post-hoc collapsing was performed.",group_counts=counts,category_audit=category_audit))
-  fit_one <- function(equal=character(0)) {
+  fit_one <- function(equal="") {
     # Explicit Wu-Estabrook categorical identification. Do not rely on lavaan's
     # implicit defaults for the configural model or on a continuous-item template.
     syntax <- semTools::measEq.syntax(
@@ -55,7 +55,7 @@ fit_group_models <- function(dat, group_var, label) {
         estimator="WLSMV", parameterization="theta", missing="listwise")
   }
   # Wu-Estabrook sequence: configural -> thresholds -> thresholds + loadings.
-  fits <- list(configural=fit_one(character(0)),
+  fits <- list(configural=fit_one(""),
                thresholds=fit_one("thresholds"),
                thresholds_loadings=fit_one(c("thresholds","loadings")))
   summarize <- function(fit) {
@@ -89,6 +89,7 @@ fit_group_models <- function(dat, group_var, label) {
     rr <- lavResiduals(fits$configural,type="cor.bentler",se=FALSE,zstat=FALSE,
                       summary=FALSE,drop.list.single.group=FALSE)
     collect_mats <- function(x) {
+      if (is.matrix(x)) return(list(x))
       if (is.list(x) && is.matrix(x$cov)) return(list(x$cov))
       if (is.list(x)) return(unlist(lapply(x,collect_mats),recursive=FALSE))
       list()
