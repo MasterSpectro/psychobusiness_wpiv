@@ -47,33 +47,47 @@ fit_group_models <- function(dat, group_var, label) {
     if (!is.null(equal)) args$group.equal <- equal
     do.call(cfa,args)
   }
-  fits <- list(configural=fit_one(),metric=fit_one("loadings"),
-               scalar=fit_one(c("loadings","thresholds")))
+  # For ordinal indicators, test threshold equality before adding loading equality.
+  # The conventional continuous-item sequence (loadings, then intercepts/thresholds)
+  # is not a valid nested sequence under the default ordinal identification.
+  fits <- list(configural=fit_one(),
+               thresholds=fit_one("thresholds"),
+               thresholds_loadings=fit_one(c("thresholds","loadings")))
   summarize <- function(fit) {
-    fm <- fitMeasures(fit,c("chisq.scaled","df.scaled","pvalue.scaled","cfi.scaled","tli.scaled","rmsea.scaled","srmr"))
+    fm <- fitMeasures(fit,c("chisq.scaled","df.scaled","pvalue.scaled",
+      "cfi","tli","rmsea","cfi.scaled","tli.scaled","rmsea.scaled","srmr"))
+    ss <- as.data.frame(standardizedSolution(fit))
+    ss <- ss[ss$op=="=~",]
+    ss$group_label <- groups[ss$group]
     list(converged=isTRUE(lavInspect(fit,"converged")),
+         post_check=lavInspect(fit,"post.check"),
          fit_indices=as.list(round(fm,5)),
-         standardized_loadings=as.data.frame(standardizedSolution(fit))[as.data.frame(standardizedSolution(fit))$op=="=~",c("lhs","rhs","est.std","se","pvalue")],
+         standardized_loadings=ss[,c("group","group_label","lhs","rhs","est.std","se","pvalue")],
          nobs=lavInspect(fit,"nobs"))
   }
   comparison <- tryCatch({
-    x <- anova(fits$configural,fits$metric,fits$scalar)
+    x <- anova(fits$configural,fits$thresholds,fits$thresholds_loadings)
     as.data.frame(x)
   },error=function(e)list(error=conditionMessage(e)))
   fit_table <- lapply(fits,function(fit) fitMeasures(fit,c("cfi.scaled","tli.scaled","rmsea.scaled","srmr")))
   fit_delta <- list(
-    metric_minus_configural=list(delta_cfi=unname(fit_table$metric["cfi.scaled"]-fit_table$configural["cfi.scaled"]),
-      delta_rmsea=unname(fit_table$metric["rmsea.scaled"]-fit_table$configural["rmsea.scaled"])),
-    scalar_minus_metric=list(delta_cfi=unname(fit_table$scalar["cfi.scaled"]-fit_table$metric["cfi.scaled"]),
-      delta_rmsea=unname(fit_table$scalar["rmsea.scaled"]-fit_table$metric["rmsea.scaled"]))
+    thresholds_minus_configural=list(delta_cfi=unname(fit_table$thresholds["cfi.scaled"]-fit_table$configural["cfi.scaled"]),
+      delta_rmsea=unname(fit_table$thresholds["rmsea.scaled"]-fit_table$configural["rmsea.scaled"])),
+    thresholds_loadings_minus_thresholds=list(delta_cfi=unname(fit_table$thresholds_loadings["cfi.scaled"]-fit_table$thresholds["cfi.scaled"]),
+      delta_rmsea=unname(fit_table$thresholds_loadings["rmsea.scaled"]-fit_table$thresholds["rmsea.scaled"]))
   )
-  list(status="estimated",method="ordinal CFA, WLSMV, theta parameterization",
+  loading_ranges <- lapply(split(
+    as.data.frame(standardizedSolution(fits$configural))[as.data.frame(standardizedSolution(fits$configural))$op=="=~",],
+    as.data.frame(standardizedSolution(fits$configural))$rhs
+  ),function(z)list(min=min(z$est.std),max=max(z$est.std),mean=mean(z$est.std)))
+  list(status="estimated",method="ordinal CFA, WLSMV, theta parameterization; thresholds constrained before loadings (ordinal identification sequence)",
        group_variable=group_var,group_counts=counts,category_audit=category_audit,
-       models=lapply(fits,summarize),fit_index_changes=fit_delta,scaled_difference_tests=comparison,
+       models=lapply(fits,summarize),configural_loading_ranges_by_item=loading_ranges,
+       fit_index_changes=fit_delta,scaled_difference_tests=comparison,
        decision_rules=list(
          configural="Acceptable approximate fit is a prerequisite; inspect CFI/TLI, RMSEA and SRMR jointly.",
-         metric="Treat ΔCFI <= .010 and ΔRMSEA <= .015 as descriptive invariance heuristics, not automatic proof.",
-         scalar="For ordinal indicators, constrain thresholds together with loadings; compare nested WLSMV models using scaled difference tests and fit-index changes.",
+         thresholds="For ordinal indicators, constrain thresholds before constraining loadings; assess absolute fit and nested WLSMV differences.",
+         thresholds_loadings="Compare equality of thresholds plus loadings with the threshold-only model; use fit-index changes as descriptive heuristics, not automatic proof.",
          caveat="Country groups are independent respondents within wave 80. Temporal groups are formed by assigning each respondent to at most one of waves 74/77/80 using a fixed random seed; this avoids counting the same panel respondent in multiple groups."
        ))
 }
