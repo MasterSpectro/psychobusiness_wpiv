@@ -99,16 +99,19 @@ cc$wave <- factor(cc[[wave]],levels=waves)
 w80 <- cc[cc$wave=="80",]
 if (anyDuplicated(w80[[id]])>0) stop("Duplicate respondent records within wave 80.")
 country_result <- fit_group_models(w80,"country","country_wave80")
-# Temporal comparison: randomly allocate each repeated respondent to one available wave.
+# Temporal comparison: randomly select exactly one observed respondent-wave record.
+# Crucially, retain the record from the selected wave; assigning a wave label alone
+# would misclassify records from other waves and invalidate the independent-group CFA.
 set.seed(20261210)
 ids <- unique(cc[[id]])
 assignment <- data.frame(id=ids,assigned_wave=NA_character_)
 for (i in seq_along(ids)) {
-  available <- unique(as.character(cc$wave[cc[[id]]==ids[i]]))
+  available <- sort(unique(as.character(cc$wave[cc[[id]]==ids[i]])))
   assignment$assigned_wave[i] <- sample(available,1)
 }
 temporal <- merge(cc,assignment,by.x=id,by.y="id",all=FALSE,sort=FALSE)
-temporal <- temporal[!duplicated(temporal[[id]]),]
+temporal <- temporal[as.character(temporal$wave)==temporal$assigned_wave,]
+if (anyDuplicated(temporal[[id]])>0) stop("Temporal assignment did not produce one record per respondent.")
 temporal$assigned_wave <- factor(temporal$assigned_wave,levels=waves)
 temporal_result <- fit_group_models(temporal,"assigned_wave","temporal_independent_assignment")
 # Aggregate response and missingness diagnostics by wave/country.
