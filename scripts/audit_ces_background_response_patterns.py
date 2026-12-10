@@ -15,6 +15,7 @@ VARIABLES = [
     "b5010", "b5020", "b5030", "b5040", "b5050",
     "b2031_prec", "b2032_prec", "emp_status_b",
 ]
+ANSWER_KEYS = {"b5020": "1", "b5030": "3", "b5040": "2", "b5050": "2"}
 
 
 def response_type(label: str | None, code: str) -> str:
@@ -95,12 +96,22 @@ def main() -> None:
                 kind = "blank"
             else:
                 kind = response_type(label, code)
+            if variable in ANSWER_KEYS:
+                if code == ANSWER_KEYS[variable]:
+                    answer_status = "correct"
+                elif kind == "substantive_category":
+                    answer_status = "incorrect"
+                else:
+                    answer_status = kind
+            else:
+                answer_status = None
             results.append({
                 "country": country,
                 "variable": variable,
                 "official_label": label,
                 "code": code,
                 "response_type": kind,
+                "answer_status": answer_status,
                 "n": int(row["n"]),
                 "country_n": int(totals[country]),
                 "pct_within_country": round(100 * int(row["n"]) / int(totals[country]), 4),
@@ -132,6 +143,7 @@ def main() -> None:
                 "note": "Local category workbook incorrectly labels code 1 as Skipped; official guide identifies it as the correct answer and takes precedence."
             }
         },
+        "financial_knowledge_answer_key": ANSWER_KEYS,
         "distributions": results,
         "critical_limits": [
             "Country-level category frequencies do not identify questionnaire universes or skip logic.",
