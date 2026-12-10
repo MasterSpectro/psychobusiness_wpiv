@@ -51,10 +51,13 @@ def main():
    erps[ix]=float(np.sum(cdf*(1-cdf))/ERPS_MAX)
   features[f"{fam}_mean_mass_at_midpoint"]=mam
   features[f"{fam}_erps_uncertainty"]=erps
-  nz=(mat>0).sum(axis=1)
+  two_nonadjacent=0
+  for ix in np.flatnonzero(valid):
+   nz=np.flatnonzero(mat[ix]>0)
+   if len(nz)==2 and nz[1]-nz[0]>1:two_nonadjacent+=1
   stats[fam]={"raw_n":int(len(raw)),"complete_vectors":int(complete.sum()),
    "valid_sum100_0_100":int(valid.sum()),"invalid_or_incomplete":int((~valid).sum()),
-   "two_nonadjacent_valid_vectors":int((valid&(nz==2)&((np.diff(mat>0,axis=1).sum(axis=1)>2))).sum())}
+   "two_nonadjacent_valid_vectors":int(two_nonadjacent)}
  df=pd.DataFrame(features)
  all_ok=df.notna().all(axis=1)&raw[WEIGHT].gt(0)&raw[COUNTRY].notna()
  x=df.loc[all_ok].reset_index(drop=True);w=raw.loc[all_ok,WEIGHT].to_numpy(float);country=raw.loc[all_ok,COUNTRY].reset_index(drop=True)
