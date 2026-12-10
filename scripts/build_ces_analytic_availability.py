@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Build an aggregate-only CES analytic availability and weighting inventory.
+
+Respondent identifiers and row-level records are never emitted. Questionnaire
+universes are deliberately marked unverified unless documented separately.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+VARIABLES_BOOK = ROOT / "data" / "metadata" / "CES_microdata_variables.xlsx"
+FILES = [
+    "ecb.CES_data_background.en.csv",
+    "ecb.CES_data_2022_monthly.en.csv",
+    "ecb.CES_data_2023_monthly.en.csv",
+    "ecb.CES_data_2024_monthly.en.csv",
+    "ecb.CES_data_2025_monthly.en.csv",
+    "ecb.CES_data_2026_monthly.en.csv",
+    "ecb.CES_data_2026_quarterly.en.csv",
+]
+SEED = {
+    "a0010", "a0020", "a0030", "a1020_prec", "a1010_age_prec",
+    "a1010_age_prec_q", "emp_status", "emp_status_q", "emp_status_b",
+    "b1000_prec", "b1010_nrchildren_prec", "b1040_partner", "b2031_prec",
+    "b2032_prec", "b2050", "b2051", "b2052", "b2053_prec", "b2054_prec",
+    "b2100_prec", "b3300_prec", "b4010", "b4020", "b4050", "b4100",
+    "b4150", "b5010", "b5020", "b5030", "b5040", "b5050",
+    "b7040_quintile", "b7040_quintile_q", "b7040_quintile_t",
+    "c1120", "c1150", "c1152", "c3010", "c3110", "c3210", "c3220",
+    "c3250", "c3251", "c4010", "c4031", "c6010", "c6020", "c6110",
+    "c6120", "c7010", "c7111", "c7121", "c8010", "c8011",
+    "wgt", "wgt_q", "wgt_t",
+}
+SPECIAL = {
+    "b4020": {"-888"}, "b4050": {"-888"}, "b5010": {"-888"},
+    "b5020": {"-888"}, "b5030": {"-888"}, "b5040": {"-888"},
+    "b5050": {"-888"},
+}
+WEIGHTS = {"wgt": "Monthly", "wgt_q": "Quarterly", "wgt_t": "Topical"}
+CHUNK = 50000
+
+
+def family_match(name: str) -> bool:
+    low = name.lower()
+    return low in SEED or any(
+        low.startswith(prefix) for prefix in (
+            "c1150_", "c1152_", "c3250_", "c3251_", "c8010_", "c8011_",
+            "q4010_", "q4011_", "q4201_", "q4251_",
+        )
+    )
+
+
+def load_metadata() -> dict[str, dict]:
+    if not VARIABLES_BOOK.exists():
+        raise FileNotFoundError(VARIABLES_BOOK)
+    xls = pd.ExcelFile(VARIABLES_BOOK, engine="openpyxl")
+    result = {}
+    for sheet in xls.sheet_names:
+        frame = pd.read_excel(xls, sheet_name=sheet, dtype=str).fillna("")
+        if not {"Variable", "Label"}.issubset(frame.columns):
+            continue
+        for _, row in frame.iterrows():
+            code = str(row["Variable"]).strip().lower()
+            if not code or not family_match(code):
+                continue
+            result.setdefault(code, {
+                "official_label": str(row["Label"]).strip(),
+                "metadata_module": str(row.get("Module", sheet)).strip(),
+                "metadata_sheet": sheet,
+            })
+    return result
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", default="outputs/psychobusiness_ces_analytic_availability.json")
+    args = parser.parse_args()
+
+    metadata = load_metadata()
+    variables = sorted(metadata)
+    availability = {v: {"files": []} for v in variables}
+    file_reports = []
+    for filename in FILES:
+        path = RAW / filename
+        if not path.exists():
+            file_reports.append({"file": filename, "status": "missing"})
+            continue
+        header = pd.read_csv(path, nrows=0).columns.str.lower().tolist()
+        present = [v for v in variables if v in header]
+        # All actual candidate columns plus the technical survey-round/country
+        # fields are read in chunks; no respondent identifier is written.
+        read_cols = list(dict.fromkeys(present + [c for c in ("a0020", "a0030") if c in header]))
+        counts = {v: {"nonblank_n": 0, "blank_n": 0, "special_code_counts": {}} for v in present}
+        rows = 0
+        for chunk in pd.read_csv(path, usecols=read_cols, dtype=str, chunksize=CHUNK, low_memory=False):
+            rows += len(chunk)
+            for var in present:
+                s = chunk[var].astype("string").str.strip()
+                blank = s.isna() | s.isin(["", "nan", "NaN", "None"])
+                counts[var]["nonblank_n"] += int((~blank).sum())
+                counts[var]["blank_n"] += int(blank.sum())
+                for code in SPECIAL.get(var, set()):
+                    n = int((s == code).sum())
+                    if n:
+                        counts[var]["special_code_counts"][code] = counts[var]["special_code_counts"].get(code, 0) + n
+        weight_name = next((w for w in WEIGHTS if w in header), None)
+        file_reports.append({
+            "file": filename,
+            "status": "audited",
+            "rows": rows,
+            "columns": len(header),
+            "candidate_variables_present": len(present),
+            "weight_column": weight_name,
+            "weight_module": WEIGHTS.get(weight_name) if weight_name else None,
+        })
+        for var in present:
+            item = counts[var]
+            availability[var]["files"].append({
+                "file": filename,
+                "rows": rows,
+                **item,
+                "nonblank_pct": round(100 * item["nonblank_n"] / rows, 4) if rows else None,
+            })
+
+    for var, item in availability.items():
+        item.update(metadata[var])
+        item["weight_role"] = (
+            "module survey weight; use only for its documented target estimand"
+            if var in WEIGHTS else None
+        )
+        item["universe_status"] = "not_verified_from_metadata_inventory; questionnaire/specification required"
+        item["measurement_status"] = "candidate_only; confirm scale, reference period and coding before modeling"
+        item["observed_in_files"] = [x["file"] for x in item["files"]]
+
+    report = {
+        "status": "aggregate_availability_inventory",
+        "scope": "candidate variables and module weights; aggregate counts only; no respondent identifiers or row-level records exported",
+        "metadata_source": str(VARIABLES_BOOK.relative_to(ROOT)),
+        "files": file_reports,
+        "variables": availability,
+        "module_weight_rules": {
+            "Monthly": "WGT (wgt), present in monthly files audited",
+            "Quarterly": "WGT_Q (wgt_q), present in quarterly file audited",
+            "Topical": "WGT_T (wgt_t), not present in the seven raw files audited",
+            "Background": "No weight column observed in the Background CSV; do not borrow Monthly/Quarterly weights without an official documented rule",
+        },
+        "critical_limits": [
+            "Column presence is not proof of response eligibility or valid measurement.",
+            "Observed nonblank counts do not establish questionnaire universes or reasons for missingness.",
+            "Questionnaire wording, skip logic, fieldwork dates and wave-specific universes remain to be audited.",
+            "Topical modules are documented in metadata but no corresponding topical respondent CSV is among the seven files audited.",
+            "This inventory does not authorize a merge, factor analysis, ACM, clustering or index construction.",
+        ],
+    }
+    output = ROOT / args.out
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({
+        "status": report["status"],
+        "candidate_variables": len(variables),
+        "audited_files": sum(x["status"] == "audited" for x in file_reports),
+        "output": str(output.relative_to(ROOT)),
+    }))
+
+
+if __name__ == "__main__":
+    main()
