@@ -104,3 +104,6 @@ Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV 
 
 - [Rapport MFA équilibrée Background–Monthly vague 81](docs/psychobusiness_block_balanced_mfa_wave81.md) : N = 19 272 ; première recherche de dimensions communes, sans facteur global partagé fort identifié.
 - CCA régularisée hors échantillon et permutations intra-pays : workflow ajouté, résultats en attente ([script](scripts/run_psychobusiness_regularized_cca.py)).
+
+- [Stabilité temporelle des ponts CCA Background–Monthly (vagues 73/76/81)](docs/psychobusiness_regularized_cca_temporal.md) : deux associations interblocs répliquées, sous-espace stable, sans facteur latent global validé.
+- [CFA ordinale et invariance de la confiance institutionnelle](docs/monthly_wave80_trust_cfa_invariance.md) : cohérence forte, comparabilité temporelle encourageante, invariance pays approximative.
