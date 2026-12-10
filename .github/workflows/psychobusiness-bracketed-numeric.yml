@@ -1,0 +1,35 @@
+name: Psychobusiness CES bracketed spending audit
+on:
+  push:
+    branches: ["research/**"]
+    paths:
+      - "data/raw/ecb.CES_data_*_monthly.en.csv"
+      - "data/metadata/CES_microdata_categories_labels.xlsx"
+      - "scripts/audit_ces_bracketed_numeric.py"
+      - ".github/workflows/psychobusiness-bracketed-numeric.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bracketed-numeric-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install analysis dependencies
+        run: python -m pip install --upgrade pip && pip install pandas openpyxl
+      - name: Audit open-ended and bracketed spending
+        run: python scripts/audit_ces_bracketed_numeric.py
+      - name: Upload aggregate bracketed-response audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-ces-bracketed-numeric-audit
+          path: outputs/psychobusiness_ces_bracketed_numeric_audit.json
+          if-no-files-found: error
+          retention-days: 7
