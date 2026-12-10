@@ -244,3 +244,5 @@ if __name__ == "__main__":
 # 2026-12-10: validate all probability-bin vectors before deriving expectation moments.
 
 # 2026-12-10: summarize zero, sub-100 and over-100 probability-vector totals.
+
+# 2026-12-10: enforce exact 100-point total and ECB non-adjacent-bin exclusion.
