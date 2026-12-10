@@ -133,6 +133,22 @@ The current Background CSV contains 169,785 distinct non-empty identifiers; the 
 | Main evidence | H1 from M2 and H2 from M3 are not supported at 5% in the French WGT reference analysis | Two regularized canonical associations are reproducible; MFA indicates weak cross-block commonality; one-factor trust CFA is not supported | These findings are not contradictory and do not validate a single global Psychobusiness factor. |
 | External evidence | Quarterly employment-probability extension is secondary/exploratory | SCE external bridge is a separate partial association | Neither is causal validation. |
 
+### Script-to-table traceability
+
+| Manuscript material | Reproducible script | Output/report |
+|---|---|---|
+| Article 1 M0–M3, temporal holdout, IQR/MAD, unweighted and quarterly employment analyses | `scripts/run_wpiv.py` | `panel_models.json`, `temporal_holdout.json`, `robust_alternative_models.json`, `unweighted_sensitivity.json`, `quarterly_employment_analysis.json` |
+| Article 1 M3 descriptive table | `analysis/wpiv_m3_descriptives.py` | `wpiv_m3_descriptives.json` |
+| Article 1 no-lag FE and dynamic-panel GMM diagnostics | `analysis/wpiv_dynamic_panel_bias.py` | `wpiv_dynamic_panel_bias.json` |
+| Article 2 variable coding, linked sample and descriptive statistics | `analysis/psychobusiness_cca_descriptives.py` | `psychobusiness_cca_descriptives_wave81.json` |
+| Article 2 regularized CCA and bootstrap structure correlations | `scripts/run_psychobusiness_cca_bootstrap.py`; `analysis/export_cca_full_loadings.py` | `psychobusiness_cca_bootstrap_wave81.json`; full loading supplement in `docs/psychobusiness_cca_wave81_full_loadings.md` |
+| Article 2 leave-one-country-out CCA | `scripts/run_psychobusiness_loco_cca.py` | `psychobusiness_loco_cca_wave81.json` |
+| Article 2 block-balanced MFA | `scripts/run_psychobusiness_block_balanced_mfa.py` | `psychobusiness_block_balanced_mfa_wave81.json` |
+| Article 2 ordinal trust CFA/invariance | `scripts/run_psychobusiness_ordinal_cfa_invariance.R` | `psychobusiness_ordinal_cfa_invariance_trust.json` |
+| Article 2 SCE external bridge | `scripts/run_nyfed_sce_external_bridge_validation.py` | `nyfed_sce_external_bridge_validation.json` |
+| Article 2 Background/metadata denominator reconciliation | `analysis/compare_ecb_metadata_versions.py` | `psychobusiness_current_metadata_reconciliation.json`; detailed country table in `docs/psychobusiness_background_count_reconciliation.md` |
+
+
 
 ## 5. Release gate — remaining work
 
