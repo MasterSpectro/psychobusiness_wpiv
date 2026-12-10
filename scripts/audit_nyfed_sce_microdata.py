@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Download public NY Fed SCE workbooks and export schema only (never respondent rows)."""
 from __future__ import annotations
-import hashlib,json,os,tempfile,urllib.request\nfrom datetime import datetime,timezone
+import hashlib,json,os,tempfile,urllib.request
+from datetime import datetime,timezone
 from pathlib import Path
 from openpyxl import load_workbook
 
