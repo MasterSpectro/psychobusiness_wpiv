@@ -73,3 +73,24 @@ The baseline's first axis is strongly influenced by the “Don’t know” modal
 This supports the preliminary view that the Background block contains more than one empirical pattern: objective financial knowledge and a separate set of trust/inequality/planning responses. The similar first-five inertia (18.44% vs 18.27%) suggests the broad multidimensional structure is not solely an artefact of the “Don’t know” categories. However, excluding “Don’t know” removes 34% of the sample and may create selection bias; both scenarios must be retained for interpretation.
 
 The paired baseline/sensitivity artifact is available from [GitHub Actions run 48571024837](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48571024837).
+
+
+## Objective knowledge versus self-assessment
+
+A separate item-level psychometric audit used the four official objective answer keys and compared them with `b5010` self-assessed knowledge. The analysis is unweighted and includes 168,185 respondents (99.06% of the Background file) with valid self-assessment and all four valid item responses; “Don’t know” scores zero on the 0–4 correct-count but is also reported separately.
+
+- KR-20 for the four binary correct/incorrect items: **0.462**.
+- Corrected item–rest correlations: `b5020` 0.277; `b5030` 0.333; `b5040` 0.288; `b5050` 0.170.
+- Pairwise phi correlations range from 0.109 to 0.278: positive but modest associations.
+- Spearman correlation between self-assessed knowledge (`b5010`) and the 0–4 correct-count: **0.204** overall; country-specific correlations are positive and range from 0.141 to 0.277.
+
+| Self-assessment | Respondents | Mean correct answers (0–4) | Accuracy among attempted items |
+|---|---:|---:|---:|
+| Not knowledgeable | 13,438 | 1.84 | 65.45% |
+| More or less knowledgeable | 78,297 | 2.42 | 71.36% |
+| Knowledgeable | 59,491 | 2.70 | 73.06% |
+| Very knowledgeable | 16,959 | 2.78 | 73.00% |
+
+The association is positive but modest, with a plateau between “Knowledgeable” and “Very knowledgeable”. This supports analysing objective knowledge and self-perceived knowledge as related but distinct observed dimensions. KR-20 is not strong enough to justify treating the four items as a validated unidimensional scale without further item analysis. In particular, `b5050` has the weakest item–rest correlation and should be examined for difficulty, discrimination and country stability.
+
+The aggregate diagnostics are available from [GitHub Actions run 48571219249](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48571219249). No respondent-level scores are exported.
