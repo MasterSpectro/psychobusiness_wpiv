@@ -1,0 +1,37 @@
+name: Psychobusiness regularized CCA temporal replication
+on:
+  push:
+    branches: ["research/**"]
+    paths:
+      - "data/raw/ecb.CES_data_background.en.csv"
+      - "data/raw/ecb.CES_data_2026_monthly.en.csv"
+      - "scripts/run_psychobusiness_regularized_cca.py"
+      - ".github/workflows/psychobusiness-regularized-cca-temporal.yml"
+  workflow_dispatch:
+jobs:
+  regularized-cca-temporal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        wave: ["73","76","81"]
+    env:
+      CES_WAVE: ${{ matrix.wave }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade numpy pandas
+      - name: Run within-country regularized CCA on wave ${{ matrix.wave }}
+        run: python scripts/run_psychobusiness_regularized_cca.py
+      - name: Upload aggregate-only report
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-regularized-cca-wave-${{ matrix.wave }}
+          path: outputs/psychobusiness_regularized_cca_wave${{ matrix.wave }}.json
+          if-no-files-found: error
+          retention-days: 7
