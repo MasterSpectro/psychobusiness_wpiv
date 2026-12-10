@@ -72,7 +72,7 @@ def main():
  n=len(raw);family_stats={};features={}
  for fam,cols in FAMILIES.items():
   ordered=[f"{fam}_{i}" for i in range(1,11)]
-  matrix=raw[[f"{fam}_{i}" for i in ASC_SUFFIX]].to_numpy(float)
+  matrix=raw[[FAMILIES[fam][i-1] for i in ASC_SUFFIX]].to_numpy(float)
   valid_count=eligible_count=zero_count=nonadj_two_count=bad_range=0
   rows=[]
   for row in matrix:
