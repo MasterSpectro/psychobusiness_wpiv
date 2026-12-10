@@ -347,3 +347,5 @@ if __name__ == "__main__":
 # 2026-12-10: inventory every official variable in Background, Monthly and Quarterly files.
 
 # 2026-12-10: vectorized response-code counting across all official CES module fields.
+
+# 2026-12-10: reconcile all monthly columns against ECB Microdata Guide v10.
