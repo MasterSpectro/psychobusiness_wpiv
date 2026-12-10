@@ -94,3 +94,49 @@ A separate item-level psychometric audit used the four official objective answer
 The association is positive but modest, with a plateau between “Knowledgeable” and “Very knowledgeable”. This supports analysing objective knowledge and self-perceived knowledge as related but distinct observed dimensions. KR-20 is not strong enough to justify treating the four items as a validated unidimensional scale without further item analysis. In particular, `b5050` has the weakest item–rest correlation and should be examined for difficulty, discrimination and country stability.
 
 The aggregate diagnostics are available from [GitHub Actions run 48571219249](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48571219249). No respondent-level scores are exported.
+
+
+## Country and split-half stability — completed
+
+**Workflow:** [GitHub Actions run 48574138020](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48574138020)  
+**Artifact:** `psychobusiness-background-mca-stability`  
+**Seed:** `20261210`
+
+The stability workflow successfully refitted the same ten-variable, 51-category nominal MCA independently in each of the 11 countries, and in two reproducible halves stratified by country. All 13 refits completed; the pooled complete-case sample remains 165,882.
+
+### Inertia stability
+
+| Sample | N | First five dimensions, cumulative inertia |
+|---|---:|---:|
+| Pooled | 165,882 | 18.44% |
+| Austria | 10,019 | 19.31% |
+| Belgium | 11,373 | 19.12% |
+| Germany | 23,615 | 19.28% |
+| Greece | 13,167 | 18.20% |
+| Spain | 22,271 | 18.51% |
+| Finland | 10,051 | 18.69% |
+| France | 23,890 | 18.43% |
+| Ireland | 11,249 | 18.51% |
+| Italy | 19,947 | 18.77% |
+| Netherlands | 10,437 | 19.76% |
+| Portugal | 9,863 | 18.55% |
+| Split half A | 82,936 | 18.45% |
+| Split half B | 82,946 | 18.45% |
+
+The first-five cumulative inertia is tightly grouped across countries (18.20–19.76%). The two stratified halves reproduce it almost exactly. The total inertia identity (4.10) passed in every fit.
+
+### Stability of variable-contribution profiles
+
+The correlation between pooled and country-specific variable-contribution profiles, comparing the same numbered axis, is high for the first axis (0.949–0.996) and generally high for axes 2 and 3, with some country variation. Later axes are less stable: same-numbered axis-4 correlations range from -0.583 to 0.923; axis 5 ranges from 0.707 to 0.964. In Finland, the best-matched axis-4 profile correlation is 0.759, indicating that the low same-numbered correlation partly reflects axis reordering rather than complete absence of a similar profile. Portugal also shows weaker same-numbered alignment for axis 3 (0.647), improving to 0.793 when matched to the best axis.
+
+For the two stratified halves, same-numbered contribution-profile correlations range from 0.994 to 1.000 across the first five dimensions. This is strong evidence that the pooled descriptive contribution structure is not an artefact of one random half-sample.
+
+### Interpretation and decision
+
+1. **Retain the pooled MCA as a reproducible exploratory map.** Its inertia spectrum and variable-contribution profiles reproduce strongly under a stratified split-half test.
+2. **Treat the first three axes as more stable descriptive patterns than axes 4–5.** The first axis is especially consistent across countries; axis 2 and 3 are broadly similar but not identical.
+3. **Do not impose common country factor labels yet.** Separate MCA axes can reorder, and contribution-profile correlations are not formal measurement-invariance tests.
+4. **Do not derive a Psychobusiness score or clusters from this result.** The analysis remains unweighted, nominal, and exploratory; it does not demonstrate construct validity or individual-level score reliability.
+5. The pooled pattern continues to show objective knowledge items as major contributors to the first axes, while trust, perceived inequality, planning and financial decisions contribute more to later axes. Country-level differences, especially on later axes, must remain visible in subsequent modelling.
+
+The full country-specific and split-half diagnostics are in the aggregate JSON artifact from the workflow above. No respondent-level coordinates or scores were exported.
