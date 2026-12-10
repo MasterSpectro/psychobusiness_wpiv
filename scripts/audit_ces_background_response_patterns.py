@@ -60,6 +60,12 @@ def load_labels() -> dict[str, dict[str, str]]:
         "4": "Don't know",
         "-888": "Skipped",
     }
+    for variable in VARIABLES:
+        labels.setdefault(variable, {}).setdefault("-888", "Skipped (standard CES nonresponse sentinel)")
+        labels.setdefault(variable, {}).setdefault("-999", "Do not know (standard CES unknown sentinel)")
+        labels.setdefault(variable, {}).setdefault("-666", "Prefer not to answer (standard CES nonresponse sentinel)")
+        labels.setdefault(variable, {}).setdefault("-777", "Unmapped structural/skip sentinel")
+        labels.setdefault(variable, {}).setdefault("-555", "Unmapped negative special code")
     return labels
 
 
