@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install analysis dependencies
-        run: python -m pip install --disable-pip-version-check pandas
+        run: python -m pip install --disable-pip-version-check pandas openpyxl
       - name: Audit CES microdata coverage (aggregate only)
         run: python scripts/audit_ces_microdata_coverage.py --out outputs/psychobusiness_ces_microdata_coverage.json
       - name: Audit live ECB release provenance (aggregate only)
