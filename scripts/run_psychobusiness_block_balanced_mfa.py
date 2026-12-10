@@ -115,18 +115,20 @@ def fit_mfa(bg, quant, w):
             for k in range(q)
         ]
         offset += width
-    cross_corr = []
+    cross_corr, covariance_share = [], []
     for k in range(q):
         a, b = projected["background"][:,k], projected["monthly_probability"][:,k]
         ma, mb = np.average(a,weights=w), np.average(b,weights=w)
         va = np.average((a-ma)**2,weights=w); vb=np.average((b-mb)**2,weights=w)
         cov = np.average((a-ma)*(b-mb),weights=w)
         cross_corr.append(float(cov/np.sqrt(va*vb)) if va>0 and vb>0 else None)
+        covariance_share.append(float(2*cov/eig[k]) if eig[k] > 0 else None)
     return {
         "n": int(len(bg)), "eigenvalues": eig.tolist(),
         "explained_variance_pct": (100*eig/vals.sum()).tolist(),
         "cumulative_first5_pct": float(100*eig.sum()/vals.sum()),
-        "block_contributions_by_axis": contributions,
+        "block_variance_shares_by_axis": contributions,
+        "cross_block_covariance_share_by_axis": covariance_share,
         "within_axis_background_monthly_score_correlations": cross_corr,
         "block_leading_singular_values_before_mfa_scaling": scales,
         "feature_names": names,
