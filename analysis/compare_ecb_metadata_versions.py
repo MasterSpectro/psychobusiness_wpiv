@@ -33,6 +33,7 @@ def read_counts(path):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--metadata-dir",required=True)
+    ap.add_argument("--background-csv",required=True)
     ap.add_argument("--out",default="outputs/psychobusiness_current_metadata_reconciliation.json")
     args=ap.parse_args()
     latest_dir=Path(args.metadata_dir)
@@ -44,12 +45,19 @@ def main():
     latest_path=next((p for p in candidates if "numobs" in p.name.lower()),candidates[0])
     repo_path=ROOT/"data/metadata/CES_microdata_numobs.xlsx"
     latest=read_counts(latest_path); repo_meta=read_counts(repo_path)
-    bg=pd.read_csv(BG,usecols=[ID,COUNTRY],dtype=str,low_memory=False)
-    bg[ID]=bg[ID].map(clean_id)
-    if bg[ID].duplicated().any(): raise ValueError("Duplicate A0010 IDs in current Background CSV")
-    bg_country=bg[COUNTRY].astype("string").str.strip().replace({"GR":"EL"})
-    current={str(k):int(v) for k,v in bg.assign(_country=bg_country).groupby("_country")[ID].nunique().items()}
-    current["All countries"]=int(bg[ID].nunique())
+    def background_counts(path):
+        data=pd.read_csv(path,usecols=[ID,COUNTRY],dtype=str,low_memory=False)
+        data[ID]=data[ID].map(clean_id)
+        if data[ID].duplicated().any(): raise ValueError(f"Duplicate A0010 IDs in {path}")
+        codes=data[COUNTRY].astype("string").str.strip().replace({"GR":"EL"})
+        counts={str(k):int(v) for k,v in data.assign(_country=codes).groupby("_country")[ID].nunique().items()}
+        counts["All countries"]=int(data[ID].nunique())
+        return {"path":str(path),"sha256":sha(path),"counts":counts,
+                "missing_country_rows":int(data[COUNTRY].isna().sum()),
+                "duplicate_a0010_ids":int(data[ID].duplicated().sum())}
+    repo_bg=background_counts(BG)
+    official_bg=background_counts(Path(args.background_csv))
+    current=repo_bg["counts"]
     def compare(meta):
         return {k:current.get(k,0)-v for k,v in meta["counts"].items() if k!="All countries"}
     report={
@@ -63,20 +71,26 @@ def main():
       "repository_archive_file":str(repo_path.relative_to(ROOT)),
       "repository_archive_sha256":repo_meta["sha256"],
       "repository_published_counts":repo_meta["counts"],
-      "current_background_file":str(BG.relative_to(ROOT)),
-      "current_background_sha256":sha(BG),
-      "current_background_counts":current,
-      "current_minus_latest_total":current["All countries"]-latest["counts"]["All countries"],
-      "current_minus_latest_by_country":compare(latest),
-      "current_minus_repository_metadata_total":current["All countries"]-repo_meta["counts"]["All countries"],
-      "current_minus_repository_metadata_by_country":compare(repo_meta),
-      "missing_country_rows":int(bg[COUNTRY].isna().sum()),
-      "duplicate_a0010_ids":int(bg[ID].duplicated().sum()),
+      "repository_background_file":str(BG.relative_to(ROOT)),
+      "repository_background":repo_bg,
+      "latest_official_background":official_bg,
+      "repository_background_minus_latest_metadata_total":repo_bg["counts"]["All countries"]-latest["counts"]["All countries"],
+      "repository_background_minus_latest_metadata_by_country":compare(latest),
+      "official_background_minus_latest_metadata_total":official_bg["counts"]["All countries"]-latest["counts"]["All countries"],
+      "official_background_minus_latest_metadata_by_country":{
+          k:official_bg["counts"].get(k,0)-v for k,v in latest["counts"].items() if k!="All countries"},
+      "repository_background_minus_official_background_total":repo_bg["counts"]["All countries"]-official_bg["counts"]["All countries"],
+      "repository_background_minus_official_background_by_country":{
+          k:repo_bg["counts"].get(k,0)-v for k,v in official_bg["counts"].items() if k!="All countries"},
       "interpretation":"The current raw Background CSV is compared with both the repository metadata snapshot and the latest official ECB metadata archive downloaded during this workflow. A remaining difference must be interpreted using the official scope and release notes; no cause is assigned solely from counts."
     }
     out=(ROOT/args.out).resolve();out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding="utf-8")
-    print(json.dumps({"status":report["status"],"current":current["All countries"],
+    print(json.dumps({"status":report["status"],"repository_background":repo_bg["counts"]["All countries"],
+      "official_background":official_bg["counts"]["All countries"],
       "latest_metadata":latest["counts"]["All countries"],
-      "difference":report["current_minus_latest_total"],"latest_file":str(latest_path)},indent=2))
+      "repo_minus_metadata":report["repository_background_minus_latest_metadata_total"],
+      "official_background_minus_metadata":report["official_background_minus_latest_metadata_total"],
+      "repo_minus_official":report["repository_background_minus_official_background_total"],
+      "latest_file":str(latest_path)},indent=2))
 if __name__=="__main__":main()
