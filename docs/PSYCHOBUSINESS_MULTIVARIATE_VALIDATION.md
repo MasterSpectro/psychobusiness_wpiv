@@ -238,3 +238,10 @@ Le R² du modèle est positif dans 7/11 pays pour l'anticipation des prix, 9/11 
 ### Validation de mesure ordinale — en cours
 
 Un premier protocole CFA ordinale WLSMV a été préspécifié pour le bloc de cinq items de confiance institutionnelle (c8011_1–c8011_5), distinct de la confiance interpersonnelle Background. Il prévoit l'invariance configural, métrique et scalaire ordinale entre les onze pays en vague 80, ainsi qu'une comparaison temporelle indépendante des vagues 74, 77 et 80 par attribution d'une seule vague par répondant. Script : `scripts/run_psychobusiness_ordinal_cfa_invariance.R`; protocole : [ordinal CFA et invariance](ordinal_cfa_invariance_trust_protocol.md). Les workflows 48591202471 et 48591296076 sont en cours ; aucun résultat CFA n'est encore interprété ni intégré au manuscrit. Les catégories 0–10 ne seront pas fusionnées post-hoc.
+
+
+### 14.8 Architecture gate and first cross-block test
+
+The [architecture gate](PSYCHOBUSINESS_ARCHITECTURE_GATE.md) now distinguishes block-level measurement, shared statistical axes and validated latent psychological constructs. The first block-balanced MFA Background–Monthly wave 81 completed on run [48593858030](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48593858030): N = 19,272; first-axis projected-score correlation r = 0.168 weighted and 0.191 unweighted; axes 2–5 are predominantly block-specific. No strong shared Background–probability factor is established by this pilot.
+
+A regularized CCA workflow has been added to test whether reproducible cross-block associations remain after within-country centering, with ridge tuning inside training data, an untouched test set and within-country permutations. Its outputs are interpreted as cross-block statistical associations, not as latent psychological factors. The factor names and any composite index remain withheld until the variable structure and stability are examined.
