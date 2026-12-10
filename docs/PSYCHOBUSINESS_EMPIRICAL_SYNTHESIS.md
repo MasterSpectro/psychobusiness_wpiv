@@ -135,3 +135,14 @@ La formulation scientifique défendable à ce stade est :
 - *Measurement Invariance Conventions and Reporting: The State of the Art and Future Directions for Psychological Research*. https://pmc.ncbi.nlm.nih.gov/articles/PMC5145197/
 - Krüger, F. & Pavlova, L. (2023). *Quantifying subjective uncertainty in survey expectations*. International Journal of Forecasting. https://doi.org/10.1016/j.ijforecast.2023.06.001
 - European Central Bank (2026). *Consumer Expectations Survey: Guide to the computation of aggregate statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
+
+
+## 9. Première recherche de dimensions communes entre blocs — MFA vague 81
+
+Le workflow [48593858030](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48593858030) a exécuté une analyse factorielle multiple équilibrée entre les dix variables catégorielles Background et les six caractéristiques probabilistes Monthly (MAM et ERPS pour prix, prix immobiliers et revenus). L'échantillon comprend 19 272 cas complets liés dans onze pays (96,19 % des répondants Monthly de la vague 81).
+
+Les cinq premiers axes expliquent 19,24 % de l'inertie combinée. Le premier axe reçoit 29,7 % de variance propre du bloc Background, 56,5 % du bloc Monthly et 13,8 % de covariance interblocs. Malgré cette contribution des deux blocs, la corrélation entre leurs scores projetés n'est que de 0,168 (pondérée) et 0,191 (non pondérée). Les axes 2 à 5 sont largement dominés par un seul bloc et présentent des covariances interblocs faibles ou négatives. La solution pondérée et non pondérée est proche.
+
+**Décision :** cette première MFA ne met pas en évidence de dimension commune forte entre Background et anticipations probabilistes. Elle soutient une architecture modulaire. Ce résultat n'annule pas les associations prédictives interblocs observées dans les régressions et les holdouts ; il indique que celles-ci ne se résument pas à un axe latent partagé dominant dans cette représentation.
+
+Rapport détaillé : [MFA Background–Monthly vague 81](psychobusiness_block_balanced_mfa_wave81.md). Le test suivant est une CCA régularisée avec pénalisation choisie exclusivement dans l'échantillon d'entraînement, corrélations canoniques sur un test réservé et permutations intra-pays. Cette étape est en cours ; aucune dimension commune n'est nommée avant ses résultats.
