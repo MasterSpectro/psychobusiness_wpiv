@@ -2,7 +2,7 @@
 
 **Workflow:** [48650340434](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48650340434)  
 **Script:** `analysis/psychobusiness_cca_descriptives.py`  
-**Status:** counts reconciled numerically; source-version/universe cause remains undocumented.
+**Status:** official-file inconsistency documented; exact reason remains unexplained.
 
 ## 1. File-level counts and fingerprints
 
@@ -49,11 +49,9 @@ The ECB Microdata Guide states that the Background file is cumulative and includ
 - It is not caused by missing country codes.
 - The discrepancy is distributed across all eleven countries, rather than being concentrated in one country.
 - The 2022–2026 Monthly files contain 158,347 distinct respondents; all are present in the current official Background CSV, with no country mismatch. This is 396 more than the metadata workbook's reported total.
-- The 158,347 unique respondents in the Monthly 2022–2026 files are all matched to Background with country consistency; this is a separate linked-sample check.
 
 **Not established**
-- The exact publication/extraction date of the two file versions.
-- Whether the metadata workbook and current CSV use the same inclusion universe, respondent eligibility rules or revision vintage.
-- Whether the CSV was updated after the metadata workbook was produced.
+- The exact reason why the official metadata workbook reports fewer respondents than both the Background CSV and the Monthly subset.
+- Whether the metadata workbook contains a counting error or applies an undocumented eligibility/counting rule. The official page displays the same release date (23 October 2026) for both files, but that alone does not explain the discrepancy.
 
-The official-source comparison rules out a stale local copy as the explanation. The discrepancy is an inconsistency between the current official Background CSV and the current official metadata workbook. More importantly, the metadata total is 396 below the distinct respondent count in the 2022–2026 Monthly files, even though the ECB guide defines Background as cumulative and inclusive of respondents who answered at least one core or quarterly module. The metadata workbook therefore appears to undercount the current documented microdata universe; whether this is a workbook error or an undocumented counting rule requires ECB clarification. The manuscript must report both denominators, state the +11,834 discrepancy, and avoid treating the counts as interchangeable until the ECB release history or an official clarification establishes the reason.
+The official-source comparison rules out a stale local copy as the explanation. The discrepancy is an inconsistency between the current official Background CSV and the current official metadata workbook. More importantly, the metadata total is 396 below the distinct respondent count in the 2022–2026 Monthly files, even though the ECB guide defines Background as cumulative and inclusive of respondents who answered at least one core or quarterly module. The metadata workbook therefore appears to undercount the current documented microdata universe. The remaining explanation requires clarification from the ECB: either the workbook's total is erroneous or it applies a counting rule that is not documented in the guide. The manuscript must report both denominators, state the +11,834 discrepancy, and avoid treating the counts as interchangeable until the ECB release history or an official clarification establishes the reason.
