@@ -126,3 +126,5 @@ Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV 
 - [Pipeline ESS11](scripts/run_ess11_external_trust_validation.R) : prêt à exécuter lorsque le fichier ESS Round 11 authentique est ajouté dans `data/external/`.
 
 - [Validation bootstrap CCA — vagues 73/76/81](docs/psychobusiness_cca_bootstrap_validation.md) : 199 réplications par vague et pondération, intervalles positifs pour les deux premières composantes, troisième composante non retenue.
+
+- [Plan de validation externe NY Fed SCE](docs/PSYCHOBUSINESS_EXTERNAL_VALIDATION_NYFED_SCE_PLAN.md) et [audit de schéma](scripts/audit_nyfed_sce_microdata.py) : microdonnées probabilistes indépendantes pour l'inflation, les revenus et les prix immobiliers.
