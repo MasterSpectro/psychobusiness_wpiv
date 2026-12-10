@@ -1,0 +1,33 @@
+name: Psychobusiness block-balanced MFA bridge wave 81
+on:
+  push:
+    branches: ["research/**"]
+    paths:
+      - "data/raw/ecb.CES_data_background.en.csv"
+      - "data/raw/ecb.CES_data_2026_monthly.en.csv"
+      - "scripts/run_psychobusiness_block_balanced_mfa.py"
+      - ".github/workflows/psychobusiness-block-balanced-mfa.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  block-balanced-mfa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade numpy pandas
+      - name: Run aggregate-only block-balanced MFA
+        run: python scripts/run_psychobusiness_block_balanced_mfa.py
+      - name: Upload aggregate-only report
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-block-balanced-mfa-wave81
+          path: outputs/psychobusiness_block_balanced_mfa_wave81.json
+          if-no-files-found: error
+          retention-days: 7
