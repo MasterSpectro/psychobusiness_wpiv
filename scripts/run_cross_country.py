@@ -148,7 +148,8 @@ def make_country_panel(frame: pd.DataFrame) -> pd.DataFrame:
     return d
 
 
-def model_fit(sample: pd.DataFrame, terms: list[str], pooled: bool = False, weighted: bool = True) -> dict:
+def model_fit(sample: pd.DataFrame, terms: list[str], pooled: bool = False,
+              weighted: bool = True, two_way: bool = False) -> dict:
     if sample.empty:
         return {"status": "blocked", "reason": "No complete-case observations."}
     index_time = "country_wave_time" if pooled else "wave"
@@ -160,14 +161,18 @@ def model_fit(sample: pd.DataFrame, terms: list[str], pooled: bool = False, weig
         fit = PanelOLS.from_formula(
             formula, data=x, weights=(x.wgt if weighted else None),
             drop_absorbed=True, check_rank=False
-        ).fit(cov_type="clustered", cluster_entity=True)
+        ).fit(cov_type="clustered", cluster_entity=True, cluster_time=two_way)
     except Exception as exc:
         return {"status": "failed", "reason": f"{type(exc).__name__}: {exc}"}
     return {
         "status": "estimated", "nobs": int(fit.nobs),
         "respondents": int(x.index.get_level_values(0).nunique()),
         "time_effects": "country × wave" if pooled else "wave within country",
-        "covariance": "respondent-clustered",
+        "covariance": (
+            "respondent-and-country-wave-two-way-clustered" if pooled and two_way
+            else "respondent-and-wave-two-way-clustered" if two_way
+            else "respondent-clustered"
+        ),
         "weight": "WGT" if weighted else "unweighted",
         "coefficients": {
             name: {"estimate": float(fit.params[name]),
@@ -338,12 +343,26 @@ def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
         strict_country_m3[country] = model_fit(
             strict_ci, MODEL_BASE + ["c1120", "u_it", "mu_loo", "d_loo"]
         )
+    strict_terms = MODEL_BASE + ["c1120", "u_it", "mu_loo", "d_loo"]
     strict_pooled_m3 = model_fit(
-        strict_group, MODEL_BASE + ["c1120", "u_it", "mu_loo", "d_loo"],
-        pooled=True
+        strict_group, strict_terms, pooled=True
     )
 
-    strict_terms = MODEL_BASE + ["c1120", "u_it", "mu_loo", "d_loo"]
+    # Inference sensitivity: cluster by respondent and the relevant time cell.
+    # In pooled models, time is country × wave; in country-specific models, wave.
+    two_way_reference_pooled_m3 = model_fit(
+        group, strict_terms, pooled=True, two_way=True
+    )
+    two_way_strict_pooled_m3 = model_fit(
+        strict_group, strict_terms, pooled=True, two_way=True
+    )
+    two_way_strict_country_m3 = {
+        country: model_fit(
+            strict_group.loc[strict_group.country.eq(country)].copy(),
+            strict_terms, two_way=True
+        )
+        for country in sorted(countries)
+    }
     strict_unweighted_pooled_m3 = model_fit(
         strict_group, strict_terms, pooled=True, weighted=False
     )
@@ -409,7 +428,11 @@ def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
     ).agg(n=("wgt", "size"), sum_w=("wgt", "sum"),
           sum_w2=("wgt", lambda x: float(np.square(x).sum()))).reset_index()
     m3_cells["effective_n"] = m3_cells.sum_w.pow(2) / m3_cells.sum_w2
-    required_fits = [pooled_h1, *pooled_group_models.values()]
+    two_way_required_fits = [
+        two_way_reference_pooled_m3, two_way_strict_pooled_m3,
+        *two_way_strict_country_m3.values()
+    ]
+    required_fits = [pooled_h1, *pooled_group_models.values(), *two_way_required_fits]
     for country_result in country_results.values():
         required_fits.extend([
             country_result["individual_sample"]["M2"],
@@ -442,6 +465,22 @@ def estimate_cohort(panel: pd.DataFrame, cohort_name: str,
         "heterogeneity": {
             "H1_U_it": heterogeneity_q(country_h1, "u_it"),
             "H2_D_gt": heterogeneity_q(country_h2, "d_loo")
+        },
+        "two_way_cluster_sensitivity": {
+            "definition": (
+                "Two-way cluster-robust covariance by respondent and time cell; "
+                "time cell is country × wave in pooled models and wave in "
+                "country-specific models."
+            ),
+            "reference_pooled_M3": two_way_reference_pooled_m3,
+            "strict_pooled_M3": two_way_strict_pooled_m3,
+            "strict_country_M3": two_way_strict_country_m3,
+            "strict_H1_U_it_heterogeneity": heterogeneity_q(
+                two_way_strict_country_m3, "u_it"
+            ),
+            "strict_H2_D_gt_heterogeneity": heterogeneity_q(
+                two_way_strict_country_m3, "d_loo"
+            )
         },
         "strict_M3_complete_case_effective_n_sensitivity": {
             "support": strict_support,
