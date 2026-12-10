@@ -73,8 +73,23 @@ def main():
         totals={c:{"nonblank":0,"blank":0,"special":{},"values":{},"num_n":0,"num_min":None,"num_max":None,"num_sum":0.0,"num_sum_sq":0.0} for c in candidates}
         groups={}
         row_count=0
+        # Identifier integrity is summarized in memory only; no ID value is emitted.
+        unique_ids=set()
+        id_country_sets={}
+        id_rows=0
+        id_missing_rows=0
         for chunk in pd.read_csv(p,usecols=usecols,dtype=str,chunksize=CHUNK,low_memory=False):
             row_count += len(chunk)
+            if "a0010" in chunk.columns:
+                ids=chunk["a0010"].astype("string").str.strip()
+                valid=ids.notna() & ~ids.isin(["","nan","NaN","None"])
+                id_rows += int(valid.sum())
+                id_missing_rows += int((~valid).sum())
+                unique_ids.update(ids[valid].astype(str).unique().tolist())
+                if "a0020" in chunk.columns:
+                    pairs=pd.DataFrame({"id":ids[valid].astype(str),"country":chunk.loc[valid,"a0020"].astype("string").fillna("NA").astype(str)})
+                    for ident, countries in pairs.groupby("id")["country"]:
+                        id_country_sets.setdefault(ident,set()).update(countries.unique().tolist())
             for c in candidates:
                 s=chunk[c].astype("string").str.strip()
                 blank=s.isna() | s.isin(["","nan","NaN","None"])
@@ -170,6 +185,13 @@ def main():
         report["files"].append({
             "file":name,"status":"audited","sha256":sha256(p),"n_rows":row_count,
             "n_columns":len(header),"columns":header,"candidate_variables":candidates,
+            "respondent_id_integrity":({
+                "id_nonblank_rows":id_rows,
+                "id_missing_rows":id_missing_rows,
+                "n_distinct_ids":len(unique_ids),
+                "duplicate_id_rows_beyond_first":max(0,id_rows-len(unique_ids)),
+                "ids_linked_to_multiple_countries":sum(1 for countries in id_country_sets.values() if len(countries)>1)
+            } if "a0010" in header else None),
             "variable_coverage":variable_report,"country_wave_counts":group_report,
             "adjacent_wave_panel_overlap":overlap
         })
