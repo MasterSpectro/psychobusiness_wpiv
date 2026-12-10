@@ -72,7 +72,7 @@ The main time-varying control set uses C3010, C3110, B7040_QUINTILE and the four
 
 ### 2.3. Questionnaire break in probability allocations
 
-The available French microdata begin at wave 4: C1150 is observed in waves 4–30 and C1152 from wave 31 onward. The two instruments contain different numbers of response categories. Their raw entropies are therefore not directly comparable. The pre-specified harmonization maps both instruments into six common scenarios:
+The available French microdata begin at wave 4: C1150 is observed in waves 4–30 and C1152 from wave 31 onward (European Central Bank, 2026a). The two instruments contain different numbers of response categories. Their raw entropies are therefore not directly comparable. The pre-specified harmonization maps both instruments into six common scenarios:
 
 | Common scenario | C1150 (waves ≤ 30) | C1152 (waves ≥ 31) |
 |---|---|---|
@@ -414,8 +414,8 @@ The analysis uses public-use CES microdata for scientific research only. Respond
 - D'Acunto, F., & Weber, M. (2024). Why Survey-Based Subjective Expectations Are Meaningful and Important. *Annual Review of Economics*, 16, 329–357. https://doi.org/10.1146/annurev-economics-091523-043659
 - Dimou, M., Dossche, M., Hütten, T., & Kocharkov, G. (2026). Consumption and saving amid uncertainty: Recent insights from the CES. *ECB Economic Bulletin*, Issue 1/2026. https://www.ecb.europa.eu/press/economic-bulletin/focus/2026/html/ecb.ebbox202601_03~e3719ab7bf.en.html
 - European Central Bank. (2024). *Consumer Expectations Survey: Methodological Information on the Survey*. February 2024.
-- European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata Guide*, version 10 (23 October 2026). https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
-- European Central Bank. (2026). *Consumer Expectations Survey: Guide to the Computation of Aggregate Statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
+- European Central Bank. (2026a). *ECB Consumer Expectations Survey — Microdata Guide*, version 10 (23 October 2026). https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
+- European Central Bank. (2026b). *Consumer Expectations Survey: Guide to the Computation of Aggregate Statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
 - Georgarakos, D., & Kenny, G. (2022). Household spending and fiscal support during the COVID-19 pandemic: Insights from a new consumer survey. *Journal of Monetary Economics*, 129, S1–S14. https://doi.org/10.1016/j.jmoneco.2022.02.007
 - Kostyshyna, O., & Petersen, L. (2024; revised July 2026). *The Effect of Inflation Uncertainty on Household Expectations and Spending*. NBER Working Paper No. 32939. https://doi.org/10.3386/w32939
 - Krüger, F., & Pavlova, L. (2024). Quantifying subjective uncertainty in survey expectations. *International Journal of Forecasting*, 40(2), 796–810. https://doi.org/10.1016/j.ijforecast.2023.06.001
