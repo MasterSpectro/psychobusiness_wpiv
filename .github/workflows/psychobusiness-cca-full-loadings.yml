@@ -1,0 +1,50 @@
+name: Psychobusiness full CCA wave-81 loading supplement
+on:
+  push:
+    branches: ["research/psychobusiness-multivariate-validation"]
+    paths:
+      - "analysis/export_cca_full_loadings.py"
+      - "scripts/run_psychobusiness_cca_bootstrap.py"
+      - "data/raw/ecb.CES_data_background.en.csv"
+      - "data/raw/ecb.CES_data_2026_monthly.en.csv"
+      - ".github/workflows/psychobusiness-cca-full-loadings.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  export-full-loadings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CES_WAVE: "81"
+      CCA_BOOTSTRAPS: "199"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade numpy pandas
+      - name: Run wave-81 country-stratified CCA bootstrap
+        run: python scripts/run_psychobusiness_cca_bootstrap.py
+      - name: Export complete structure-loading supplement
+        run: python analysis/export_cca_full_loadings.py
+      - name: Commit generated supplement
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/psychobusiness_cca_wave81_full_loadings.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Add complete CCA wave-81 structure loading supplement"
+            git push
+          fi
+      - name: Upload aggregate-only CCA outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-cca-wave81-full-loadings
+          path: |
+            outputs/psychobusiness_cca_bootstrap_wave81.json
+            docs/psychobusiness_cca_wave81_full_loadings.md
+          if-no-files-found: error
+          retention-days: 30
