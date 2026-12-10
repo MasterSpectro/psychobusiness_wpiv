@@ -59,6 +59,8 @@ def load_metadata() -> dict[str, dict]:
     result = {}
     required = {"module", "variable", "label"}
     for sheet in xls.sheet_names:
+        if sheet not in {"Background", "Monthly", "Quarterly"}:
+            continue
         # ECB workbooks contain a title/blank row before the actual header.
         # Locate the header explicitly rather than relying on a fixed row offset.
         raw = pd.read_excel(xls, sheet_name=sheet, dtype=str, header=None).fillna("")
@@ -81,7 +83,7 @@ def load_metadata() -> dict[str, dict]:
         frame.columns = columns
         for _, row in frame.iterrows():
             code = str(row.get("Variable", "")).strip().lower()
-            if not code or not family_match(code):
+            if not code:
                 continue
             result.setdefault(code, {
                 "official_label": str(row.get("Label", "")).strip(),
@@ -104,6 +106,8 @@ def load_category_labels(variables: set[str]) -> tuple[dict[str, dict[str, str]]
     )
     required = {"module", "variable", "code", "value label"}
     for sheet in xls.sheet_names:
+        if sheet not in {"Background", "Monthly", "Quarterly"}:
+            continue
         raw = pd.read_excel(xls, sheet_name=sheet, dtype=str, header=None).fillna("")
         header_idx = None
         for idx, row in raw.iterrows():
@@ -173,6 +177,7 @@ def main() -> None:
             file_reports.append({"file": filename, "status": "missing"})
             continue
         header = pd.read_csv(path, nrows=0).columns.str.lower().tolist()
+        module = "Background" if "background" in filename else ("Monthly" if "monthly" in filename else "Quarterly")
         present = [v for v in variables if v in header]
         # All actual candidate columns plus the technical survey-round/country
         # fields are read in chunks; no respondent identifier is written.
@@ -217,10 +222,13 @@ def main() -> None:
             wave_availability[filename] = wave_counts
         file_reports.append({
             "file": filename,
+            "module": module,
             "status": "audited",
             "rows": rows,
             "columns": len(header),
-            "candidate_variables_present": len(present),
+            "metadata_variables_present": len(present),
+            "unmatched_header_columns": sorted(set(header) - set(present)),
+            "metadata_variables_absent_from_file_n": len(set(variables) - set(header)),
             "weight_column": weight_name,
             "weight_module": WEIGHTS.get(weight_name) if weight_name else None,
         })
@@ -234,6 +242,7 @@ def main() -> None:
             scale_usable_n = max(0, item["nonblank_n"] - nonresponse_n - explicit_unknown_n - structural_n - unclassified_n)
             availability[var]["files"].append({
                 "file": filename,
+                "module": module,
                 "rows": rows,
                 **item,
                 "nonresponse_n": nonresponse_n,
@@ -261,10 +270,11 @@ def main() -> None:
         item["universe_status"] = "not_verified_from_metadata_inventory; questionnaire/specification required"
         item["measurement_status"] = "candidate_only; confirm scale, reference period and coding before modeling"
         item["observed_in_files"] = [x["file"] for x in item["files"]]
+        item["observed_modules"] = sorted({x["module"] for x in item["files"]})
 
     report = {
         "status": "aggregate_availability_inventory",
-        "scope": "candidate variables and module weights; aggregate counts only; no respondent identifiers or row-level records exported",
+        "scope": "all official variables from Background, Monthly and Quarterly data modules; aggregate counts only; no respondent identifiers or row-level records exported",
         "metadata_source": str(VARIABLES_BOOK.relative_to(ROOT)),
         "category_metadata_source": str(CATEGORIES_BOOK.relative_to(ROOT)),
         "metadata_reconciliation_warnings": [
@@ -293,7 +303,7 @@ def main() -> None:
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({
         "status": report["status"],
-        "candidate_variables": len(variables),
+        "module_variable_codes_in_metadata": len(variables),
         "audited_files": sum(x["status"] == "audited" for x in file_reports),
         "output": str(output.relative_to(ROOT)),
     }))
