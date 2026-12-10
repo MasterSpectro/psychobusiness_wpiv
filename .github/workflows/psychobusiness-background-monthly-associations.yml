@@ -1,0 +1,35 @@
+name: Psychobusiness Background to Monthly wave 81 association pilot
+on:
+  push:
+    branches: ["research/**"]
+    paths:
+      - "data/raw/ecb.CES_data_background.en.csv"
+      - "data/raw/ecb.CES_data_2026_monthly.en.csv"
+      - "scripts/run_background_monthly_wave81_associations.py"
+      - ".github/workflows/psychobusiness-background-monthly-associations.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cross-block-associations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install analysis dependencies
+        run: python -m pip install --upgrade pip && pip install pandas numpy statsmodels
+      - name: Run weighted cross-block association models
+        run: python scripts/run_background_monthly_wave81_associations.py
+      - name: Upload aggregate model diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-background-monthly-wave81-associations
+          path: outputs/psychobusiness_background_monthly_wave81_associations.json
+          if-no-files-found: error
+          retention-days: 7
