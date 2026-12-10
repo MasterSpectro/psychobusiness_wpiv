@@ -7,7 +7,7 @@
 
 ## 1. Pourquoi cette source ?
 
-L'ESS Round 11 est indépendante du panel ECB CES. Elle contient des items ordonnés 0–10 de confiance dans le Parlement européen (`trstep`), l'ONU (`trstun`), le parlement national (`trstprl`), le système juridique (`trstlgl`), les responsables politiques (`trstplt`) et les partis (`trstprt`). Elle comprend également trois indicateurs de confiance interpersonnelle (`ppltrst`, `pplfair`, `pplhlp`). Le protocole ESS indique les catégories 0–10 et les codes manquants 77, 88 et 99.
+L'ESS Round 11 est indépendante du panel ECB CES. Elle contient des items ordonnés 0–10 de confiance dans le Parlement européen (`trstep`), l'ONU (`trstun`), le parlement national (`trstprl`), le système juridique (`trstlgl`), les responsables politiques (`trstplt`) et les partis (`trstprt`). Elle comprend également trois indicateurs de confiance interpersonnelle (`ppltrst`, `pplfair`, `pplhlp`). Le protocole ESS indique les catégories 0–10 et les codes manquants 77, 88 et 99. Le guide de pondération recommande `anweight` par défaut pour les analyses nationales et multi-pays.
 
 La source offre donc une réplication externe de la distinction conceptuelle entre confiance institutionnelle et confiance interpersonnelle, mais pas une réplication exacte du bloc CES à cinq institutions.
 
@@ -35,7 +35,7 @@ Cette asymétrie interdit de déclarer que l'ESS réplique intégralement la CFA
 
 1. Vérifier l'édition, les libellés, les pays, la couverture et les catégories observées.
 2. Traiter 77 (refus), 88 (ne sait pas) et 99 (sans réponse) comme valeurs manquantes.
-3. Utiliser les variables de pondération ESS documentées ; présenter les estimations non pondérées en sensibilité. Pour des analyses individuelles agrégées multi-pays, préciser la combinaison de poids et ne pas prétendre à une inférence nationale sans tenir compte du plan de sondage.
+3. Utiliser `anweight` comme poids principal pour les analyses multi-pays, conformément au guide ESS ; présenter les résultats non pondérés et, en sensibilité, `pspwght`. Conserver `stratum` et `psu` pour les diagnostics tenant compte du plan de sondage. Ne pas remplacer `anweight` par `pspwght` seul dans les estimations européennes agrégées.
 4. Estimer séparément un CFA ordinal WLSMV un facteur institutionnel et un modèle à deux facteurs corrélés institutionnel/interpersonnel.
 5. Examiner CFI/TLI, RMSEA robuste, SRMR, résidus de corrélation, charges, intervalles et comparaisons de modèles.
 6. Répéter les diagnostics par pays uniquement lorsque les effectifs et la couverture catégorielle le permettent.
