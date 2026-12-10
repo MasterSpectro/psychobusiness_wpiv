@@ -4,7 +4,14 @@
 **Script:** `analysis/psychobusiness_cca_descriptives.py`  
 **Status:** official-file inconsistency documented; exact reason remains unexplained.
 
-## 1. File-level counts and fingerprints
+## 1. Official source and release
+
+- Official ECB data/methodological page: https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html
+- Displayed release date for the Background data and metadata archive: **23 October 2026**.
+- Metadata archive downloaded by the audit: https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_metadata.en.zip
+- Background CSV downloaded by the audit: https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_data_background.en.csv
+
+## 2. File-level counts and fingerprints
 
 | Source | Distinct non-empty A0010 IDs | SHA-256 |
 |---|---:|---|
@@ -16,7 +23,7 @@
 
 The repository and latest official Background CSVs have identical country counts, although their file hashes differ. The latest official metadata workbook has the same SHA-256 as the repository workbook. Both official files are listed on the ECB data page with the displayed release date 23 October 2026. The Background CSV contains no duplicate A0010 identifiers and no rows with missing country codes.
 
-## 2. Country-level reconciliation
+## 3. Country-level reconciliation
 
 | Country | Current CSV | Published metadata | Difference |
 |---|---:|---:|---:|
@@ -35,13 +42,13 @@ The repository and latest official Background CSVs have identical country counts
 
 The country-level differences sum exactly to the file-level difference. Every one of the eleven countries has a positive difference. The Greece code is harmonized from GR in the CSV to EL in the metadata workbook before comparison.
 
-## 3. Monthly-module cross-check
+## 4. Monthly-module cross-check
 
 The 2022–2026 Monthly files contain **158,347 distinct A0010 identifiers**. All 158,347 are present in the current official Background CSV, with no country mismatch. This Monthly subset alone exceeds the metadata workbook's “All countries” Background count by **396 identifiers**.
 
 The ECB Microdata Guide states that the Background file is cumulative and includes respondents who completed the Background module and replied to at least one core or quarterly module; it also states that Monthly and Quarterly files begin at wave 4. Under that documented definition, a Background total lower than the distinct respondent count in the Monthly files is internally inconsistent. The current official Background CSV itself contains 169,785 IDs and includes all 158,347 Monthly IDs.
 
-## 4. What is established, and what is not
+## 5. What is established, and what is not
 
 **Established**
 - Both source files were hashed independently and the counts are reproducible.
