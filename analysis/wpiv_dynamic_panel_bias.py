@@ -58,11 +58,14 @@ def run_gmm(df, lag_window):
     a,b=lag_window
     vars_gmm=["c6120_next","c1120","u_it","mu_loo","d_loo","c3010","c3110","income_q"]
     instruments=" ".join(f"gmm({v}, {a}:{b})" for v in vars_gmm)
-    command=("c6120_next L(1).c6120_next c1120 u_it mu_loo d_loo "
+    command=("c6120_next L1.c6120_next c1120 u_it mu_loo d_loo "
              "c3010 c3110 income_q | "+instruments+" | timedumm collapse nolevel")
     buffer=io.StringIO()
-    with redirect_stdout(buffer):
-        result=regression.abond(command,df,["entity_id","wave"])
+    try:
+        with redirect_stdout(buffer):
+            result=regression.abond(command,df,["entity_id","wave"])
+    except SystemExit as exc:
+        raise RuntimeError("pydynpd rejected the command or panel structure: "+buffer.getvalue()) from exc
     summary=buffer.getvalue()
     if not getattr(result,"models",None):
         raise RuntimeError("pydynpd returned no model object. Summary: "+summary[-4000:])
