@@ -57,9 +57,16 @@ fit_group_models <- function(dat, group_var, label) {
     x <- anova(fits$configural,fits$metric,fits$scalar)
     as.data.frame(x)
   },error=function(e)list(error=conditionMessage(e)))
+  fit_table <- lapply(fits,function(fit) fitMeasures(fit,c("cfi.scaled","tli.scaled","rmsea.scaled","srmr")))
+  fit_delta <- list(
+    metric_minus_configural=list(delta_cfi=unname(fit_table$metric["cfi.scaled"]-fit_table$configural["cfi.scaled"]),
+      delta_rmsea=unname(fit_table$metric["rmsea.scaled"]-fit_table$configural["rmsea.scaled"])),
+    scalar_minus_metric=list(delta_cfi=unname(fit_table$scalar["cfi.scaled"]-fit_table$metric["cfi.scaled"]),
+      delta_rmsea=unname(fit_table$scalar["rmsea.scaled"]-fit_table$metric["rmsea.scaled"]))
+  )
   list(status="estimated",method="ordinal CFA, WLSMV, theta parameterization",
        group_variable=group_var,group_counts=counts,category_audit=category_audit,
-       models=lapply(fits,summarize),scaled_difference_tests=comparison,
+       models=lapply(fits,summarize),fit_index_changes=fit_delta,scaled_difference_tests=comparison,
        decision_rules=list(
          configural="Acceptable approximate fit is a prerequisite; inspect CFI/TLI, RMSEA and SRMR jointly.",
          metric="Treat ΔCFI <= .010 and ΔRMSEA <= .015 as descriptive invariance heuristics, not automatic proof.",
