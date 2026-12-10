@@ -251,6 +251,20 @@ def main() -> None:
         + len(report["standalone_csv"])
         + sum(len(item.get("metadata_tables", [])) for item in report["archives"])
     )
+
+    # Expose the published observation-count workbook as a first-class audit
+    # object so its exact sheet rows can be reconciled with current CSV counts.
+    report["published_observation_count_tables"] = []
+    for workbook in report["workbooks"]:
+        if "numobs" in Path(workbook["file"]).name.lower():
+            for sheet in workbook.get("sheets", []):
+                report["published_observation_count_tables"].append({
+                    "source": workbook["file"],
+                    "sha256": workbook["sha256"],
+                    "sheet_or_table": sheet["sheet_or_table"],
+                    "columns": sheet["columns"],
+                    "all_rows": sheet["all_rows"],
+                })
     report["status"] = (
         "audited_metadata_inventory" if parsed_tables else "blocked_no_parseable_metadata_tables"
     )
