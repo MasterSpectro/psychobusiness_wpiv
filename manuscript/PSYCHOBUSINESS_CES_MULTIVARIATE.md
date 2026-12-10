@@ -29,6 +29,23 @@ La CES de la BCE comprend des réponses répétées sur les anticipations de pri
 
 Les analyses mobilisent les onze pays de la diffusion 2026 lorsque les variables et vagues sont disponibles. Les poids sont spécifiques aux modules ; les poids Monthly ne sont pas interchangeables avec ceux des modules Quarterly ou Topical.
 
+Les dix variables Background actives de l'ACM sont documentées dans le guide officiel CES 2026, version 10 :
+
+| Variable | Libellé officiel / contenu | Niveau et interprétation retenue |
+|---|---|---|
+| B4010 | Financial decisions | Décision financière quotidienne dans le ménage : individuelle, partagée ou déléguée. |
+| B4020 | Planning horizon | Horizon de planification des décisions d'épargne et d'investissement du ménage. |
+| B4050 | Risk attitudes | Choix entre un montant certain et une loterie 50/50 ; item de choix risqué, non-échelle pure d'aversion au risque. |
+| B4100 | Trust attitudes | Confiance interpersonnelle généralisée, échelle 0–10. |
+| B4150 | Perceived inequality | Accord avec l'énoncé selon lequel les écarts de revenus dans le pays sont trop importants. |
+| B5010 | Financial knowledge: self-assessment | Auto-évaluation des connaissances financières. |
+| B5020 | Financial knowledge: compound interest (1) | Question objective sur les intérêts composés. |
+| B5030 | Financial knowledge: real rates | Question objective sur le taux d'intérêt réel. |
+| B5040 | Financial knowledge: risk diversification | Question objective sur la diversification du risque. |
+| B5050 | Financial knowledge: interest compounding (2) | Question objective sur le doublement d'une dette à intérêts composés. |
+
+Les six caractéristiques probabilistes Monthly sont construites à partir des distributions à dix classes C1152 (prix), C2151 (prix du logement) et C3251 (revenu), pour les vagues où ces instruments sont disponibles. Les libellés, unités, modalités et périodes d'utilisation sont contrôlés à partir du *ECB Consumer Expectations Survey — Microdata Guide, 2026, version 10* (ECB, 2026).
+
 ### 2.2 Contrôles d'intégrité et de liaison
 
 Le fichier Background courant audité contient 169 785 identifiants distincts non vides. Les 158 347 identifiants observés dans les fichiers Monthly 2022–2026 sont retrouvés dans Background, avec cohérence du pays. L'unité d'observation des analyses répétées est l'individu-vague ; la présence d'un même répondant dans plusieurs vagues est conservée comme structure de panel et non traitée comme une duplication erronée.
@@ -212,6 +229,8 @@ Les scripts d'analyse et les rapports agrégés sont versionnés dans le dépôt
 
 - D'Acunto, F., & Weber, M. (2024). Why Survey-Based Subjective Expectations Are Meaningful and Important. *Annual Review of Economics*, 16, 329–357. https://doi.org/10.1146/annurev-economics-091523-043659
 - European Central Bank. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. Occasional Paper Series No. 287. https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op287~ea7eebc23f.en.pdf
+- European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata Guide*, version 10 (23 October 2026). https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
+- European Central Bank. (2026). *Consumer Expectations Survey: Data and Methodological Information*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html
 - European Central Bank. (2026). *Consumer Expectations Survey: Guide to the Computation of Aggregate Statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
 - Federal Reserve Bank of New York. (2026). *Survey of Consumer Expectations: Public Microdata and Core Questionnaire*. https://www.newyorkfed.org/microeconomics/sce
 - Greenacre, M. (2017). *Correspondence Analysis in Practice* (3rd ed.). Chapman & Hall/CRC.
