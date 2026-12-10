@@ -53,6 +53,10 @@ GitHub Actions executes the tests and pipeline on relevant pushes and manual dis
 - The run-81 quarterly extension is validated: 75,227 French quarterly records across 26 waves, with 99.960% exact A0010 × A0030 matching to monthly measures. Q2302 has N = 3,001 / 1,301 respondents and weak within-person support (711 singletons); Q2352 has N = 41,167 / 10,717 respondents. Weighted M3 WPIV predictors are not significant under respondent-only or two-way clustering for either outcome. Both remain secondary/non-confirmatory subjective probabilities, not realised job transitions.
 - `run_manifest.json`: software/config hashes and stage statuses.
 
+## Economic identification audit
+
+`docs/ECONOMIC_IDENTIFICATION_AUDIT.md` documents the implemented M0–M3 estimands, what respondent and wave fixed effects do and do not identify, the leave-one-out quintile × wave construction, the current run-81 interpretation, and the additional aggregate diagnostics required before making stronger claims. This is a design-level audit only: it does not change the frozen confirmatory specification or convert conditional associations into causal effects. The next step is a separate exploratory diagnostic stage on the exact French M3 sample.
+
 ## Scientific safeguards
 
 The code does not infer undocumented variable mappings, silently reallocate incomplete probability vectors, winsorize the primary sample, pool the old and new probability instruments without harmonisation, or interpret predictive associations as causal effects. The official CES terms prohibit re-identification and external individual linkage; only aggregate research outputs are retained.
