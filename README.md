@@ -103,7 +103,7 @@ Audit final : la CFA ordinale WLSMV à un facteur de confiance institutionnelle 
 - [Architecture gate et protocole de recherche des dimensions communes entre blocs](docs/PSYCHOBUSINESS_ARCHITECTURE_GATE.md) : hypothèses B1–B4, MFA équilibrée par bloc, validation hors échantillon et règles d'acceptation/refus.
 
 - [Rapport MFA équilibrée Background–Monthly vague 81](docs/psychobusiness_block_balanced_mfa_wave81.md) : N = 19 272 ; première recherche de dimensions communes, sans facteur global partagé fort identifié.
-- CCA régularisée hors échantillon et permutations intra-pays : workflow ajouté, résultats en attente ([script](scripts/run_psychobusiness_regularized_cca.py)).
+- CCA régularisée hors échantillon et permutations intra-pays : résultats terminés sur les vagues 73, 76 et 81 ; les corrélations de test, intervalles bootstrap et diagnostics leave-one-country-out sont documentés dans [la synthèse CCA bootstrap](docs/psychobusiness_cca_bootstrap_validation.md), [la synthèse temporelle](docs/psychobusiness_regularized_cca_temporal.md) et [les résultats LOCO](docs/psychobusiness_loco_cca_temporal.md).
 
 - [Stabilité temporelle des ponts CCA Background–Monthly (vagues 73/76/81)](docs/psychobusiness_regularized_cca_temporal.md) : deux associations interblocs répliquées, sous-espace stable, sans facteur latent global validé.
 - [CFA ordinale de la confiance institutionnelle](docs/monthly_wave80_trust_cfa_invariance.md) : modèle réflexif unidimensionnel non validé ; cinq items conservés séparément.
