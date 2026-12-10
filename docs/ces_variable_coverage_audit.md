@@ -202,10 +202,21 @@ A respondent-wave panel can now be constructed without guessing the join keys: B
 The official category-label workbook has now been integrated into the availability pipeline. This corrects an important weakness of a simple nonblank audit: some positive codes represent “Skipped” or “Don’t know,” not a substantive scale response.
 
 In the Background knowledge block:
-- `b5020` code 1 is labelled “Skipped”; the preliminary category audit counted 134,503 such records (79.22% of the Background rows). Code 4 is “Don’t know” (6,898; 4.06%). An earlier negative-sentinel audit also found 167 `-888` values. These are not ordinary correct/incorrect answers.
-- `b5030` code 4 is “Don’t know” (15,065; 8.87%); `b5040` code 3 is “Don’t know” (39,600; 23.32%); `b5050` code 5 is “Don’t know” (26,029; 15.33%).
-- These counts are not silently deleted or recoded. “Don’t know” may be a meaningful answer category for financial-knowledge analysis, while “Skipped” and structural nonapplicability need different treatment.
+- `b5020` code 1 is labelled “Skipped”; the audit counted 134,503 such records (79.22% of Background rows), plus 167 `-888` skip sentinels. Code 4 is “Don’t know” (6,898; 4.06%). Only 28,217 records (16.62%) remain scale-usable after these categories are separated.
+- `b5030` code 4 is “Don’t know” (15,065; 8.87%); 90.72% remain scale-usable after `-888` skips. `b5040` code 3 is “Don’t know” (39,600; 23.32%); 76.40% remain scale-usable. `b5050` code 5 is “Don’t know” (26,029; 15.33%); 84.47% remain scale-usable.
+- “Don’t know” is an explicit response category, not ordinary item nonresponse. It may be retained as a separate MCA modality or scored under a validated financial-literacy scoring rule. “Skipped,” “Prefer not to answer,” structural nonapplicability and unresolved sentinel codes are tracked separately.
 
 The corrected pipeline now reads the official category workbook, retains category labels, counts positive special-response modalities and standard negative sentinel codes, and separates nonresponse, explicit unknown, structural nonapplicability and unresolved special codes. Its latest validation run is [48565333658](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48565333658).
 
 No composite financial-literacy score or latent factor is calculated yet. First we must confirm whether these responses are routed by survey design, whether the item was asked to all respondents, and how the ECB documentation defines the skip logic.
+
+
+## 13. Reconciliation with the ECB observation-count workbook
+
+The official `CES_microdata_numobs.xlsx` counts were compared with the released respondent CSVs:
+
+- Monthly: every country-by-wave cell in the released files matches the official observation-count workbook exactly for all waves audited (25–81).
+- Quarterly: every country-by-wave cell in the released 2026 file (waves 73, 76, 79) matches the official observation-count workbook exactly.
+- Background: the released CSV has 169,785 unique respondent IDs, while the official workbook reports 157,951 unique Background observations. The country totals also differ in every country. The CSV exceeds the workbook total by 11,834 records.
+
+The Background discrepancy is unresolved. It may reflect a metadata snapshot that predates the current CSV, but that explanation is not yet verified. Importantly, all 158,347 unique Monthly IDs and all 32,115 Quarterly IDs are present in the 169,785-row Background CSV. Do not silently trim, deduplicate or discard these records to force agreement with the older metadata count. The Background file's release/version provenance must be reconciled with the ECB before treating its count as final.
