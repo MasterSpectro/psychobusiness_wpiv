@@ -1,0 +1,137 @@
+# Psychobusiness — synthèse de la démonstration empirique (CES, état au 10 décembre 2026)
+
+**Statut scientifique :** résultats exploratoires reproductibles et associations inter-blocs documentées ; la validation d'un construit psychologique global, d'une typologie et d'un indice composite n'est pas acquise.
+
+## 1. Question et proposition empirique
+
+Psychobusiness étudie comment les perceptions économiques, les anticipations subjectives, les connaissances financières, les attitudes de confiance, les préférences et les contextes socio-économiques s'organisent et sont associés aux anticipations économiques des ménages.
+
+La proposition testable n'est pas que « la psychologie détermine l'économie ». Elle est plus limitée et falsifiable :
+
+> Les anticipations économiques déclarées par les ménages sont associées à plusieurs dimensions observables de leur rapport à l'économie ; ces associations peuvent être mesurées, reproduites dans le temps et comparées entre pays, sous réserve de la qualité des instruments et de la comparabilité des mesures.
+
+Le programme distingue quatre niveaux qui ne doivent pas être confondus :
+1. **Indicateurs observés** : réponses aux items CES.
+2. **Structures multivariées** : axes ou dimensions statistiques exploratoires.
+3. **Construits latents** : dimensions psychologiques exigeant une validation de mesure spécifique.
+4. **Indices ou profils Psychobusiness** : produits analytiques dérivés, qui ne seront envisagés qu'après validation des niveaux précédents.
+
+## 2. Données, périmètre et qualité
+
+Le programme utilise les microdonnées CES de la BCE : module Background, Monthly et, lorsque les univers le permettent, Quarterly. Les analyses documentées sont fondées sur les fichiers et vagues indiqués dans chaque rapport technique.
+
+### 2.1 Contrôles techniques franchis
+
+- Le fichier Background audité contient 169 785 identifiants distincts non vides, sans doublon d'identifiant ni conflit pays.
+- Les 158 347 identifiants observés dans les fichiers Monthly 2022–2026 sont retrouvés dans le Background audité ; aucun identifiant Monthly du périmètre testé n'est absent du Background.
+- La jointure technique est vérifiée sur l'identifiant répondant, avec contrôle du pays. Le niveau individu-vague reste la clé d'analyse des observations répétées.
+- Les modules et leurs pondérations sont distincts : Monthly `WGT`, Quarterly `WGT_Q`, Topical `WGT_T`. Les poids ne sont pas interchangeables.
+- L'incohérence entre le CSV Background courant (169 785) et le tableau de dénombrement des métadonnées (157 951) est reproduite dans la diffusion BCE consultée. Le nombre 157 951 n'est donc pas utilisé comme dénominateur du CSV courant ; la provenance et l'horodatage doivent rester documentés.
+- Les réponses spéciales, les univers conditionnels, les grilles probabilistes et les changements de codage sont traités séparément. Les grilles probabilistes anciennes et nouvelles ne sont pas fusionnées sans harmonisation documentée.
+
+Ces contrôles autorisent les analyses portant sur les blocs et échantillons explicitement audités. Ils ne signifient pas que toutes les variables CES peuvent être combinées dans une matrice unique.
+
+## 3. Résultats multivariés par bloc
+
+### 3.1 Background : attitudes, connaissances et décisions
+
+L'ACM sur dix variables Background utilise 165 882 observations complètes. Les cinq premiers axes expliquent 18,44 % de l'inertie. Les réponses aux quatre questions objectives de connaissance financière et leurs modalités « Don't know » dominent les premiers axes ; la confiance, l'inégalité perçue, l'horizon de planification et les décisions financières contribuent davantage à d'autres axes.
+
+La solution est reproductible entre deux moitiés stratifiées par pays : les corrélations des profils de contributions sur les cinq premiers axes vont de 0,994 à 1,000. Les profils des trois premiers axes sont globalement plus cohérents entre pays que les axes ultérieurs. L'exclusion des « Don't know » donne une inertie cumulée proche (18,27 %), mais élimine environ 34 % des observations et peut introduire un biais de sélection.
+
+**Interprétation :** le Background présente une structure descriptive multidimensionnelle reproductible dans l'échantillon, mais les axes ne sont pas encore des facteurs psychologiques validés et ne doivent pas recevoir de noms substantiels définitifs.
+
+### 3.2 Connaissances financières : mesure subjective et réponses objectives
+
+Les quatre items objectifs corrigés selon les clés officielles donnent un KR-20 de 0,462. La corrélation de Spearman entre auto-évaluation et nombre de réponses correctes est de 0,204. Les items ont des corrélations positives mais modestes.
+
+**Décision :** ne pas présenter les quatre questions comme une échelle unidimensionnelle validée de littératie financière. Conserver séparément auto-évaluation, réponses correctes et « Don't know ». Le nombre de bonnes réponses peut être utilisé comme prédicteur descriptif, avec cette réserve explicite.
+
+### 3.3 Anticipations qualitatives Monthly
+
+Une ACM pondérée sur treize items qualitatifs est reproductible sur les vagues 73, 76, 79, 80 et 81, avec 19 268 à 20 111 observations par vague, onze pays et 60 catégories observées. Les cinq premiers axes expliquent entre 30,37 % et 31,23 % de l'inertie. Les corrélations des profils de contributions entre vague 81 et les vagues précédentes vont de 0,914 à 0,998.
+
+Une sensibilité par rangs ordinaux a également été menée sur la vague 81. Elle confirme qu'une représentation ordinale complémentaire est possible, mais sa variance expliquée n'est pas directement comparable à l'inertie de l'ACM et certains axes sont moins stables.
+
+**Interprétation :** le bloc qualitatif présente une structure descriptive temporellement reproductible ; ce résultat ne constitue pas un test formel d'invariance longitudinale.
+
+### 3.4 Confiance institutionnelle
+
+Les cinq évaluations de confiance institutionnelle (0–10) sont disponibles aux vagues 74, 77 et 80, et non à la vague 81. Sur les répondants complets, l'alpha standardisé varie de 0,9392 à 0,9406 ; la première composante explique 80,56 % à 80,91 % de la variance des rangs. Les matrices de corrélations pondérées et les contributions de la première composante se reproduisent fortement entre vagues.
+
+**Interprétation :** bloc observé fortement cohérent et temporellement reproductible. La forte cohérence peut aussi signaler une redondance des items ; elle ne remplace pas une CFA/IRT ordinale ni un test d'invariance.
+
+### 3.5 Distributions probabilistes d'anticipations
+
+Sur la vague 81, les intersections valides des vecteurs de probabilité prix, prix immobiliers et revenus sont élevées. Le bloc MAM–ERPS à six caractéristiques (trois approximations de changement attendu et trois mesures ERPS d'incertitude ordinale) présente une structure PCA pondérée claire : PC1 est dominée par les trois mesures ERPS ; les composantes suivantes distinguent surtout les anticipations de prix, de prix immobiliers et de revenus. La solution est très proche entre pondération et non-pondération, et les profils de contributions se reproduisent entre deux moitiés stratifiées.
+
+La représentation ERPS est retenue comme mesure d'incertitude ordinale car elle accepte les distributions clairsemées et multimodales. Les changements attendus MAM restent des approximations par milieux de classes, et non les moments officiels obtenus par ajustement triangulaire ou bêta généralisé BCE.
+
+**Interprétation :** les réponses probabilistes contiennent une structure commune d'incertitude subjective, distincte des niveaux d'anticipation attendue. Il s'agit de caractéristiques statistiques de distributions d'anticipations, pas encore de dimensions psychologiques.
+
+## 4. Pont empirique entre Background et anticipations économiques
+
+### 4.1 Vague 81 : associations inter-blocs
+
+La fusion Background–Monthly vague 81 fournit 20 035 correspondances techniques et 19 272 cas complets dans onze pays. Les modèles pondérés incluent des effets fixes pays et des blocs de variables Background.
+
+Le pouvoir explicatif pondéré en échantillon est modeste : R² de 3,41 % à 6,95 % selon l'issue. Les contributions conditionnelles sont différenciées :
+- confiance et inégalité perçue : bloc le plus contributif pour l'approximation de variation attendue des prix (partial R² = 2,70 %) ;
+- connaissances financières : bloc le plus contributif pour l'incertitude ERPS des prix (2,99 %), des prix immobiliers (2,57 %) et des revenus (2,69 %) ;
+- risque, planification et contrôle des décisions : contributions plus faibles dans cette spécification.
+
+Le holdout aléatoire 70/30 stratifié par pays conserve des R² pondérés positifs sur les six issues (2,15 % à 6,22 %), mais inférieurs aux R² d'entraînement. C'est une validation interne à la même vague, et non une validation temporelle ou externe.
+
+### 4.2 Réplication temporelle
+
+Les modèles Background–Monthly sont répétés sur les vagues 73, 76 et 81, avec 19 272 à 19 422 cas complets par vague et onze pays. Les blocs de confiance/inégalité expliquent conditionnellement 2,24 % à 2,70 % de la variation de l'approximation d'anticipation des prix. Le coefficient de confiance généralisée est négatif dans les trois vagues. Le bloc de connaissances est le plus grand bloc conditionnel dans les six modèles d'incertitude ERPS, avec des partial R² allant de 2,01 % à 3,03 %.
+
+Les R² globaux restent modestes (environ 3,4 % à 8,8 %). Les répondants peuvent se répéter entre vagues : il s'agit d'une réplication temporelle des associations, pas d'échantillons indépendants.
+
+### 4.3 Hétérogénéité entre pays
+
+Les corrélations descriptives non ajustées montrent une hétérogénéité réelle, notamment pour les connaissances et l'incertitude. Les modèles ajustés avec rangs pondérés intra-pays montrent, en vague 81, des pentes négatives de confiance vers l'anticipation des prix dans les onze pays, et des pentes positives de l'accord avec l'énoncé sur les inégalités vers l'anticipation des prix dans les onze pays. Les pentes de connaissance vers les trois incertitudes ERPS sont négatives dans les onze pays dans ces modèles ajustés.
+
+Les interactions pays sont détectables, mais n'ajoutent que 0,33 % à 0,47 % de R² partiel. Les p-values HC3 ne constituent pas une inférence complète tenant compte du plan de sondage CES. Les résultats indiquent des intensités nationales différentes, pas onze types psychologiques nationaux.
+
+## 5. Synthèse de la preuve disponible
+
+| Proposition | État des preuves | Conclusion autorisée |
+|---|---|---|
+| Les réponses économiques CES sont multidimensionnelles | Soutien descriptif dans plusieurs blocs | Plusieurs structures statistiques observables existent |
+| Certaines structures sont reproductibles | Soutien split-half et temporel dans les blocs testés | Les profils ne semblent pas être de simples artefacts d'une seule vague ou moitié |
+| Les caractéristiques Background sont liées aux anticipations | Soutien sur vague 81 et répétition sur vagues 73/76/81 | Associations inter-blocs modestes mais répétées |
+| Les associations sont identiques dans tous les pays | Non | Les directions ajustées peuvent être communes, mais les amplitudes varient |
+| Les connaissances financières forment une échelle validée | Non | Les items et réponses « Don't know » doivent rester séparés |
+| Une typologie universelle des ménages est établie | Non testé | Aucune typologie ne doit être publiée à ce stade |
+| Un indice Psychobusiness global est validé | Non | Aucun score global ne doit être calculé ou commercialisé |
+| Psychobusiness démontre une causalité psychologique | Non | Les résultats sont associatifs et descriptifs |
+
+## 6. Conclusion scientifique provisoire
+
+Les analyses CES apportent un soutien empirique initial à la proposition centrale de Psychobusiness : les anticipations économiques déclarées ne sont pas isolées des attitudes, connaissances et perceptions des répondants. Plusieurs blocs observés présentent des structures multivariées reproductibles, et certaines associations entre caractéristiques Background et anticipations Monthly sont modestes mais répétées dans le temps et dans les onze pays.
+
+La démonstration est donc **plus avancée qu'une simple intuition**, mais elle reste une démonstration exploratoire d'associations et de structures descriptives. Elle ne valide pas encore une théorie causale, une échelle psychométrique générale, des profils de ménages ni un indice composite.
+
+La formulation scientifique défendable à ce stade est :
+
+> **Psychobusiness est un cadre empirique d'analyse multidimensionnelle des relations entre attitudes, connaissances, perceptions et anticipations économiques des ménages. Les premiers résultats CES montrent des structures observables reproductibles et des associations inter-blocs répliquées, dont l'ampleur et la stabilité varient selon les dimensions, les issues et les pays.**
+
+## 7. Travaux requis avant une démonstration forte
+
+1. **Validation temporelle prédictive stricte :** entraîner sur une vague antérieure et tester sur une vague ultérieure, en rapportant séparément les répondants récurrents et les répondants nouveaux. Le script et workflow wave 73 → wave 81 sont ajoutés ; les résultats ne doivent être intégrés qu'après succès du run.
+2. **Mesure ordinale formelle :** CFA/IRT ou modèles latents catégoriels, avec corrélations polychorïques lorsque les distributions et catégories le permettent ; vérifier la convergence et la stabilité des solutions.
+3. **Invariance pays-vagues :** tester successivement l'invariance configurationnelle, métrique et scalaire avant toute comparaison des moyennes latentes. Si l'invariance échoue, rapporter les différences de fonctionnement des items et limiter les comparaisons.
+4. **Validation externe :** relier les dimensions à des résultats non utilisés pour les construire, définis à l'avance, et vérifier le gain par rapport à des modèles de référence.
+5. **Profils :** ne lancer les classifications qu'après validation des dimensions ; comparer classes latentes et méthodes de clustering, avec bootstrap, stabilité, taille minimale et validation sur échantillon réservé.
+6. **Pondérations et incertitude :** documenter le plan d'échantillonnage, comparer pondérations et non-pondérations et, si les variables de plan sont disponibles, produire une inférence tenant compte du plan CES. HC3 seul ne suffit pas.
+7. **Reproductibilité :** conserver les scripts, versions, graines, manifestes, rapports agrégés et contrôles de confidentialité. Ne publier aucune ligne, identifiant, score individuel ou prédiction individuelle.
+
+## 8. Références méthodologiques
+
+- Watkins, M. W. (2018). *Exploratory Factor Analysis: A Guide to Best Practice*. Journal of Black Psychology, 44(3), 219–246. https://doi.org/10.1177/0095798418771807
+- *Psychological, psychiatric, and behavioral sciences measurement scales: best practice guidelines for their development and validation* (2024). Frontiers in Psychology. https://doi.org/10.3389/fpsyg.2024.1494261
+- *One Size Doesn’t Fit All: Using Factor Analysis to Gather Validity Evidence When Using Surveys in Your Research*. https://pmc.ncbi.nlm.nih.gov/articles/PMC6757227/
+- *Measurement Invariance Conventions and Reporting: The State of the Art and Future Directions for Psychological Research*. https://pmc.ncbi.nlm.nih.gov/articles/PMC5145197/
+- Krüger, F. & Pavlova, L. (2023). *Quantifying subjective uncertainty in survey expectations*. International Journal of Forecasting. https://doi.org/10.1016/j.ijforecast.2023.06.001
+- European Central Bank (2026). *Consumer Expectations Survey: Guide to the computation of aggregate statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
