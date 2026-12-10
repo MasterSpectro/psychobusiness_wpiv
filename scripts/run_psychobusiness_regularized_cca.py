@@ -173,7 +173,7 @@ def run_mode(xraw,yraw,w,country,mode,x_names,y_names,seed):
     test_scores_x=xte@wx;test_scores_y=yte@wy
     train_structure={"background":structure_correlations(xtr,train_scores_x,w[tr],kept_x,12),
                      "monthly_probability":structure_correlations(ytr,train_scores_y,w[tr],kept_y,len(kept_y))}
-    test_structure={"background":structure_correlations(xte,test_scores_x,w[te],kept_x,12),
+    test_structure={"background":structure_correlations(xte,test_scores_x,w[te],kept_x,len(kept_x)),
                     "monthly_probability":structure_correlations(yte,test_scores_y,w[te],kept_y,len(kept_y))}
     train_corr=[wcorr(train_scores_x[:,j],train_scores_y[:,j],w[tr]) for j in range(k)]
     test_corr=[wcorr(test_scores_x[:,j],test_scores_y[:,j],w[te]) for j in range(k)]
