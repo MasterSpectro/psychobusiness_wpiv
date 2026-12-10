@@ -220,3 +220,16 @@ The official `CES_microdata_numobs.xlsx` counts were compared with the released 
 - Background: the released CSV has 169,785 unique respondent IDs, while the official workbook reports 157,951 unique Background observations. The country totals also differ in every country. The CSV exceeds the workbook total by 11,834 records.
 
 The Background discrepancy is unresolved. It may reflect a metadata snapshot that predates the current CSV, but that explanation is not yet verified. Importantly, all 158,347 unique Monthly IDs and all 32,115 Quarterly IDs are present in the 169,785-row Background CSV. Do not silently trim, deduplicate or discard these records to force agreement with the older metadata count. The Background file's release/version provenance must be reconciled with the ECB before treating its count as final.
+
+
+## 14. Background response distributions by country
+
+The aggregate country-level response-pattern workflow completed successfully ([run 48566203186](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48566203186)). It confirms that the high skip/unknown rates in the financial-knowledge block are not isolated to one country:
+
+- `b5020` “Skipped” (code 1) ranges from 69.64% to 84.06% of country samples; “Don’t know” (code 4) ranges from 2.50% to 6.50%.
+- `b5030` “Don’t know” ranges from 6.39% to 12.21%.
+- `b5040` “Don’t know” ranges from 16.04% to 28.88%.
+- `b5050` “Don’t know” ranges from 8.13% to 19.58%.
+- `b4050` skipped responses range from 0.90% to 1.67%; `b4020` skipped responses are generally below 0.13%.
+
+These are unweighted country proportions because no Background weight is present in the released CSV. They are descriptive, not population estimates. The cross-country consistency of the `b5020` skip pattern makes it especially important to inspect the exact question, routing and fieldwork instructions before interpreting it as respondent refusal or lack of knowledge.
