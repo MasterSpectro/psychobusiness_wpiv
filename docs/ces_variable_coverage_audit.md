@@ -233,3 +233,35 @@ The aggregate country-level response-pattern workflow completed successfully ([r
 - `b4050` skipped responses range from 0.90% to 1.67%; `b4020` skipped responses are generally below 0.13%.
 
 These are unweighted country proportions because no Background weight is present in the released CSV. They are descriptive, not population estimates. The cross-country consistency of the `b5020` skip pattern makes it especially important to inspect the exact question, routing and fieldwork instructions before interpreting it as respondent refusal or lack of knowledge.
+
+
+## 15. Probabilistic expectations: strict ECB validity rules
+
+The ECB's March 2026 *Guide to the computation of aggregate statistics* confirms that respondents allocate 100 percentage points across mutually exclusive bins. The ECB excludes distributions whose total is not exactly 100 and does not estimate distributions when exactly two non-adjacent bins are selected. For eligible responses, it fits a triangular distribution for one or two adjacent bins and a generalised beta distribution for three or more selected bins. See the [ECB aggregate-statistics guide](https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.et.pdf) and the [ECB microdata guide for C1152](https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf).
+
+The strict aggregate-only validation produced:
+
+| Probability family | Complete vectors | Sum exactly 100 | ECB distribution-eligible* |
+|---|---:|---:|---:|
+| Prices, old 8-bin (`c1150`) | 104,772 | 99,855 (95.31%) | 99,449 (94.92%) |
+| Prices, new 10-bin (`c1152`) | 1,034,925 | 1,017,507 (98.32%) | 1,011,524 (97.74%) |
+| Income, old 8-bin (`c3250`) | 104,772 | 98,814 (94.31%) | 98,216 (93.74%) |
+| Income, new 10-bin (`c3251`) | 1,034,925 | 1,019,597 (98.52%) | 1,011,991 (97.78%) |
+
+*ECB distribution-eligible means complete, all component values within 0–100, exact sum of 100, and not a two-non-adjacent-bin allocation. It does not yet mean that a fitted distribution or derived score has been calculated.
+
+### Zero-vector and country-specific anomalies
+
+Some vectors are fully populated numerically but assign zero to every bin. These are not blank cells and would be missed by a simple completion-rate audit. The zero-vector counts are 4,386 (old price), 5,643 (old income), 5,902 (new price) and 8,747 (new income). They are invalid under the ECB's 100-point rule.
+
+The zero-vector issue is concentrated in Germany and France:
+- Old 8-bin price vectors: zero-vector rates 10.9% in DE and 10.7% in FR.
+- Old 8-bin income vectors: 14.1% in DE and 13.4% in FR.
+- New 10-bin price vectors: 2.1% in DE and 1.3% in FR.
+- New 10-bin income vectors: 2.9% in DE and 2.0% in FR.
+
+This country-specific pattern requires investigation against the raw questionnaire/export process. Do not treat zero vectors as valid probability distributions, and do not impute them. The strict audit has not yet estimated subjective means, variances or IQRs.
+
+The old and new bin systems are an official questionnaire break at wave 31 (July 2022); they must remain separate in the raw data. Any harmonisation should be an explicit sensitivity analysis, not a direct concatenation of the probability columns.
+
+The strict probability-vector workflow succeeded: [run 48567090447](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48567090447). Its aggregate artifact is `psychobusiness-ces-probability-vector-audit`.
