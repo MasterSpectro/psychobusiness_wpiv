@@ -66,11 +66,11 @@ def main():
  merged["knowledge_dk"]=merged[[f"{v}_dk" for v in DK]].sum(axis=1,min_count=4)
  # Keep categories nominal in the regression rather than impose linear spacing.
  cat_vars=["b4010","b4020","b4050","b4100","b4150","b5010"]
- for v in cat_vars:merged[v]=merged[v].astype("string").str.strip()
+ for v in cat_vars:merged[v]=merged[v].astype("string").str.strip().replace(list(SKIP),pd.NA)
  merged["knowledge_correct"]=merged["knowledge_correct"].astype("Int64").astype("string")
  merged["knowledge_dk"]=merged["knowledge_dk"].astype("Int64").astype("string")
  outcomes=[f"{fam}_{metric}" for fam in FAMILIES for metric in ["mam_mean","erps"]]
- predictors=["C(b4010)","C(b4020)","C(b4050)","C(b4100)","C(b4150)","C(b5010)","C(knowledge_correct)","C(knowledge_dk)","C(country)"]
+ predictors=["C(b4010)","C(b4020)","C(b4050)","C(b4100)","C(b4150)","C(b5010)","C(knowledge_correct)","C(knowledge_dk)","C(a0020)"]
  block_terms={
   "decision_control":["C(b4010)"],
   "planning_horizon":["C(b4020)"],
