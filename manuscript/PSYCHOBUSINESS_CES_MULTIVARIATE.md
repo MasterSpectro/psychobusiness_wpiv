@@ -111,7 +111,36 @@ Cette stabilité est descriptive ; elle ne remplace pas un test d'invariance lon
 
 ### 4.3 Confiance institutionnelle
 
-Cinq items de confiance institutionnelle sont disponibles aux vagues 74, 77 et 80. L'alpha standardisé varie de 0,9392 à 0,9406 et la première composante explique 80,56 % à 80,91 % de la variance des rangs ; ces résultats restent descriptifs et ne suffisent pas à valider une échelle réflexive. La CFA ordinale WLSMV avec identification Wu–Estabrook donne un RMSEA robuste de 0,322 sur l'échantillon global ; l'interprétation est conduite selon le principe qu'une cohérence interne élevée ne suffit pas à établir la validité d'une échelle, laquelle requiert des preuves convergentes, discriminantes et structurelles (Knekta et al., 2019 ; Stefana et al., 2025). la médiane des onze modèles nationaux est 0,287, celle des groupes temporels 0,313 et celle du split-half 0,321. Malgré des CFI/TLI élevés et des SRMR faibles, l'ajustement absolu est contradictoire. Le facteur unidimensionnel n'est donc pas accepté. Les cinq items restent cinq variables observées distinctes, sans score latent ni comparaison de moyennes nationales.
+Les cinq items institutionnels (BCE, Commission européenne, Parlement européen, ONU et banque centrale nationale ; `c8011_1`–`c8011_5`) sont renseignés aux vagues 74, 77 et 80, mais pas en vague 81. En vague 80, 18 679 répondants disposent des cinq réponses valides sur 19 268 observations brutes ; 589 répondants ont au moins une réponse « Don't know » et sont exclus de la CFA. L'alpha standardisé varie de 0,9392 à 0,9406 et la première composante explique 80,56 % à 80,91 % de la variance des rangs. Ces résultats décrivent une forte cohérence observée, mais ne suffisent pas à valider une échelle réflexive.
+
+La CFA ordinale WLSMV avec paramétrisation theta et identification catégorielle Wu–Estabrook a été réestimée dans le workflow corrigé [48599386585](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48599386585). Les indices robustes du modèle à un facteur sont :
+
+| Échantillon | N / synthèse | CFI robuste | TLI robuste | RMSEA robuste | SRMR |
+|---|---:|---:|---:|---:|---:|
+| Ensemble, vague 80 | 18 679 | 0,9867 | 0,9734 | 0,3216 | 0,0291 |
+| Pays, médiane des 11 modèles | — | 0,989 | 0,979 | 0,287 | 0,026 |
+| Groupes temporels, médiane | — | 0,986 | 0,971 | 0,313 | 0,029 |
+| Split-half, médiane | — | 0,987 | 0,974 | 0,321 | 0,029 |
+
+Le RMSEA robuste est élevé dans le modèle global et dans les onze modèles nationaux (étendue nationale : 0,200–0,352). Les indices CFI/TLI et SRMR sont plus favorables, mais cette contradiction empêche d'accepter le modèle unidimensionnel.
+
+La séquence multigroupe ordinale impose d'abord l'égalité des seuils, puis celle des seuils et des charges. Les indices des modèles sont :
+
+| Groupe | Contraintes | CFI robuste | TLI robuste | RMSEA robuste | SRMR |
+|---|---|---:|---:|---:|---:|
+| Pays, vague 80 | Configuration libre | 0,9877 | 0,9755 | 0,3169 | 0,0283 |
+| Pays, vague 80 | Seuils égaux | 0,9941 | 0,9986 | 0,0765 | 0,0283 |
+| Pays, vague 80 | Seuils + charges égaux | 0,9940 | 0,9987 | 0,0739 | 0,0285 |
+| Vagues 74/77/80 | Configuration libre | 0,9856 | 0,9711 | 0,3158 | 0,0293 |
+| Vagues 74/77/80 | Seuils égaux | 0,9936 | 0,9980 | 0,0836 | 0,0293 |
+| Vagues 74/77/80 | Seuils + charges égaux | 0,9940 | 0,9982 | 0,0779 | 0,0293 |
+| Split-half, vague 80 | Configuration libre | 0,9868 | 0,9735 | 0,3210 | 0,0291 |
+| Split-half, vague 80 | Seuils égaux | 0,9939 | 0,9976 | 0,0973 | 0,0291 |
+| Split-half, vague 80 | Seuils + charges égaux | 0,9943 | 0,9979 | 0,0911 | 0,0291 |
+
+Les tests robustes de différence entre le modèle à seuils égaux et celui à seuils + charges égaux donnent : pays, Δχ² = 257,87, Δdf = 40, p = 1,22 × 10⁻³³ ; groupes temporels, Δχ² = 9,16, Δdf = 8, p = 0,329 ; split-half, Δχ² = 11,07, Δdf = 4, p = 0,0258. L'égalité exacte des charges est donc rejetée entre pays et dans le split-half, mais pas dans la comparaison temporelle. Cette dernière porte sur des groupes disjoints construits en attribuant une seule vague par répondant ; elle ne constitue pas une CFA longitudinale à mesures répétées. Les corrélations résiduelles multigroupes restent inférieures à 0,08 en valeur absolue et aucune ne dépasse 0,10, sans compenser l'insuffisance de l'ajustement global.
+
+**Décision :** le facteur réflexif unidimensionnel de confiance institutionnelle n'est pas accepté. Les cinq items restent cinq variables observées distinctes ; aucun score latent, classement national ou comparaison de moyennes latentes n'est autorisé. La cohérence interne et les associations externes avec la confiance généralisée peuvent être décrites au niveau des items, mais ne démontrent pas l'unidimensionnalité du bloc.
 
 ### 4.4 Distributions probabilistes
 
