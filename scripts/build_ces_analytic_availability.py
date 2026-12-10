@@ -39,6 +39,10 @@ SEED = {
     "wgt", "wgt_q", "wgt_t",
 }
 WEIGHTS = {"wgt": "Monthly", "wgt_q": "Quarterly", "wgt_t": "Topical"}
+OFFICIAL_GUIDE_OVERRIDES = {
+    "c5014": "Expectation for interest rate on savings accounts over the next 12 months - open-ended",
+    "c5114": "Expectation for interest rate on mortgages next 12 months - open-ended",
+}
 CHUNK = 50000
 NEGATIVE_SENTINELS = ("-888", "-999", "-777", "-666", "-555")
 
@@ -91,6 +95,15 @@ def load_metadata() -> dict[str, dict]:
                 "metadata_module": str(row.get("Module", sheet)).strip(),
                 "metadata_sheet": sheet,
             })
+    # The current ECB Microdata Guide (2026, version 10) lists two Monthly
+    # variables missing from the local variables workbook snapshot.
+    for code, label in OFFICIAL_GUIDE_OVERRIDES.items():
+        result[code] = {
+            "official_label": label,
+            "metadata_module": "Monthly",
+            "metadata_sheet": "ECB Microdata Guide 2026 v10 (override)",
+            "metadata_source_status": "official_guide_override_local_workbook_missing",
+        }
     return result
 
 def load_category_labels(variables: set[str]) -> tuple[dict[str, dict[str, str]], dict[str, dict[str, str]]]:
@@ -291,7 +304,9 @@ def main() -> None:
         "metadata_source": str(VARIABLES_BOOK.relative_to(ROOT)),
         "category_metadata_source": str(CATEGORIES_BOOK.relative_to(ROOT)),
         "metadata_reconciliation_warnings": [
-            "The category workbook includes both older c7110/c7120 and current c7111/c7121 labels. The released files contain c7111/c7121; retain the code-version distinction and use the matching current labels."
+            "The local CES_microdata_variables.xlsx snapshot omits c5014 and c5114 although the ECB Microdata Guide 2026 v10 lists them as Monthly open-ended interest-rate expectations; official guide overrides are applied.",
+            "The category workbook includes both older c7110/c7120 and current c7111/c7121 labels. The released files contain both code families; preserve the code-version distinction.",
+            "The ECB observation-count workbook's Background total does not match the released Background CSV; retain this discrepancy pending release/version reconciliation."
         ],
         "files": file_reports,
         "wave_availability": wave_availability,
