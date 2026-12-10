@@ -127,16 +127,25 @@ def load_category_labels(variables: set[str]) -> tuple[dict[str, dict[str, str]]
                 special.setdefault(variable, {})[code] = label
     # Negative sentinel codes may be present in the data even when omitted
     # from a category-label sheet. Retain them as unmapped special codes.
+    default_sentinels = {
+        "-888": "Skipped (standard CES sentinel; confirm variable-specific label)",
+        "-999": "Do not know (standard CES sentinel; confirm variable-specific label)",
+        "-666": "Prefer not to answer (standard CES sentinel; confirm variable-specific label)",
+        "-777": "Unmapped structural/skip sentinel; variable-specific label required",
+        "-555": "Unmapped negative special code",
+    }
     for variable in variables:
-        for code in ("-999", "-888", "-777", "-666", "-555"):
-            special.setdefault(variable, {}).setdefault(code, "Unmapped negative special code")
+        for code, label in default_sentinels.items():
+            special.setdefault(variable, {}).setdefault(code, label)
     return labels, special
 
 
 def classify_special_label(label: str) -> str:
     lower = label.lower()
-    if any(term in lower for term in ("skipped", "don't know", "don’t know", "do not know", "prefer not to answer")):
+    if any(term in lower for term in ("skipped", "prefer not to answer")):
         return "nonresponse"
+    if any(term in lower for term in ("don't know", "don’t know", "do not know")):
+        return "explicit_unknown"
     if any(term in lower for term in ("not applicable", "never had a paid job", "do not have such payment obligation", "have not submitted any applications")):
         return "structural_nonapplicability"
     return "unclassified_special_code"
@@ -219,18 +228,20 @@ def main() -> None:
             item = counts[var]
             special_counts = item["special_code_counts"]
             nonresponse_n = sum(n for code, n in special_counts.items() if special_types.get(var, {}).get(code) == "nonresponse")
+            explicit_unknown_n = sum(n for code, n in special_counts.items() if special_types.get(var, {}).get(code) == "explicit_unknown")
             structural_n = sum(n for code, n in special_counts.items() if special_types.get(var, {}).get(code) == "structural_nonapplicability")
             unclassified_n = sum(n for code, n in special_counts.items() if special_types.get(var, {}).get(code) == "unclassified_special_code")
-            substantive_n = max(0, item["nonblank_n"] - nonresponse_n - structural_n - unclassified_n)
+            scale_usable_n = max(0, item["nonblank_n"] - nonresponse_n - explicit_unknown_n - structural_n - unclassified_n)
             availability[var]["files"].append({
                 "file": filename,
                 "rows": rows,
                 **item,
                 "nonresponse_n": nonresponse_n,
+                "explicit_unknown_n": explicit_unknown_n,
                 "structural_nonapplicability_n": structural_n,
                 "unclassified_special_code_n": unclassified_n,
-                "substantive_n": substantive_n,
-                "substantive_pct": round(100 * substantive_n / rows, 4) if rows else None,
+                "scale_usable_n": scale_usable_n,
+                "scale_usable_pct": round(100 * scale_usable_n / rows, 4) if rows else None,
                 "nonblank_pct": round(100 * item["nonblank_n"] / rows, 4) if rows else None,
             })
 
