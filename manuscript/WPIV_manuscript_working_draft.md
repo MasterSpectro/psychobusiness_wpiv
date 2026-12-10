@@ -15,7 +15,7 @@ Psychobusiness Research Programme
 
 This paper examines whether the distribution of household inflation expectations contains information about subsequent household spending expectations beyond point inflation expectations and observed economic characteristics. Using the French monthly microdata of the ECB Consumer Expectations Survey (CES), the analysis distinguishes individual subjective uncertainty from disagreement across respondents. Individual uncertainty is measured as normalized Shannon entropy over six harmonized probability categories. Group disagreement is measured as the survey-weighted standard deviation of point inflation expectations within income-quintile-by-wave cells, with leave-one-out statistics used to avoid mechanical self-inclusion. The primary outcome is the respondent's household spending expectation at the next monthly wave.
 
-The automated audit currently covers 78 monthly waves (waves 4–81), from April 2020 to September 2026, and identifies 231,240 French respondent-wave records and 15,110 distinct respondents. The complete-case panel estimation sample contains 140,352 observations. In the survey-weighted fixed-effects specification, the coefficient on individual uncertainty is negative but not statistically significant (β = −0.255, p = 0.154). The coefficient on group disagreement is also not statistically significant (β = 0.0075, p = 0.802). The unweighted sensitivity produces a statistically significant coefficient for individual uncertainty (p = 0.027), indicating sensitivity to weighting. Two-way clustering by respondent and wave yields p = 0.149 for H1 and p = 0.813 for H2, leaving both hypotheses unsupported. The joint asymptotic Wald test of U_it and D_gt is not significant (χ²(2) = 2.096, p = 0.351). A twelve-wave temporal holdout shows no material improvement in predictive performance from adding the distributional measures. These findings provide no robust support for H1 or H2 in the French reference specification. The estimates should be read as imprecise conditional associations rather than proof that the underlying effects are exactly zero. They do not constitute a test of the broader Psychobusiness framework.
+The automated audit currently covers 78 monthly waves (waves 4–81), from April 2020 to September 2026, and identifies 231,240 French respondent-wave records and 15,110 distinct respondents. The complete-case panel estimation sample contains 140,352 observations. In the survey-weighted fixed-effects specification, the coefficient on individual uncertainty is negative but not statistically significant (β = −0.255, p = 0.154). The coefficient on group disagreement is also not statistically significant (β = 0.0075, p = 0.802). The unweighted sensitivity produces a statistically significant coefficient for individual uncertainty (p = 0.027), indicating sensitivity to weighting. Two-way clustering by respondent and wave yields p = 0.149 for H1 and p = 0.813 for H2, leaving both hypotheses unsupported. The joint asymptotic Wald test on the full-period group-complete sample is not significant (χ²(2) = 2.096, p = 0.351). A twelve-wave temporal holdout shows no material improvement in predictive performance from adding the distributional measures. These findings provide no robust support for H1 or H2 in the French reference specification. The estimates should be read as imprecise conditional associations rather than proof that the underlying effects are exactly zero. They do not constitute a test of the broader Psychobusiness framework.
 
 **Keywords:** Consumer Expectations Survey; inflation expectations; subjective uncertainty; disagreement; household spending expectations; panel data; entropy.
 
@@ -72,7 +72,7 @@ The main time-varying control set uses C3010, C3110, B7040_QUINTILE and the four
 
 ### 2.3. Questionnaire break in probability allocations
 
-The CES uses C1150 through wave 30 and C1152 from wave 31 onward. The two instruments contain different numbers of response categories. Their raw entropies are therefore not directly comparable. The pre-specified harmonization maps both instruments into six common scenarios:
+The available French microdata begin at wave 4: C1150 is observed in waves 4–30 and C1152 from wave 31 onward. The two instruments contain different numbers of response categories. Their raw entropies are therefore not directly comparable. The pre-specified harmonization maps both instruments into six common scenarios:
 
 | Common scenario | C1150 (waves ≤ 30) | C1152 (waves ≥ 31) |
 |---|---|---|
@@ -146,7 +146,7 @@ The nested specifications are:
 
 The control set includes C3010, C3110, B7040_QUINTILE and age-group indicators. The primary estimator is weighted least squares with respondent and wave fixed effects. Standard errors are clustered by respondent. Two-way clustering by respondent and wave is reported as a sensitivity check.
 
-H1 is evaluated in the complete-case individual panel sample. H2 and M3 are evaluated in the subset with valid leave-one-out group statistics and effective group sample size of at least 100. The current run contains 140,352 observations in each estimation sample.
+H1 is evaluated in the complete-case individual panel sample. H2 and M3 are evaluated in the subset with valid leave-one-out group statistics and effective group sample size of at least 100. In the completed run-81 baseline, both estimation samples contain 140,352 observations.
 
 ### 4.4. Temporal holdout
 
@@ -156,7 +156,7 @@ The final twelve available predictive-origin waves are reserved for temporal eva
 
 ### 5.1. Main weighted fixed-effects estimates
 
-The first complete end-to-end estimation run produced the following primary coefficients:
+The completed run-81 baseline produced the following primary coefficients:
 
 | Hypothesis / variable | Coefficient | Clustered SE | p-value |
 |---|---:|---:|---:|
@@ -242,7 +242,7 @@ The automated linkage identifies 57,449 potential respondent-wave links for C602
 
 The automated robustness package includes weighted versus unweighted estimates, two-way clustered standard errors, and separate M3 specifications using leave-one-out weighted IQR and leave-one-out weighted MAD. The post-wave-32 EMP_STATUS sensitivity contains 67,977 observations and 11,192 respondents. In M2, the coefficient on U_it has p = 0.325; in M3, U_it has p = 0.320 and D_gt has p = 0.437. Neither distributional measure is significant after adding employment status. Exploratory respondent-level Spearman correlations show near-zero associations between mean U_it and B4050 risk attitude (ρ = −0.0115, p = 0.161) and between mean U_it and B4100 trust (ρ = 0.0093, p = 0.257). Mean D_gt has small negative correlations with risk attitude (ρ = −0.0621, p < 0.001) and trust (ρ = −0.1095, p < 0.001). These are descriptive correlations in a large sample, not causal effects; the magnitudes are small. The quarterly employment-probability extension is reported separately below as preliminary secondary evidence. The international CES replication is reported separately in Section 7 and remains exploratory; it does not alter the French reference benchmark.
 
-The joint asymptotic Wald test of H1 and H2 is not significant (χ²(2) = 2.096, p = 0.351), providing no joint evidence that the two distributional measures add conditional information.
+The joint asymptotic Wald test on the full-period group-complete sample is not significant (χ²(2) = 2.096, p = 0.351), providing no joint evidence that the two distributional measures add conditional information.
 
 ## 7. Cross-country replication and strict M3 support sensitivity
 
@@ -367,7 +367,7 @@ For the French reference sample, respondent-only and respondent-plus-wave covari
 | H1: U_it, M2 | −0.25491 | 0.17864 | 0.154 | 0.17666 | 0.149 |
 | H2: D_gt, M3 | +0.00750 | 0.02988 | 0.802 | 0.03168 | 0.813 |
 
-Both p-values remain above 0.05. The joint respondent-clustered Wald test remains χ²(2) = 2.096, p = 0.351. The covariance sensitivity therefore does not alter the French reference conclusion.
+Both p-values remain above 0.05. The joint respondent-clustered Wald test on the full-period group-complete sample remains χ²(2) = 2.096, p = 0.351. The covariance sensitivity therefore does not alter the French reference conclusion.
 
 The run also estimates two-way clustered covariance by respondent and country × wave for the pooled international models. The table compares conventional respondent-clustered and two-way clustered standard errors on the same reference and strict M3 samples; point estimates and sample sizes are unchanged.
 
