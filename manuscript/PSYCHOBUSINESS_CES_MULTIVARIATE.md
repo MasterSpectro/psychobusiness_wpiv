@@ -117,7 +117,7 @@ Cette stabilité est descriptive ; elle ne remplace pas un test d'invariance lon
 
 Les cinq items institutionnels (BCE, Commission européenne, Parlement européen, ONU et banque centrale nationale ; `c8011_1`–`c8011_5`) sont renseignés aux vagues 74, 77 et 80, mais pas en vague 81. En vague 80, 18 679 répondants disposent des cinq réponses valides sur 19 268 observations brutes ; 589 répondants ont au moins une réponse « Don't know » et sont exclus de la CFA. L'alpha standardisé varie de 0,9392 à 0,9406 (Cronbach, 1951) et la première composante explique 80,56 % à 80,91 % de la variance des rangs. Ces résultats décrivent une forte cohérence observée, mais ne suffisent pas à valider une échelle réflexive.
 
-La CFA ordinale WLSMV avec paramétrisation theta et identification catégorielle Wu–Estabrook a été réestimée dans le workflow corrigé [48599386585](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48599386585). Les indices robustes du modèle à un facteur sont :
+La CFA ordinale WLSMV avec paramétrisation theta et identification catégorielle Wu–Estabrook (Wu & Estabrook, 2016) a été réestimée dans le workflow corrigé [48599386585](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48599386585). Les indices robustes du modèle à un facteur sont :
 
 | Échantillon | N / synthèse | CFI robuste | TLI robuste | RMSEA robuste | SRMR |
 |---|---:|---:|---:|---:|---:|
@@ -303,19 +303,18 @@ Les scripts d'analyse et les rapports agrégés sont versionnés dans le dépôt
 
 ## Références
 
-- D'Acunto, F., & Weber, M. (2024). Why Survey-Based Subjective Expectations Are Meaningful and Important. *Annual Review of Economics*, 16, 329–357. https://doi.org/10.1146/annurev-economics-091523-043659
 - Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. *Psychometrika*, 16(3), 297–334. https://doi.org/10.1007/BF02310555
+- D'Acunto, F., & Weber, M. (2024). Why Survey-Based Subjective Expectations Are Meaningful and Important. *Annual Review of Economics*, 16, 329–357. https://doi.org/10.1146/annurev-economics-091523-043659
 - European Central Bank. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. Occasional Paper Series No. 287. https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op287~ea7eebc23f.en.pdf
 - European Central Bank. (2024). *Consumer Expectations Survey: Methodological Information on the Survey*. February 2024.
-- Georgarakos, D., & Kenny, G. (2022). Household spending and fiscal support during the COVID-19 pandemic: Insights from a new consumer survey. *Journal of Monetary Economics*, 129, S1–S14. https://doi.org/10.1016/j.jmoneco.2022.02.007
 - European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata Guide*, version 10 (23 October 2026). https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
 - European Central Bank. (2026). *Consumer Expectations Survey: Data and Methodological Information*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html
 - European Central Bank. (2026). *Consumer Expectations Survey: Guide to the Computation of Aggregate Statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
 - Federal Reserve Bank of New York. (2026). *Survey of Consumer Expectations: Public Microdata and Core Questionnaire*. https://www.newyorkfed.org/microeconomics/sce
-- Greenacre, M. (2017). *Correspondence Analysis in Practice* (3rd ed.). Chapman & Hall/CRC.
 - Georgarakos, D., & Kenny, G. (2022). Household spending and fiscal support during the COVID-19 pandemic: Insights from a new consumer survey. *Journal of Monetary Economics*, 129, S1–S14. https://doi.org/10.1016/j.jmoneco.2022.02.007
-- Hotelling, H. (1936). Relations between two sets of variates. *Biometrika*, 28(3–4), 321–377. https://doi.org/10.1093/biomet/28.3-4.321
+- Greenacre, M. (2017). *Correspondence Analysis in Practice* (3rd ed.). Chapman & Hall/CRC.
 - Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*, 6(2), 65–70. https://www.jstor.org/stable/4615733
+- Hotelling, H. (1936). Relations between two sets of variates. *Biometrika*, 28(3–4), 321–377. https://doi.org/10.1093/biomet/28.3-4.321
 - Knekta, E., Runyon, C., & Eddy, S. (2019). One size doesn't fit all: Using factor analysis to gather validity evidence when using surveys in your research. *CBE—Life Sciences Education*, 18(1), rm1. https://doi.org/10.1187/cbe.18-04-0064
 - Krüger, F., & Pavlova, L. (2024). Quantifying subjective uncertainty in survey expectations. *International Journal of Forecasting*, 40(2), 796–810. https://doi.org/10.1016/j.ijforecast.2023.06.001
 - Kuder, G. F., & Richardson, M. W. (1937). The theory of the estimation of test reliability. *Psychometrika*, 2(3), 151–160. https://doi.org/10.1007/BF02288391
@@ -324,4 +323,5 @@ Les scripts d'analyse et les rapports agrégés sont versionnés dans le dépôt
 - Stefana, A., Damiani, S., Granziol, U., Provenzani, U., Solmi, M., Youngstrom, E. A., & Fusar-Poli, P. (2025). Psychological, psychiatric, and behavioral sciences measurement scales: Best practice guidelines for their development and validation. *Frontiers in Psychology*, 15, 1494261. https://doi.org/10.3389/fpsyg.2024.1494261
 - Tenenhaus, A., & Tenenhaus, M. (2011). Regularized generalized canonical correlation analysis. *Psychometrika*, 76, 257–284. https://doi.org/10.1007/s11336-011-9206-8
 - Tenenhaus, M., Tenenhaus, A., & Groenen, P. J. F. (2017). Regularized generalized canonical correlation analysis: A framework for sequential multiblock component methods. *Psychometrika*, 82(3), 737–777. https://doi.org/10.1007/s11336-017-9573-x
+- Wu, H., & Estabrook, R. (2016). Identification of confirmatory factor analysis models of different levels of invariance for ordered categorical outcomes. *Psychometrika*, 81(4), 1014–1045. https://doi.org/10.1007/s11336-016-9506-0
 - Zhao, Y. (2022). Uncertainty and disagreement of inflation expectations: Evidence from household-level qualitative survey responses. *Journal of Forecasting*, 41(4), 810–828. https://doi.org/10.1002/for.2834
