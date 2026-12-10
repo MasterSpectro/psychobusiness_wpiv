@@ -368,6 +368,7 @@ def main() -> None:
                 "category_labels_json": json.dumps(item.get("category_labels", {}), ensure_ascii=False, sort_keys=True),
                 "special_response_types_json": json.dumps(item.get("special_response_types", {}), ensure_ascii=False, sort_keys=True),
                 "category_metadata_status": item.get("category_metadata_status"),
+                "category_metadata_source_status": item.get("category_metadata_source_status"),
                 "weight_role": item.get("weight_role"),
             })
     inventory_path = ROOT / "outputs" / "psychobusiness_ces_variable_inventory.csv"
