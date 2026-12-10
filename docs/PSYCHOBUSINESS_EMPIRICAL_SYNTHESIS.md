@@ -192,3 +192,12 @@ Le workflow [48596078524](https://github.com/Spectro-Etonam01/psychobusiness_wpi
 **Décision :** les deux ponts interblocs sont transportables entre pays et stables dans le temps au sein du panel CES, sous réserve du centrage local des blocs dans le pays test. La troisième composante n'est pas retenue. Il s'agit de relations statistiques robustes, pas de facteurs psychologiques universels.
 
 Rapport : [LOCO CCA sur les vagues 73/76/81](psychobusiness_loco_cca_temporal.md).
+
+
+## 14. Validité externe du bloc de confiance institutionnelle
+
+L'audit d'ancrages externes [48596460570](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48596460570), sur 19 268 cas complets de la vague 80, montre des corrélations de rang pondérées intra-pays positives entre les cinq items institutionnels et la confiance généralisée b4100 (r = 0,283–0,310 ; IC bootstrap 95 % positifs). Les associations avec la perception des inégalités b4150 sont faibles et négatives (r = −0,023 à −0,102).
+
+**Décision :** soutien convergent/discriminant externe préliminaire ; la confiance institutionnelle est reliée à la confiance généralisée sans s'y réduire, et reste distincte de la perception des inégalités. Les deux ancrages étant des items uniques, cette analyse ne remplace pas une validation discriminante entre facteurs latents.
+
+Rapport : [validité externe du bloc institutionnel](monthly_wave80_trust_external_anchor_validity.md).
