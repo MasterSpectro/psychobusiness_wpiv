@@ -57,3 +57,15 @@ Ce test évalue une comparabilité transversale entre groupes de vagues. Il ne r
 - Rapport agrégé attendu : `outputs/psychobusiness_ordinal_cfa_invariance_trust.json`.
 
 L'exécution doit être terminée avec succès et le rapport examiné avant toute mise à jour des conclusions du manuscrit. Le test du bloc de confiance est un premier jalon ; les items Background de planification, risque, confiance interpersonnelle, inégalité et connaissances ne doivent pas être agrégés en un facteur unique. Plusieurs sont des indicateurs isolés ou des mesures de choix et exigent une stratégie de mesure différente.
+
+
+## 8. Résultats du run threshold-first — 10 décembre 2026
+
+Le run corrigé [48593757423](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48593757423) a convergé pour les comparaisons pays et temporelles ; les diagnostics post-estimation sont positifs. Les comparaisons utilisent désormais la séquence ordinale seuils, puis seuils + charges, sans avertissement de non-nesting.
+
+- Pays, vague 80 : modèle seuils + charges, CFI scaled = 0,99399 ; TLI = 0,99866 ; RMSEA scaled = 0,07394 ; SRMR = 0,02851. Par rapport au modèle seuils, ΔCFI = −0,00009 et ΔRMSEA = −0,00261. Le test WLSMV exact rejette l'égalité stricte (p = 1,22 × 10⁻³³), mais les changements d'ajustement approximatif sont négligeables.
+- Temps, vagues 74/77/80 attribuées à des répondants distincts : CFI scaled = 0,99396 ; TLI = 0,99824 ; RMSEA scaled = 0,07791 ; SRMR = 0,02925. Par rapport au modèle seuils, ΔCFI = +0,00038 et ΔRMSEA = −0,00572 ; le test WLSMV n'est pas significatif (p = 0,329).
+
+Les charges standardisées configurationnelles sont élevées et stables : entre pays, les plages vont de 0,767 à 0,968 selon l'item ; entre vagues, elles vont de 0,806 à 0,942. Le modèle configurationnel libre présente toutefois un RMSEA scaled élevé (~0,316) malgré CFI et SRMR favorables ; ce diagnostic doit rester visible dans toute publication.
+
+**Décision provisoire :** forte cohérence unidimensionnelle et comparabilité temporelle approximative soutenue ; comparabilité pays approximative plausible mais égalité stricte rejetée par le test exact. Ne pas comparer les moyennes latentes par pays sans diagnostics supplémentaires et sans examiner les résidus locaux. Le rapport complet est dans [monthly_wave80_trust_cfa_invariance.md](monthly_wave80_trust_cfa_invariance.md).
