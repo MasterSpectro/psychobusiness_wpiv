@@ -1,0 +1,35 @@
+name: Psychobusiness country moderation interaction models
+on:
+  push:
+    branches: ["research/**"]
+    paths:
+      - "data/raw/ecb.CES_data_background.en.csv"
+      - "data/raw/ecb.CES_data_2026_monthly.en.csv"
+      - "scripts/run_country_moderation_interactions.py"
+      - ".github/workflows/psychobusiness-country-moderation-interactions.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  moderation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install analysis dependencies
+        run: python -m pip install --upgrade pip && pip install pandas numpy statsmodels
+      - name: Fit country moderation models
+        run: python scripts/run_country_moderation_interactions.py
+      - name: Upload aggregate interaction diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-country-moderation-interactions
+          path: outputs/psychobusiness_country_moderation_interactions.json
+          if-no-files-found: error
+          retention-days: 7
