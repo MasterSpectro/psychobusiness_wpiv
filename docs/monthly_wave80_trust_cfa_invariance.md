@@ -1,3 +1,5 @@
+> **Rectificatif méthodologique — 10 décembre 2026 :** le run initial 48595867070 a convergé, mais son résultat n'est pas accepté comme validation. L'ajustement robuste du modèle dit configurationnel était insuffisant (RMSEA scaled = 0,317 pour la comparaison entre pays ; 0,321 pour le split-half ; 0,316 pour les groupes temporels). En outre, la spécification initiale s'appuyait sur l'identification catégorielle implicite de lavaan. Les conclusions de comparabilité présentées ci-dessous sont donc **suspendues** et ne doivent pas être citées comme preuve d'invariance. Une nouvelle estimation avec identification catégorielle explicite Wu–Estabrook via semTools et diagnostics de résidus est en cours (workflow 48598017882 et relance 48598208351). Jusqu'à obtention et audit de ce résultat, le bloc reste un candidat ordinal exploratoire, pas un construit psychométriquement validé.
+
 # Confiance institutionnelle — CFA ordinale et invariance (vagues 74, 77, 80)
 
 **Workflow :** [GitHub Actions run 48593757423](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48593757423)  
