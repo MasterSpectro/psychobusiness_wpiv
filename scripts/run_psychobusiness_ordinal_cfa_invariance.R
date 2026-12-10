@@ -76,10 +76,10 @@ fit_group_models <- function(dat, group_var, label) {
     thresholds_loadings_minus_thresholds=list(delta_cfi=unname(fit_table$thresholds_loadings["cfi.scaled"]-fit_table$thresholds["cfi.scaled"]),
       delta_rmsea=unname(fit_table$thresholds_loadings["rmsea.scaled"]-fit_table$thresholds["rmsea.scaled"]))
   )
-  loading_ranges <- lapply(split(
-    as.data.frame(standardizedSolution(fits$configural))[as.data.frame(standardizedSolution(fits$configural))$op=="=~",],
-    as.data.frame(standardizedSolution(fits$configural))$rhs
-  ),function(z)list(min=min(z$est.std),max=max(z$est.std),mean=mean(z$est.std)))
+  configural_solution <- as.data.frame(standardizedSolution(fits$configural))
+  configural_solution <- configural_solution[configural_solution$op=="=~",]
+  loading_ranges <- lapply(split(configural_solution,configural_solution$rhs),
+    function(z)list(min=min(z$est.std),max=max(z$est.std),mean=mean(z$est.std)))
   list(status="estimated",method="ordinal CFA, WLSMV, theta parameterization; thresholds constrained before loadings (ordinal identification sequence)",
        group_variable=group_var,group_counts=counts,category_audit=category_audit,
        models=lapply(fits,summarize),configural_loading_ranges_by_item=loading_ranges,
