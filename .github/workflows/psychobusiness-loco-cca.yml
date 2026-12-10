@@ -13,8 +13,12 @@ jobs:
   loco-cca:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        wave: ["73","76","81"]
     env:
-      CES_WAVE: "81"
+      CES_WAVE: ${{ matrix.wave }}
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python
@@ -23,12 +27,12 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install --upgrade numpy pandas
-      - name: Run leave-one-country-out regularized CCA
+      - name: Run leave-one-country-out CCA on wave ${{ matrix.wave }}
         run: python scripts/run_psychobusiness_loco_cca.py
       - name: Upload aggregate-only report
         uses: actions/upload-artifact@v4
         with:
-          name: psychobusiness-loco-cca-wave81
-          path: outputs/psychobusiness_loco_cca_wave81.json
+          name: psychobusiness-loco-cca-wave-${{ matrix.wave }}
+          path: outputs/psychobusiness_loco_cca_wave${{ matrix.wave }}.json
           if-no-files-found: error
           retention-days: 7
