@@ -1,4 +1,4 @@
-name: Psychobusiness CES Monthly wave 81 institutional trust block
+name: Psychobusiness CES Monthly wave 80 institutional trust block
 on:
   push:
     branches: ["research/**"]
@@ -28,7 +28,7 @@ jobs:
       - name: Upload aggregate diagnostics
         uses: actions/upload-artifact@v4
         with:
-          name: psychobusiness-monthly-wave81-trust-block
-          path: outputs/psychobusiness_monthly_wave81_trust_block.json
+          name: psychobusiness-monthly-wave80-trust-block
+          path: outputs/psychobusiness_monthly_wave80_trust_block.json
           if-no-files-found: error
           retention-days: 7
