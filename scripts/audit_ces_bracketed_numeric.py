@@ -91,6 +91,9 @@ def main() -> None:
                     "bracket_with_unknown": (bracket_valid & numeric_dk).astype("int64"),
                     "bracket_without_numeric_or_unknown": (bracket_valid & ~numeric_valid & ~numeric_dk).astype("int64"),
                     "numeric_without_bracket": (numeric_valid & ~bracket_valid).astype("int64"),
+                    "numeric_zero_with_bracket": ((num == 0) & bracket_valid).astype("int64"),
+                    "numeric_nonzero_with_bracket": ((num != 0) & numeric_valid & bracket_valid).astype("int64"),
+                    "numeric_negative_with_bracket": ((num < 0) & numeric_valid & bracket_valid).astype("int64"),
                     "neither": (~numeric_valid & ~bracket_valid & ~numeric_dk).astype("int64"),
                 })
                 agg = group.groupby(["country", "wave"]).sum(numeric_only=True).reset_index()
@@ -114,7 +117,9 @@ def main() -> None:
         key = (row["file"], row["numeric_variable"], row["bracket_variable"], row["country"], row["wave"])
         target = combined.setdefault(key, {k: row[k] for k in ["file", "numeric_variable", "bracket_variable", "country", "wave"]})
         for k in ["rows", "numeric_valid", "numeric_unknown", "bracket_valid", "both_valid", "bracket_with_unknown",
-                  "bracket_without_numeric_or_unknown", "numeric_without_bracket", "neither"]:
+                  "bracket_without_numeric_or_unknown", "numeric_without_bracket",
+                  "numeric_zero_with_bracket", "numeric_nonzero_with_bracket",
+                  "numeric_negative_with_bracket", "neither"]:
             target[k] = target.get(k, 0) + row[k]
 
     report = {
