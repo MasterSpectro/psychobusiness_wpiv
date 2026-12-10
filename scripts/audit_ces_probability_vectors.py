@@ -74,6 +74,11 @@ def main() -> None:
                     "non_numeric": nonnumeric.astype("int64"),
                     "range_violation": range_bad.astype("int64"),
                     "sum": row_sum,
+                    "sum_zero": (row_sum == 0).fillna(False).astype("int64"),
+                    "sum_below_99": (row_sum < 99).fillna(False).astype("int64"),
+                    "sum_99_to_101": ((row_sum >= 99) & (row_sum <= 101)).fillna(False).astype("int64"),
+                    "sum_above_101": (row_sum > 101).fillna(False).astype("int64"),
+                    "sum_exact_100": (row_sum == 100).fillna(False).astype("int64"),
                 })
                 agg = base.groupby(["country", "wave"], dropna=False).agg(
                     rows=("complete", "size"),
@@ -83,6 +88,11 @@ def main() -> None:
                     sum_within_0_5pp_n=("sum", lambda x: int(((x - 100).abs() <= 0.5).sum())),
                     sum_within_1pp_n=("sum", lambda x: int(((x - 100).abs() <= 1.0).sum())),
                     sum_within_2pp_n=("sum", lambda x: int(((x - 100).abs() <= 2.0).sum())),
+                    sum_zero_n=("sum_zero", "sum"),
+                    sum_below_99_n=("sum_below_99", "sum"),
+                    sum_99_to_101_n=("sum_99_to_101", "sum"),
+                    sum_above_101_n=("sum_above_101", "sum"),
+                    sum_exact_100_n=("sum_exact_100", "sum"),
                     sum_min=("sum", "min"),
                     sum_mean=("sum", "mean"),
                     sum_median=("sum", "median"),
@@ -94,11 +104,16 @@ def main() -> None:
                         "rows": 0, "complete_vector_n": 0, "non_numeric_rows": 0,
                         "range_violation_rows": 0, "sum_within_0_5pp_n": 0,
                         "sum_within_1pp_n": 0, "sum_within_2pp_n": 0,
+                        "sum_zero_n": 0, "sum_below_99_n": 0,
+                        "sum_99_to_101_n": 0, "sum_above_101_n": 0,
+                        "sum_exact_100_n": 0,
                         "valid_probability_vector_n": 0,
                         "sum_values": [],
                     })
                     for field in ("rows", "complete_vector_n", "non_numeric_rows", "range_violation_rows",
-                                  "sum_within_0_5pp_n", "sum_within_1pp_n", "sum_within_2pp_n"):
+                                  "sum_within_0_5pp_n", "sum_within_1pp_n", "sum_within_2pp_n",
+                                  "sum_zero_n", "sum_below_99_n", "sum_99_to_101_n",
+                                  "sum_above_101_n", "sum_exact_100_n"):
                         target[field] += int(row[field])
                     # Group statistics are recomputed from complete vector sums.
                     sums = base.loc[
@@ -117,6 +132,11 @@ def main() -> None:
                 t["sum_within_0_5pp_n"] += int(((row_sum - 100).abs() <= 0.5).sum())
                 t["sum_within_1pp_n"] += int(((row_sum - 100).abs() <= 1.0).sum())
                 t["sum_within_2pp_n"] += int(((row_sum - 100).abs() <= 2.0).sum())
+                t["sum_zero_n"] = t.get("sum_zero_n", 0) + int((row_sum == 0).sum())
+                t["sum_below_99_n"] = t.get("sum_below_99_n", 0) + int((row_sum < 99).sum())
+                t["sum_99_to_101_n"] = t.get("sum_99_to_101_n", 0) + int(((row_sum >= 99) & (row_sum <= 101)).sum())
+                t["sum_above_101_n"] = t.get("sum_above_101_n", 0) + int((row_sum > 101).sum())
+                t["sum_exact_100_n"] = t.get("sum_exact_100_n", 0) + int((row_sum == 100).sum())
                 t["valid_probability_vector_n"] = t.get("valid_probability_vector_n", 0) + int((complete & (~range_bad) & ((row_sum - 100).abs() <= 1.0)).sum())
                 t["sum_values"].extend(row_sum.dropna().astype(float).tolist())
 
