@@ -49,7 +49,9 @@ The manuscript still needs:
 3. an explicit dynamic-panel bias assessment/correction for the respondent fixed-effects model containing the lagged dependent variable (Nickell-bias issue);
 4. a final confirmation of the exact M3 sample and coefficients from run 87.
 
-The new `economic_identification_diagnostics.py` step completed in run 87, but its JSON has not yet been uploaded. Its same-M3-sample nested models, incremental tests, within-person variation, partial U_it/C1120 association, transformed-design diagnostics and cell-cluster sensitivity must be inspected before writing its numerical findings. It does not, by itself, replace the no-lag and Nickell-bias work above.
+The new `economic_identification_diagnostics.py` step completed successfully in run 87, but its JSON has not yet been uploaded. Its same-M3-sample nested models, incremental tests, within-person variation, partial U_it/C1120 association, transformed-design diagnostics and cell-cluster sensitivity must be inspected before writing its numerical findings. It does not, by itself, replace the no-lag and Nickell-bias work above.
+
+Two additional aggregate-only workflows have been added on the research branch: dynamic-panel sensitivity run [48647956624](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48647956624) (no-lag FE plus Arellano–Bond difference GMM with collapsed lag instruments 2–3 and 2–4) and M3 descriptive-statistics run [48648063522](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48648063522). At the last check they were queued/running and had no final artifacts to review. The GMM output will be accepted only if the instrument count is below the number of groups, AR(2) does not reject, and the Hansen test is not pathological; it is an unweighted dynamic-panel sensitivity, not a replacement for the WGT-weighted FE result.
 
 ## 3. Article 2 — Psychobusiness multivariate: verifiable results and manuscript gaps
 
@@ -115,9 +117,9 @@ The current Background CSV contains 169,785 distinct non-empty identifiers; the 
 
 ## 5. Release gate — remaining work
 
-- [ ] Retrieve the final run-87 artifact and inspect every report against the scripts.
+- [ ] Retrieve the final run-87 artifact and inspect every report against the scripts (run 87 remains in progress; no artifact uploaded).
 - [ ] Reconcile the run-87 M0–M3 table, sample counts, descriptive statistics and economic-identification diagnostics with Article 1.
-- [ ] Estimate the no-lag WPIV specification and a defensible Nickell-bias correction; report changes in estimates and uncertainty.
+- [ ] Review the no-lag FE / Arellano–Bond difference-GMM artifact and the M3 descriptive-statistics artifact; report estimates, instrument diagnostics and uncertainty only after both workflows complete.
 - [x] Complete Article 2's variable/coding/descriptive appendix, canonical structure-loading table, exact ridge/permutation/Holm reporting and factor-analysis spectra (working manuscript and technical appendix updated; final SCE SE cross-check remains).
 - [ ] Trace the 169,785 versus 157,951 identifier-count difference to the source-release/counting rule or preserve it explicitly as unresolved.
 - [ ] Check every table cell and numerical claim in both manuscripts against the final JSON/CSV artifacts and corresponding scripts.
