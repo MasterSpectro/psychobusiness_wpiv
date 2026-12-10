@@ -1,0 +1,71 @@
+# Psychobusiness — état scientifique consolidé au 10 décembre 2026
+
+**Branche de recherche :** research/psychobusiness-multivariate-validation  
+**Périmètre :** validation multivariée et architecture des blocs CES.  
+**Principe :** convergence numérique ≠ validation d'un construit. Chaque bloc doit démontrer ajustement, stabilité, comparabilité et validité externe avant toute intégration.
+
+## 1. Décisions scientifiques actuelles
+
+| Bloc | Résultat | Décision |
+|---|---|---|
+| Background — attitudes et décisions | Structure catégorielle multidimensionnelle ; les axes MCA sont descriptifs et ne sont pas présumés réflexifs. | Conserver comme bloc exploratoire, sans score psychologique unique. |
+| Connaissances objectives | KR-20 = 0,462 ; réponses correctes, incorrectes et « Don't know » doivent rester distinguées. | Ne pas présenter comme échelle unidimensionnelle de littératie financière ; conserver les profils d'items. |
+| Confiance institutionnelle | CFA ordinale WLSMV ; charges élevées ; seuils + charges comparables approximativement dans le temps et entre pays, avec réserve sur l'ajustement configurationnel et le test exact pays. | Conserver comme bloc ordinal distinct ; ne pas comparer les moyennes latentes nationales à ce stade. |
+| Confiance institutionnelle — validité externe | Corrélations intra-pays modérées avec la confiance généralisée (r ≈ 0,28–0,31) ; faibles et négatives avec l'inégalité perçue (r ≈ −0,02 à −0,10). | Soutien convergent/discriminant externe préliminaire ; les ancrages restent des items uniques. |
+| Anticipations probabilistes | MAM et ERPS construits à partir des distributions de probabilités ; ERPS capte la dispersion/incertitude et présente une structure temporelle exploitable. | Conserver les caractéristiques par domaine ; ne pas assimiler ERPS à un trait psychologique. |
+| MFA Background–Monthly | N = 19 272, vague 81 ; premier axe faiblement partagé (r = 0,168 pondéré) ; axes suivants dominés par un bloc. | Pas de facteur global commun dominant dans la MFA. |
+| CCA Background–Monthly | Deux associations canoniques modestes mais hors échantillon, reproduites sur trois vagues et transportées dans les onze pays. | Retenir deux ponts statistiques interblocs, pas deux facteurs latents universels. |
+
+## 2. Deux ponts interblocs retenus provisoirement
+
+**Pont A — profil de réponses de connaissance objective ↔ incertitude anticipative.**
+
+Les réponses aux items b5020, b5030 et b5040 sont associées aux ERPS des distributions de prix, prix immobiliers et revenus. La relation est stable dans les trois vagues, dans les trois partitions par vague et dans les onze validations leave-one-country-out. Elle ne valide pas une échelle de littératie financière, car la cohérence des quatre items de connaissance reste faible.
+
+**Pont B — attitudes sociales/planification ↔ contraste entre anticipations de prix/logement et de revenu.**
+
+Les modalités de b4150, b4100, b4020 et certaines réponses de connaissance sont associées au contraste entre les MAM des prix et du logement, d'une part, et du revenu, d'autre part. La relation est également transportable dans les pays et les vagues, mais elle reste un profil statistique hétérogène, pas une dimension psychologique unitaire.
+
+Les deux ponts sont des associations conditionnelles intra-pays ; ils ne sont ni causaux ni des scores individuels.
+
+## 3. Preuves quantitatives principales
+
+- CCA test pondérée sur trois vagues : composantes 1/2 = 0,273/0,179 (vague 73), 0,236/0,150 (vague 76), 0,258/0,175 (vague 81).
+- Les deux premières associations sont significatives dans les trois partitions de chaque vague (p ≤ 0,002 ; Holm p ≤ 0,006).
+- LOCO pondéré : médianes des corrélations test des composantes 1/2 = 0,228/0,184 (vague 73), 0,231/0,178 (vague 76), 0,244/0,179 (vague 81).
+- La composante 1 est positive et Holm-significative dans les onze pays aux trois vagues ; la composante 2 est positive dans tous les pays et significative dans 10 ou 11 pays selon la vague.
+- Congruence des sous-espaces CCA à deux dimensions entre vagues : cosinus principaux 0,937–0,975 pour Background et 0,964–0,999 pour Monthly.
+- LOCO wave 81 : congruence médiane des chargements des pays exclus avec le modèle global = 0,974/0,967 (Background) et 0,995/0,974 (Monthly) pour les deux composantes.
+
+## 4. Architecture retenue
+
+Psychobusiness doit être construit comme une architecture **modulaire et relationnelle** :
+1. blocs de réponses, attitudes, décisions et connaissances ;
+2. bloc de confiance institutionnelle distinct de la confiance généralisée ;
+3. bloc d'anticipations probabilistes, avec MAM et ERPS par domaine ;
+4. deux ponts statistiques interblocs estimés et validés hors échantillon ;
+5. variables de contexte/pays utilisées comme facteurs de stratification ou de contrôle, pas comme substituts aux dimensions psychologiques.
+
+Aucun facteur général unique, indice global, typologie de ménage ou score individuel n'est validé.
+
+## 5. Portes encore ouvertes
+
+1. **Confiance institutionnelle :** split-half CFA en cours ; puis résidus standardisés et dépendances locales entre institutions.
+2. **CCA :** bootstrap répondant/pays pour quantifier l'incertitude des directions ; test de robustesse aux choix de pénalisation et aux catégories rares.
+3. **Validité discriminante :** tester les ponts contre des modèles de contexte/pays seul et des blocs isolés ; confirmer les libellés officiels des modalités b4020 et b4150 avant de nommer les patterns.
+4. **Externe :** répliquer sur une source indépendante du panel CES avant toute prétention à l'universalité.
+5. **Manuscrit :** intégrer uniquement les résultats dont le protocole, le code, l'artefact agrégé et la décision scientifique sont archivés.
+
+## 6. Fichiers de référence
+
+- Architecture et règles d'acceptation : [PSYCHOBUSINESS_ARCHITECTURE_GATE.md](PSYCHOBUSINESS_ARCHITECTURE_GATE.md)
+- Synthèse empirique : [PSYCHOBUSINESS_EMPIRICAL_SYNTHESIS.md](PSYCHOBUSINESS_EMPIRICAL_SYNTHESIS.md)
+- MFA : [psychobusiness_block_balanced_mfa_wave81.md](psychobusiness_block_balanced_mfa_wave81.md)
+- CCA temporelle : [psychobusiness_regularized_cca_temporal.md](psychobusiness_regularized_cca_temporal.md)
+- CCA leave-one-country-out : [psychobusiness_loco_cca_temporal.md](psychobusiness_loco_cca_temporal.md)
+- CFA confiance institutionnelle : [monthly_wave80_trust_cfa_invariance.md](monthly_wave80_trust_cfa_invariance.md)
+- Validité externe de la confiance : [monthly_wave80_trust_external_anchor_validity.md](monthly_wave80_trust_external_anchor_validity.md)
+
+## 7. Règle de publication
+
+Aucun construit ne sera nommé « validé » sur la seule base d'une convergence ou d'une corrélation significative. Les formulations acceptables doivent préciser le niveau de preuve : exploratoire, cohérence interne, ajustement factoriel, comparabilité, validité externe, transportabilité ou validation indépendante. Les limites et résultats négatifs restent dans le manuscrit.
