@@ -114,3 +114,5 @@ Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV 
 - [Architecture scientifique modulaire — synthèse des validations](docs/PSYCHOBUSINESS_ARCHITECTURE_GATE.md) et [synthèse empirique](docs/PSYCHOBUSINESS_EMPIRICAL_SYNTHESIS.md).
 
 - [LOCO CCA sur les vagues 73/76/81](docs/psychobusiness_loco_cca_temporal.md) : transportabilité des deux premiers ponts interblocs dans les onze pays sur trois vagues.
+
+- [Validité externe de la confiance institutionnelle](docs/monthly_wave80_trust_external_anchor_validity.md) : association modérée avec la confiance généralisée, faible avec l'inégalité perçue.
