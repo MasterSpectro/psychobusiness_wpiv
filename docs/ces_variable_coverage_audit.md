@@ -315,3 +315,6 @@ The latest routing audit used the ECB's numeric sentinel definition (`-999` = �
 - No bracket response occurs when the qualitative item indicates “exactly the same” (`c6010=5` or `c6110=5)); this is consistent with the ECB's automatic zero fill for the open-ended field in that case.
 
 The routing is therefore validated. The next step, if these measures enter the analysis, is to implement the ECB conditional-median procedure for bracketed responses and the weighted 2nd/98th-percentile winsorisation for quantitative measures. The audit does **not** yet impute bracket values or calculate a combined spending indicator. See the [ECB aggregate-statistics guide, household-spending method](https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.et.pdf).
+
+
+The ECB aggregate guide also states that only households completing the Background questionnaire are retained in the panel (filter `survey_status_b`). That status field is not present among the 245 regular-module columns in the released files audited here, so the filter cannot be independently reapplied. However, every Monthly and Quarterly respondent ID is present in the Background CSV. This is consistent with a pre-filtered panel, but it does not replace verification of the release's internal filtering procedure.
