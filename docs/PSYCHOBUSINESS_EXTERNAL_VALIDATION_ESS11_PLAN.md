@@ -3,7 +3,7 @@
 **Source indépendante proposée :** European Social Survey (ESS), Round 11, integrated file, edition 4.2 (2023).  
 **Portail / DOI :** https://doi.org/10.21338/ess11e04_2  
 **Codebook :** https://stessrelpubprodwe.blob.core.windows.net/data/round11/survey/ESS11_appendix_a7_e03.pdf  
-**Statut :** source identifiée et protocole préparé ; exécution bloquée jusqu'à l'ajout du fichier microdonnées ESS dans `data/external/`.
+**Statut :** source et protocole identifiés ; voie d'automatisation préparée via l'API ESS. L'exécution reste conditionnée à un identifiant utilisateur ESS obtenu après connexion au portail, ou à la fourniture sécurisée du fichier authentique.
 
 ## 1. Pourquoi cette source ?
 
@@ -50,4 +50,14 @@ Cette asymétrie interdit de déclarer que l'ESS réplique intégralement la CFA
 
 ## 6. Donnée nécessaire pour lancer l'exécution
 
-Déposer le fichier ESS Round 11 integrated file edition 4.2, CSV ou SPSS exporté en CSV, dans `data/external/ESS11e04_2.csv`. Le pipeline contrôlera les colonnes requises et s'arrêtera explicitement si elles sont absentes. Aucun fichier synthétique ne sera utilisé comme substitut.
+### Option A — téléchargement API automatisé
+
+1. Se connecter au portail ESS et récupérer son identifiant utilisateur dans la rubrique API du compte.
+2. Dans GitHub, ouvrir **Settings → Secrets and variables → Actions → New repository secret** et créer `ESS_API_USER_ID` avec cet identifiant.
+3. Lancer manuellement le workflow `Psychobusiness ESS11 independent external trust validation` depuis l'onglet Actions. Le script télécharge l'édition 4.2 en CSV, vérifie les colonnes requises, calcule SHA-256 et ne conserve les microdonnées que dans le runner éphémère. Seuls le rapport agrégé et le manifeste de provenance sont exportés.
+
+### Option B — fichier fourni localement
+
+Télécharger l'édition 4.2 depuis le portail ESS, l'exporter en CSV et la placer sous `data/external/ESS11e04_2.csv` dans un environnement local. Exécuter `Rscript scripts/run_ess11_external_trust_validation.R`. Ne pas committer ni redistribuer le fichier brut.
+
+Le pipeline contrôle les colonnes requises et s'arrête explicitement si elles sont absentes. Aucun fichier synthétique ne sera utilisé comme substitut.
