@@ -172,3 +172,14 @@ Le modèle seuils + charges présente un ajustement approximatif favorable : pay
 **Décision :** conserver un bloc institutionnel cohérent, distinct de la confiance généralisée ; comparabilité temporelle encourageante et comparabilité entre pays approximative, sans autoriser la comparaison de moyennes latentes nationales à ce stade.
 
 Rapport : [CFA ordinale et invariance de la confiance institutionnelle](monthly_wave80_trust_cfa_invariance.md).
+
+
+## 12. Transportabilité interculturelle des ponts CCA
+
+Le workflow leave-one-country-out [48595757401](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48595757401) a entraîné les directions canoniques sur dix pays et les a testées dans le onzième, à tour de rôle. Les deux premières corrélations test pondérées ont des médianes de 0,244 et 0,179 ; elles sont positives et significatives après correction de Holm dans les onze pays. La sensibilité non pondérée donne des médianes de 0,238 et 0,171, également positives et significatives dans les onze pays.
+
+La congruence médiane entre les profils de structure des pays exclus et le profil global est de 0,974/0,967 pour les deux composantes Background et 0,995/0,974 pour Monthly. Le centrage du pays test utilise ses moyennes marginales de blocs, mais jamais sa covariance interblocs pour estimer les directions. Il s'agit donc d'un test de transport des relations intra-pays, non d'une prédiction individuelle sans calibration locale.
+
+**Décision :** les deux ponts statistiques interblocs passent les tests de partition, de temps et de transportabilité entre pays. Ils ne deviennent pas pour autant des facteurs psychologiques réflexifs ou des relations causales. La validation externe indépendante et la théorie des construits restent nécessaires.
+
+Rapport : [validation leave-one-country-out CCA](psychobusiness_loco_cca_wave81.md).
