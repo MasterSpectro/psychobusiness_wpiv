@@ -47,7 +47,22 @@ The CES is an online survey of adult consumers covering inflation, consumption, 
 
 The main analysis is restricted to France. The automated pipeline downloads the official monthly files for 2020 and 2021 at execution time and combines them with the 2022–2026 monthly files already held in the project repository. The current audited coverage runs from wave 4 (April 2020) through wave 81 (September 2026), covering 78 waves.
 
-The audit identifies 231,240 French respondent-wave records and 15,110 distinct respondents. The background file contains 24,457 French respondents and matches 100% of the monthly records on A0010/A0020. A total of 162,387 consecutive-wave links are available for the primary t-to-t+1 outcome construction. The complete-case panel sample used in the initial M0–M3 run contains 140,352 observations.
+The audit identifies 231,240 French respondent-wave records and 15,110 distinct respondents. The background file contains 24,457 French respondents and matches 100% of the monthly records on A0010/A0020. A total of 162,387 consecutive-wave links are available for the primary t-to-t+1 outcome construction. The complete-case panel sample used in the run-81 M0–M3 baseline contains 140,352 observations from 13,475 respondents. It spans 77 predictor waves (4–80), because each observation requires a valid outcome at the next consecutive wave; the raw monthly coverage is 78 waves (4–81).
+
+**Table 1. Descriptive statistics of the French M3 complete-case sample (N = 140,352)**
+
+| Variable | Unweighted mean (SD) | Unweighted median [Q1; Q3] | WGT mean (SD) | WGT median [Q1; Q3] |
+|---|---:|---:|---:|---:|
+| C6120(t+1), expected household spending change | 2.390 (7.997) | 0.000 [0.000; 4.300] | 2.301 (7.933) | 0.000 [0.000; 4.000] |
+| C6120(t), lagged outcome control | 2.463 (8.118) | 0.000 [0.000; 5.000] | 2.369 (8.113) | 0.000 [0.000; 4.500] |
+| C1120(t), point inflation expectation | 4.056 (6.291) | 2.500 [1.000; 5.000] | 3.969 (6.238) | 2.500 [1.000; 5.000] |
+| U_it, normalized six-bin Shannon entropy | 0.293 (0.283) | 0.279 [0.000; 0.510] | 0.293 (0.285) | 0.279 [0.000; 0.516] |
+| μ_g,−i,t, leave-one-out group mean | 3.892 (1.159) | 3.667 [3.016; 4.584] | 3.867 (1.152) | 3.652 [3.007; 4.577] |
+| D_g,−i,t, leave-one-out group SD | 6.682 (1.957) | 6.348 [5.265; 7.820] | 6.720 (1.964) | 6.393 [5.285; 7.867] |
+| C3010, perceived current economic situation | 2.629 (0.855) | 3.000 [2.000; 3.000] | 2.655 (0.845) | 3.000 [2.000; 3.000] |
+| C3110, perceived household financial situation | 2.687 (0.850) | 3.000 [2.000; 3.000] | 2.714 (0.848) | 3.000 [2.000; 3.000] |
+
+*Notes:* WGT-weighted SDs are weighted population standard deviations; weighted quartiles are empirical weighted quantiles. These are descriptive summaries, not design-based standard errors. C6120 and C1120 retain the recorded −100/+100 endpoints. The panel is unbalanced (mean 10.42, median 8 observations per respondent; range 1–43). Income-quintile and age-group shares are provided in the reproducible [M3 descriptive appendix](../docs/wpiv_french_m3_descriptives.md).
 
 ### 2.2. Survey weights and sample limitations
 
