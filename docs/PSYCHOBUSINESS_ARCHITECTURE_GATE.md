@@ -1,0 +1,144 @@
+# Psychobusiness — architecture gate for cross-block dimensions
+
+**Date:** 10 December 2026  
+**Status:** pre-specified analysis gate; no global latent dimension or index is validated.
+
+## 1. Purpose
+
+This document specifies how independently analysed CES blocks may be connected without confusing a reproducible statistical axis, a reflective psychological construct, a predictive feature and a composite index.
+
+The governing sequence is:
+1. validate each measurement block using methods appropriate to its response scale and survey design;
+2. define a common respondent-wave sample and document selection/missingness;
+3. estimate cross-block shared structure with equalized block influence;
+4. test stability and transportability out of sample;
+5. name a common dimension only if its measurement and substantive interpretation survive the gates below.
+
+WPIV remains a separate confirmatory programme. No multivariate result may be used to alter the frozen WPIV specification.
+
+## 2. Block inventory and current evidential status
+
+| Block | Observed content | Current evidence | Current decision |
+|---|---|---|---|
+| Background attitudes and decisions | financial decisions, planning horizon, risk attitude, generalized trust, perceived inequality | nominal MCA on 165,882 complete cases; first five axes explain 18.44% of inertia; split-half contribution profiles highly reproducible | retain as a multidimensional descriptive block; do not label axes as validated factors |
+| Objective and subjective financial knowledge | self-assessment plus four objective CES questions and Don't-know responses | KR-20 = 0.462; objective and self-assessed knowledge are only modestly associated | do not treat as a unidimensional validated scale; retain separate indicators/counts |
+| Monthly qualitative expectations and economic perceptions | prices, household financial situation, income, spending, credit access, outlook and liquidity | weighted MCA reproduced across waves 73, 76, 79, 80 and 81; ordinal rank-PCA is a complementary sensitivity | retain the block's descriptive structure; formal invariance remains required before comparing latent scores |
+| Probabilistic expectations | price, home-price and income probability vectors; MAM expected-change approximations and ERPS ordinal uncertainty | high vector eligibility; weighted PCA shows a common ERPS-dominated axis across the three expectation domains; strong split-half and weighted/unweighted stability | retain expected-change and uncertainty as separate features; ERPS is a distributional uncertainty statistic, not automatically a psychological trait |
+| Institutional trust | five 0–10 ratings: ECB, European Commission, European Parliament, UN and national central bank | high alpha and first-component dominance; ordinal CFA/invariance workflow has been launched | no factor acceptance until absolute fit, parameters, category support, invariance and temporal sensitivity are inspected |
+| Socio-economic context | country, income quintile, employment, age and other respondent characteristics | available as stratifiers, controls or moderators | do not enter these variables as psychological indicators by default |
+
+Generalized interpersonal trust in Background (b4100) and institutional trust in Monthly (c8011_1–c8011_5) are different constructs and must not be merged by name alone.
+
+## 3. Candidate bridges — hypotheses, not findings
+
+The following are hypotheses to test on linked respondent-wave records. They are not approved factor names.
+
+### B1. Subjective economic uncertainty
+
+- Within-block evidence: ERPS for price, home-price and income distributions contributes strongly to a common probabilistic-block axis.
+- Cross-block question: do Background risk attitudes, financial knowledge, generalized trust or perceived financial vulnerability explain stable individual differences in ERPS after country and relevant context are controlled?
+- Guardrail: an association with ERPS does not make knowledge, risk or trust indicators reflective items of one uncertainty scale.
+
+### B2. Perceived economic vulnerability and adjustment
+
+- Candidate indicators: past/current financial situation, liquidity, spending decisions/intentions, income expectations and related qualitative responses.
+- Cross-block question: do these indicators share a stable axis across Background and Monthly data, beyond country composition?
+- Guardrail: observed hardship, expected income change and a spending decision are not interchangeable manifestations of one psychological trait.
+
+### B3. Trust, social attitudes and economic expectations
+
+- Candidate indicators: generalized trust, institutional trust, perceived inequality and expectation outcomes.
+- Cross-block question: does the institutional-trust block show convergent but discriminable associations with generalized trust and perceived inequality?
+- Guardrail: test discriminant validity first; do not presume that generalized and institutional trust are one factor.
+
+### B4. Financial knowledge and decision capability
+
+- Candidate indicators: objective item responses, Don't-know behaviour, self-assessed knowledge, planning horizon and financial decisions.
+- Cross-block question: do these variables provide distinct and stable predictive information?
+- Guardrail: KR-20 = 0.462 precludes presenting the four objective items as a validated reflective scale. Keep objective correctness, Don't-know response and self-assessment distinguishable.
+
+## 4. Cross-block estimation protocol
+
+### 4.1 Sample construction
+
+- Use exact respondent ID, country and wave keys; validate one-to-one or explicitly many-to-one joins before estimation.
+- Report raw counts, eligible vectors, linked counts, complete-case counts and missingness by block, country and wave.
+- Keep the individual-wave as the observational unit. Repeated respondents must not be treated as independent across waves.
+- Use only blocks actually observed in the same wave for the primary linked analysis. Do not impute a missing block from a different wave merely to enlarge the sample.
+- Compare complete-case results with defensible missing-data sensitivities; report selection differences.
+
+### 4.2 Primary shared-structure analysis
+
+Use a block-balanced multiblock method (MFA or a clearly specified equivalent) only after each block has a defensible internal representation:
+
+- categorical Background and qualitative Monthly items: MCA/FAMD geometry, preserving category meaning;
+- continuous or derived probability features: weighted centering/scaling with documented CES weights;
+- ordinal trust ratings: ordinal representation, with CFA/IRT results kept separate until measurement is supported.
+
+Normalize each block by its own leading singular value/inertia before concatenation so that a block with more columns cannot dominate solely by size. Report the block contribution to every global axis, variable/category contributions, and correlations between block-specific projected scores.
+
+A global axis is only a **shared statistical dimension** if at least two substantively distinct blocks contribute materially and reproducibly. It is not yet a latent psychological construct.
+
+### 4.3 Complementary cross-block association analysis
+
+Use regularized canonical correlation or partial least squares only as a sensitivity to the block-balanced MFA. Tune regularization within training data only. Compare against:
+- country/context-only baseline;
+- each single block separately;
+- all blocks jointly.
+
+Report out-of-sample canonical correlations or predictive gains, not training correlations alone. Avoid selecting a method or number of dimensions by maximizing in-sample fit.
+
+### 4.4 Stability and transportability
+
+- Stratified respondent-level split-half or bootstrap, preserving country composition.
+- Temporal holdout using earlier waves for training and a later wave for testing; distinguish repeat respondents from new respondents.
+- Leave-one-country-out validation, with no country indicator for the held-out country.
+- Weighted and unweighted sensitivity, with the estimand and limitations stated.
+- Axis matching by loading/contribution patterns; allow sign changes and assess rotations/subspace stability rather than comparing raw component numbers blindly.
+- Report confidence intervals or bootstrap distributions for block contributions and cross-block associations where feasible.
+
+## 5. Acceptance gates for a shared dimension
+
+A candidate shared dimension may be described as a reproducible common statistical axis only if:
+1. at least two distinct blocks contribute substantively, rather than one block carrying the axis;
+2. the pattern is not driven by a single country, rare category, one wave or one weighting choice;
+3. split-half/bootstrap and temporal stability are acceptable and quantified;
+4. the dimension is interpretable without post-hoc relabelling or selective variable deletion;
+5. its out-of-sample association or predictive value exceeds relevant block-specific/context-only baselines.
+
+It may be called a **validated latent psychological construct** only with additional evidence:
+- defensible reflective measurement specification;
+- adequate absolute model fit and parameter diagnostics;
+- convergent and discriminant validity;
+- sufficient configural, metric and (where mean comparisons are intended) scalar/threshold invariance;
+- reliability appropriate to the construct and item set.
+
+No arbitrary universal cut-off substitutes for joint inspection of fit, residuals, parameter uncertainty, sample size and substantive theory.
+
+## 6. Stop rules
+
+Stop and report a block or dimension as not established when:
+- the item universe, coding or construct meaning cannot be verified;
+- categories are unsupported or sparse in relevant groups;
+- fit is poor despite convergence;
+- invariance fails and no defensible partial-invariance model was pre-specified;
+- the result depends on one country, one cut-off, one small group or one post-hoc specification;
+- out-of-sample performance does not beat the baseline;
+- the construct cannot be distinguished from a nearby construct.
+
+Do not respond to failure by silently merging categories, deleting inconvenient items, changing factor counts or inventing a composite score.
+
+## 7. Architecture decision at this stage
+
+The evidence currently supports a **modular, multidimensional empirical architecture**, not a single Psychobusiness factor:
+
+1. economic perceptions and qualitative expectations;
+2. subjective probability distributions, separating expected change from distributional uncertainty;
+3. trust and social attitudes, keeping generalized and institutional trust distinct;
+4. financial knowledge, separating objective correctness, Don't-know behaviour and self-assessment;
+5. planning, risk and financial decision indicators;
+6. socio-economic and country context as moderators/stratifiers, not psychological factors by default.
+
+The only currently visible candidate for a common dimension is the ERPS uncertainty axis across price, home-price and income distributions **within the probabilistic expectations block**. It must not yet be promoted to a cross-block psychological factor. Cross-block bridges B1–B4 remain hypotheses pending the block-balanced linked-sample analysis.
+
+**No global index, household typology or causal psychological claim is authorized by this architecture gate.**
