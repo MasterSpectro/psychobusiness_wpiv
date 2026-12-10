@@ -228,11 +228,16 @@ The Background discrepancy is unresolved. It may reflect a metadata snapshot tha
 
 ## 14. Background response distributions by country
 
-The earlier country-level report [48566203186](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48566203186) is superseded for `b5020`: it incorrectly treated code 1 as “Skipped” because the local category workbook was stale. The current rerun uses the official ECB guide override. Under the correct mapping, code 1 is a substantive “More than €102” answer, code 4 is “Don’t know”, and `-888` is the true skip code.
+The corrected country-level report [48569525134](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48569525134) applies the official ECB `b5020` labels and separates hidden negative sentinels from substantive answers:
 
-The previous apparent 69.64%–84.06% “skip” rate was therefore a wrong-answer response rate, not nonresponse. Do not use the earlier `b5020` country skip rates. The corrected country-level report is [run 48569525134](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48569525134); its updated aggregate artifact supersedes the earlier report.
+- `b5020` code 1 (“More than €102”, substantive incorrect answer) ranges from 69.64% to 84.06% of country samples; code 4 (“Don’t know”) ranges from 2.50% to 6.50%; the true `-888` skip rate is only 0.06%–0.14%.
+- `b5030` “Don’t know” ranges from 6.39% to 12.21%; `-888` skips are approximately 0.32%–0.56%.
+- `b5040` “Don’t know” ranges from 16.04% to 28.88%; `-888` skips are approximately 0.15%–0.43%.
+- `b5050` “Don’t know” ranges from 8.13% to 19.58%; `-888` skips are approximately 0.12%–0.29%.
 
-Other country proportions remain unweighted because no Background weight is present in the released CSV. They are descriptive, not population estimates.
+The old report [48566203186](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48566203186) is superseded because it misclassified `b5020` code 1. Do not use its reported skip rates. The corrected rates are unweighted country proportions because no Background weight is present in the released CSV; they are descriptive, not population estimates.
+
+The corrected script now maps the standard negative CES sentinels separately: `-888` skipped, `-999` do not know, `-666` prefer not to answer, while `-777` and `-555` remain unresolved unless variable-specific documentation defines them.
 ## 15. Probabilistic expectations: strict ECB validity rules
 
 The ECB's March 2026 *Guide to the computation of aggregate statistics* confirms that respondents allocate 100 percentage points across mutually exclusive bins. The ECB excludes distributions whose total is not exactly 100 and does not estimate distributions when exactly two non-adjacent bins are selected. For eligible responses, it fits a triangular distribution for one or two adjacent bins and a generalised beta distribution for three or more selected bins. See the [ECB aggregate-statistics guide](https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.et.pdf) and the [ECB microdata guide for C1152](https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf).
