@@ -213,3 +213,19 @@ Structure congruence between each held-out country's test loadings and the poole
 Detailed report: [leave-one-country-out CCA wave 81](psychobusiness_loco_cca_wave81.md).
 
 Remaining validation gates: split-half CFA and local residual diagnostics for institutional trust; bootstrap uncertainty for CCA structure; external replication beyond the CES panel; theoretical and discriminant validation before naming either bridge.
+
+
+## 12. Leave-one-country-out validation across three waves
+
+The matrix LOCO workflow [48596078524](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48596078524) repeated the 11-country exclusion design separately in waves 73, 76 and 81.
+
+For the first two components, weighted median held-out-country correlations are:
+- wave 73: 0.228 and 0.184;
+- wave 76: 0.231 and 0.178;
+- wave 81: 0.244 and 0.179.
+
+The first component is positive and Holm-significant in all 11 countries in all three waves. The second is positive in all 11 countries and Holm-significant in 10/11, 10/11 and 11/11 countries, respectively. The unweighted sensitivity is similar. The third component remains weak and inconsistent.
+
+**Decision:** the two statistical bridges pass repeated respondent holdouts, temporal replication and leave-one-country-out transport in all three waves. This is strong empirical support for two modular cross-block associations within the CES, not evidence of two universal reflective psychological traits. Held-out-country centering uses local marginal means, so the estimand is transport of within-country association, not prospective individual prediction without local calibration.
+
+Report: [LOCO CCA across waves 73/76/81](psychobusiness_loco_cca_temporal.md).
