@@ -329,11 +329,43 @@ def main() -> None:
     output = ROOT / args.out
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    inventory_rows = []
+    for variable, item in availability.items():
+        for file_item in item["files"]:
+            inventory_rows.append({
+                "module": file_item["module"],
+                "variable": variable,
+                "official_label": item.get("official_label"),
+                "metadata_module": item.get("metadata_module"),
+                "metadata_sheet": item.get("metadata_sheet"),
+                "metadata_source_status": item.get("metadata_source_status", "local_variables_workbook"),
+                "file": file_item["file"],
+                "rows": file_item["rows"],
+                "nonblank_n": file_item["nonblank_n"],
+                "nonblank_pct": file_item.get("nonblank_pct"),
+                "blank_n": file_item["blank_n"],
+                "nonresponse_n": file_item.get("nonresponse_n"),
+                "explicit_unknown_n": file_item.get("explicit_unknown_n"),
+                "structural_nonapplicability_n": file_item.get("structural_nonapplicability_n"),
+                "unclassified_special_code_n": file_item.get("unclassified_special_code_n"),
+                "scale_usable_n": file_item.get("scale_usable_n"),
+                "scale_usable_pct": file_item.get("scale_usable_pct"),
+                "special_code_counts_json": json.dumps(file_item.get("special_code_counts", {}), ensure_ascii=False, sort_keys=True),
+                "category_labels_json": json.dumps(item.get("category_labels", {}), ensure_ascii=False, sort_keys=True),
+                "special_response_types_json": json.dumps(item.get("special_response_types", {}), ensure_ascii=False, sort_keys=True),
+                "category_metadata_status": item.get("category_metadata_status"),
+                "weight_role": item.get("weight_role"),
+            })
+    inventory_path = ROOT / "outputs" / "psychobusiness_ces_variable_inventory.csv"
+    pd.DataFrame(inventory_rows).to_csv(inventory_path, index=False, encoding="utf-8")
     print(json.dumps({
         "status": report["status"],
         "module_variable_codes_in_metadata": len(variables),
+        "inventory_rows": len(inventory_rows),
         "audited_files": sum(x["status"] == "audited" for x in file_reports),
         "output": str(output.relative_to(ROOT)),
+        "inventory_csv": str(inventory_path.relative_to(ROOT)),
     }))
 
 
