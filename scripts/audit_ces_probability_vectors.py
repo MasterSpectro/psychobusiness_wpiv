@@ -20,6 +20,8 @@ FILES = [
 FAMILIES = {
     "price_expectation_old_8_bins": ("c1150", 8),
     "price_expectation_new_10_bins": ("c1152", 10),
+    "home_price_expectation_old_8_bins": ("c2150", 8),
+    "home_price_expectation_new_10_bins": ("c2151", 10),
     "income_expectation_old_8_bins": ("c3250", 8),
     "income_expectation_new_10_bins": ("c3251", 10),
 }
