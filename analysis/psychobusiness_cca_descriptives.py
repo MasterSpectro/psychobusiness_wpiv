@@ -150,7 +150,6 @@ def main():
         count = str(row.iloc[1]).strip()
         if country in {"All countries","AT","BE","DE","EL","ES","FI","FR","IE","IT","NL","PT"} and count.isdigit():
             published_counts[country] = int(count)
-    bg["_country_metadata_code"] = bg[COUNTRY].astype(str).str.strip().replace({"GR":"EL"})
     current_by_country = bg_country_counts
     count_reconciliation = {
         "current_background_file": BG.name,
