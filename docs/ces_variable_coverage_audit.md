@@ -75,3 +75,44 @@ The multivariate approach remains valid as a **discovery strategy**, but the aud
 ## 6. WPIV boundary
 
 This exploratory CES audit does not modify WPIV hypotheses, estimators, validation thresholds, or confirmatory protocol. WPIV remains an independent workstream.
+
+
+## 7. Official variable labels: first candidate map
+
+The official ECB variable inventory and category-label workbook were inspected in the metadata audit. They allow a first semantic map, but not a final measurement decision.
+
+| Variable(s) | Official label / meaning | Initial treatment |
+|---|---|---|
+| `a0010` | Respondent id | Technical identifier; never a psychological feature |
+| `a0020` | Country | Grouping variable; not a psychological feature |
+| `a0030` | Survey round | Time index; use for stratification/alignment, not as a psychological feature |
+| `b4010` | Financial decisions | Categorical background indicator; inspect category distribution |
+| `b4020` | Planning horizon | Ordinal candidate; account for `-888 = Skipped` |
+| `b4050` | Risk attitudes | Categorical/ordinal candidate; account for `-888 = Skipped` |
+| `b4100` | Trust attitudes | Ordered 0–10 scale candidate |
+| `b4150` | Perceived inequality | Ordered agreement-scale candidate |
+| `b5010` | Financial knowledge: self-assessment | Ordinal candidate; account for `-888 = Skipped` |
+| `b5020`–`b5050` | Financial knowledge questions (compound interest, real rates, diversification) | Categorical knowledge indicators; inspect official codes, including the distinct `b5020` code 1 labelled “Skipped” |
+| `emp_status_b` | Employment situation (recoded) | Categorical control; 89.97% valid in Background |
+| `c1120` | Expectation for prices in general next 12 months — open-ended | Numeric/continuous candidate after parsing, range and outlier checks |
+| `c1150_*`, `c1152_*` | Probabilistic expectations for future price increases | Separate questionnaire-version families until equivalence is documented |
+| `c3010` | Own financial situation — past 12 months | Ordered response candidate |
+| `c3110` | Own financial situation — future 12 months | Ordered response candidate |
+| `c3210` | Expectation for net total household income next 12 months — qualitative | Ordered/categorical candidate |
+| `c3220` | Expectation for net total household income next 12 months — open-ended | Numeric/continuous candidate after validation |
+| `c6020` | Past household spending — open-ended | Numeric/continuous economic outcome/context candidate |
+| `c6120` | Expectation for household spending next 12 months — open-ended | Numeric/continuous expectation candidate |
+
+This first map points to several *observable candidate domains* in the instrument—subjective economic expectations, perceived household financial situation, risk/trust/planning responses, and financial-knowledge items. These are descriptive groupings based on the official question labels, **not a pre-validated Psychobusiness taxonomy**. Whether they form latent dimensions must be discovered and tested empirically.
+
+The audit's 245-column count includes technical fields, identifiers, country/time fields, weights, and fields with no usable observations. It must not be described as 245 psychological indicators. The analytic feature set will be a smaller, screened subset.
+
+## 8. Metadata audit artifacts
+
+The official metadata audit completed successfully in GitHub Actions:
+
+- Workflow run: [48561654754](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48561654754)
+- Artifact: `psychobusiness-ces-metadata-audit`
+- Sources: `CES_microdata_variables.xlsx`, `CES_microdata_categories_labels.xlsx`, `CES_microdata_numobs.xlsx`, and the packaged `ecb.CES_metadata.en.zip`.
+
+The metadata inventory covers regular and non-regular monthly/quarterly modules and topical modules. However, the seven respondent-data files audited in this phase include Background, Monthly and Quarterly only. Topical module metadata must not be confused with topical microdata availability.
