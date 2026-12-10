@@ -238,3 +238,8 @@ The wave-80 external-anchor audit [48596460570](https://github.com/Spectro-Etona
 **Decision:** preliminary convergent/discriminant external-anchor evidence supports keeping institutional trust as a distinct measurement block that is related to, but not identical with, generalized trust. The anchors are single observed items, not latent factors; this is not a full latent discriminant-validity test.
 
 Report: [institutional trust external-anchor validity](monthly_wave80_trust_external_anchor_validity.md).
+
+
+## 14. Réserve CFA — le premier run n'est pas accepté
+
+Le run initial [48595867070](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48595867070) a terminé avec succès informatique, mais les RMSEA robustes du modèle configurationnel sont proches de 0,32 pour les groupes pays, temporels et split-half. Ce niveau ne permet pas de considérer l'ajustement comme acceptable. Les tests d'invariance issus de cette spécification ne sont donc pas retenus comme preuve. Le script a été repris avec l'identification ordinale explicite Wu–Estabrook via semTools, ainsi que des diagnostics de corrélations résiduelles. La décision psychométrique reste suspendue au nouvel artefact agrégé.
