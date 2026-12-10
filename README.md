@@ -101,3 +101,6 @@ Livrables rédigés :
 Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV et tests d'invariance du bloc de cinq items de confiance institutionnelle CES. Le protocole est [documenté ici](docs/ordinal_cfa_invariance_trust_protocol.md). Les workflows sont en cours ; aucun résultat de CFA/invariance n'est revendiqué avant vérification.
 
 - [Architecture gate et protocole de recherche des dimensions communes entre blocs](docs/PSYCHOBUSINESS_ARCHITECTURE_GATE.md) : hypothèses B1–B4, MFA équilibrée par bloc, validation hors échantillon et règles d'acceptation/refus.
+
+- [Rapport MFA équilibrée Background–Monthly vague 81](docs/psychobusiness_block_balanced_mfa_wave81.md) : N = 19 272 ; première recherche de dimensions communes, sans facteur global partagé fort identifié.
+- CCA régularisée hors échantillon et permutations intra-pays : workflow ajouté, résultats en attente ([script](scripts/run_psychobusiness_regularized_cca.py)).
