@@ -46,6 +46,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Audit CES, construct U_it and D_t^g, and produce descriptives
         run: python scripts/run_wpiv.py --config config/study.yml --model-config config/model_spec.yml
+      - name: Run exploratory economic identification diagnostics on the frozen French M3 sample
+        run: python scripts/economic_identification_diagnostics.py --config config/study.yml --out outputs/economic_identification_diagnostics.json
       - name: Audit cross-country CES coverage and measurement comparability
         run: python scripts/audit_cross_country.py --out outputs/cross_country_comparability.json
       - name: Estimate country-specific and pooled WPIV models after comparability gate
