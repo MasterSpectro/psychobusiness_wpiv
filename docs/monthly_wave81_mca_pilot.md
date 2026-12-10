@@ -26,11 +26,11 @@ The probabilistic vectors, open-ended numeric responses, 0–10 institutional tr
 
 | Dimension | Eigenvalue | Weighted explained inertia | Cumulative |
 |---|---:|---:|---:|
-| 1 | 0.3662 | 10.13% | 10.13% |
-| 2 | 0.2312 | 6.40% | 16.53% |
-| 3 | 0.1967 | 5.44% | 21.97% |
-| 4 | 0.1741 | 4.82% | 26.78% |
-| 5 | 0.1439 | 3.98% | 30.77% |
+| 1 | 0.36625 | 10.13% | 10.13% |
+| 2 | 0.23128 | 6.40% | 16.53% |
+| 3 | 0.19673 | 5.44% | 21.97% |
+| 4 | 0.17408 | 4.82% | 26.78% |
+| 5 | 0.14396 | 3.98% | 30.77% |
 
 Total inertia is 3.61538462, exactly matching ((K-J)/J) for 60 categories and 13 active variables.
 
