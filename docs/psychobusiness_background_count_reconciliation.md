@@ -8,11 +8,13 @@
 
 | Source | Distinct non-empty A0010 IDs | SHA-256 |
 |---|---:|---|
-| Current raw Background CSV `ecb.CES_data_background.en.csv` | 169,785 | `ea4e9821864cfb763288bab8d0067532b5d4aefb673a6feaf12445652d0e37a3` |
-| Official metadata workbook `CES_microdata_numobs.xlsx`, sheet “Background file”, “All countries” | 157,951 | `be86ce01b6318afd2838f370444abf4708646d33b6f7dc5034ca4ad1defa66bd` |
-| **Difference (current CSV − metadata)** | **+11,834 (+7.49% of metadata count)** | — |
+| Repository Background CSV `ecb.CES_data_background.en.csv` | 169,785 | `ea4e9821864cfb763288bab8d0067532b5d4aefb673a6feaf12445652d0e37a3` |
+| Latest official ECB Background CSV (downloaded directly from the 23 October 2026 page) | 169,785 | `b71a2c4080af1809b22128f910b499c9585e079b55e522c8baf84409c1b72fbc` |
+| Repository `CES_microdata_numobs.xlsx`, “Background file” / “All countries” | 157,951 | `be86ce01b6318afd2838f370444abf4708646d33b6f7dc5034ca4ad1defa66bd` |
+| Latest official ECB metadata workbook (downloaded directly from the same page) | 157,951 | `be86ce01b6318afd2838f370444abf4708646d33b6f7dc5034ca4ad1defa66bd` |
+| **Difference (official Background CSV − official metadata)** | **+11,834 (+7.49% of metadata count)** | — |
 
-The current Background CSV contains no duplicate A0010 identifiers and no rows with missing country codes.
+The repository and latest official Background CSVs have identical country counts, although their file hashes differ. The latest official metadata workbook has the same SHA-256 as the repository workbook. Both official files are listed on the ECB data page with the displayed release date 23 October 2026. The Background CSV contains no duplicate A0010 identifiers and no rows with missing country codes.
 
 ## 2. Country-level reconciliation
 
@@ -47,4 +49,4 @@ The country-level differences sum exactly to the file-level difference. Every on
 - Whether the metadata workbook and current CSV use the same inclusion universe, respondent eligibility rules or revision vintage.
 - Whether the CSV was updated after the metadata workbook was produced.
 
-The pattern is consistent with a source-vintage or counting-universe mismatch, but that remains an inference, not a proven explanation. The manuscript must report both denominators, state the +11,834 discrepancy, and avoid treating the counts as interchangeable until the ECB release history or an official clarification establishes the reason.
+The official-source comparison rules out a stale local copy as the explanation. The discrepancy is an inconsistency between the current official Background CSV and the current official metadata workbook. A counting-universe/definition mismatch or metadata error is plausible, but neither is proven without an ECB clarification. The manuscript must report both denominators, state the +11,834 discrepancy, and avoid treating the counts as interchangeable until the ECB release history or an official clarification establishes the reason.
