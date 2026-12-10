@@ -318,3 +318,6 @@ The routing is therefore validated. The next step, if these measures enter the a
 
 
 The ECB aggregate guide also states that only households completing the Background questionnaire are retained in the panel (filter `survey_status_b`). That status field is not present among the 245 regular-module columns in the released files audited here, so the filter cannot be independently reapplied. However, every Monthly and Quarterly respondent ID is present in the Background CSV. This is consistent with a pre-filtered panel, but it does not replace verification of the release's internal filtering procedure.
+
+
+The validated bracket-routing audit is reproducible in [GitHub Actions run 48568856397](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48568856397); its artifact contains aggregate country-wave counts only.
