@@ -201,3 +201,14 @@ L'audit d'ancrages externes [48596460570](https://github.com/Spectro-Etonam01/ps
 **Décision :** soutien convergent/discriminant externe préliminaire ; la confiance institutionnelle est reliée à la confiance généralisée sans s'y réduire, et reste distincte de la perception des inégalités. Les deux ancrages étant des items uniques, cette analyse ne remplace pas une validation discriminante entre facteurs latents.
 
 Rapport : [validité externe du bloc institutionnel](monthly_wave80_trust_external_anchor_validity.md).
+
+
+## 15. Incertitude bootstrap des ponts CCA
+
+Le bootstrap stratifié par pays (199 réplications par vague et par régime de pondération) a réussi sur les vagues 73, 76 et 81. Les intervalles 95 % des deux premières corrélations canoniques hors échantillon restent entièrement positifs dans les six configurations pondérées/non pondérées. La troisième composante est faible et moins stable, avec des intervalles pondérés contenant zéro dans les trois vagues.
+
+Après alignement des directions à la structure de référence, les profils dominants de connaissances et d'anticipations probabilistes conservent des intervalles de structure cohérents. Les catégories secondaires plus instables sont exclues de toute interprétation nominale.
+
+**Décision :** la robustesse des deux ponts est renforcée par l'incertitude bootstrap, sans transformer ces associations en facteurs latents ou en relations causales. Le bootstrap conditionne sur les onze pays CES et ne constitue pas une validation externe indépendante.
+
+Rapport : [bootstrap CCA sur trois vagues](psychobusiness_cca_bootstrap_validation.md).
