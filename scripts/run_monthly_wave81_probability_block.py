@@ -65,7 +65,7 @@ def main():
  if missing:raise ValueError(f"Missing columns: {missing}")
  raw=pd.read_csv(RAW,usecols=use,dtype=str,low_memory=False)
  raw[ROUND]=raw[ROUND].astype(str).str.strip()
- raw=raw.loc[raw[ROUND].eq(WAVE)].copy()
+ raw=raw.loc[raw[ROUND].eq(WAVE)].copy().reset_index(drop=True)
  raw[COUNTRY]=raw[COUNTRY].astype("string").str.strip()
  raw[WEIGHT]=pd.to_numeric(raw[WEIGHT],errors="coerce")
  for c in vector_cols:raw[c]=clean_num(raw[c])
