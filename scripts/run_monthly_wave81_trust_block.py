@@ -71,7 +71,8 @@ def main():
  b=fit(x.loc[~half].reset_index(drop=True),w[~half],"split_half_B_weighted")
  report={"status":"monthly_wave80_institutional_trust_block","wave":80,"raw_n":len(raw),"complete_case_n":len(x),
   "complete_case_pct":round(100*len(x)/len(raw),5),"countries":sorted([str(v) for v in c.unique()]),
-  "items":ITEMS,"scale_order":ORDER,"special_code_counts":special_counts,\n  "item_missing_n":item_missing_n,"unknown_rows_any_item":unknown_rows_any,
+  "items":ITEMS,"scale_order":ORDER,"special_code_counts":special_counts,
+  "item_missing_n":item_missing_n,"unknown_rows_any_item":unknown_rows_any,
   "weighted":weighted,"unweighted":unweighted,"country_models":countries,"split_half_models":[a,b],
   "guardrails":[
    "Items are 0-10 ordered trust ratings and are analysed as a separate block.",
