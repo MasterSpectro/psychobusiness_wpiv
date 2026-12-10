@@ -6,6 +6,7 @@ on:
     paths:
       - "data/raw/ecb.CES_data_*.csv"
       - "scripts/audit_ces_microdata_coverage.py"
+      - "scripts/audit_ces_release_provenance.py"
       - ".github/workflows/psychobusiness-ces-coverage-audit.yml"
   workflow_dispatch:
 permissions:
@@ -27,6 +28,15 @@ jobs:
         run: python -m pip install --disable-pip-version-check pandas
       - name: Audit CES microdata coverage (aggregate only)
         run: python scripts/audit_ces_microdata_coverage.py --out outputs/psychobusiness_ces_microdata_coverage.json
+      - name: Audit live ECB release provenance (aggregate only)
+        run: python scripts/audit_ces_release_provenance.py
+      - name: Upload live release provenance report
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-ces-release-provenance
+          path: outputs/psychobusiness_ces_release_provenance.json
+          if-no-files-found: error
+          retention-days: 1
       - name: Upload aggregate diagnostics
         uses: actions/upload-artifact@v4
         with:
