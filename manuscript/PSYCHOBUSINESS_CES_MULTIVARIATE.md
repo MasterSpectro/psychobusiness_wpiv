@@ -55,7 +55,11 @@ Les variables Background sont reliées aux observations Monthly par identifiant 
 
 Les associations sont répétées sur les vagues 73, 76 et 81 lorsque les familles de vecteurs probabilistes sont comparables. Les interactions pays sont examinées à l'aide de rangs pondérés intra-pays pour éviter d'imposer des distances égales entre catégories ordinales.
 
-### 3.4 Évaluation prédictive temporelle
+### 3.4 Validation hors pays
+
+Un test leave-one-country-out est effectué sur la vague 81 : chaque pays est retiré entièrement de l'entraînement, puis prédit à partir des dix autres pays. Le modèle utilise les caractéristiques Background sans indicatrice du pays exclu. La référence est la moyenne pondérée des dix pays d'entraînement.
+
+### 3.6 Évaluation prédictive temporelle
 
 Un modèle est entraîné sur la vague 73 et évalué sur la vague 81. Les résultats sont calculés sur l'ensemble du test, puis séparément sur les répondants de vague 81 absents de la vague 73. Le modèle complet, fondé sur les catégories Background et le pays, est comparé à une référence comprenant le pays seul. Cette évaluation constitue un test de transport temporel au sein de la CES, et non une validation externe indépendante.
 
@@ -124,9 +128,15 @@ Le gain de R² de test par rapport au modèle pays seul est de +4,09 points pour
 
 Ce résultat est encourageant pour certaines issues, mais l'apport additionnel est quasi nul pour l'anticipation des revenus et faible pour l'anticipation immobilière. Le modèle ne constitue pas un outil de prévision individuelle à haute précision.
 
+### 4.9 Validation leave-one-country-out
+
+Le test leave-one-country-out comprend 19 272 cas complets et onze pays. Les R² pondérés agrégés hors pays du modèle Background sont de 2,43 % pour l'anticipation des prix, 3,24 % pour l'incertitude des prix, −1,94 % pour l'anticipation des prix immobiliers, 2,26 % pour l'incertitude immobilière, −0,34 % pour l'anticipation des revenus et 2,28 % pour l'incertitude des revenus. Le gain par rapport à la moyenne pondérée des dix pays d'entraînement est positif pour cinq issues sur six, mais l'anticipation immobilière et l'anticipation des revenus ne se généralisent pas correctement.
+
+Le R² du modèle est positif dans 7/11 pays pour l'anticipation des prix, 9/11 pour l'incertitude des prix, 2/11 pour l'anticipation immobilière, 9/11 pour l'incertitude immobilière, 4/11 pour l'anticipation des revenus et 7/11 pour l'incertitude des revenus. Cette analyse confirme que la transférabilité entre pays est partielle et dépend fortement de l'issue. Le modèle pays seul est une référence simple (moyenne pondérée des dix pays), et le test n'est pas une validation externe à la CES.
+
 ## 5. Discussion
 
-Les résultats apportent un soutien empirique initial à l'idée que les anticipations économiques déclarées sont associées à plusieurs caractéristiques observées du rapport des ménages à l'économie. Ce soutien repose sur plusieurs formes de preuve : reproductibilité split-half, stabilité descriptive entre vagues, associations conditionnelles inter-blocs, directions ajustées communes dans plusieurs pays et test temporel sur des répondants non observés dans la vague d'entraînement.
+Les résultats apportent un soutien empirique initial à l'idée que les anticipations économiques déclarées sont associées à plusieurs caractéristiques observées du rapport des ménages à l'économie. Le test temporel sur de nouveaux répondants montre une transférabilité interne positive pour les six issues, mais le test leave-one-country-out révèle une généralisation transnationale inégale : les issues d'incertitude se transportent mieux que certaines approximations de changement attendu. Ce soutien repose sur plusieurs formes de preuve : reproductibilité split-half, stabilité descriptive entre vagues, associations conditionnelles inter-blocs, directions ajustées communes dans plusieurs pays et test temporel sur des répondants non observés dans la vague d'entraînement.
 
 La contribution la plus importante n'est pas l'existence d'un score unique, mais la différenciation empirique des relations : confiance et inégalité perçue sont davantage liées à certaines anticipations de prix, tandis que les connaissances financières sont davantage associées à l'incertitude subjective des distributions. Cette différenciation est cohérente avec une conception multidimensionnelle de Psychobusiness.
 
