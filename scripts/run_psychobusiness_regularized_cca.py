@@ -137,7 +137,16 @@ def holm(p):
         val=min(1.,(m-rank)*p[ix]);running=max(running,val);adj[ix]=running
     return adj.tolist()
 
-def run_mode(xraw,yraw,w,country,mode):
+def structure_correlations(x,scores,w,names,top_n):
+    rows=[]
+    for j in range(scores.shape[1]):
+        vals=[{"feature":str(names[i]),"correlation":wcorr(x[:,i],scores[:,j],w)}
+              for i in range(x.shape[1])]
+        vals.sort(key=lambda z:abs(z["correlation"]),reverse=True)
+        rows.append(vals[:top_n])
+    return rows
+
+def run_mode(xraw,yraw,w,country,mode,x_names,y_names):
     tr,te=stratified_split(country,0.7,SEED+23)
     ridge,tuning=tune_ridge(xraw[tr],yraw[tr],w[tr],np.asarray(country)[tr])
     means=country_center_fit(xraw[tr],yraw[tr],w[tr],np.asarray(country)[tr])
@@ -145,10 +154,16 @@ def run_mode(xraw,yraw,w,country,mode):
     xte0,yte0=country_center_apply(xraw[te],yraw[te],np.asarray(country)[te],means)
     xtr,ytr,px,py=fit_transform_pair(xtr0,ytr0,w[tr])
     xte=transform_apply(xte0,px);yte=transform_apply(yte0,py)
+    kept_x=np.asarray(x_names)[px["keep"]].tolist()
+    kept_y=np.asarray(y_names)[py["keep"]].tolist()
     wx,wy,train_singular=fit_cca(xtr,ytr,w[tr],ridge)
     k=wx.shape[1]
     train_scores_x=xtr@wx;train_scores_y=ytr@wy
     test_scores_x=xte@wx;test_scores_y=yte@wy
+    train_structure={"background":structure_correlations(xtr,train_scores_x,w[tr],kept_x,12),
+                     "monthly_probability":structure_correlations(ytr,train_scores_y,w[tr],kept_y,len(kept_y))}
+    test_structure={"background":structure_correlations(xte,test_scores_x,w[te],kept_x,12),
+                    "monthly_probability":structure_correlations(yte,test_scores_y,w[te],kept_y,len(kept_y))}
     train_corr=[wcorr(train_scores_x[:,j],train_scores_y[:,j],w[tr]) for j in range(k)]
     test_corr=[wcorr(test_scores_x[:,j],test_scores_y[:,j],w[te]) for j in range(k)]
     rng=np.random.default_rng(SEED+101)
