@@ -36,3 +36,5 @@ jobs:
             outputs/psychobusiness_ces_variable_inventory.csv
           if-no-files-found: error
           retention-days: 7
+
+# 2026-12-10: include the CSV inventory in the aggregate artifact.
