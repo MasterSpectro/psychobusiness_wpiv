@@ -112,3 +112,5 @@ Première étape de validation formelle de mesure engagée : CFA ordinale WLSMV 
 
 - [Résultats leave-one-country-out CCA (11 pays)](docs/psychobusiness_loco_cca_wave81.md) : deux ponts interblocs positifs et significatifs dans les onze pays, avec centrage intra-pays.
 - [Architecture scientifique modulaire — synthèse des validations](docs/PSYCHOBUSINESS_ARCHITECTURE_GATE.md) et [synthèse empirique](docs/PSYCHOBUSINESS_EMPIRICAL_SYNTHESIS.md).
+
+- [LOCO CCA sur les vagues 73/76/81](docs/psychobusiness_loco_cca_temporal.md) : transportabilité des deux premiers ponts interblocs dans les onze pays sur trois vagues.
