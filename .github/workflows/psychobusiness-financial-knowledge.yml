@@ -32,3 +32,5 @@ jobs:
           path: outputs/psychobusiness_financial_knowledge_diagnostics.json
           if-no-files-found: error
           retention-days: 7
+
+# 2026-12-10: publish only aggregate item-level diagnostics, never respondent records.
