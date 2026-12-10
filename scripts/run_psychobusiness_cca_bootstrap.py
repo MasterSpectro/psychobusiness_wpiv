@@ -53,13 +53,38 @@ def fit_bootstrap(xraw,yraw,w,country,x_names,y_names,seed):
     xc,yc=M.country_center_apply(xraw,yraw,country,means)
     xz,yz,px,py=M.fit_transform_pair(xc,yc,w)
     wx,wy,singular=M.fit_cca(xz,yz,w,ridge)
-    # Orient each pair by its strongest Monthly training-structure association.
-    sy=yz@wy
-    sy_struct=M.structure_correlations(yz,sy,w,y_names,len(y_names))
-    for j in range(wx.shape[1]):
-        if sy_struct[j] and sy_struct[j][0]["correlation"]<0:
-            wx[:,j]*=-1;wy[:,j]*=-1
     return ridge,means,px,py,wx,wy,singular
+
+def structure_vectors(fit,xraw,yraw,w,country,x_names,y_names):
+    ridge,means,px,py,wx,wy,singular=fit
+    xc,yc=M.country_center_apply(xraw,yraw,country,means)
+    xz=M.transform_apply(xc,px);yz=M.transform_apply(yc,py)
+    sx=xz@wx;sy=yz@wy;k=wx.shape[1]
+    xfull=np.zeros((len(x_names),k));yfull=np.zeros((len(y_names),k))
+    xkeep=np.flatnonzero(px["keep"]);ykeep=np.flatnonzero(py["keep"])
+    for j in range(k):
+        for q,i in enumerate(xkeep):xfull[i,j]=M.wcorr(xz[:,q],sx[:,j],w)
+        for q,i in enumerate(ykeep):yfull[i,j]=M.wcorr(yz[:,q],sy[:,j],w)
+    mat=np.vstack([xfull,yfull])
+    norms=np.sqrt(np.sum(mat**2,axis=0));norms=np.where(norms>1e-12,norms,1.0)
+    return mat/norms
+
+def align_fit_to_reference(fit,reference,xraw,yraw,w,country,x_names,y_names):
+    from itertools import permutations
+    ridge,means,px,py,wx,wy,singular=fit
+    current=structure_vectors(fit,xraw,yraw,w,country,x_names,y_names)
+    k=wx.shape[1]
+    best=None;best_score=-np.inf
+    for perm in permutations(range(k)):
+        score=sum(abs(float(reference[:,j]@current[:,perm[j]])) for j in range(k))
+        if score>best_score:best_score=score;best=perm
+    wx=wx[:,best];wy=wy[:,best];singular=[singular[j] for j in best]
+    aligned=(ridge,means,px,py,wx,wy,singular)
+    aligned_vectors=structure_vectors(aligned,xraw,yraw,w,country,x_names,y_names)
+    for j in range(k):
+        if float(reference[:,j]@aligned_vectors[:,j])<0:
+            wx[:,j]*=-1;wy[:,j]*=-1
+    return (ridge,means,px,py,wx,wy,singular)
 
 def score_test(xraw,yraw,w,country,fit,x_names,y_names):
     ridge,means,px,py,wx,wy,singular=fit
@@ -82,6 +107,7 @@ def main():
     all_results={}
     for mode,weights in [("weighted_WGT",w),("unweighted",np.ones(len(w)))]:
         fit=fit_bootstrap(x[tr],y[tr],weights[tr],country[tr],xnames,ynames,SEED)
+        reference=structure_vectors(fit,x[tr],y[tr],weights[tr],country[tr],xnames,ynames)
         base_corr,base_x,base_y=score_test(x[te],y[te],weights[te],country[te],fit,xnames,ynames)
         rng=np.random.default_rng(SEED+(0 if mode=="weighted_WGT" else 10000))
         corr_draws=[];ridge_draws=[];x_draws=[];y_draws=[];failures=0;error_examples=[]
@@ -89,6 +115,7 @@ def main():
             try:
                 btr=stratified_resample(tr,country,rng);bte=stratified_resample(te,country,rng)
                 bfit=fit_bootstrap(x[btr],y[btr],weights[btr],country[btr],xnames,ynames,SEED+1000+b)
+                bfit=align_fit_to_reference(bfit,reference,x[btr],y[btr],weights[btr],country[btr],xnames,ynames)
                 bc,bx,by=score_test(x[bte],y[bte],weights[bte],country[bte],bfit,xnames,ynames)
                 corr_draws.append(bc);ridge_draws.append(bfit[0])
                 x_draws.append(bx);y_draws.append(by)
@@ -129,7 +156,7 @@ def main():
             "successful_replicates":len(corr_draws),"failed_replicates":failures,
             "test_component_uncertainty":component_results,
             "structure_uncertainty_first_two_components":feature_results,
-            "interpretation":"Percentile intervals combine country-stratified training-estimation and held-out-test sampling uncertainty, conditional on this outer split and the selected feature representation. Canonical components are ordered by singular value and sign-oriented by the strongest Monthly training structure; near-degenerate component rotations remain a limitation."
+            "interpretation":"Percentile intervals combine country-stratified training-estimation and held-out-test sampling uncertainty, conditional on this outer split and the selected feature representation. Canonical components are aligned to the reference training structure by permutation and sign agreement across the concatenated Background/Monthly structure vectors; continuous rotations within near-degenerate subspaces remain a limitation."
         }
     report={
         "status":"psychobusiness_cca_country_stratified_bootstrap",
