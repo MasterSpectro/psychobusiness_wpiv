@@ -6,8 +6,8 @@
 Independent Researcher, Togo  
 Psychobusiness Research Programme
 
-**Working manuscript — version 0.6 (10 December 2026)**  
-**Status:** empirical working draft; the French confirmatory pipeline and specified secondary analyses have passed end-to-end validation. The six- and eleven-country CES replications, strict M3 support sensitivity, weighting/temporal robustness, formal early/late interaction tests, temporal-cutoff sensitivity and leave-one-country-out checks passed GitHub Actions runs 70, 73, 74 and 77. International findings remain exploratory; the French benchmark is unchanged. The quarterly employment-probability extension remains secondary and exploratory.
+**Working manuscript — version 0.7 (10 December 2026)**  
+**Status:** empirical working draft; the French confirmatory pipeline and specified secondary analyses have passed end-to-end validation. The six- and eleven-country CES replications, strict M3 support sensitivity, weighting/temporal robustness, formal early/late interaction tests, temporal-cutoff sensitivity and leave-one-country-out checks passed GitHub Actions runs 70, 73, 74, 77 and 78. International findings remain exploratory; the French benchmark is unchanged. The quarterly employment-probability extension remains secondary and exploratory.
 
 ---
 
@@ -296,6 +296,14 @@ The LOCO exercise re-estimates the interaction at each cohort's median cutoff (w
 In the six-country cohort, the interaction remains positive and statistically significant after each single-country exclusion (Germany is borderline at p = 0.0496 before rounding). This indicates that the result at the median split is not driven by one country. In the eleven-country cohort, no LOCO interaction is statistically significant. The LOCO evidence therefore reinforces the cohort-specific nature of the temporal result; it does not establish that the result generalizes to a broader set of countries.
 
 Overall, run 77 qualifies the earlier median-split finding: temporal attenuation is robust to single-country deletion in the six-country sample, but its significance is not robust to all tested cutoff dates, and it is not detected in the eleven-country sample. These are exploratory stability diagnostics based on the strict M3 sample, not causal tests or proof of a structural break. The weighted full-period pooled estimates, the null pooled D_gt result, and the French confirmatory benchmark remain unchanged.
+
+### 7.6. End-to-end reproducibility confirmation (run 78)
+
+GitHub Actions [run 78](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48478722580) completed successfully on commit `aa1338f6d60d0cbf921c15ac5e7ccb002fe4f9d1`. The run re-executed the scientific unit tests, French monthly and quarterly CES pipeline, cross-country coverage and comparability audit, country-specific and pooled estimations, and aggregate-only artifact upload. Every workflow step completed successfully; the cross-country estimation report has status `estimated`, and the audit reports zero duplicate country × respondent × wave keys. The [aggregate-only artifact](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48478722580/artifacts/16371837054) contains the fresh `cross_country_estimation.json`, `cross_country_comparability.json` and French analysis reports.
+
+The run-78 strict M3 results reproduce the previously reported estimates and support counts: six-country strict M3 N = 659,711 (60,351 respondents), with U_it β = −0.3678 (SE = 0.0931, p < 0.001) and D_gt β = −0.00715 (SE = 0.01376, p = 0.604); eleven-country strict M3 N = 568,239 (66,946 respondents), with U_it β = −0.2285 (SE = 0.1086, p = 0.035) and D_gt β = −0.01184 (SE = 0.01451, p = 0.414). The reference M3 samples remain 706,243 and 649,581 observations, respectively; the strict rule excludes 46,532 rows across 311 cells in the six-country cohort and 81,342 rows across 638 cells in the eleven-country cohort. The rerun therefore confirms, rather than changes, the strict-support results: the pooled negative U_it association persists in both cohorts, while pooled D_gt remains statistically insignificant.
+
+The French confirmatory benchmark is also reproduced: weighted H1 U_it β = −0.2549 (p = 0.154) and H2 D_gt β = +0.00750 (p = 0.802). No change to the confirmatory interpretation is warranted. Run 78 is a reproducibility and integration check, not a new independent sample or a new hypothesis test. International findings remain exploratory, all reported coefficients are conditional associations rather than causal effects, and the French benchmark remains the confirmatory reference.
 
 ## 8. Limitations
 
