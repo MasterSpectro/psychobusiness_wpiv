@@ -189,6 +189,7 @@ La confiance institutionnelle ne peut pas être résumée par le facteur réflex
 
 ## Références
 
+- Federal Reserve Bank of New York (2026). *Survey of Consumer Expectations: public microdata and core questionnaire*. https://www.newyorkfed.org/microeconomics/sce
 - European Central Bank (2026). *Consumer Expectations Survey: Guide to the computation of aggregate statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
 - Krüger, F. & Pavlova, L. (2023). *Quantifying subjective uncertainty in survey expectations*. International Journal of Forecasting. https://doi.org/10.1016/j.ijforecast.2023.06.001
 - Watkins, M. W. (2018). *Exploratory Factor Analysis: A Guide to Best Practice*. Journal of Black Psychology, 44(3), 219–246. https://doi.org/10.1177/0095798418771807
