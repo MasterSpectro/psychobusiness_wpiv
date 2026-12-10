@@ -117,8 +117,8 @@ def country_center_apply(x,y,country,means):
         yc[ix]=y[ix]-means[code][1]
     return xc,yc
 
-def tune_ridge(xraw,yraw,w,country):
-    tr,va=stratified_split(country,0.8,SEED+11)
+def tune_ridge(xraw,yraw,w,country,seed):
+    tr,va=stratified_split(country,0.8,seed+11)
     scores={}
     for lam in RIDGE_GRID:
         means=country_center_fit(xraw[tr],yraw[tr],w[tr],np.asarray(country)[tr])
@@ -146,9 +146,9 @@ def structure_correlations(x,scores,w,names,top_n):
         rows.append(vals[:top_n])
     return rows
 
-def run_mode(xraw,yraw,w,country,mode,x_names,y_names):
-    tr,te=stratified_split(country,0.7,SEED+23)
-    ridge,tuning=tune_ridge(xraw[tr],yraw[tr],w[tr],np.asarray(country)[tr])
+def run_mode(xraw,yraw,w,country,mode,x_names,y_names,seed):
+    tr,te=stratified_split(country,0.7,seed+23)
+    ridge,tuning=tune_ridge(xraw[tr],yraw[tr],w[tr],np.asarray(country)[tr],seed)
     means=country_center_fit(xraw[tr],yraw[tr],w[tr],np.asarray(country)[tr])
     xtr0,ytr0=country_center_apply(xraw[tr],yraw[tr],np.asarray(country)[tr],means)
     xte0,yte0=country_center_apply(xraw[te],yraw[te],np.asarray(country)[te],means)
@@ -166,7 +166,7 @@ def run_mode(xraw,yraw,w,country,mode,x_names,y_names):
                     "monthly_probability":structure_correlations(yte,test_scores_y,w[te],kept_y,len(kept_y))}
     train_corr=[wcorr(train_scores_x[:,j],train_scores_y[:,j],w[tr]) for j in range(k)]
     test_corr=[wcorr(test_scores_x[:,j],test_scores_y[:,j],w[te]) for j in range(k)]
-    rng=np.random.default_rng(SEED+101)
+    rng=np.random.default_rng(seed+101)
     null=np.zeros((N_PERMUTATIONS,k))
     countries=np.asarray(country)[te].astype(str)
     for b in range(N_PERMUTATIONS):
@@ -178,7 +178,7 @@ def run_mode(xraw,yraw,w,country,mode,x_names,y_names):
             null[b,j]=wcorr(test_scores_x[:,j],test_scores_y[perm,j],w[te])
     pvals=[float((1+np.sum(null[:,j]>=test_corr[j]))/(N_PERMUTATIONS+1)) for j in range(k)]
     return {
-        "mode":mode,"train_n":int(len(tr)),"test_n":int(len(te)),
+        "seed":int(seed),"mode":mode,"train_n":int(len(tr)),"test_n":int(len(te)),
         "train_countries":len(np.unique(np.asarray(country)[tr])),
         "test_countries":len(np.unique(np.asarray(country)[te])),
         "selected_ridge":float(ridge),"inner_validation_first_component_correlations":tuning,
@@ -219,19 +219,33 @@ def main():
     yx=x[ycols].astype(float)
     country=x[COUNTRY].astype(str).to_numpy()
     w=x[WEIGHT].astype(float).to_numpy()
-    results={
-        "weighted":run_mode(bgx.to_numpy(float),yx.to_numpy(float),w,country,"weighted_WGT",list(bgx.columns),ycols),
-        "unweighted":run_mode(bgx.to_numpy(float),yx.to_numpy(float),np.ones(len(x)),country,"unweighted",list(bgx.columns),ycols)
-    }
+    split_seeds=[20261210,20261211,20261212]
+    results={}
+    for mode,weights in [("weighted_WGT",w),("unweighted",np.ones(len(x)))]:
+        runs=[run_mode(bgx.to_numpy(float),yx.to_numpy(float),weights,country,mode,
+                       list(bgx.columns),ycols,seed) for seed in split_seeds]
+        results[mode]={
+            "split_runs":runs,
+            "test_canonical_correlation_median_by_component":[
+                float(np.median([r["test_canonical_correlations"][j] for r in runs]))
+                for j in range(N_COMPONENTS)
+            ],
+            "test_canonical_correlation_range_by_component":[
+                [float(min(r["test_canonical_correlations"][j] for r in runs)),
+                 float(max(r["test_canonical_correlations"][j] for r in runs))]
+                for j in range(N_COMPONENTS)
+            ],
+            "holm_adjusted_permutation_p_values_by_split":[r["holm_adjusted_permutation_p_values"] for r in runs]
+        }
     report={
         "status":"psychobusiness_regularized_cca_background_monthly_wave81",
         "wave":81,"monthly_raw_n":int(len(mo)),"linked_n":int(len(linked)),
         "complete_linked_n":int(len(x)),"complete_linked_pct_monthly":round(100*len(x)/len(mo),5),
         "countries":sorted(np.unique(country).tolist()),"background_variables":BG_ITEMS,
         "background_one_hot_columns":int(bgx.shape[1]),"monthly_probability_features":ycols,
-        "outer_split":"70/30 respondent-level split stratified by country; country fixed effects are removed by weighted within-country centering; all centering/scaling and penalty tuning occur inside training data",
+        "outer_split":"Three 70/30 respondent-level splits stratified by country; country fixed effects are removed by weighted within-country centering; all centering/scaling and penalty tuning occur inside each training sample",
         "inner_tuning":"80/20 country-stratified split within outer training data; ridge selected by first canonical correlation in inner validation",
-        "ridge_grid":RIDGE_GRID,"permutation":"499 permutations of Monthly canonical scores within country in the untouched outer test sample",
+        "ridge_grid":RIDGE_GRID,"split_seeds":split_seeds,"permutation":"499 permutations of Monthly canonical scores within country in each untouched outer test sample",
         "results":results,
         "interpretation_limits":[
             "Background indicators are heterogeneous categorical responses, not a validated reflective scale.",
