@@ -61,21 +61,38 @@ def load_metadata() -> dict[str, dict]:
         raise FileNotFoundError(VARIABLES_BOOK)
     xls = pd.ExcelFile(VARIABLES_BOOK, engine="openpyxl")
     result = {}
+    required = {"module", "variable", "label"}
     for sheet in xls.sheet_names:
-        frame = pd.read_excel(xls, sheet_name=sheet, dtype=str, header=1).fillna("")
-        if not {"Module", "Variable", "Label"}.issubset(frame.columns):
+        # ECB workbooks contain a title/blank row before the actual header.
+        # Locate the header explicitly rather than relying on a fixed row offset.
+        raw = pd.read_excel(xls, sheet_name=sheet, dtype=str, header=None).fillna("")
+        header_idx = None
+        header_values = None
+        for idx, row in raw.iterrows():
+            values = [str(value).strip() for value in row.tolist()]
+            normalized = {value.lower() for value in values}
+            if required.issubset(normalized):
+                header_idx = idx
+                header_values = values
+                break
+        if header_idx is None:
             continue
+        columns = []
+        for idx, value in enumerate(header_values):
+            name = str(value).strip()
+            columns.append(name if name else f"unnamed_{idx}")
+        frame = raw.iloc[header_idx + 1:].copy()
+        frame.columns = columns
         for _, row in frame.iterrows():
-            code = str(row["Variable"]).strip().lower()
+            code = str(row.get("Variable", "")).strip().lower()
             if not code or not family_match(code):
                 continue
             result.setdefault(code, {
-                "official_label": str(row["Label"]).strip(),
+                "official_label": str(row.get("Label", "")).strip(),
                 "metadata_module": str(row.get("Module", sheet)).strip(),
                 "metadata_sheet": sheet,
             })
     return result
-
 
 def main() -> None:
     parser = argparse.ArgumentParser()
