@@ -398,7 +398,7 @@ The results contribute by separating two dimensions of belief distributions that
 
 ## Data source, acknowledgement and research ethics
 
-The data source must be cited as **ECB Consumer Expectations Survey**.
+**Data source:** ECB Consumer Expectations Survey.
 
 Acknowledgement:
 
