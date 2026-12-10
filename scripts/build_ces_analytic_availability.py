@@ -62,8 +62,8 @@ def load_metadata() -> dict[str, dict]:
     xls = pd.ExcelFile(VARIABLES_BOOK, engine="openpyxl")
     result = {}
     for sheet in xls.sheet_names:
-        frame = pd.read_excel(xls, sheet_name=sheet, dtype=str).fillna("")
-        if not {"Variable", "Label"}.issubset(frame.columns):
+        frame = pd.read_excel(xls, sheet_name=sheet, dtype=str, header=1).fillna("")
+        if not {"Module", "Variable", "Label"}.issubset(frame.columns):
             continue
         for _, row in frame.iterrows():
             code = str(row["Variable"]).strip().lower()
