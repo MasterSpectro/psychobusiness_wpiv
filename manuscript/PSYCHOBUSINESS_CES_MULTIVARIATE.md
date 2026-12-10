@@ -215,7 +215,16 @@ Le R² du modèle est positif dans 7/11 pays pour l'anticipation des prix, 9/11 
 
 ### 4.11 CCA régularisée, transportabilité et bootstrap
 
-Les associations entre les blocs Background et Monthly ont été estimées par CCA régularisée avec pénalisation sélectionnée dans l'échantillon d'entraînement. Les deux premières corrélations canoniques hors échantillon sont modestes mais se reproduisent sur les trois vagues. Le bootstrap stratifié par pays (199 réplications par vague et par régime de pondération) donne les résultats suivants :
+Les associations entre les blocs Background et Monthly ont été estimées par CCA régularisée avec pénalisation sélectionnée dans l'échantillon d'entraînement. Pour la vague 81, la validation principale à trois partitions 70/30 donne les médianes et étendues suivantes des corrélations canoniques de test :
+
+| Régime | Composante 1 : médiane (étendue) | Composante 2 : médiane (étendue) | p ajusté de Holm, partitions 1/2/3 |
+|---|---:|---:|---:|
+| Pondéré WGT | 0,258 [0,233 ; 0,259] | 0,175 [0,167 ; 0,177] | 0,006 / 0,006 / 0,006 pour chaque composante |
+| Non pondéré | 0,282 [0,272 ; 0,290] | 0,185 [0,178 ; 0,185] | 0,006 / 0,006 / 0,006 pour chaque composante |
+
+Les pénalités ridge retenues dans les trois partitions sont respectivement 3 ; 0,01 ; 1 en pondéré et 0,3 ; 0,01 ; 0,1 en non pondéré. Les deux premières composantes passent donc la correction de Holm dans chacune des trois partitions de référence.
+
+Un bootstrap stratifié par pays (199 réplications par vague et par régime de pondération) a été conduit séparément sur une partition externe 70/30 de référence (graine de partition 20261233 ; graine de rééchantillonnage 20261210). Le tableau suivant rapporte la corrélation de test de cette partition de référence et son intervalle percentile bootstrap ; ces valeurs ne remplacent pas les médianes des trois partitions principales :
 
 | Vague | Régime | Composante 1 | IC 95 % | Composante 2 | IC 95 % |
 |---|---|---:|---:|---:|---:|
@@ -228,7 +237,7 @@ Les associations entre les blocs Background et Monthly ont été estimées par C
 
 Les intervalles des deux premières composantes sont entièrement positifs dans les six configurations. La troisième composante est faible et son intervalle pondéré contient zéro dans les trois vagues ; elle n'est pas retenue. Après alignement des signes et de l'ordre des composantes, les structures dominantes de connaissances et d'anticipations probabilistes présentent des intervalles cohérents. Les catégories secondaires plus instables ne sont pas utilisées pour nommer les dimensions.
 
-Les charges ci-dessous sont des corrélations de structure entre variables et scores canoniques sur les observations test, résumées par la médiane et l'intervalle percentile à 95 % de 199 réplications bootstrap stratifiées par pays. Elles ne sont pas les coefficients canoniques bruts ; le signe absolu reste conventionnel après alignement.
+Les charges ci-dessous sont des corrélations de structure entre variables et scores canoniques sur les observations test de la partition bootstrap de référence (graine 20261233), résumées par la médiane et l'intervalle percentile à 95 % de 199 réplications bootstrap stratifiées par pays. Elles ne sont pas les coefficients canoniques bruts ; le signe absolu reste conventionnel après alignement.
 
 | Composante | Bloc | Variable/modalité | Médiane bootstrap | IC 95 % |
 |---|---|---|---:|---:|
@@ -249,7 +258,7 @@ Les charges ci-dessous sont des corrélations de structure entre variables et sc
 | 2 | Monthly | price_erps | −0,414 | [−0,697 ; −0,168] |
 | 2 | Monthly | income_erps | −0,351 | [−0,583 ; −0,144] |
 
-Pour la vague 81, le tableau exhaustif des corrélations de structure pour toutes les variables des deux blocs, en pondéré et non pondéré, avec intervalles bootstrap et stabilité de signe, est fourni dans le [supplément complet des charges](../docs/psychobusiness_cca_wave81_full_loadings.md).
+Pour la vague 81, le tableau exhaustif des corrélations de structure de cette même partition bootstrap de référence, pour toutes les variables des deux blocs en pondéré et non pondéré, avec intervalles bootstrap et stabilité de signe, est fourni dans le [supplément complet des charges](../docs/psychobusiness_cca_wave81_full_loadings.md).
 
 Le leave-one-country-out entraîne les directions sur dix pays puis les teste dans le onzième. Les médianes des corrélations test pondérées des composantes 1/2 sont 0,228/0,184 (vague 73), 0,231/0,178 (vague 76) et 0,244/0,179 (vague 81). La première composante est positive et significative après Holm dans les onze pays aux trois vagues ; la deuxième est positive dans les onze pays et significative dans dix ou onze pays selon la vague. Le centrage du pays test utilise ses moyennes marginales de blocs : il s'agit d'un test de transport des associations intra-pays, non d'une prédiction individuelle sans calibration locale.
 
