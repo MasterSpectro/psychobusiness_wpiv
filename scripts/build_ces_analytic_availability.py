@@ -228,7 +228,6 @@ def main() -> None:
             "columns": len(header),
             "metadata_variables_present": len(present),
             "unmatched_header_columns": sorted(set(header) - set(present)),
-            "metadata_variables_absent_from_file_n": len(set(variables) - set(header)),
             "weight_column": weight_name,
             "weight_module": WEIGHTS.get(weight_name) if weight_name else None,
         })
