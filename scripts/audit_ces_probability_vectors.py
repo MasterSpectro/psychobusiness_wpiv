@@ -94,6 +94,7 @@ def main() -> None:
                         "rows": 0, "complete_vector_n": 0, "non_numeric_rows": 0,
                         "range_violation_rows": 0, "sum_within_0_5pp_n": 0,
                         "sum_within_1pp_n": 0, "sum_within_2pp_n": 0,
+                        "valid_probability_vector_n": 0,
                         "sum_values": [],
                     })
                     for field in ("rows", "complete_vector_n", "non_numeric_rows", "range_violation_rows",
