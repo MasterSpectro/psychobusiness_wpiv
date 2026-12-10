@@ -53,11 +53,14 @@ def main():
   raw[v]=raw[v].map(clean)
   unexpected=sorted(set(raw[v].dropna().unique())-set(ORDER)-DROP)
   if unexpected:raise ValueError(f"{v}: unexpected values {unexpected}")
-  raw[v]=raw[v].replace(list(DROP),pd.NA)
+ special_counts={v:{code:int(raw[v].eq(code).sum()) for code in DROP if raw[v].eq(code).any()} for v in ITEMS}
+ item_missing_n={v:int(raw[v].isna().sum()) for v in ITEMS}
+ unknown_rows_any=int(raw[ITEMS].eq("-999").any(axis=1).sum())
+ for v in ITEMS: raw[v]=raw[v].replace(list(DROP),pd.NA)
  ok=raw[ITEMS].notna().all(axis=1)&raw[COUNTRY].notna()&raw[WEIGHT].gt(0)
  x=raw.loc[ok,ITEMS].reset_index(drop=True);c=raw.loc[ok,COUNTRY].reset_index(drop=True);w=raw.loc[ok,WEIGHT].to_numpy(float)
- weighted=fit(x,w,"wave81_weighted_trust")
- unweighted=fit(x,np.ones(len(x)),"wave81_unweighted_trust")
+ weighted=fit(x,w,"wave80_weighted_trust")
+ unweighted=fit(x,np.ones(len(x)),"wave80_unweighted_trust")
  countries=[]
  for code in sorted(c.unique()):
   m=c.eq(code).to_numpy();countries.append(fit(x.loc[m].reset_index(drop=True),w[m],f"country_{code}_weighted"))
@@ -66,9 +69,9 @@ def main():
   ix=np.flatnonzero(c.eq(code).to_numpy());rng.shuffle(ix);half[ix[:len(ix)//2]]=True
  a=fit(x.loc[half].reset_index(drop=True),w[half],"split_half_A_weighted")
  b=fit(x.loc[~half].reset_index(drop=True),w[~half],"split_half_B_weighted")
- report={"status":"monthly_wave80_institutional_trust_block","wave":81,"raw_n":len(raw),"complete_case_n":len(x),
+ report={"status":"monthly_wave80_institutional_trust_block","wave":80,"raw_n":len(raw),"complete_case_n":len(x),
   "complete_case_pct":round(100*len(x)/len(raw),5),"countries":sorted([str(v) for v in c.unique()]),
-  "items":ITEMS,"scale_order":ORDER,"special_code_counts":{v:{code:int((raw[v]==code).sum()) for code in DROP if (raw[v]==code).any()} for v in ITEMS},
+  "items":ITEMS,"scale_order":ORDER,"special_code_counts":special_counts,\n  "item_missing_n":item_missing_n,"unknown_rows_any_item":unknown_rows_any,
   "weighted":weighted,"unweighted":unweighted,"country_models":countries,"split_half_models":[a,b],
   "guardrails":[
    "Items are 0-10 ordered trust ratings and are analysed as a separate block.",
