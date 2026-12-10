@@ -32,7 +32,7 @@ KEYWORDS = (
     "situation", "probabil", "uncertaint", "expectation", "inequal",
     "planning", "literacy", "credit", "housing",
 )
-CODE_RE = re.compile(r"(?<![A-Z0-9])(C\\d{3,4}|A\\d{3,4}|B\\d{3,4}|WGT(?:_Q|_T)?)(?![A-Z0-9])")
+CODE_RE = re.compile(r"(?<![A-Z0-9])(C\d{3,4}|A\d{3,4}|B\d{3,4}|WGT(?:_Q|_T)?)(?![A-Z0-9])")
 
 
 def sha256_bytes(data: bytes) -> str:
