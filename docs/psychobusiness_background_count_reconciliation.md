@@ -1,0 +1,50 @@
+# CES Background identifier-count reconciliation
+
+**Workflow:** [48650340434](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48650340434)  
+**Script:** `analysis/psychobusiness_cca_descriptives.py`  
+**Status:** counts reconciled numerically; source-version/universe cause remains undocumented.
+
+## 1. File-level counts and fingerprints
+
+| Source | Distinct non-empty A0010 IDs | SHA-256 |
+|---|---:|---|
+| Current raw Background CSV `ecb.CES_data_background.en.csv` | 169,785 | `ea4e9821864cfb763288bab8d0067532b5d4aefb673a6feaf12445652d0e37a3` |
+| Official metadata workbook `CES_microdata_numobs.xlsx`, sheet “Background file”, “All countries” | 157,951 | `be86ce01b6318afd2838f370444abf4708646d33b6f7dc5034ca4ad1defa66bd` |
+| **Difference (current CSV − metadata)** | **+11,834 (+7.49% of metadata count)** | — |
+
+The current Background CSV contains no duplicate A0010 identifiers and no rows with missing country codes.
+
+## 2. Country-level reconciliation
+
+| Country | Current CSV | Published metadata | Difference |
+|---|---:|---:|---:|
+| Austria (AT) | 10,220 | 9,241 | +979 |
+| Belgium (BE) | 11,612 | 10,853 | +759 |
+| Germany (DE) | 24,233 | 22,730 | +1,503 |
+| Greece (EL) | 13,435 | 12,555 | +880 |
+| Spain (ES) | 22,908 | 21,340 | +1,568 |
+| Finland (FI) | 10,228 | 9,455 | +773 |
+| France (FR) | 24,457 | 22,939 | +1,518 |
+| Ireland (IE) | 11,501 | 10,649 | +852 |
+| Italy (IT) | 20,445 | 19,034 | +1,411 |
+| Netherlands (NL) | 10,669 | 9,926 | +743 |
+| Portugal (PT) | 10,077 | 9,229 | +848 |
+| **Total** | **169,785** | **157,951** | **+11,834** |
+
+The country-level differences sum exactly to the file-level difference. Every one of the eleven countries has a positive difference. The Greece code is harmonized from GR in the CSV to EL in the metadata workbook before comparison.
+
+## 3. What is established, and what is not
+
+**Established**
+- Both source files were hashed independently and the counts are reproducible.
+- The difference is not caused by duplicate A0010 values in the current Background CSV.
+- It is not caused by missing country codes.
+- The discrepancy is distributed across all eleven countries, rather than being concentrated in one country.
+- The 158,347 unique respondents in the Monthly 2022–2026 files are all matched to Background with country consistency; this is a separate linked-sample check.
+
+**Not established**
+- The exact publication/extraction date of the two file versions.
+- Whether the metadata workbook and current CSV use the same inclusion universe, respondent eligibility rules or revision vintage.
+- Whether the CSV was updated after the metadata workbook was produced.
+
+The pattern is consistent with a source-vintage or counting-universe mismatch, but that remains an inference, not a proven explanation. The manuscript must report both denominators, state the +11,834 discrepancy, and avoid treating the counts as interchangeable until the ECB release history or an official clarification establishes the reason.
