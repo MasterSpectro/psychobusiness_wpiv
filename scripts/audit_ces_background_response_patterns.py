@@ -122,3 +122,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# 2026-12-10: keep country-level response modalities separate for empirical screening.
