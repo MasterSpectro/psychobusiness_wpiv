@@ -132,3 +132,5 @@ if __name__ == "__main__":
     main()
 
 # 2026-12-10: keep country-level response modalities separate for empirical screening.
+
+# 2026-12-10: treat B5020 code 1 as a substantive wrong answer, not a skip.
