@@ -7,7 +7,7 @@ Independent Researcher, Togo
 Psychobusiness Research Programme
 
 **Working manuscript — version 0.9 (10 December 2026)**  
-**Status:** empirical working draft; the French reference-analysis pipeline and specified secondary analyses have passed end-to-end validation. The six- and eleven-country CES replications, strict M3 support sensitivity, weighting/temporal robustness, formal early/late interaction tests, temporal-cutoff sensitivity, leave-one-country-out checks and two-way clustered inference passed GitHub Actions run 81. International findings remain exploratory; the French benchmark is unchanged. The quarterly employment-probability extension remains secondary and exploratory.
+**Status:** empirical working draft; the latest full WPIV pipeline rerun ([GitHub Actions run 48654085370](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48654085370)) completed successfully, reproducing the French reference estimates and international cohort results. The French reference analysis and specified secondary analyses passed end-to-end validation. International findings remain exploratory; the French benchmark is unchanged. The quarterly employment-probability extension remains secondary and exploratory.
 
 ---
 
@@ -47,7 +47,7 @@ The CES is an online survey of adult consumers covering inflation, consumption, 
 
 The main analysis is restricted to France. The automated pipeline downloads the official monthly files for 2020 and 2021 at execution time and combines them with the 2022–2026 monthly files already held in the project repository. The current audited coverage runs from wave 4 (April 2020) through wave 81 (September 2026), covering 78 waves.
 
-The audit identifies 231,240 French respondent-wave records and 15,110 distinct respondents. The background file contains 24,457 French respondents and matches 100% of the monthly records on A0010/A0020. A total of 162,387 consecutive-wave links are available for the primary t-to-t+1 outcome construction. The complete-case panel sample used in the run-81 M0–M3 baseline contains 140,352 observations from 13,475 respondents. It spans 77 predictor waves (4–80), because each observation requires a valid outcome at the next consecutive wave; the raw monthly coverage is 78 waves (4–81).
+The audit identifies 231,240 French respondent-wave records and 15,110 distinct respondents. The background file contains 24,457 French respondents and matches 100% of the monthly records on A0010/A0020. A total of 162,387 consecutive-wave links are available for the primary t-to-t+1 outcome construction. The complete-case panel sample used in the final 10 December M0–M3 rerun (which reproduces the run-81 baseline) contains 140,352 observations from 13,475 respondents. It spans 77 predictor waves (4–80), because each observation requires a valid outcome at the next consecutive wave; the raw monthly coverage is 78 waves (4–81).
 
 **Table 1. Descriptive statistics of the French M3 complete-case sample (N = 140,352)**
 
@@ -146,7 +146,7 @@ The nested specifications are:
 
 The control set includes C3010, C3110, B7040_QUINTILE and age-group indicators. The primary estimator is weighted least squares with respondent and wave fixed effects. Standard errors are clustered by respondent. Two-way clustering by respondent and wave is reported as a sensitivity check.
 
-The primary H1 coefficient is taken from M2, which adds U_it to M1. The H2 coefficient is taken from M3, which adds the leave-one-out group mean and D_gt. H1 is therefore not defined by the M3 coefficient, although the U_it estimate is also reported in M3 to show how it changes when group disagreement is included. M3 requires valid leave-one-out group statistics and effective group sample size of at least 100. In the completed run-81 baseline, both M2 and M3 use the same 140,352 observations (13,475 respondents); the M3 sample spans 77 predictor waves, 4–80.
+The primary H1 coefficient is taken from M2, which adds U_it to M1. The H2 coefficient is taken from M3, which adds the leave-one-out group mean and D_gt. H1 is therefore not defined by the M3 coefficient, although the U_it estimate is also reported in M3 to show how it changes when group disagreement is included. M3 requires valid leave-one-out group statistics and effective group sample size of at least 100. In the completed run-81 baseline, confirmed by the final 10 December rerun, both M2 and M3 use the same 140,352 observations (13,475 respondents); the M3 sample spans 77 predictor waves, 4–80.
 
 ### 4.4. Temporal holdout
 
@@ -156,7 +156,7 @@ The final twelve available predictive-origin waves are reserved for temporal eva
 
 ### 5.1. Main weighted fixed-effects estimates
 
-The completed run-81 baseline produced the following primary coefficients:
+The final 10 December pipeline rerun reproduces the run-81 baseline and produces the following primary coefficients:
 
 | Hypothesis / variable | Coefficient | Clustered SE | p-value |
 |---|---:|---:|---:|
@@ -412,6 +412,10 @@ The negative pooled U_it association remains statistically significant at 5% und
 Run 81 also reproduces the temporal-cutoff and leave-one-country-out diagnostics. For the six-country cohort, the late-minus-early U_it slope difference is +0.6499 (SE = 0.1517, p < 0.001) at cutoff 40 and +0.5504 (SE = 0.1402, p < 0.001) at cutoff 46, but is not significant at cutoffs 55 (+0.1906, p = 0.160) or 65 (+0.0574, p = 0.722). For the eleven-country cohort, none of the four cutoffs is significant (differences +0.2739, +0.2292, −0.0397 and −0.1309; p = 0.092, 0.148, 0.786 and 0.439). At the cohort-median split, the six-country interaction remains positive after every single-country deletion (+0.3359 to +0.6738; p = 0.000005–0.050), while no eleven-country leave-one-country-out interaction is significant (p = 0.587–0.982). The result is therefore cohort-specific and cutoff-sensitive, not evidence of a general cross-country structural break.
 
 The French audit and international estimation are fully reproduced in run 81. The international covariance comparison and the temporal/LOCO checks are sensitivity analyses; they do not replace the pre-specified weighted full-period estimates or alter the French reference status.
+
+### 7.8. Final end-to-end pipeline rerun (10 December 2026)
+
+The latest full WPIV workflow, GitHub Actions [run 48654085370](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48654085370), completed successfully. All steps passed: scientific unit tests; official 2020–2021 monthly and 2020–2025 quarterly CES downloads; French data audit and construction of U_it and D_gt; same-sample economic-identification diagnostics; cross-country coverage and measurement-comparability checks; country-specific and pooled estimation; and aggregate-only report upload. The final manifest records 231,240 French respondent-wave rows, 15,110 respondents, 218,540 valid probability allocations, 12,700 excluded allocations, and a frozen M0–M3 specification. The French M0–M3 complete-case sample remains N = 140,352 and 13,475 respondents. All reference coefficients, sample sizes and cross-country estimates reproduce the previously reported run-81 values to the displayed precision. The run estimates 25 country-specific/pooled models for the six-country cohort and 40 for the eleven-country cohort; no duplicate country × respondent × wave keys are detected. The aggregate-only artifact is [16466270823](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48654085370/artifacts/16466270823). This is an end-to-end reproducibility confirmation, not a new independent sample or hypothesis test.
 
 ## 8. Quarterly labour-market expectations: secondary extension
 
