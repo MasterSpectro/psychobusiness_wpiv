@@ -2,7 +2,7 @@
 
 **Date:** 10 December 2026  
 **Branch reviewed:** `research/psychobusiness-multivariate-validation`  
-**Commit reviewed:** `7461ee10a723e341ae64511b7057e115d3aa5220`  
+**Commit reviewed:** `a4ce1f27b29850f843f827d9c8b9489f5e00adaa`  
 **Status:** audit in progress; neither manuscript is cleared for submission.
 
 ## 1. Workflow status and source hierarchy
@@ -13,7 +13,7 @@ The latest full WPIV end-to-end workflow inspected is GitHub Actions run [486540
 
 ### 2.1 French sample and M0–M3 comparability
 
-Run 81 reports 231,240 French respondent-wave records, 15,110 distinct respondents, 78 waves (4–81), 218,540 valid probability allocations and 12,700 invalid allocations. There are no duplicate respondent-wave keys. The complete-case model sample is 140,352 observations.
+The final 10 December artifact reports 231,240 French respondent-wave records, 15,110 distinct respondents, 78 waves (4–81), 218,540 valid probability allocations and 12,700 invalid allocations. There are no duplicate respondent-wave keys. The complete-case model sample is 140,352 observations.
 
 The final aggregate artifact `16466270823` contains `panel_models.json` with both `individual_sample` and `group_sample` model blocks. In the group block, M0–M3 all have N = 140,352; their within-R² values are:
 
@@ -24,7 +24,9 @@ The final aggregate artifact `16466270823` contains `panel_models.json` with bot
 | M2 | 140,352 | 0.025154 |
 | M3 | 140,352 | 0.025162 |
 
-Thus the manuscript's same-sample nested comparison is supported by the final 10 December run. The wording that M3 uses a narrower subset should be qualified: in this run, the French audit found zero measurement cells below the effective-N threshold, and M2/M3 have identical N.
+Thus the manuscript's same-sample nested comparison is supported by the final 10 December run.
+
+The dedicated M3 descriptive JSON was inspected separately (workflow [48648410464](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48648410464), artifact [16456871787](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48648410464/artifacts/16456871787)). Every numeric value in Article 1 Table 1 matches that JSON to the displayed precision. The JSON's two C6120 label strings incorrectly said “price change”; the source script labels have now been corrected to “household spending expectations”. A regeneration attempt [48704819036](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48704819036) failed before the job started and produced no artifact, so this is a metadata-label correction only; no numeric results or manuscript values have been changed. The wording that M3 uses a narrower subset should be qualified: in this run, the French audit found zero measurement cells below the effective-N threshold, and M2/M3 have identical N.
 
 H1's stated primary coefficient comes from M2: U_it = −0.254909, respondent-clustered SE = 0.178641, p = 0.153601. In M3, U_it = −0.254794 (p = 0.153343) and D_gt = +0.007496 (SE = 0.02988, p = 0.801935). The manuscript's rounded M2 and M3 values are consistent with the JSON; the text/table should explicitly distinguish the H1 M2 estimate from the corresponding U_it coefficient retained in M3. The final run's French two-way respondent/wave sensitivity gives p = 0.149 for H1 and p = 0.813 for H2; the joint Wald test is χ²(2) = 2.096, p = 0.351.
 
@@ -174,6 +176,7 @@ The previously flagged bibliographic records were checked against publisher or j
 - [x] Generate and link the complete feature-level wave-81 CCA structure-loading supplement from workflow [48653022687](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48653022687); it contains weighted and unweighted structure correlations, bootstrap intervals and sign stability for both components.
 - [x] Reconcile the +11,834 Background count discrepancy against the latest official ECB Background CSV and metadata ZIP; all country differences and file hashes are documented. The 158,347 Monthly-ID subset also exceeds the metadata total by 396 while matching Background, confirming an official metadata inconsistency under the ECB guide's cumulative-file definition. The cause remains unexplained and is explicitly disclosed in Article 2.
 - [ ] Complete the remaining cell-by-cell audit of every table and numerical claim in both manuscripts against the final JSON/CSV artifacts and corresponding scripts.
+- [x] Article 1 Table 1: all eight continuous-variable rows match the dedicated M3 descriptive JSON to displayed precision; corrected the two C6120 metadata labels in the source script. The regeneration attempt failed before runner allocation, so the existing numeric artifact remains the inspected source.
 - [x] First-pass reference/terminology and ECB data-use audit: unsupported 'confirmatory' wording is absent from both manuscripts; bibliographies and in-text citations have been cross-checked; both title pages include the required Consumer Expectations Survey keyword and both manuscripts include the exact ECB acknowledgement. [ ] Repeat the final pass after the latest WPIV/GMM outputs are integrated.
 - [ ] Freeze both manuscripts only after the above checks pass; leave the WPIV PR draft/open until the scientific review is complete.
 
