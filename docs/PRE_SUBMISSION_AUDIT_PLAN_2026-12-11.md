@@ -44,7 +44,7 @@ A task is marked **verified** only when the relevant manuscript statement is tra
 | C2 | Audit every numerical statement, table and figure in Article 2. | Same traceability matrix, including CCA, bootstrap, LOCO, MFA/MCA, CFA, predictive transfer and SCE bridge. | **Open**. |
 | C3 | Reconcile all annexes with the manuscript and ensure all cited annexes exist. | Annex inventory and cross-reference check. | **Open**. |
 | C4 | Verify references, years, titles, page ranges and DOI/ISBN against publisher or institutional records. | Bibliographic verification log; never invent a DOI for a DOI-free book/report. | **In progress** — previous review records several checks, but final reference-by-reference proof is still needed. |
-| C5 | Remove execution logs and repeated workflow narratives from article bodies while retaining reproducibility records in the repository. | Final manuscript review. | **Partially addressed** — prior writing-pack review says logs/repetitions were removed; verify final versions. |
+| C5 | Remove execution logs and repeated workflow narratives from article bodies while retaining reproducibility records in the repository. | Final manuscript review. | **In progress** — prior writing-pack review says logs/repetitions were removed; verify final versions. |
 | C6 | Harmonize definitions and terminology across both manuscripts, particularly uncertainty, disagreement, MAM, ERPS, CCA and the scope of Psychobusiness claims. | Cross-manuscript terminology matrix and final read-through. | **In progress** — reconciliation document exists; final pass required. |
 | C7 | Verify data-use conditions, attribution, privacy, code licence and data availability statements. | Official CES conditions and repository documentation. | **Open**. |
 
