@@ -12,8 +12,8 @@ from scripts.run_wpiv import load_data,construct_features,add_group_stats,make_p
 NEEDED=["c6120_next","c6120","c1120","u_it","mu_loo","d_loo",
         "c3010","c3110","income_q","age_2","age_3","age_4","wgt"]
 LABELS={
- "c6120_next":"Perceived price change, next wave (dependent variable)",
- "c6120":"Perceived price change, current wave (lagged outcome control)",
+ "c6120_next":"Expected household spending change over the next 12 months, next-wave outcome",
+ "c6120":"Expected household spending change over the next 12 months, current-wave lagged outcome control",
  "c1120":"Point expectation of price change",
  "u_it":"Normalized Shannon entropy of six-bin inflation distribution",
  "mu_loo":"Leave-one-out income-quintile × wave mean of C1120",
