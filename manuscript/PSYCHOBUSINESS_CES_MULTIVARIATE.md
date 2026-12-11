@@ -301,7 +301,7 @@ Les résultats ne permettent pas d'établir des effets causaux. Une identificati
 
 ## 7. Conclusion
 
-Les données CES fournissent un socle empirique en faveur d'une architecture Psychobusiness multidimensionnelle et relationnelle. Deux ponts statistiques entre réponses Background et anticipations Monthly sont reproduits dans le temps, transportés entre pays et robustes au bootstrap répondant. Le lien connaissances–incertitude reçoit un soutien externe partiel dans le SCE américain. Ces résultats ne transforment pas les ponts en facteurs psychologiques réflexifs et ne démontrent aucune causalité.
+Les données CES fournissent un socle empirique en faveur d'une architecture Psychobusiness multidimensionnelle et relationnelle. Deux ponts statistiques entre réponses Background et anticipations Monthly se reproduisent dans le temps et au bootstrap répondant ; leurs directions restent positives dans les tests leave-one-country-out, mais leur significativité et la prédiction hors pays demeurent partielles et dépendantes de l'issue. Le lien connaissances–incertitude reçoit un soutien externe partiel dans le SCE américain. Ces résultats ne transforment pas les ponts en facteurs psychologiques réflexifs et ne démontrent aucune causalité.
 
 La confiance institutionnelle ne peut pas être résumée par le facteur réflexif unique testé ici : les cinq items restent séparés. La conclusion défendable est donc celle d'un **cadre empirique modulaire de relations entre connaissances, attitudes, perceptions et anticipations économiques**, sans échelle psychologique générale, typologie universelle, indice global ou prétention à l'universalité.
 
