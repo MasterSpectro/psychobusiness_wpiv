@@ -3,7 +3,7 @@
 **Workflow:** [48648410464](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48648410464)  
 **Artifact:** `wpiv-french-m3-descriptives` (JSON)  
 **Script:** `analysis/wpiv_m3_descriptives.py`  
-**Status:** complete; sample count matches the run-81 M0–M3 model artifact exactly.
+**Status:** descriptive values match the final 10 December WPIV M3 sample; the C6120 labels in the JSON metadata were corrected to household spending expectations and a regenerated artifact is being produced. The manuscript table and numeric summaries are unchanged.
 
 ## 1. Estimation sample
 
@@ -34,7 +34,7 @@ All statistics below are calculated on the same 140,352 observations. WGT-weight
 | C3010, perceived current economic situation | 2.629 | 0.855 | 3.000 [2.000; 3.000] | 2.655 | 0.845 | 3.000 [2.000; 3.000] |
 | C3110, perceived household financial situation | 2.687 | 0.850 | 3.000 [2.000; 3.000] | 2.714 | 0.848 | 3.000 [2.000; 3.000] |
 
-The spending-change variables have observed minima and maxima of −100 and +100. U_it ranges from 0 to 0.99846. The large endpoint values in C6120 and C1120 are retained as recorded in the CES; they should be discussed as a feature of the response scale and checked in robustness analyses, not silently winsorized.
+The spending-expectation variables C6120(t+1) and C6120(t) have observed minima and maxima of −100 and +100. U_it ranges from 0 to 0.99846. The large endpoint values in C6120 and C1120 are retained as recorded in the CES; they should be discussed as a feature of the response scale and checked in robustness analyses, not silently winsorized.
 
 ## 3. Categorical controls
 
