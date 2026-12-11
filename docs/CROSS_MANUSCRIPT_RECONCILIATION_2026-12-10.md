@@ -1,8 +1,9 @@
 # Cross-manuscript reconciliation — WPIV and Psychobusiness multivariate
 
-**Date:** 10 December 2026  
+**Opened:** 10 December 2026  
+**Last reviewed:** 11 December 2026  
 **Branch reviewed:** `research/psychobusiness-multivariate-validation`  
-**Commit reviewed:** `03f9b7840939d0beb9aa44b11e93d95ec632426a`  
+**Commit reviewed:** `104a974465abfd7c9bbaf93702260ff2e755d731`  
 **Status:** audit in progress; neither manuscript is cleared for submission.
 
 ## 1. Workflow status and source hierarchy
