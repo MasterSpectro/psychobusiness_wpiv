@@ -1,0 +1,218 @@
+{
+  "status": "corrected_metadata_summary_from_verified_m3_artifact",
+  "generated_on": "2026-12-11",
+  "source": {
+    "workflow_run": 48648410464,
+    "artifact_id": 16456871787,
+    "source_file": "wpiv_m3_descriptives.json",
+    "numeric_values_recalculated": false,
+    "note": "Numeric summaries are preserved from the verified 140,352-observation artifact. This file corrects variable labels from the official ECB Microdata Guide; it is not a new raw-microdata execution."
+  },
+  "sample": {
+    "nobs": 140352,
+    "respondents": 13475,
+    "predictor_waves": {
+      "first": 4,
+      "last": 80,
+      "count": 77
+    },
+    "mean_waves_per_respondent": 10.4157,
+    "median_waves_per_respondent": 8,
+    "min_waves_per_respondent": 1,
+    "max_waves_per_respondent": 43,
+    "total_WGT": 2449684092.2858,
+    "effective_n_rule": "n_eff >= 100 applied to full income-quintile × wave cells before analytic complete-case restriction"
+  },
+  "variable_definitions": {
+    "c6120_next": "Expectation for household spending over the next 12 months, observed at the next consecutive wave (dependent variable; not realized spending).",
+    "c6120": "Expectation for household spending over the next 12 months, current-wave lagged outcome control.",
+    "c1120": "Point expectation for prices in general over the next 12 months.",
+    "u_it": "Normalized Shannon entropy of the six-bin harmonized inflation probability distribution.",
+    "mu_loo": "Leave-one-out income-quintile × wave mean of C1120.",
+    "d_loo": "Leave-one-out income-quintile × wave weighted SD of C1120.",
+    "c3010": "Own household financial situation over the past 12 months.",
+    "c3110": "Expected own household financial situation over the next 12 months."
+  },
+  "continuous_variables": {
+    "c6120_next": {
+      "n": 140352,
+      "mean_unweighted": 2.39,
+      "sd_unweighted": 7.997,
+      "median_unweighted": 0,
+      "q25_unweighted": 0,
+      "q75_unweighted": 4.3,
+      "mean_WGT": 2.301,
+      "sd_WGT": 7.933,
+      "median_WGT": 0,
+      "q25_WGT": 0,
+      "q75_WGT": 4,
+      "min": -100,
+      "max": 100
+    },
+    "c6120": {
+      "n": 140352,
+      "mean_unweighted": 2.463,
+      "sd_unweighted": 8.118,
+      "median_unweighted": 0,
+      "q25_unweighted": 0,
+      "q75_unweighted": 5,
+      "mean_WGT": 2.369,
+      "sd_WGT": 8.113,
+      "median_WGT": 0,
+      "q25_WGT": 0,
+      "q75_WGT": 4.5,
+      "min": -100,
+      "max": 100
+    },
+    "c1120": {
+      "n": 140352,
+      "mean_unweighted": 4.056,
+      "sd_unweighted": 6.291,
+      "median_unweighted": 2.5,
+      "q25_unweighted": 1,
+      "q75_unweighted": 5,
+      "mean_WGT": 3.969,
+      "sd_WGT": 6.238,
+      "median_WGT": 2.5,
+      "q25_WGT": 1,
+      "q75_WGT": 5,
+      "min": -100,
+      "max": 100
+    },
+    "u_it": {
+      "n": 140352,
+      "mean_unweighted": 0.293,
+      "sd_unweighted": 0.283,
+      "median_unweighted": 0.279,
+      "q25_unweighted": 0,
+      "q75_unweighted": 0.51,
+      "mean_WGT": 0.293,
+      "sd_WGT": 0.285,
+      "median_WGT": 0.279,
+      "q25_WGT": 0,
+      "q75_WGT": 0.516,
+      "min": 0,
+      "max": 0.998459
+    },
+    "mu_loo": {
+      "n": 140352,
+      "mean_unweighted": 3.892,
+      "sd_unweighted": 1.159,
+      "median_unweighted": 3.667,
+      "q25_unweighted": 3.016,
+      "q75_unweighted": 4.584,
+      "mean_WGT": 3.867,
+      "sd_WGT": 1.152,
+      "median_WGT": 3.652,
+      "q25_WGT": 3.007,
+      "q75_WGT": 4.577
+    },
+    "d_loo": {
+      "n": 140352,
+      "mean_unweighted": 6.682,
+      "sd_unweighted": 1.957,
+      "median_unweighted": 6.348,
+      "q25_unweighted": 5.265,
+      "q75_unweighted": 7.82,
+      "mean_WGT": 6.72,
+      "sd_WGT": 1.964,
+      "median_WGT": 6.393,
+      "q25_WGT": 5.285,
+      "q75_WGT": 7.867
+    },
+    "c3010": {
+      "n": 140352,
+      "mean_unweighted": 2.629,
+      "sd_unweighted": 0.855,
+      "median_unweighted": 3,
+      "q25_unweighted": 2,
+      "q75_unweighted": 3,
+      "mean_WGT": 2.655,
+      "sd_WGT": 0.845,
+      "median_WGT": 3,
+      "q25_WGT": 2,
+      "q75_WGT": 3
+    },
+    "c3110": {
+      "n": 140352,
+      "mean_unweighted": 2.687,
+      "sd_unweighted": 0.85,
+      "median_unweighted": 3,
+      "q25_unweighted": 2,
+      "q75_unweighted": 3,
+      "mean_WGT": 2.714,
+      "sd_WGT": 0.848,
+      "median_WGT": 3,
+      "q25_WGT": 2,
+      "q75_WGT": 3
+    }
+  },
+  "categorical_controls": {
+    "income_quintile": [
+      {
+        "category": 1,
+        "n": 23986,
+        "share_unweighted_pct": 17.09,
+        "share_WGT_pct": 18.34
+      },
+      {
+        "category": 2,
+        "n": 26628,
+        "share_unweighted_pct": 18.97,
+        "share_WGT_pct": 19.93
+      },
+      {
+        "category": 3,
+        "n": 26701,
+        "share_unweighted_pct": 19.02,
+        "share_WGT_pct": 19.52
+      },
+      {
+        "category": 4,
+        "n": 30145,
+        "share_unweighted_pct": 21.48,
+        "share_WGT_pct": 21.31
+      },
+      {
+        "category": 5,
+        "n": 32892,
+        "share_unweighted_pct": 23.44,
+        "share_WGT_pct": 20.89
+      }
+    ],
+    "age_category": [
+      {
+        "category": "18–34",
+        "n": 22855,
+        "share_unweighted_pct": 16.28,
+        "share_WGT_pct": 21.2
+      },
+      {
+        "category": "35–49",
+        "n": 56782,
+        "share_unweighted_pct": 40.46,
+        "share_WGT_pct": 32.08
+      },
+      {
+        "category": "50–70",
+        "n": 45434,
+        "share_unweighted_pct": 32.37,
+        "share_WGT_pct": 27.41
+      },
+      {
+        "category": "71+",
+        "n": 15281,
+        "share_unweighted_pct": 10.89,
+        "share_WGT_pct": 19.31
+      }
+    ]
+  },
+  "limitations": [
+    "Descriptive statistics are conditional on the exact M3 complete-case sample, not the full French monthly CES file.",
+    "WGT summaries are weighted descriptive statistics, not design-based standard errors.",
+    "The panel is unbalanced; respondents contribute 1–43 observations.",
+    "C6120 is an expectation, not realized household spending.",
+    "Observed -100/+100 endpoints are retained as recorded."
+  ],
+  "official_definitions_source": "ECB Consumer Expectations Survey — Microdata Guide, 2026 (version 10), variable entries C3010, C3110 and C6120; weighting section."
+}
