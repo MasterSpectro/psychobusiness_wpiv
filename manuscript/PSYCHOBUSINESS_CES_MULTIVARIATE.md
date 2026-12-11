@@ -25,7 +25,7 @@ Une distinction centrale pour cette étude concerne l'incertitude individuelle, 
 
 La question centrale est la suivante : les réponses d'anticipation économique des ménages présentent-elles des structures multivariées reproductibles, et ces anticipations sont-elles associées à des caractéristiques observées du rapport des répondants à l'économie ?
 
-Trois précautions guident l'étude. Premièrement, les variables observées ne sont pas assimilées automatiquement à des construits latents. Deuxièmement, les blocs Background, Monthly et Quarterly sont analysés séparément avant toute intégration, compte tenu de leurs échelles, périodes de référence, univers de réponse et pondérations différents. Troisièmement, les associations et performances prédictives ne sont pas interprétées comme des effets causaux.
+Trois précautions guident l'étude. Premièrement, les variables observées ne sont pas assimilées automatiquement à des construits latents. Cette prudence suit les recommandations de validation des instruments de mesure, qui exigent des preuves de validité adaptées au construit et à l'usage prévu plutôt que la seule cohérence interne (Knekta et al., 2019 ; Stefana et al., 2024). Deuxièmement, les blocs Background, Monthly et Quarterly sont analysés séparément avant toute intégration, compte tenu de leurs échelles, périodes de référence, univers de réponse et pondérations différents. Troisièmement, les associations et performances prédictives ne sont pas interprétées comme des effets causaux.
 
 ## 2. Données et préparation
 
