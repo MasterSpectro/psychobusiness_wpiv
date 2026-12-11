@@ -3,7 +3,7 @@
 **Workflow:** [48648410464](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48648410464)  
 **Artifact:** `wpiv-french-m3-descriptives` (JSON)  
 **Script:** `analysis/wpiv_m3_descriptives.py`  
-**Status:** descriptive values match the final 10 December WPIV M3 sample; the C6120 labels in the JSON metadata were corrected to household spending expectations and a regenerated artifact is being produced. The manuscript table and numeric summaries are unchanged.
+**Status:** the descriptive values and manuscript table match the verified M3 sample. The script metadata labels for C6120 were corrected to household spending expectations. The attempted regeneration in run [48704819036](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48704819036) failed before any workflow step started (no runner was allocated and no new artifact was produced); the already inspected JSON numeric summaries remain unchanged.
 
 ## 1. Estimation sample
 
