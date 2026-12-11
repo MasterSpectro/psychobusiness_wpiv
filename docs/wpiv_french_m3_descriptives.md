@@ -3,7 +3,7 @@
 **Workflow:** [48648410464](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48648410464)  
 **Artifact:** `wpiv-french-m3-descriptives` (JSON)  
 **Script:** `analysis/wpiv_m3_descriptives.py`  
-**Status:** the descriptive values and manuscript table match the verified M3 sample. The script metadata labels for C6120 were corrected to household spending expectations. The attempted regeneration in run [48704819036](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48704819036) failed before any workflow step started (no runner was allocated and no new artifact was produced); the already inspected JSON numeric summaries remain unchanged.
+**Status (11 December 2026):** this human-readable report and the source script now use the official ECB labels for C6120, C3010 and C3110. Numeric summaries are carried forward unchanged from the verified 140,352-observation M3 artifact (run [48648410464](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48648410464), artifact 16456871787); no new respondent-level calculation is claimed. GitHub Actions run [48704819036](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48704819036) failed before any workflow step started because no runner was allocated. The original JSON artifact therefore remains stale in its variable-label metadata; this corrected report is the authoritative human-readable descriptive appendix pending a fresh machine artifact.
 
 ## 1. Estimation sample
 
@@ -25,14 +25,14 @@ All statistics below are calculated on the same 140,352 observations. WGT-weight
 
 | Variable | Unweighted mean | Unweighted SD | Unweighted median [Q1; Q3] | WGT mean | WGT SD | WGT median [Q1; Q3] |
 |---|---:|---:|---:|---:|---:|---:|
-| C6120(t+1), expected household spending change | 2.390 | 7.997 | 0.000 [0.000; 4.300] | 2.301 | 7.933 | 0.000 [0.000; 4.000] |
-| C6120(t), lagged outcome control | 2.463 | 8.118 | 0.000 [0.000; 5.000] | 2.369 | 8.113 | 0.000 [0.000; 4.500] |
+| C6120(t+1), expected household spending change over the next 12 months | 2.390 | 7.997 | 0.000 [0.000; 4.300] | 2.301 | 7.933 | 0.000 [0.000; 4.000] |
+| C6120(t), expected household spending change over the next 12 months (lagged outcome control) | 2.463 | 8.118 | 0.000 [0.000; 5.000] | 2.369 | 8.113 | 0.000 [0.000; 4.500] |
 | C1120(t), point inflation expectation | 4.056 | 6.291 | 2.500 [1.000; 5.000] | 3.969 | 6.238 | 2.500 [1.000; 5.000] |
 | U_it, normalized six-bin Shannon entropy | 0.293 | 0.283 | 0.279 [0.000; 0.510] | 0.293 | 0.285 | 0.279 [0.000; 0.516] |
 | μ_g,−i,t, leave-one-out group mean | 3.892 | 1.159 | 3.667 [3.016; 4.584] | 3.867 | 1.152 | 3.652 [3.007; 4.577] |
 | D_g,−i,t, leave-one-out group SD | 6.682 | 1.957 | 6.348 [5.265; 7.820] | 6.720 | 1.964 | 6.393 [5.285; 7.867] |
-| C3010, perceived current economic situation | 2.629 | 0.855 | 3.000 [2.000; 3.000] | 2.655 | 0.845 | 3.000 [2.000; 3.000] |
-| C3110, perceived household financial situation | 2.687 | 0.850 | 3.000 [2.000; 3.000] | 2.714 | 0.848 | 3.000 [2.000; 3.000] |
+| C3010, own household financial situation over the past 12 months | 2.629 | 0.855 | 3.000 [2.000; 3.000] | 2.655 | 0.845 | 3.000 [2.000; 3.000] |
+| C3110, expected own household financial situation over the next 12 months | 2.687 | 0.850 | 3.000 [2.000; 3.000] | 2.714 | 0.848 | 3.000 [2.000; 3.000] |
 
 The spending-expectation variables C6120(t+1) and C6120(t) have observed minima and maxima of −100 and +100. U_it ranges from 0 to 0.99846. The large endpoint values in C6120 and C1120 are retained as recorded in the CES; they should be discussed as a feature of the response scale and checked in robustness analyses, not silently winsorized.
 
@@ -50,7 +50,7 @@ The spending-expectation variables C6120(t+1) and C6120(t) have observed minima 
 | Age 50–70 | 45,434 | 32.37% | 27.41% |
 | Age 71+ | 15,281 | 10.89% | 19.31% |
 
-## 4. Interpretation and limitations
+## 4. Official variable definitions and interpretation\n\nThe ECB Microdata Guide defines C6120 as the open-ended expectation for household spending over the next 12 months; C3010 as the household's financial situation over the past 12 months; and C3110 as the household's expected financial situation over the next 12 months. These are household-finance measures, not a measure of the respondent's assessment of the current national economic situation. The descriptive labels and script have been aligned to these definitions (European Central Bank, 2026a).\n\n## 5. Interpretation and limitations
 
 - These are descriptive statistics for the M3 complete-case sample, not the entire 231,240-record French CES file.
 - WGT-weighted summaries are not full design-based standard errors.
