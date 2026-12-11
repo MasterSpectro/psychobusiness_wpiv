@@ -2,7 +2,7 @@
 
 **Date:** 10 December 2026  
 **Branch reviewed:** `research/psychobusiness-multivariate-validation`  
-**Commit reviewed:** `33201eef8bf4b5b9c96ca6fce801cfd87326846a`  
+**Commit reviewed:** `03f9b7840939d0beb9aa44b11e93d95ec632426a`  
 **Status:** audit in progress; neither manuscript is cleared for submission.
 
 ## 1. Workflow status and source hierarchy
