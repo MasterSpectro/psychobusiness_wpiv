@@ -218,16 +218,19 @@ The dynamic M3 specification includes C6120_i,t as a control for C6120_i,t+1. To
 
 Removing the lagged outcome makes the U_it coefficient more negative and raises its p-value toward, but not below, the 5% threshold; the two-way clustered result is similar. D_{g,-i,t} remains statistically insignificant. The within R² falls sharply, as expected when the highly predictive lagged outcome is removed. The point-expectation coefficient C1120 increases from +0.0205 (p = 0.214) in dynamic M3 to +0.0446 (p = 0.012) in the no-lag model, illustrating that the conditional interpretation of U_it depends on the dynamic control.
 
-This is a same-sample specification sensitivity, not a correction for Nickell bias (Nickell, 1981). It does not establish that the dynamic fixed-effects estimator is unbiased. A separate Arellano–Bond difference-GMM assessment was attempted as a diagnostic for the Nickell-bias concern (Arellano & Bond, 1991; Nickell, 1981; Roodman, 2009). None of the four one-lag specifications is admissible: the AR(2) test rejects in every case, despite instrument counts remaining far below the number of groups. The two deeper-lag specifications pass the Hansen test but still fail AR(2). The GMM estimates are therefore not interpreted as substantive evidence and are not presented as a valid bias correction.
+This is a same-sample specification sensitivity, not a correction for Nickell bias (Nickell, 1981). It does not establish that the dynamic fixed-effects estimator is unbiased. An Arellano–Bond difference-GMM assessment was conducted as a diagnostic for the Nickell-bias concern (Arellano & Bond, 1991; Nickell, 1981; Roodman, 2009). Four one-lag specifications fail the AR(2) diagnostic. A fifth specification adds a second lag of the dependent variable and uses a deeper instrument window for that outcome; it passes the conventional serial-correlation and overidentification diagnostics. The two-lag specification is therefore a diagnostically admissible candidate under its moment restrictions, but it is not a direct correction of the primary weighted FE estimate: it is unweighted, uses a smaller lag-available sample, and changes the dynamic specification. Its results are reported as a sensitivity analysis, not as the new primary estimate.
 
-| GMM lag window | Observations | Groups | Instruments | Hansen p | AR(2) p | Diagnostic decision |
-|---|---:|---:|---:|---:|---:|---|
-| 2–3 | 95,281 | 13,475 | 91 | 0.050 | 0.005 | Reject: AR(2) |
-| 2–4 | 95,281 | 13,475 | 99 | <0.001 | 0.023 | Reject: Hansen and AR(2) |
-| 3–5 | 94,684 | 13,475 | 98 | 0.591 | <0.001 | Reject: AR(2) |
-| 3–6 | 94,684 | 13,475 | 106 | 0.354 | <0.001 | Reject: AR(2) |
+| GMM specification | Observations | Groups | Instruments | Hansen p | AR(1) p | AR(2) p | Diagnostic decision |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Outcome lag 1; instruments 2–3 | 95,281 | 13,475 | 91 | 0.050 | <0.001 | 0.005 | Reject: AR(2) |
+| Outcome lag 1; instruments 2–4 | 95,281 | 13,475 | 99 | <0.001 | <0.001 | 0.023 | Reject: Hansen and AR(2) |
+| Outcome lag 1; instruments 3–5 | 94,684 | 13,475 | 98 | 0.591 | <0.001 | <0.001 | Reject: AR(2) |
+| Outcome lag 1; instruments 3–6 | 94,684 | 13,475 | 106 | 0.354 | <0.001 | <0.001 | Reject: AR(2) |
+| Outcome lags 1–2; outcome instruments 3–5 | 82,197 | 13,475 | 91 | 0.311 | 0.023 | 0.515 | Passes AR(2)/Hansen diagnostics |
 
-The instrument-to-group ratios are below 0.008 in all four specifications; instrument proliferation is therefore not the immediate explanation for the AR(2) rejection. The lag-alignment audit confirms that the GMM lagged dependent variable equals the observed C6120_t in all 113,053 consecutive respondent-wave pairs. The GMM estimator is unweighted, unlike the WGT-weighted FE reference model, and uses a smaller lag-instrument sample. Consequently, the dynamic FE coefficient remains potentially affected by Nickell bias; the paper reports this as an unresolved limitation rather than claiming a correction.
+In the two-lag model, the first lag coefficient is 0.3251 (p = 0.280), while the second lag coefficient is 0.0656 (p = 0.028). The coefficients on C1120, U_it, μ_g,−i,t and D_g,−i,t are not statistically significant (respective p-values 0.613, 0.772, 0.886 and 0.771). The expected AR(1) rejection in first differences is observed; AR(2) is not rejected, and the Hansen test does not reject the instrument restrictions. The instrument-to-group ratio is 0.0068. The other four specifications have ratios below 0.008 but fail AR(2), so low instrument counts alone do not establish validity.
+
+The lag-alignment audit confirms that the GMM lagged dependent variable equals observed C6120_t in all 113,053 consecutive respondent-wave pairs. The two-lag model uses 82,197 observations, compared with 140,352 in the weighted FE reference model, and does not use CES WGT weights. Its diagnostics support retaining it as a sensitivity specification, but they do not establish equivalence to the weighted FE estimand or prove that the primary FE coefficient is free of Nickell bias. The dynamic-panel limitation therefore remains disclosed.
 
 ### 5.6. Magnitude, uncertainty and interpretation
 
@@ -245,7 +248,7 @@ The most defensible interpretation is therefore asymmetric. For the French refer
 
 The weighted primary specification does not provide sufficient evidence to support H1 or H2. H1 is sensitive to weighting; H2 is consistently unsupported across the tested standard-deviation, IQR and MAD specifications. The holdout does not show a meaningful improvement in predictive performance. These findings are limited to the French CES sample, the operational definitions and the model set tested here. They are not evidence that the true effects are exactly zero, and they do not refute the broader Psychobusiness framework.
 
-### 5.6. Exploratory within-person support and identification diagnostics
+### 5.8. Exploratory within-person support and identification diagnostics
 
 A separate diagnostic audit was conducted on the same frozen French M3 complete-case sample (N = 140,352; 13,475 respondents; 77 predictor waves). It re-estimated M0–M3 on one identical sample and examined incremental fit, within-person variation, transformed-design conditioning and inference clustered at both respondent and quintile-wave-cell levels. These are exploratory diagnostics, not additional causal-identification tests.
 
