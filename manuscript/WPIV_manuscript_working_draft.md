@@ -96,7 +96,7 @@ Let q_ikt denote the probability assigned by respondent i at wave t to harmonize
 U_{it}=-\frac{\sum_{k=1}^{6}q_{ikt}\ln(q_{ikt})}{\ln(6)}.
 \]
 
-The measure lies between zero and one. A value near zero indicates concentration on one scenario; a value near one indicates a more diffuse allocation. The convention 0 ln(0) = 0 is applied. This measure captures uncertainty expressed in the respondent's probability allocation; it is not an objective measure of inflation uncertainty, a general psychological trait, or a measure of risk aversion.
+The measure lies between zero and one. A value near zero indicates concentration on one scenario; a value near one indicates a more diffuse allocation. The convention 0 ln(0) = 0 is applied. This measure captures uncertainty expressed in the respondent's probability allocation; it is not an objective measure of inflation uncertainty, a general psychological trait, or a measure of risk aversion. Alternative measures of uncertainty in probabilistic survey expectations have been proposed (Krüger & Pavlova, 2024); this study retains normalized Shannon entropy to match the six-bin allocation and the frozen WPIV specification.
 
 The audit finds 218,540 valid probability allocations and 12,700 excluded allocations across the French monthly records in the current run.
 
