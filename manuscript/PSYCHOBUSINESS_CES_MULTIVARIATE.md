@@ -1,6 +1,6 @@
 # Psychobusiness : structures multidimensionnelles des attitudes et anticipations économiques des ménages — une étude exploratoire sur la Consumer Expectations Survey de la BCE
 
-**Version de travail — 10 décembre 2026**  
+**Version de travail — 11 décembre 2026**  
 **Statut :** manuscrit exploratoire, à ne pas présenter comme une validation psychométrique finale.
 
 **Mots-clés :** Consumer Expectations Survey; Psychobusiness; analyses multivariées; incertitude subjective; anticipations économiques; confiance institutionnelle.
