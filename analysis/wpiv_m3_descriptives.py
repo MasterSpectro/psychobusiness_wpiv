@@ -12,14 +12,14 @@ from scripts.run_wpiv import load_data,construct_features,add_group_stats,make_p
 NEEDED=["c6120_next","c6120","c1120","u_it","mu_loo","d_loo",
         "c3010","c3110","income_q","age_2","age_3","age_4","wgt"]
 LABELS={
- "c6120_next":"Expected household spending change over the next 12 months, next-wave outcome",
- "c6120":"Expected household spending change over the next 12 months, current-wave lagged outcome control",
+ "c6120_next":"Expectation for household spending over the next 12 months, next-wave outcome",
+ "c6120":"Expectation for household spending over the next 12 months, current-wave lagged outcome control",
  "c1120":"Point expectation of price change",
  "u_it":"Normalized Shannon entropy of six-bin inflation distribution",
  "mu_loo":"Leave-one-out income-quintile × wave mean of C1120",
  "d_loo":"Leave-one-out income-quintile × wave weighted SD of C1120",
- "c3010":"Perceived current economic situation",
- "c3110":"Perceived current household financial situation",
+ "c3010":"Own household financial situation over the past 12 months",
+ "c3110":"Expected own household financial situation over the next 12 months",
 }
 def wquant(x,w,q):
  x=np.asarray(x,float);w=np.asarray(w,float);ok=np.isfinite(x)&np.isfinite(w)&(w>0)
