@@ -4,9 +4,10 @@
 
 **Tété Etonam Kondo**  
 Independent Researcher, Togo  
-Psychobusiness Research Programme
+Psychobusiness Research Programme  
+**Title-page keyword:** Consumer Expectations Survey
 
-**Working manuscript — version 0.9 (10 December 2026)**  
+**Working manuscript — version 1.0 (11 December 2026)**  
 **Status:** empirical working draft; the latest full WPIV pipeline rerun ([GitHub Actions run 48654085370](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48654085370)) completed successfully, reproducing the French reference estimates and international cohort results. The French reference analysis and specified secondary analyses passed end-to-end validation. International findings remain exploratory; the French benchmark is unchanged. The quarterly employment-probability extension remains secondary and exploratory.
 
 ---
