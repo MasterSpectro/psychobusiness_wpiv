@@ -1,11 +1,11 @@
-> **Rectificatif méthodologique — 10 décembre 2026 :** le run initial 48595867070 a convergé, mais son résultat n'est pas accepté comme validation. L'ajustement robuste du modèle dit configurationnel était insuffisant (RMSEA scaled = 0,317 pour la comparaison entre pays ; 0,321 pour le split-half ; 0,316 pour les groupes temporels). En outre, la spécification initiale s'appuyait sur l'identification catégorielle implicite de lavaan. Les conclusions de comparabilité présentées ci-dessous sont donc **suspendues** et ne doivent pas être citées comme preuve d'invariance. Une nouvelle estimation avec identification catégorielle explicite Wu–Estabrook via semTools et diagnostics de résidus est en cours (workflow 48598017882 et relance 48598208351). Jusqu'à obtention et audit de ce résultat, le bloc reste un candidat ordinal exploratoire, pas un construit psychométriquement validé.
+> **Décision méthodologique finale — 10 décembre 2026 :** le workflow corrigé [48599386585](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48599386585) a appliqué l'identification catégorielle Wu–Estabrook, estimé les modèles à un groupe pour l'échantillon global, les onze pays, les groupes temporels et les deux moitiés indépendantes, puis réestimé les comparaisons multigroupes. Les valeurs robustes reproduites ci-dessous sont celles de ce workflow final. Malgré une cohérence interne élevée et des CFI/TLI/SRMR favorables, le RMSEA robuste reste élevé dans le modèle global et les modèles nationaux ; le facteur réflexif unidimensionnel n'est donc **pas accepté**. Les cinq items restent des variables observées distinctes et aucune moyenne latente ou comparaison de niveaux entre pays n'est autorisée.
 
 # Confiance institutionnelle — CFA ordinale et invariance (vagues 74, 77, 80)
 
 **Workflow :** [GitHub Actions run 48593757423](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48593757423)  
 **Script :** scripts/run_psychobusiness_ordinal_cfa_invariance.R  
 **Méthode :** CFA ordinale WLSMV, paramétrisation theta ; séquence de comparabilité ordinale : configuration, seuils égaux, seuils + charges égaux.  
-**Statut :** forte structure unidimensionnelle observée ; soutien à l'invariance approximative des seuils et charges, avec réserves sur l'ajustement configurationnel et les tests exacts en grand échantillon.
+**Statut final :** CFA unidimensionnelle non acceptée en raison de l'ajustement absolu insuffisant ; les cinq items sont conservés séparément.
 
 ## 1. Échantillon et disponibilité
 
@@ -77,16 +77,14 @@ La comparabilité temporelle est donc mieux étayée que l'égalité exacte entr
 
 ## 5. Décision psychométrique
 
-Les résultats convergent avec les diagnostics antérieurs :
-- alpha standardisé pondéré autour de 0,94 ;
-- premier composant expliquant environ 81 % de la variance des rangs ;
-- profils split-half très stables ;
-- charges factorielles standardisées élevées pour les cinq institutions ;
-- modèle seuils + charges présentant un ajustement approximatif stable entre pays et entre vagues.
+L'alpha standardisé autour de 0,94 et la première composante expliquant environ 81 % de la variance des rangs indiquent une forte cohérence observée. Ils ne suffisent toutefois pas à établir l'existence d'un facteur réflexif unidimensionnel. Le modèle global et les onze modèles nationaux séparés présentent un RMSEA robuste élevé (modèle global 0,322 ; étendue nationale 0,200–0,352), malgré des CFI/TLI et SRMR plus favorables. Les comparaisons multigroupes donnent des indices approximatifs plus favorables sous contraintes, mais les tests exacts rejettent l'égalité stricte des charges entre pays et dans le split-half ; ils ne justifient pas la comparaison de moyennes latentes.
 
-**Décision :** le bloc de cinq items peut être conservé comme mesure ordinale institutionnelle fortement cohérente, avec soutien à une comparabilité approximative des seuils et charges. La comparabilité temporelle est particulièrement encourageante. L'invariance exacte entre pays n'est pas établie, car le test du chi-deux rejette l'égalité stricte malgré des variations d'indices d'ajustement très faibles.
-
-La forte cohérence ne prouve pas que les cinq items soient non redondants. Les résidus locaux et les éventuelles dépendances spécifiques entre institutions restent à examiner avant une utilisation comme score latent comparatif.
+**Décision finale :**
+1. Le facteur réflexif unique « confiance institutionnelle » n'est pas validé.
+2. Les cinq items `c8011_1` à `c8011_5` restent cinq variables observées distinctes, sans score latent commun.
+3. Les associations externes avec la confiance généralisée restent des résultats relationnels au niveau des items, pas une preuve d'unidimensionnalité.
+4. Aucune moyenne latente nationale, aucun classement de pays et aucun score psychologique institutionnel ne seront publiés.
+5. Une structure multidimensionnelle ne sera proposée qu'après analyse exploratoire préspécifiée, justification théorique et réplication indépendante.
 
 ## 6. Frontières d'interprétation
 
@@ -96,13 +94,9 @@ La forte cohérence ne prouve pas que les cinq items soient non redondants. Les 
 - Aucune moyenne latente par pays n'est comparée dans ce rapport.
 - Aucune relation causale ni aucun indice Psychobusiness global n'est proposé.
 
-## 7. Suite
+## 7. Travaux futurs
 
-1. Examiner les résidus standardisés et les dépendances locales entre les cinq institutions.
-2. Tester la robustesse sur une séparation split-half CFA, sans modifier les catégories.
-3. Tester une invariance partielle uniquement si des paramètres locaux précis échouent et si le modèle partiel est justifié théoriquement.
-4. Intégrer ce bloc comme dimension institutionnelle distincte dans les tests de convergente/discriminante validité avec la confiance généralisée et les attitudes sociales.
-
+Les suites éventuelles portent sur les dépendances locales entre items et sur une éventuelle structure multidimensionnelle, uniquement si elles sont préspécifiées et justifiées théoriquement. Toute nouvelle structure devra être répliquée indépendamment. Les analyses déjà réalisées de split-half et de comparabilité temporelle ne doivent pas être décrites comme une validation du facteur réflexif.
 
 ## Décision finale après audit des modèles à un groupe — 10 décembre 2026
 
