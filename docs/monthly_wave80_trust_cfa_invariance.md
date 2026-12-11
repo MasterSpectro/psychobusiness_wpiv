@@ -2,7 +2,7 @@
 
 # Confiance institutionnelle — CFA ordinale et invariance (vagues 74, 77, 80)
 
-**Workflow :** [GitHub Actions run 48593757423](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48593757423)  
+**Workflow de référence finale :** [GitHub Actions run 48599386585](https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48599386585)  
 **Script :** scripts/run_psychobusiness_ordinal_cfa_invariance.R  
 **Méthode :** CFA ordinale WLSMV, paramétrisation theta ; séquence de comparabilité ordinale : configuration, seuils égaux, seuils + charges égaux.  
 **Statut final :** CFA unidimensionnelle non acceptée en raison de l'ajustement absolu insuffisant ; les cinq items sont conservés séparément.
