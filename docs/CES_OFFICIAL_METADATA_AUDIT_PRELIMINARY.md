@@ -74,7 +74,7 @@ The documentary guide confirms definitions and broad use periods, but it does no
 - Distinguish regular monthly items from non-regular one-off items and annual topical modules; do not treat their sporadic presence as a monthly panel.
 - Build a final variable dictionary with exact label, modality, module, reference unit, reference period, filter/universe, mode, in-use period, country/wave coverage, missingness, comparability status and proposed analytical role.
 
-**Gate decision:** documentary labels for the priority variables are now transcribed from the official 2026 version-9 guide. The final metadata audit is not yet passed. No ACP, ACM, factor extraction, clustering or Psychobusiness index should be run until the archive and actual file-level coverage gates are completed.
+**Gate decision:** documentary labels for the priority variables are transcribed from the official 2026 version-10 guide dated 23 October 2026. The final metadata audit is not yet passed. No ACP, ACM, factor extraction, clustering or Psychobusiness index should be run until the archive and actual file-level coverage gates are completed.
 
 ## 6. Official sources
 
