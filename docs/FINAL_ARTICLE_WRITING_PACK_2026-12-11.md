@@ -30,7 +30,7 @@ The two manuscripts are complementary but estimate different objects. They must 
 - H2, (D_{g,-i,t}) in M3: β = +0.00750, SE = 0.02988, p = 0.802.
 - (U_{it}) in M3: β = −0.2548, p = 0.153.
 - M0–M3 all use the same 140,352-observation sample; within R² rises only from 0.02472 (M0) to 0.02516 (M3).
-- Unweighted H1 p = 0.027, but this is a re-estimation of the same panel and the primary WGT estimate remains non-significant. Describe this as sensitivity to weighting, not independent replication.
+- Unweighted H1 on the same 140,352-observation panel: β = −0.3483, respondent-clustered SE = 0.1575, 95% Wald CI [−0.6570, −0.0396], p = 0.0270 (run 48654085370, `unweighted_sensitivity.json`). This is a same-panel weighting sensitivity, not independent replication; the primary WGT estimate remains non-significant.
 - Two-way respondent × wave clustering: H1 p = 0.149; H2 p = 0.813. The reference conclusion is unchanged.
 - Twelve-wave holdout: M0–M3 MAE = 3.3105, 3.3085, 3.3114, 3.3071; RMSE = 7.5733, 7.5803, 7.5813, 7.5808. Do not claim meaningful predictive improvement.
 - Alternative leave-one-out dispersion: weighted IQR p = 0.583; weighted MAD p = 0.250. H2 remains unsupported.
