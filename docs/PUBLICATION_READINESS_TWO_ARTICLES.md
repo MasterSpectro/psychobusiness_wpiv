@@ -1,6 +1,6 @@
 # Publication-readiness gate — WPIV and Psychobusiness
 
-**Audit date:** 10 December 2026  
+**Audit date:** 12 December 2026  
 **Research branch:** `research/psychobusiness-multivariate-validation`  
 **Rule:** a manuscript is submission-ready only when its claims, tables, bibliography, code, data provenance and declarations are mutually consistent. A successful workflow is necessary but not sufficient.
 
@@ -17,10 +17,10 @@
 - Bibliography has been standardized and a code/data availability declaration has been added.
 
 ### Current closure gate
-- [ ] Complete workflow run 48642938791 on this research branch.
-- [ ] Review `economic_identification_diagnostics.json`: same-M3-sample M0–M3 estimates, incremental Wald tests, within-R² changes, within-person support, U_it/C1120 separability, D_gt identifying variation, design conditioning and cell-level covariance.
+- [x] Review the existing successful diagnostic artifacts; no new workflow was triggered for this audit.
+- [x] Review `economic_identification_diagnostics.json`: same-M3-sample M0–M3 estimates, incremental Wald tests, within-R² changes, within-person support, U_it/C1120 separability, D_gt identifying variation, design conditioning and cell-level covariance. The common diagnostic sample is N = 140,352 respondent-wave observations, 13,475 respondents and 77 waves (waves 4–80); H1 incremental p = 0.1536 and the joint M3 test for the two group-level terms p = 0.9604. These are null incremental tests, not evidence of causal effects.
 - [ ] Confirm the reported main-model sample sizes and coefficients against the new same-sample output; correct the manuscript if the diagnostic results show any mismatch.
-- [ ] Review the temporal holdout specification and ensure the manuscript reports the correct test window, sample and forecast comparison.
+- [ ] Complete a final independent temporal-holdout specification audit and reconcile the test-window/sample wording with the frozen manifest.
 - [ ] Reconcile the official CES guide/version, release dates, file hashes, country/wave coverage and variable labels used in the analysis.
 - [ ] Finalize the manuscript's table/figure numbering, JEL codes, declarations, author contribution statement and target-journal formatting.
 - [ ] Release code/configuration and aggregate outputs publicly or deposit a versioned archive before submission; do not publish respondent-level microdata.
@@ -42,7 +42,7 @@
 - [ ] Verify exact official CES labels, modalities, module universes, country/wave availability and the release/version used for every variable in the paper.
 - [ ] Add a compact appendix mapping all active Background and Monthly variables to official labels and operational coding.
 - [ ] Reconcile all reported N, missingness, weights and complete-case filters against the archived aggregate reports.
-- [ ] Complete the CCA penalty-grid/category-rarity sensitivity or explicitly freeze it as a limitation if it does not change the scientific conclusion.
+- [~] CCA ridge-grid inner-validation sensitivity summarized from the three stored splits and added to the manuscript. The selected λ varies across splits; the artifact lacks held-out test scores for every candidate λ, so the full penalty-grid comparison remains a limitation. Category-rarity sensitivity remains open.
 - [ ] Ensure bootstrap uncertainty is described as conditional on the eleven observed countries and the fixed outer split; do not imply country-level resampling.
 - [ ] Keep ESS11 trust validation labelled as an unexecuted extension; do not present it as a result.
 - [ ] Release scripts, configurations and aggregate-only outputs publicly or deposit a versioned archive before submission.
@@ -56,6 +56,12 @@
 4. Provide a reproducibility package containing scripts, environment lock/version information, configuration, aggregate reports and a README; exclude individual-level CES/SCE data and identifiers.
 5. Confirm the target journal's scope, word limit, reference style, ethics/data policy and any article-processing charges before submission.
 
+## Supplementary audit on 12 December 2026
+
+- WPIV: the exact unweighted H1 sensitivity estimate was inserted into the working manuscript and writing pack (β = −0.3483, respondent-clustered SE = 0.1575, 95% Wald CI [−0.6570, −0.0396], p = 0.0270, N = 140,352). It is explicitly labelled a same-panel weighting sensitivity; the weighted primary estimate remains non-significant.
+- Psychobusiness: descriptive means of the CCA ridge-grid inner-validation scores were calculated across the three stored splits and the corresponding limitation was added to the manuscript. A supplementary country-level meta-analysis excluding France was calculated from the existing country estimates; it is explicitly not treated as the pooled leave-France-out regression.
+- Exact pooled leave-France-out re-estimation, French endpoint-excluded sensitivity, SCE total-score mean uncertainty, complete held-out ridge-grid comparison and final release/metadata gates remain open. The five-analysis status and calculations are documented in `EMPIRICAL_ANALYSES_STATUS_2026-12-12.md` and `SUPPLEMENTARY_AUDIT_CALCULATIONS_2026-12-12.md`.
+
 ## Present decision
 
-Both manuscripts are advanced empirical drafts, **not yet submission-ready**. The WPIV closure depends first on the running same-sample identification diagnostic and cross-country pipeline. The Psychobusiness closure depends mainly on the final metadata/variable appendix, complete-case reconciliation, robustness freeze and public reproducibility package. No manuscript should be labelled “ready for publication” until all applicable gates above are checked and the final frozen outputs reproduce its tables.
+Both manuscripts remain advanced empirical drafts, **not yet submission-ready**. The remaining blockers are empirical rather than cosmetic: exact pooled leave-France-out estimation, French endpoint sensitivity, SCE total-score uncertainty, complete held-out ridge-grid robustness, final metadata/release reconciliation and target-journal requirements. The current connector session can inspect and edit GitHub files and retrieve existing artifacts, but it has not provided local access to the private row-level CES/SCE workbooks needed for the outstanding re-estimations. No new workflow was triggered and no missing result has been imputed. No manuscript should be labelled “ready for publication” until the remaining gates are closed and the final frozen outputs reproduce its tables.
