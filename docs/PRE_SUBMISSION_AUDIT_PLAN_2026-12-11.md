@@ -27,7 +27,7 @@ A task is marked **verified** only when the relevant manuscript statement is tra
 |---|---|---|---|
 | A1.1 | Re-estimate international cohorts excluding France. | Same specification and comparable sample definitions; report cohort composition, N, coefficients, SEs/CIs and p-values; explain whether France was in the prior cohort. | **Open** — existing international cohorts include France; no France-excluded result is verified in the reviewed reconciliation. |
 | A1.2 | Estimate a separately labelled sensitivity excluding or trimming the −100/+100 endpoints. | Pre-specified rule, counts excluded by variable, same-sample comparison where feasible, coefficient/SE/CI/p-value table; retain original untrimmed primary model. | **Open** — endpoints remain in primary summaries; sensitivity not verified. |
-| A1.3 | Report the unweighted coefficient for individual uncertainty, not only its p-value. | Exact coefficient, SE, CI, p-value, N and specification, traced to model output and manuscript. | **Open** — manuscript/reconciliation mention statistical significance; exact unweighted coefficient must be checked against source output. |
+| A1.3 | Report the unweighted coefficient for individual uncertainty, not only its p-value. | Exact coefficient, SE, CI, p-value, N and specification, traced to model output and manuscript. | **Verified** — run 48654085370, artifact `wpiv-audit-reports/20261210T214202Z/unweighted_sensitivity.json`; M2 unweighted: β = −0.3483, respondent-clustered SE = 0.1575, 95% Wald CI [−0.6570, −0.0396], p = 0.0270, N = 140,352. Manuscript updated 12 Dec 2026. |
 
 ### Article 2 — Psychobusiness multivariate
 
