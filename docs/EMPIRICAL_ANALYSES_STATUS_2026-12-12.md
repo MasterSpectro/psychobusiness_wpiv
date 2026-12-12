@@ -37,18 +37,18 @@ Held-out canonical-correlation medians are 0.2579 and 0.1752 for the first two w
 
 ### A1.1 — International cohorts excluding France
 
-**Status: Open.** The current six- and eleven-country international estimates include France. No artifact verifies a pooled re-estimation excluding France under the same outcome, controls, sample rules, weights and covariance estimator. Country-specific estimates cannot simply be averaged and represented as the same pooled fixed-effects estimand.
+**Status: Open; reproducible implementation added, not executed.** The current six- and eleven-country international estimates include France. A new script, `scripts/run_pending_reviewer_sensitivities.py`, reuses the frozen cross-country loader, comparability gate, country-wave grouping and fixed-effects estimator to estimate both cohorts after excluding France. It reports pooled country-wave FE estimates directly; it does not substitute a meta-analysis of country-specific coefficients.
 
 ### A1.2 — Endpoint-excluded / trimmed sensitivity
 
-**Status: Open.** The primary WPIV specification retains the recorded −100/+100 endpoints. No separately labelled re-estimation excluding or trimming those endpoints, with exclusion counts and a comparable sample, is present in the inspected artifacts.
+**Status: Open; reproducible implementation added, not executed.** The same script runs the frozen French WPIV pipeline twice: the baseline and a sensitivity in which C1120 values exactly equal to −100 or +100 are set missing before group means and dispersion are constructed. The panel rows are retained to preserve consecutive-wave outcome linkage. It exports exclusion counts, complete-case sizes and weighted H1/H2 estimates, and includes a check against the frozen H1 baseline (N = 140,352; β = −0.2549088251).
 
 ### A2.2 — Standard errors / confidence intervals for the total SCE score
 
-**Status: Open.** The SCE artifact reports weighted score means and bootstrap intervals for score–Q9 dispersion correlations. Those intervals are not uncertainty intervals for the score means themselves. A respondent/design-aware interval for the precisely defined total-score estimand has not been calculated in the available outputs.
+**Status: Open; reproducible implementation added, not executed.** The SCE bridge script now computes 999 respondent-level nonparametric bootstrap replicates for each weighted mean score (numeracy, financial literacy and the seven-item exploratory total). It reports the point estimate, bootstrap standard error and percentile interval. This is explicitly labelled an approximate respondent-bootstrap interval, not a design-based SCE variance estimate; it does not account for panel recruitment, calibration, stratification or replicate-weight variance.
 
 ## Execution and manuscript decision
 
-The GitHub repository contains the private CES microdata files, including monthly files of tens of megabytes each. The available GitHub connector in this session can inspect repository content and download existing workflow artifacts, but it does not provide a local execution environment for running arbitrary Python/R scripts against those private raw files. No new GitHub Actions workflow was triggered for this audit.
+The repository branch contains the CES monthly CSVs for 2020–2026 and the Background CSV under `data/raw/`; these files are not absent. The current connector session can inspect their repository metadata and retrieve existing workflow artifacts, but the multi-hundred-megabyte row-level files are not mounted in the local Python runtime, and the connector has not provided a way to stream them into that runtime for direct estimation. The SCE workbooks are downloaded by the existing analysis script when it is run in its configured environment. No new GitHub Actions workflow was triggered for this audit.
 
-Accordingly, only A1.3 is closed from existing output; A2.1 is partially evidenced; A1.1, A1.2 and A2.2 remain open. The two manuscripts must remain empirical working drafts and must not be labelled submission-ready until the remaining analyses and the other release gates are completed. No uncomputed result has been inserted into either article.
+Accordingly, only A1.3 is closed from existing output; A2.1 remains partially evidenced; A1.1, A1.2 and A2.2 remain open until the new scripts are executed and their outputs independently checked. The two manuscripts must remain empirical working drafts and must not be labelled submission-ready until the remaining analyses and other release gates are completed. No uncomputed result has been inserted into either article.
