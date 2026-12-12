@@ -37,7 +37,7 @@ Held-out canonical-correlation medians are 0.2579 and 0.1752 for the first two w
 
 ### A1.1 — International cohorts excluding France
 
-**Status: Open; reproducible implementation added, not executed.** The current six- and eleven-country international estimates include France. A new script, `scripts/run_pending_reviewer_sensitivities.py`, reuses the frozen cross-country loader, comparability gate, country-wave grouping and fixed-effects estimator to estimate both cohorts after excluding France. It reports pooled country-wave FE estimates directly; it does not substitute a meta-analysis of country-specific coefficients.
+**Status: Open; reproducible implementation added, not executed.** The current six- and eleven-country international estimates include France. A new script, `scripts/run_pending_reviewer_sensitivities.py`, downloads the official 2020–2021 monthly CES files when absent (matching the existing WPIV pipeline's source URLs), refreshes the aggregate comparability audit, and reuses the frozen cross-country loader, country-wave grouping and fixed-effects estimator to estimate both cohorts after excluding France. It reports pooled country-wave FE estimates directly; it does not substitute a meta-analysis of country-specific coefficients.
 
 ### A1.2 — Endpoint-excluded / trimmed sensitivity
 
