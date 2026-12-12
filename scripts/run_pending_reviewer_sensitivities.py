@@ -25,9 +25,9 @@ from scripts import audit_cross_country as cross_audit
 
 def run_leave_france_out(raw: Path) -> dict:
     audit_path = ROOT / "outputs" / "cross_country_comparability.json"
-    if not audit_path.exists():
-        # Run the existing aggregate-only audit locally; no GitHub workflow is triggered.
-        cross_audit.main()
+    # Always refresh the comparability audit against the exact local source files;
+    # do not trust a stale aggregate report from a different data release.
+    cross_audit.main()
     audit = json.loads(audit_path.read_text(encoding="utf-8"))
     cross.validate_audit_gate(audit)
     data, source_audit = cross.load_monthly_data(raw)
