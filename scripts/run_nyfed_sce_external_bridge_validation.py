@@ -71,13 +71,25 @@ def summarize_dataset(name,url):
   corr[score]={"weighted_mean_score":wmean(x,w),
                "weighted_spearman_with_inflation_density_iqr":wcorr(x,y,w)}
  # Respondent bootstrap within this one-time entrant sample; deterministic.
- rng=np.random.default_rng(20261210);boot={}
+ # The score-mean interval is an ordinary respondent bootstrap of the weighted
+ # ratio estimator. It is explicitly not a design-based SCE variance estimate.
+ rng=np.random.default_rng(20261210);boot={};score_mean_bootstrap={}
  for score in ["numeracy_score","financial_literacy_score","knowledge_score_7"]:
-  x=entry[score].to_numpy(float);vals=[]
-  for b in range(499):
+  x=entry[score].to_numpy(float);vals=[];mean_vals=[]
+  for b in range(999):
    ix=rng.integers(0,len(entry),len(entry))
    z=wcorr(x[ix],y[ix],w[ix])
    if z is not None:vals.append(z)
+   mean_vals.append(wmean(x[ix],w[ix]))
+  score_mean_bootstrap[score]={
+   "estimand":"weighted mean score among first complete QNUM responses linked to Q9_iqr",
+   "point_estimate":wmean(x,w),
+   "successful_replicates":len(mean_vals),
+   "bootstrap_standard_error":float(np.std(mean_vals,ddof=1)),
+   "weighted_mean_95_percentile_interval":[float(np.quantile(mean_vals,.025)),float(np.quantile(mean_vals,.975))],
+   "method":"999 nonparametric respondent resamples with replacement; WGT is retained within each resample",
+   "design_warning":"Approximate respondent-bootstrap interval only; not design-based and does not account for SCE panel recruitment, calibration, stratification or replicate-weight variance."
+  }
   boot[score]={"successful_replicates":len(vals),
                "weighted_spearman_95_percentile_interval":[float(np.quantile(vals,.025)),float(np.quantile(vals,.975))] if vals else None}
  # Weighted linear sensitivity with categorical age/education/income/region controls.
@@ -112,7 +124,8 @@ def summarize_dataset(name,url):
          "date_min":str(entry["date"].min()),"date_max":str(entry["date"].max()),
          "weighted_mean_Q9_inflation_density_IQR":wmean(y,w),
          "item_correct_rates":item_rates,"weighted_correlations":corr,
-         "bootstrap":boot,"weighted_regressions_HC3":regressions,"log_variance_sensitivity_HC3":variance_models,
+         "bootstrap":boot,"weighted_score_mean_bootstrap":score_mean_bootstrap,
+         "weighted_regressions_HC3":regressions,"log_variance_sensitivity_HC3":variance_models,
          "scoring":{"numeracy_items":NUM_ITEMS,"financial_literacy_items":FIN_ITEMS,
                     "total_score":"Exploratory only; no unidimensional scale claim.",
                     "correct_coding":"QNUM8=3 (less purchasing power); QNUM9=2 (false)."},
@@ -122,6 +135,7 @@ def summarize_dataset(name,url):
           "The SCE is a U.S. national panel; this is external module-level replication, not cross-country invariance.",
           "No exact CES Background–Monthly CCA replication is claimed.",
           "Weighted regressions use SCE weight with HC3 robust standard errors and control for median inflation forecast Q9_cent50; this does not fully reproduce the SCE complex sample design.",
+          "Bootstrap intervals for weighted score means are respondent-level nonparametric intervals and are not design-based SCE variance estimates.",
           "No respondent IDs or row-level records are exported."
          ]}
 
