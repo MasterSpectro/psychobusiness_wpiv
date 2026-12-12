@@ -31,7 +31,7 @@ The artifact records inner-validation first-component correlations for penalties
 - Weighted: 3.0, 0.01, 1.0.
 - Unweighted: 0.3, 0.01, 0.1.
 
-Held-out canonical-correlation medians are 0.2579 and 0.1752 for the first two weighted components, and 0.2825 and 0.1847 unweighted. These are the selected-model test summaries, not a full held-out performance comparison for every penalty. The artifact does not provide component-wise outer-test correlations and loading/structure stability for every grid value. Therefore it does not satisfy the requested full penalty-sensitivity analysis.
+Held-out canonical-correlation medians are 0.2579 and 0.1752 for the first two weighted components, and 0.2825 and 0.1847 unweighted. These are the selected-model test summaries, not a full held-out performance comparison for every penalty. A local audit of the three inner-validation splits gives mean first-component correlations across λ = 0.01, 0.03, 0.1, 0.3, 1 and 3 of 0.2125, 0.2127, 0.2134, 0.2144, 0.2145 and 0.2120 weighted; and 0.2462, 0.2462, 0.2462, 0.2457, 0.2421 and 0.2350 unweighted. The selected λ varies across splits (weighted 3, 0.01, 1; unweighted 0.3, 0.01, 0.1), consistent with a relatively flat objective at lower penalties and no single stable optimum. The article now reports this descriptive sensitivity. The artifact does not provide component-wise outer-test correlations for every candidate λ, so the full held-out penalty comparison remains open. A supplementary country-level meta-analysis excluding France was also calculated from stored country estimates, but it is not a substitute for the exact pooled leave-France-out regression (details in `SUPPLEMENTARY_AUDIT_CALCULATIONS_2026-12-12.md`).
 
 ## Analyses still requiring new calculations
 
