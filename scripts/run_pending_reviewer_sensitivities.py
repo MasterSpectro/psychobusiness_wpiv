@@ -9,9 +9,11 @@ Run from the repository root:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import tempfile
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +23,34 @@ if str(ROOT) not in sys.path:
 from scripts import run_wpiv
 from scripts import run_cross_country as cross
 from scripts import audit_cross_country as cross_audit
+
+
+ECB_MONTHLY_URL = "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_data_{year}_monthly.en.csv"
+
+
+def ensure_early_monthly_files(raw: Path) -> list[dict]:
+    """Fetch the two official monthly source files downloaded by the CI pipeline."""
+    raw.mkdir(parents=True, exist_ok=True)
+    records = []
+    for year in (2020, 2021):
+        path = raw / f"ecb.CES_data_{year}_monthly.en.csv"
+        if path.exists() and path.stat().st_size > 0:
+            records.append({"year": year, "status": "already_present", "bytes": path.stat().st_size})
+            continue
+        url = ECB_MONTHLY_URL.format(year=year)
+        request = urllib.request.Request(
+            url, headers={"User-Agent": "Psychobusiness-WPIV-reproducible-audit/1.0"}
+        )
+        with urllib.request.urlopen(request, timeout=300) as response:
+            payload = response.read()
+        if not payload:
+            raise RuntimeError(f"ECB returned an empty monthly file for {year}.")
+        path.write_bytes(payload)
+        records.append({
+            "year": year, "status": "downloaded", "bytes": len(payload),
+            "sha256": hashlib.sha256(payload).hexdigest(), "url": url,
+        })
+    return records
 
 
 def run_leave_france_out(raw: Path) -> dict:
@@ -126,8 +156,10 @@ def run_endpoint_exclusion(raw: Path) -> dict:
 
 def main() -> None:
     raw = ROOT / "data" / "raw"
+    early_file_downloads = ensure_early_monthly_files(raw)
     report = {
-        "method_version": "1.0",
+        "method_version": "1.1",
+        "early_monthly_source_files": early_file_downloads,
         "status": "running",
         "analyses": {},
         "guardrails": [
