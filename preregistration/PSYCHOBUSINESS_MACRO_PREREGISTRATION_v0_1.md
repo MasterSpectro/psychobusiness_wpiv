@@ -72,7 +72,7 @@ La moyenne (\mu_{c,t}) est incluse dans les modèles de référence et augmenté
 
 ### 4.4 Variables conventionnelles (X_{c,t})
 
-Le vecteur (X_{c,t}) comprend, selon disponibilité et comparabilité documentées : (i) les retards de l'indice de volume des ventes au détail, (ii) l'inflation IPCH, (iii) le chômage, (iv) l'indicateur de confiance des consommateurs de la Commission européenne et (v) la moyenne pondérée des anticipations ponctuelles d'inflation (\mu_{c,t}).
+Le vecteur (X_{c,t}) comprend, selon disponibilité et comparabilité documentées : (i) les retards de `sts_trtu_m` (même série et dimensions que le résultat), (ii) l'IPCH mensuel `prc_hicp_minr` (indice all-items ou taux annuel, choix unique à geler avant analyse), (iii) le taux de chômage mensuel `une_rt_m` (total, deux sexes, total âge, désaisonnalisé), (iv) l'indicateur de confiance des consommateurs dans `ei_bsco_m` (balance, indicateur CCI ; ajustement saisonnier à geler), et (v) la moyenne pondérée des anticipations ponctuelles d'inflation (\\mu_{c,t}).
 
 Les transformations sont fixées avant estimation : croissance mensuelle du commerce de détail en différence logarithmique multipliée par 100 ; inflation et chômage en taux/variation selon leur définition officielle ; confiance dans son échelle publiée. Les variables continues sont standardisées à l'aide des seules moyennes et écarts-types de l'échantillon d'entraînement à chaque origine de prévision. Aucune transformation ne sera choisie en fonction des résultats hors échantillon.
 
