@@ -1,12 +1,12 @@
 # Candidate series inventory for the Psychobusiness macro protocol.
 # Status: DISCOVERY ONLY. Do not run confirmatory estimation from this file.
-# Every selection must be verified against the downloaded Eurostat SDMX dataflow
-# and its codelist before the configuration can be frozen.
+# Codes below are documented from Eurostat's current browser selections;
+# freeze only after archiving the official SDMX data structures and codelists.
 
 study:
   frequency: monthly
   countries_candidate: [AT, BE, DE, EL, ES, FI, FR, IE, IT, NL, PT]
-  status: blocked_pending_dimension_and_vintage_audit
+  status: blocked_pending_data_and_vintage_audit
 
 outcome:
   dataset: sts_trtu_m
@@ -20,7 +20,7 @@ outcome:
     unit: I21
   transformations:
     primary: "100 * (log(index_t_plus_1) - log(index_t))"
-    note: "Verify unit I21 and dimension labels in current data structure; index rebasing does not affect log changes."
+    note: "Verify current data structure and retain observation flags; rebasing does not affect log changes."
   official_page: https://ec.europa.eu/eurostat/databrowser/view/sts_trtu_m/
   status: candidate_not_extracted
 
@@ -32,13 +32,12 @@ predictors:
     candidate_dimensions:
       freq: M
       unit: RCH_A
+      coicop18: TOTAL
     unresolved:
-      - identify the exact COICOP18 code for all-items total from the current codelist
-      - RCH_A is the candidate annual-rate unit; validate against the current codelist
-      - inspect flags and breaks
-      - inspect flags and breaks
+      - archive official SDMX data structure and codelist
+      - inspect flags, missingness, and classification break/back-series treatment
     official_page: https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr
-    status: candidate_not_extracted
+    status: dimensions_documented_not_archived_or_extracted
 
   unemployment:
     dataset: une_rt_m
@@ -51,7 +50,7 @@ predictors:
       s_adj: SA
       unit: PC_ACT
     unresolved:
-      - verify exact dimension codes against data structure
+      - archive official SDMX data structure and codelist
       - inspect national methodology flags and breaks
     official_page: https://ec.europa.eu/eurostat/databrowser/product/page/UNE_RT_M
     status: candidate_not_extracted
@@ -66,10 +65,10 @@ predictors:
       unit: BAL
       s_adj: SA
     unresolved:
-      - verify exact indicator and seasonal-adjustment codes; retain NSA as a robustness alternative
-      - select one consistent adjustment convention
-    official_page: https://ec.europa.eu/eurostat/databrowser/view/EI_BSCO_M/default/table?lang=en
-    status: candidate_not_extracted
+      - archive official SDMX data structure and codelist
+      - retain NSA as a pre-specified robustness alternative
+    official_page: https://ec.europa.eu/eurostat/databrowser/view/ei_bsco_m/default/table?lang=en
+    status: dimensions_documented_not_archived_or_extracted
 
 temporal_integrity:
   vintage_requirement: mandatory_for_real_time_forecasting
