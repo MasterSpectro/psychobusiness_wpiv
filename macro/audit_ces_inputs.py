@@ -8,7 +8,7 @@ import pandas as pd
 import numpy as np
 try:
     from .features import OLD, NEW, harmonize_probabilities, normalized_entropy
-except ImportError:  # direct script execution from the macro directory
+except ImportError:
     from features import OLD, NEW, harmonize_probabilities, normalized_entropy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +26,18 @@ def wave_to_month(wave: int) -> str:
         raise ValueError(f"CES monthly wave must be >= 4; got {wave}")
     return str(pd.Period("2020-04", freq="M") + (int(wave) - 4))
 
+def _read_header(path: Path) -> list[str]:
+    return pd.read_csv(path, nrows=0, encoding="utf-8-sig").columns.str.strip().str.lower().tolist()
+
+def _read_chunks(path: Path, wanted: set[str], chunk_size: int):
+    # CES releases may capitalize variable names; select case-insensitively,
+    # then normalize names before any downstream column access.
+    for chunk in pd.read_csv(path, usecols=lambda col: col.strip().lower() in wanted,
+                             dtype=str, chunksize=chunk_size, encoding="utf-8-sig",
+                             low_memory=False):
+        chunk.columns = chunk.columns.str.strip().str.lower()
+        yield chunk
+
 def audit(raw_dir: Path, chunk_size: int = 100_000):
     files = sorted(raw_dir.glob("ecb.CES_data_*_monthly.en.csv"))
     if not files:
@@ -33,7 +45,7 @@ def audit(raw_dir: Path, chunk_size: int = 100_000):
     manifest, cells, seen_file_keys = [], {}, {}
     for path in files:
         file_keys = set()
-        header = pd.read_csv(path, nrows=0, encoding="utf-8-sig").columns.str.lower().tolist()
+        header = _read_header(path)
         missing = [c for c in BASE if c not in header]
         has_old, has_new = set(OLD).issubset(header), set(NEW).issubset(header)
         if not (has_old or has_new):
@@ -44,10 +56,9 @@ def audit(raw_dir: Path, chunk_size: int = 100_000):
             item["status"] = "blocked_missing_columns"
             manifest.append(item)
             continue
-        use = BASE + [c for c in OLD + NEW if c in header]
+        wanted = set(BASE + [c for c in OLD + NEW if c in header])
         rows_scanned = 0
-        for chunk in pd.read_csv(path, usecols=use, dtype=str, chunksize=chunk_size,
-                                 encoding="utf-8-sig", low_memory=False):
+        for chunk in _read_chunks(path, wanted, chunk_size):
             rows_scanned += len(chunk)
             chunk["country"] = chunk["a0020"].astype(str).str.upper().str.strip()
             chunk["wave"] = pd.to_numeric(chunk["a0030"], errors="coerce")
@@ -96,8 +107,7 @@ def audit(raw_dir: Path, chunk_size: int = 100_000):
                     acc["sum_wd_sq"] += float(np.square(w).sum())
         overlap = file_keys.intersection(seen_file_keys)
         if overlap:
-            sample = sorted(overlap)[:5]
-            raise RuntimeError(f"Overlapping country-wave cells across CES files: {sample}")
+            raise RuntimeError(f"Overlapping country-wave cells across CES files: {sorted(overlap)[:5]}")
         for key in file_keys:
             seen_file_keys[key] = path.name
         item.update({"rows_scanned": rows_scanned, "country_wave_cells": len(file_keys), "status": "audited"})
@@ -112,9 +122,8 @@ def audit(raw_dir: Path, chunk_size: int = 100_000):
         d_ess = a["sum_w_d"]**2 / a["sum_wd_sq"] if a["sum_wd_sq"] else 0.0
         output.append({"country": country, "wave": wave, "month": wave_to_month(wave),
             "n_rows": a["n_rows"], "n_weight_invalid": a["n_weight_invalid"],
-            "n_u": a["n_u"], "n_d": a["n_d"],
-            "U_entropy": u_mean, "U_ess": u_ess, "D_sd_C1120": d_sd,
-            "D_mean_C1120": d_mean, "D_ess": d_ess})
+            "n_u": a["n_u"], "n_d": a["n_d"], "U_entropy": u_mean,
+            "U_ess": u_ess, "D_sd_C1120": d_sd, "D_mean_C1120": d_mean, "D_ess": d_ess})
     panel = pd.DataFrame(output)
     if panel.duplicated(["country", "wave"]).any():
         raise RuntimeError("Duplicate country-wave cells detected.")
