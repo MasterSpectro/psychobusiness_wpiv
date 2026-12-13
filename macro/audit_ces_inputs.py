@@ -51,17 +51,22 @@ def audit(raw_dir: Path, chunk_size: int = 100_000):
             chunk["c1120_num"] = pd.to_numeric(chunk["c1120"], errors="coerce")
             chunk = chunk.dropna(subset=["country", "wave"])
             chunk = chunk[(chunk["wave"] % 1 == 0) & (chunk["wave"] >= 4)]
-            chunk = chunk[chunk["weight"].notna() & np.isfinite(chunk["weight"]) & (chunk["weight"] > 0)]
             if chunk.empty:
                 continue
             chunk["wave"] = chunk["wave"].astype(int)
             for (country, wave), group in chunk.groupby(["country", "wave"], sort=False):
                 key = (country, int(wave))
-                acc = cells.setdefault(key, {"n_rows": 0, "n_u": 0, "n_d": 0,
+                acc = cells.setdefault(key, {"n_rows": 0, "n_weight_invalid": 0, "n_u": 0, "n_d": 0,
                     "sum_w_u": 0.0, "sum_wu": 0.0, "sum_w_d": 0.0,
                     "sum_wd": 0.0, "sum_wd2": 0.0, "sum_wu2": 0.0,
                     "sum_wd_sq": 0.0})
                 acc["n_rows"] += int(len(group))
+                valid_weight = (group["weight"].notna() & np.isfinite(group["weight"]) &
+                                (group["weight"] > 0))
+                acc["n_weight_invalid"] += int((~valid_weight).sum())
+                group = group.loc[valid_weight]
+                if group.empty:
+                    continue
                 u_values, u_weights = [], []
                 for row in group.to_dict("records"):
                     p = harmonize_probabilities(row, int(wave))
@@ -95,7 +100,8 @@ def audit(raw_dir: Path, chunk_size: int = 100_000):
         d_sd = float(np.sqrt(max(d_var, 0.0))) if np.isfinite(d_var) else np.nan
         d_ess = a["sum_w_d"]**2 / a["sum_wd_sq"] if a["sum_wd_sq"] else 0.0
         output.append({"country": country, "wave": wave, "month": wave_to_month(wave),
-            "n_rows": a["n_rows"], "n_u": a["n_u"], "n_d": a["n_d"],
+            "n_rows": a["n_rows"], "n_weight_invalid": a["n_weight_invalid"],
+            "n_u": a["n_u"], "n_d": a["n_d"],
             "U_entropy": u_mean, "U_ess": u_ess, "D_sd_C1120": d_sd,
             "D_mean_C1120": d_mean, "D_ess": d_ess})
     panel = pd.DataFrame(output)
