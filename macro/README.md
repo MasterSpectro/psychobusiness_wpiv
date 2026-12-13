@@ -4,9 +4,9 @@
 This directory constructs country-month aggregate indicators from ECB CES monthly microdata. It does **not** estimate macroeconomic predictive value and it does not replace the individual-level WPIV analysis.
 
 ## Frozen measurement definitions for this implementation
-- **Individual uncertainty:** normalized six-category Shannon entropy, using the documented harmonisation of C1150 (waves 1–30) and C1152 (wave 31 onward).
+- **Individual uncertainty:** normalized six-category Shannon entropy, using the documented harmonisation of C1150 (waves 4–30) and C1152 (wave 31 onward).
 - **Country-month uncertainty, U_ct:** CES-weighted mean of respondent-level entropy among valid probability allocations.
-- **Country-month disagreement, D_ct:** CES-weighted population standard deviation of point inflation expectations C1120 among valid numeric responses.
+- **Country-month disagreement, D_ct:** CES-weighted population standard deviation of point inflation expectations C1120 among responses within the official valid range [-100, 100].
 - **Controls exported for later modeling:** weighted mean C1120, unweighted valid counts, and Kish effective sample sizes.
 - **Time:** wave 4 = April 2020, consistent with the existing WPIV wave-to-month mapping.
 
