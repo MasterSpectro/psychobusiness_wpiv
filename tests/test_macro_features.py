@@ -27,6 +27,9 @@ def test_new_instrument_harmonization():
     assert p.sum() == pytest.approx(1.0)
     assert p.tolist() == pytest.approx([0.20, 0.10, 0.10, 0.10, 0.10, 0.40])
 
+def test_pre_april_2020_wave_rejected():
+    assert harmonize_probabilities({c: 10 for c in OLD}, 3) is None
+
 def test_incomplete_probability_allocation_rejected():
     row = {c: 10 for c in OLD}
     assert harmonize_probabilities(row, 30) is None
