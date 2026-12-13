@@ -16,7 +16,7 @@ outcome:
     freq: M
     indic_bt: VOL_SLS
     nace_r2: G47
-    s_adj: CA
+    s_adj: SCA
     unit: I21
   transformations:
     primary: "100 * (log(index_t_plus_1) - log(index_t))"
@@ -31,10 +31,13 @@ predictors:
     concept: harmonised_consumer_price_index
     candidate_dimensions:
       freq: M
-      coicop: CP00
+      # COICOP18 all-items code must be confirmed from the current codelist.
+      coicop18_total: pending_codelist_validation
+      unit: RCH_A
     unresolved:
-      - choose index level versus annual rate before freeze
-      - verify unit code and ECOICOP version 2 codelists
+      - verify the exact COICOP18 code for all-items total
+      - RCH_A is the candidate annual-rate unit; validate against the current codelist
+      - inspect flags and breaks
       - inspect flags and breaks
     official_page: https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr
     status: candidate_not_extracted
@@ -63,8 +66,9 @@ predictors:
       freq: M
       indic: BS-CSMCI
       unit: BAL
+      s_adj: SA
     unresolved:
-      - verify exact indicator and seasonal-adjustment codes
+      - verify exact indicator and seasonal-adjustment codes; retain NSA as a robustness alternative
       - select one consistent adjustment convention
     official_page: https://ec.europa.eu/eurostat/databrowser/view/EI_BSCO_M/default/table?lang=en
     status: candidate_not_extracted
