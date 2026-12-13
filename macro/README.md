@@ -19,18 +19,22 @@ python macro/audit_ces_inputs.py --raw-dir data/raw
 # Then construct the country-month indicator panel.
 python macro/build_ces_macro_panel.py --raw-dir data/raw
 
+# Download current Eurostat extracts and their SDMX dataflow structures.
+python macro/download_eurostat.py --since 2020-04
+
 # Run the macro measurement unit tests.
 pytest -q tests/test_macro_*.py
 ```
-The output contains only country-wave aggregates. Respondent IDs and individual records are never written. The scripts fail on missing schema and duplicate country-wave keys rather than silently merging inconsistent releases.
+The CES output contains only country-wave aggregates. Respondent IDs and individual records are never written. Eurostat JSON-stat downloads are archived unchanged, including their observation status information; the manifest records retrieval time, URLs, byte counts, and SHA-256 hashes.
 
 ## Important limitations
 1. This implementation is a first measurement-construction layer. It must be run in an environment with the repository's CES data files and dependencies.
-2. The currently inventoried raw monthly releases cover 2022 onward. Do not claim April 2020 onward until earlier official releases are obtained and audited.
+2. The currently inventoried raw monthly releases cover 2022 onward. Do not claim April 2020 onward until earlier official CES releases are obtained and audited.
 3. CES wave-to-month mapping and instrument harmonisation must be checked against the official metadata release before a confirmatory freeze.
-4. Eurostat candidate dimensions are documented in `config/macro_series_candidates.yml` and `macro/reports/EUROSTAT_SERIES_AUDIT_2026-12-13.md`; official SDMX structures/codelists and observations have not yet been archived.
-5. No joined CES-Eurostat panel or M0/M1 backtest exists yet.
-6. Country-month effective sample sizes and valid-response counts must be inspected before setting a common-sample threshold.
+4. Eurostat candidate dimensions are documented in `config/macro_series_candidates.yml` and `macro/reports/EUROSTAT_SERIES_AUDIT_2026-12-13.md`. The download script preserves raw responses; it does not yet validate each observation, decode flags, or merge series.
+5. Eurostat serves the latest revised values. These downloads are not historical vintages. A forecast backtest using them must be labelled pseudo-real-time unless publication vintages are independently obtained.
+6. No joined CES-Eurostat panel or M0/M1 backtest exists yet.
+7. Country-month effective sample sizes and valid-response counts must be inspected before setting a common-sample threshold.
 
 ## Tests
 The tests are written but have not yet been successfully executed in the current working environment. A green CI run is required before relying on them.
