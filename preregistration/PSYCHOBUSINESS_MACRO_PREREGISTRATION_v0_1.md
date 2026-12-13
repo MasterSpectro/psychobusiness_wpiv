@@ -25,7 +25,7 @@ Les onze pays CES ne seront pas considérés comme onze expériences indépendan
 - **Unité d'analyse primaire :** pays-mois.
 - **Fréquence :** mensuelle.
 - **Source des prédicteurs :** microdonnées CES, modules mensuels et variables documentées dans le guide officiel applicable à chaque vague.
-- **Source du résultat :** Eurostat, indice du volume du commerce de détail, série nationale mensuelle, corrigée des variations saisonnières et des effets calendaires lorsque cette série est disponible.
+- **Source du résultat :** Eurostat, jeu `sts_trtu_m`, volume des ventes du commerce de détail (NACE Rev. 2, G47), mensuel. La sélection primaire visée est l'indice de volume, données corrigées des variations saisonnières et calendaires (`S_ADJ=CA`), unité d'indice (`UNIT=I21` si cette modalité est confirmée dans le dictionnaire de données de la version téléchargée). Les dimensions exactes seront gelées après export de la structure du jeu.
 - **Horizon primaire :** un mois ((h=1)).
 - **Horizon secondaire :** trois mois ((h=3)); il sera soumis à correction de multiplicité avec le test primaire.
 
@@ -200,7 +200,7 @@ Le présent document fixe les choix conceptuels et la logique de test, mais les 
 
 1. confirmer la table exacte d'harmonisation des distributions probabilistes et le nombre (K) ;
 2. choisir la cohorte primaire (pays et période commune) à partir de la seule comparabilité des mesures ;
-3. confirmer les codes Eurostat et les millésimes/vintages disponibles ;
+3. confirmer les dimensions Eurostat exactes et les millésimes/vintages disponibles : `sts_trtu_m`, `prc_hicp_minr`, `une_rt_m`, `ei_bsco_m` ;
 4. fixer le nombre minimal d'origines hors échantillon et le gain minimal pertinent à partir de la simulation ;
 5. reproduire et auditer la simulation de puissance initiale ;
 6. écrire et tester le fichier machine-readable des variables, retards, transformations, exclusions et comparaisons ;
