@@ -1,6 +1,9 @@
 from urllib.parse import parse_qs, urlparse
+import pytest
 
-from macro.download_eurostat import COUNTRIES, SERIES, build_data_url, sha256_bytes
+from macro.download_eurostat import (
+    COUNTRIES, SERIES, build_data_url, sha256_bytes, validate_jsonstat,
+)
 
 
 def test_data_url_contains_all_country_and_series_filters():
@@ -16,15 +19,28 @@ def test_data_url_contains_all_country_and_series_filters():
 
 
 def test_all_four_macro_series_have_required_filter_blocks():
-    assert set(SERIES) == {
-        "retail_volume",
-        "hicp_annual_all_items",
-        "unemployment_rate",
-        "consumer_confidence",
-    }
+    assert set(SERIES) == {"retail_volume", "hicp_annual_all_items",
+                           "unemployment_rate", "consumer_confidence"}
     for spec in SERIES.values():
         assert spec["dataset"]
         assert spec["filters"]
+
+
+def test_jsonstat_dimension_codes_are_checked():
+    dims = {}
+    for dimension, codes in {**SERIES["hicp_annual_all_items"]["filters"],
+                             "geo": COUNTRIES}.items():
+        dims[dimension] = {"category": {"index": {code: i for i, code in enumerate(codes)}}}
+    response = {"class": "dataset", "id": list(dims), "value": [1],
+                "dimension": dims}
+    validate_jsonstat(response, "test", SERIES["hicp_annual_all_items"]["filters"])
+
+
+def test_jsonstat_rejects_unavailable_requested_code():
+    response = {"class": "dataset", "id": ["freq"], "value": [1],
+                "dimension": {"freq": {"category": {"index": {"A": 0}}}}}
+    with pytest.raises(RuntimeError, match="absent"):
+        validate_jsonstat(response, "test", {"freq": ["M"]})
 
 
 def test_sha256_is_stable():
