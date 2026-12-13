@@ -10,8 +10,12 @@ import argparse
 from pathlib import Path
 import pandas as pd
 import numpy as np
-from features import (OLD, NEW, harmonize_probabilities, normalized_entropy,
-                      weighted_mean, weighted_population_sd, effective_sample_size)
+try:
+    from .features import (OLD, NEW, harmonize_probabilities, normalized_entropy,
+                           weighted_mean, weighted_population_sd, effective_sample_size)
+except ImportError:  # direct script execution from the macro directory
+    from features import (OLD, NEW, harmonize_probabilities, normalized_entropy,
+                          weighted_mean, weighted_population_sd, effective_sample_size)
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ["a0020", "a0030", "wgt", "c1120"]
