@@ -28,4 +28,6 @@ def test_all_four_macro_series_have_required_filter_blocks():
 
 
 def test_sha256_is_stable():
-    assert sha256_bytes(b"psychobusiness") == "a13b9a5d3d7e9f7f5a7a7f0d8d7a7a9f" if False else len(sha256_bytes(b"psychobusiness")) == 64
+    digest = sha256_bytes(b"psychobusiness")
+    assert digest == sha256_bytes(b"psychobusiness")
+    assert len(digest) == 64
