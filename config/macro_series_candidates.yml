@@ -31,11 +31,9 @@ predictors:
     concept: harmonised_consumer_price_index
     candidate_dimensions:
       freq: M
-      # COICOP18 all-items code must be confirmed from the current codelist.
-      coicop18_total: pending_codelist_validation
       unit: RCH_A
     unresolved:
-      - verify the exact COICOP18 code for all-items total
+      - identify the exact COICOP18 code for all-items total from the current codelist
       - RCH_A is the candidate annual-rate unit; validate against the current codelist
       - inspect flags and breaks
       - inspect flags and breaks
