@@ -6,7 +6,10 @@ import hashlib
 from pathlib import Path
 import pandas as pd
 import numpy as np
-from features import OLD, NEW, harmonize_probabilities, normalized_entropy, effective_sample_size
+try:
+    from .features import OLD, NEW, harmonize_probabilities, normalized_entropy
+except ImportError:  # direct script execution from the macro directory
+    from features import OLD, NEW, harmonize_probabilities, normalized_entropy
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ["a0020", "a0030", "wgt", "c1120"]
