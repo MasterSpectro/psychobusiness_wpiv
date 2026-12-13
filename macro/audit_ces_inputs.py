@@ -30,8 +30,9 @@ def audit(raw_dir: Path, chunk_size: int = 100_000):
     files = sorted(raw_dir.glob("ecb.CES_data_*_monthly.en.csv"))
     if not files:
         raise FileNotFoundError(f"No CES monthly CSV files found in {raw_dir}")
-    manifest, cells = [], {}
+    manifest, cells, seen_file_keys = [], {}, {}
     for path in files:
+        file_keys = set()
         header = pd.read_csv(path, nrows=0, encoding="utf-8-sig").columns.str.lower().tolist()
         missing = [c for c in BASE if c not in header]
         has_old, has_new = set(OLD).issubset(header), set(NEW).issubset(header)
@@ -59,6 +60,7 @@ def audit(raw_dir: Path, chunk_size: int = 100_000):
             chunk["wave"] = chunk["wave"].astype(int)
             for (country, wave), group in chunk.groupby(["country", "wave"], sort=False):
                 key = (country, int(wave))
+                file_keys.add(key)
                 acc = cells.setdefault(key, {"n_rows": 0, "n_weight_invalid": 0, "n_u": 0, "n_d": 0,
                     "sum_w_u": 0.0, "sum_wu": 0.0, "sum_w_d": 0.0,
                     "sum_wd": 0.0, "sum_wd2": 0.0, "sum_wu2": 0.0,
@@ -92,7 +94,13 @@ def audit(raw_dir: Path, chunk_size: int = 100_000):
                     acc["sum_wd"] += float(np.dot(w, x))
                     acc["sum_wd2"] += float(np.dot(w, x*x))
                     acc["sum_wd_sq"] += float(np.square(w).sum())
-        item.update({"rows_scanned": rows_scanned, "status": "audited"})
+        overlap = file_keys.intersection(seen_file_keys)
+        if overlap:
+            sample = sorted(overlap)[:5]
+            raise RuntimeError(f"Overlapping country-wave cells across CES files: {sample}")
+        for key in file_keys:
+            seen_file_keys[key] = path.name
+        item.update({"rows_scanned": rows_scanned, "country_wave_cells": len(file_keys), "status": "audited"})
         manifest.append(item)
     output = []
     for (country, wave), a in sorted(cells.items()):
