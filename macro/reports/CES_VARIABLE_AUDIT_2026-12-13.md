@@ -8,7 +8,7 @@ URL : https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf
 
 | Champ | Définition officielle | Conséquence pour le pipeline |
 |---|---|---|
-| A0020 | Pays, code ISO alpha-2 à deux caractères | Conserver les codes CES ; prévoir une table de correspondance Eurostat, notamment EL (CES) vers GR (Eurostat) |
+| A0020 | Pays, code ISO alpha-2 à deux caractères | Conserver les codes CES ; prévoir une table de correspondance Eurostat, notamment EL (CES) reste EL dans le code géographique Eurostat consulté |
 | A0030 | Numéro séquentiel de vague, débutant à 4 pour avril 2020 | Ne pas supposer que la numérotation commence à 1 |
 | WGT | Poids mensuel transversal calibré | Pondérer les agrégats pays-vague par WGT |
 | C1120 | Anticipation ponctuelle de l'évolution des prix généraux à 12 mois ; numérique, plage valide -100 à 100 | Exclure les codes manquants et valeurs hors plage avant calcul de D |
