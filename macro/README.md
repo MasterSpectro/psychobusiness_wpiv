@@ -13,6 +13,10 @@ This directory constructs country-month aggregate indicators from ECB CES monthl
 ## Reproducibility and privacy
 Run from repository root:
 ```bash
+# First inspect source-file coverage and produce aggregate-only quality tables.
+python macro/audit_ces_inputs.py --raw-dir data/raw
+
+# Then construct the country-month indicator panel.
 python macro/build_ces_macro_panel.py --raw-dir data/raw
 ```
 The output contains only country-wave aggregates. Respondent IDs and individual records are never written. The script fails on missing schema and duplicate country-wave keys rather than silently merging inconsistent releases.
