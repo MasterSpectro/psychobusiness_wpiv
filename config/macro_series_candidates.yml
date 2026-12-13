@@ -1,0 +1,84 @@
+# Candidate series inventory for the Psychobusiness macro protocol.
+# Status: DISCOVERY ONLY. Do not run confirmatory estimation from this file.
+# Every selection must be verified against the downloaded Eurostat SDMX dataflow
+# and its codelist before the configuration can be frozen.
+
+study:
+  frequency: monthly
+  countries_candidate: [AT, BE, DE, EL, ES, FI, FR, IE, IT, NL, PT]
+  status: blocked_pending_dimension_and_vintage_audit
+
+outcome:
+  dataset: sts_trtu_m
+  provider: Eurostat
+  concept: retail_trade_volume_of_sales
+  candidate_dimensions:
+    freq: M
+    indic_bt: VOL_SLS
+    nace_r2: G47
+    s_adj: CA
+    unit: I21
+  transformations:
+    primary: "100 * (log(index_t_plus_1) - log(index_t))"
+    note: "Verify unit I21 and dimension labels in current data structure; index rebasing does not affect log changes."
+  official_page: https://ec.europa.eu/eurostat/databrowser/view/sts_trtu_m/
+  status: candidate_not_extracted
+
+predictors:
+  hicp:
+    dataset: prc_hicp_minr
+    provider: Eurostat
+    concept: harmonised_consumer_price_index
+    candidate_dimensions:
+      freq: M
+      coicop: CP00
+    unresolved:
+      - choose index level versus annual rate before freeze
+      - verify unit code and ECOICOP version 2 codelists
+      - inspect flags and breaks
+    official_page: https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr
+    status: candidate_not_extracted
+
+  unemployment:
+    dataset: une_rt_m
+    provider: Eurostat
+    concept: monthly_unemployment_rate
+    candidate_dimensions:
+      freq: M
+      age: TOTAL
+      sex: T
+      s_adj: SA
+      unit: PC_ACT
+    unresolved:
+      - verify exact dimension codes against data structure
+      - inspect national methodology flags and breaks
+    official_page: https://ec.europa.eu/eurostat/databrowser/product/page/UNE_RT_M
+    status: candidate_not_extracted
+
+  consumer_confidence:
+    dataset: ei_bsco_m
+    provider: European Commission ECFIN via Eurostat
+    concept: consumer_confidence_indicator
+    candidate_dimensions:
+      freq: M
+      indic: BS-CSMCI
+      unit: BAL
+    unresolved:
+      - verify exact indicator and seasonal-adjustment codes
+      - select one consistent adjustment convention
+    official_page: https://ec.europa.eu/eurostat/databrowser/view/EI_BSCO_M/default/table?lang=en
+    status: candidate_not_extracted
+
+temporal_integrity:
+  vintage_requirement: mandatory_for_real_time_forecasting
+  publication_calendar: mandatory
+  if_vintages_unavailable: label_analysis_pseudo_real_time
+  no_current_vintage_backfill_as_real_time: true
+
+freeze_requirements:
+  - download_and_archive_data_structure_and_codelists
+  - validate_each_dimension_code
+  - document_country_coverage_and_missingness
+  - document_flags_and_breaks
+  - establish_publication_lags_and_vintage_availability
+  - calculate_common_sample_before_modeling
