@@ -17,7 +17,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ["a0020", "a0030", "wgt", "c1120"]
 
 def wave_to_month(wave: int) -> str:
-    return str(pd.Period("2020-04", freq="M") + (int(wave) - 4))
+    wave = int(wave)
+    if wave < 4:
+        raise ValueError(f"CES monthly wave must be >= 4; got {wave}")
+    return str(pd.Period("2020-04", freq="M") + (wave - 4))
 
 def build(raw_dir: Path) -> pd.DataFrame:
     files = sorted(raw_dir.glob("ecb.CES_data_*_monthly.en.csv"))
@@ -51,13 +54,15 @@ def build(raw_dir: Path) -> pd.DataFrame:
             chunk["wave"] = chunk["a0030"].astype(int)
             for (country, wave), g in chunk.groupby(["a0020", "wave"], sort=True):
                 valid_u = g["u_i"].notna()
-                valid_d = g["c1120"].notna() & np.isfinite(g["c1120"])
+                valid_d = (g["c1120"].notna() & np.isfinite(g["c1120"]) &
+                           g["c1120"].between(-100.0, 100.0, inclusive="both"))
                 u = g.loc[valid_u]
                 d = g.loc[valid_d]
                 rec = {"country": country, "wave": int(wave),
                        "month": wave_to_month(int(wave)),
                        "n_rows": int(len(g)),
-                       "n_u": int(len(u)), "n_d": int(len(d))}
+                       "n_u": int(len(u)), "n_d": int(len(d)),
+                       "n_d_invalid_or_missing": int(len(g) - len(d))}
                 if len(u):
                     rec["U_entropy"] = weighted_mean(u["u_i"], u["wgt"])
                     rec["U_ess"] = effective_sample_size(u["wgt"])
