@@ -32,7 +32,7 @@ def build(raw_dir: Path) -> pd.DataFrame:
         raise FileNotFoundError(f"No monthly CES files found in {raw_dir}")
     aggregates = []
     for path in files:
-        header = pd.read_csv(path, nrows=0).columns.str.lower().tolist()
+        header = pd.read_csv(path, nrows=0, encoding="utf-8-sig").columns.str.lower().tolist()
         missing = [c for c in BASE if c not in header]
         if not set(OLD).issubset(header) and not set(NEW).issubset(header):
             missing.append("complete_probability_instrument")
@@ -46,7 +46,8 @@ def build(raw_dir: Path) -> pd.DataFrame:
             chunk["wgt"] = pd.to_numeric(chunk["wgt"], errors="coerce")
             chunk["c1120"] = pd.to_numeric(chunk["c1120"], errors="coerce")
             chunk = chunk.dropna(subset=["a0020", "a0030", "wgt"])
-            chunk = chunk[(chunk["wgt"] > 0) & (chunk["a0030"] % 1 == 0)]
+            chunk = chunk[(chunk["wgt"] > 0) & np.isfinite(chunk["wgt"]) &
+                          (chunk["a0030"] >= 4) & (chunk["a0030"] % 1 == 0)]
             if chunk.empty:
                 continue
             rows = []
