@@ -2,7 +2,7 @@ study_id: WP_IV
 country: FR
 raw_dir: data/raw
 output_dir: outputs
-first_c1150_wave: 1
+first_c1150_wave: 4
 first_c1152_wave: 31
 minimum_group_effective_n: 100
 probability_sum_tolerance_points: 1.0
