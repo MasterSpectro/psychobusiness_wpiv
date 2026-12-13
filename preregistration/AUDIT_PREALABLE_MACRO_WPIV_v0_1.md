@@ -88,3 +88,23 @@ Aucune microdonnée répondant-identifiable ne sera exportée.
 Le jalon macro reste **bloqué** tant que les dictionnaires CES/Eurostat, les vintages temporels, la comparabilité des pays et la simulation calibrée ne sont pas validés. Les analyses rétrospectives sur les vagues déjà consultées peuvent aider à construire et déboguer le pipeline, mais doivent rester exploratoires.
 
 **Conclusion :** les fondations conceptuelles sont suffisamment précises pour organiser le travail, mais les éléments actuellement vérifiés dans ce dépôt ne permettent pas encore une démonstration macroéconomique. Cette distinction protège la crédibilité scientifique de Psychobusiness.
+
+
+## 8. Repérage initial des jeux Eurostat (recherche documentaire du 13 décembre 2026)
+
+Les identifiants suivants ont été repérés dans les pages officielles Eurostat/Commission. Ils sont des candidats documentés, pas encore des séries extraites et validées :
+
+| Usage | Jeu | Sélection à confirmer | État |
+|---|---|---|---|
+| Résultat : volume des ventes au détail | `sts_trtu_m` | fréquence M ; indicateur VOL_SLS ; NACE G47 ; ajustement CA ; unité d'indice à confirmer | Jeu repéré ; la page officielle indique une couverture jusqu'à 2026-10 dans la diffusion consultée |
+| Inflation | `prc_hicp_minr` | COICOP all-items ; unité indice ou taux annuel à choisir | Jeu courant repéré ; le jeu historique `prc_hicp_midx` est indiqué comme discontinué et remplacé par `prc_hicp_minr` |
+| Chômage | `une_rt_m` | fréquence M ; total âge ; total sexe ; désaisonnalisé ; taux en % | Jeu repéré |
+| Confiance des consommateurs | `ei_bsco_m` | indicateur Consumer confidence indicator ; balance ; ajustement saisonnier à confirmer | Jeu repéré ; source ECFIN de la Commission |
+
+Pages officielles consultées :
+- `sts_trtu_m`: https://ec.europa.eu/eurostat/databrowser/view/sts_trtu_m/
+- `prc_hicp_minr`: https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr
+- `une_rt_m`: https://ec.europa.eu/eurostat/databrowser/product/page/UNE_RT_M
+- `ei_bsco_m`: https://ec.europa.eu/eurostat/databrowser/view/EI_BSCO_M/default/table?lang=en
+
+**Point d'attention :** les pages Data Browser donnent l'état courant des jeux, pas les vintages historiquement disponibles à chaque origine de prévision. Il faut donc éviter de traiter le téléchargement courant comme une archive temps réel. Les dimensions, unités, flags, ruptures de série et dates de publication doivent être exportés et figés dans un dictionnaire de séries versionné avant le backtest.
