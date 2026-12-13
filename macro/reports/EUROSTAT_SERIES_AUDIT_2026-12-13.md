@@ -59,7 +59,7 @@ Sources officielles :
 4. Extraire les observations et leurs flags séparément ; ne pas transformer les statuts spéciaux en zéros.
 5. Comparer la disponibilité par pays et mois avant de choisir un échantillon commun.
 6. Vérifier les dates de publication et les vintages. Si les vintages historiques ne sont pas disponibles, qualifier le backtest de pseudo-temps-réel.
-7. Appliquer le crosswalk géographique CES–Eurostat : le code CES grec EL correspond au code Eurostat GR dans la convention de la série utilisée ; confirmer cette convention au moment du merge, car certains jeux Eurostat affichent EL.
+7. Appliquer le crosswalk géographique CES–Eurostat : les pages Eurostat consultées affichent également EL pour la Grèce. Le code est donc conservé tel quel dans le crosswalk actuel ; vérifier la cohérence lors du merge de chaque jeu.
 
 ## Statut
 - Identifiants des quatre jeux : repérés et confirmés dans Eurostat.
