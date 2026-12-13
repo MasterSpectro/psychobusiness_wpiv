@@ -30,3 +30,18 @@ def test_wave_month_mapping_rejects_invalid_wave(tmp_path):
     from macro.audit_ces_inputs import wave_to_month
     with pytest.raises(ValueError):
         wave_to_month(3)
+
+
+def test_audit_accepts_uppercase_ces_headers(tmp_path):
+    from macro.audit_ces_inputs import audit
+    rows = []
+    old = {c.upper(): 0 for c in OLD}
+    old.update({"C1150_1": 25, "C1150_2": 25, "C1150_3": 10,
+                "C1150_4": 10, "C1150_5": 10, "C1150_6": 10,
+                "C1150_7": 5, "C1150_8": 5})
+    rows.append({"A0020": "FR", "A0030": 30, "WGT": 2, "C1120": 3, **old})
+    pd.DataFrame(rows).to_csv(tmp_path / "ecb.CES_data_2022_monthly.en.csv", index=False)
+    manifest, panel = audit(tmp_path, chunk_size=1)
+    assert manifest.loc[0, "status"] == "audited"
+    assert panel.loc[0, "country"] == "FR"
+    assert panel.loc[0, "n_u"] == 1
