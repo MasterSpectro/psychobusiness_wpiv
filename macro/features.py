@@ -13,7 +13,10 @@ NEW = [f"c1152_{i}" for i in range(1, 11)]
 
 def harmonize_probabilities(row, wave: int, tolerance_points: float = 1.0):
     """Return six common probability bins as proportions, or None if invalid."""
-    cols = OLD if int(wave) <= 30 else NEW
+    wave = int(wave)
+    if wave < 4:
+        return None
+    cols = OLD if wave <= 30 else NEW
     try:
         x = np.asarray([float(row[c]) for c in cols], dtype=float)
     except (KeyError, TypeError, ValueError):
@@ -22,7 +25,7 @@ def harmonize_probabilities(row, wave: int, tolerance_points: float = 1.0):
         return None
     if abs(float(x.sum()) - 100.0) > tolerance_points:
         return None
-    if int(wave) <= 30:
+    if wave <= 30:
         bins = np.array([x[6] + x[7], x[5], x[4], x[3], x[2], x[0] + x[1]])
     else:
         bins = np.array([x[7] + x[8] + x[9], x[6], x[5], x[4], x[3],
