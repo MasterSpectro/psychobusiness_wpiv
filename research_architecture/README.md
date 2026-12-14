@@ -12,8 +12,8 @@ This directory contains the initial scientific framework, methodological safegua
 - `predictive_mathematics/synthetic_validation.py`: deterministic synthetic smoke test for temporal splits and alternative data-generating processes.
 - `predictive_mathematics/forecast_engine.py`: first standard-library expanding-window M0–M3 forecast engine with a naive persistence benchmark.
 - `predictive_mathematics/SYNTHETIC_BENCHMARK_RESULTS_V1.md`: fixed-seed synthetic benchmark results, with explicit limits on interpretation.
-- `predictive_mathematics/monte_carlo_benchmark.py`: multi-seed synthetic benchmark with paired incremental MAE/RMSE gains and inter-seed quantiles.
-- `predictive_mathematics/MONTE_CARLO_BENCHMARK_V1.md`: 30-seed pilot across two panel sizes and six DGP scenarios; descriptive software stress test only.
+- `predictive_mathematics/monte_carlo_benchmark.py`: multi-seed synthetic benchmark with paired incremental MAE/RMSE gains, inter-seed quantiles and explicit improvement/degradation frequencies.
+- `predictive_mathematics/MONTE_CARLO_BENCHMARK_V1.md`: 100-seed pilot across two panel sizes and six DGP scenarios; descriptive software stress test only.
 - `tests/test_forecast_engine.py`: tests for forward-only splits, common forecast samples, and synthetic null/weak/distributional/nonlinear cases.
 - `tests/test_monte_carlo_benchmark.py`: deterministic tests for quantile summaries, gain direction and benchmark reproducibility.
 
@@ -33,7 +33,7 @@ The bibliographic review distinguishes metadata checks from full-text review. A 
 2. ~~Convert agent contracts into typed input/output schemas with validation tests.~~ Implemented in V1 with Draft 2020-12 schemas, valid/invalid fixtures and a pinned validator.
 3. Implement a task queue and versioned scientific memory store.
 4. ~~Add deterministic tests for provenance, status transitions and validation.~~ Initial deterministic tests are implemented; scientific audit gates still require human-reviewed criteria and broader adversarial fixtures.
-5. ~~Add a first multi-seed PPM synthetic benchmark.~~ A 30-seed pilot across two panel sizes and six DGP scenarios is implemented; expand seed counts, effect/noise grids and denser origins before interpreting operating characteristics. Continue toward leakage-safe forecast baselines and rolling-origin evaluation on audited real datasets.
+5. ~~Add a first multi-seed PPM synthetic benchmark.~~ A 100-seed pilot across two panel sizes and six DGP scenarios is implemented; expand effect/noise grids, add a final holdout and use denser origins before interpreting operating characteristics. Continue toward leakage-safe forecast baselines and rolling-origin evaluation on audited real datasets.
 6. Define data-source adapters with documented licensing, access and privacy controls.
 7. Run a dry-run using synthetic data, including complex-survey replication and uncertainty propagation.
 8. Only then consider a narrowly scoped live pilot, with explicit human approval and no modification of existing WPIV/CES analyses.
