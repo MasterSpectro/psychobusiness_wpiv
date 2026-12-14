@@ -23,7 +23,8 @@
 | Théorie | Définir les concepts | Littérature, résultats, notes | Glossaire, propositions, périmètre | Concepts distingués et reliés aux disciplines existantes |
 | Épistémologie | Évaluer statut et originalité | Théorie, littérature, preuves | Carte des revendications, critères de preuve | Nouveauté non présumée ; alternatives discutées |
 | Psychométrie | Développer les mesures | Items, questionnaires, données | Dictionnaire, modèles de mesure, rapports de validité | Validité adaptée à l'usage et comparabilité examinée |
-| Mathématique | Formaliser les objets | Définitions, hypothèses, données | Notation, propriétés, dérivations, limites | Hypothèses explicites, symboles définis, identifiabilité discutée |\n| Mathématiques prédictives (PPM) | Concevoir et auditer les prévisions | Protocoles préenregistrés, données alignées, mesures incertaines | Baselines, validation rolling-origin, comparaisons, calibration, diagnostics de dérive | Aucune revendication prédictive sans validation hors échantillon, contrôle des fuites et incertitude |
+| Mathématique | Formaliser les objets | Définitions, hypothèses, données | Notation, propriétés, dérivations, limites | Hypothèses explicites, symboles définis, identifiabilité discutée |
+| Mathématiques prédictives (PPM) | Concevoir et auditer les prévisions | Protocoles préenregistrés, données alignées, mesures incertaines | Baselines, validation rolling-origin, comparaisons, calibration, diagnostics de dérive | Aucune revendication prédictive sans validation hors échantillon, contrôle des fuites et incertitude |
 | Données | Auditer les sources | Fichiers, dictionnaires, licences | Inventaire, couverture, harmonisation, audit | Provenance, version, population et manquants documentés |
 | Économétrie | Tester les hypothèses | Données auditées, préenregistrement | Scripts, estimations, validations, diagnostics | Modèles reproductibles, inférence appropriée |
 | Critique | Chercher à réfuter | Protocoles, résultats, code | Rapport contradictoire, explications concurrentes | Au moins une tentative de réfutation substantielle |
@@ -70,7 +71,11 @@ La mémoire centrale conserve :
 
 Une décision doit comporter date, auteur logique, objet, justification, preuves, statut et référence de version. Les changements de définition exigent un nouvel identifiant ou un historique explicite.
 
-## 6. Programme transversal PPM\n\nLe PPM est un programme méthodologique, pas une revendication de nouvelle discipline mathématique autonome déjà établie. Son protocole détaillé, les modèles M0-M3, les règles de préspécification, la validation temporelle/géographique, les métriques, la propagation d'incertitude et les simulations synthétiques sont décrits dans predictive_mathematics/PPM_PROTOCOL_V1.md. Les simulations testent le pipeline, pas la théorie sur des données réelles.\n\n## 7. Limites opérationnelles
+## 6. Programme transversal PPM
+
+Le PPM est un programme méthodologique, pas une revendication de nouvelle discipline mathématique autonome déjà établie. Son protocole détaillé, les modèles M0-M3, les règles de préspécification, la validation temporelle/géographique, les métriques, la propagation d'incertitude et les simulations synthétiques sont décrits dans predictive_mathematics/PPM_PROTOCOL_V1.md. Les simulations testent le pipeline, pas la théorie sur des données réelles.
+
+## 7. Limites opérationnelles
 
 Cette architecture est une spécification. Elle ne crée pas à elle seule des agents persistants, ne leur donne pas d'accès aux données et ne lance pas de tâches en arrière-plan. Un runtime d'agents devra gérer l'authentification, les autorisations minimales, les limites de coût, les journaux, les reprises sur erreur et l'approbation humaine des actions sensibles.
 
