@@ -11,7 +11,7 @@ This directory contains the initial scientific framework, methodological safegua
 
 ## Current implementation status
 
-These files define a research and software architecture; they do **not** claim that persistent autonomous agents are running. The registry is declarative and can be used by a future orchestrator. Before enabling model-driven execution, the project must add a controlled runtime, tool permissions, task persistence, logs, retries, budget limits and human approval gates.
+These files define a research and software architecture; they do **not** claim that persistent autonomous agents are running. A first CI validation layer now checks task/output contracts, provenance fields, causal-claim identification metadata and allowed status transitions. The registry is declarative and can be used by a future orchestrator. Before enabling model-driven execution, the project must add a controlled runtime, tool permissions, task persistence, logs, retries, budget limits and human approval gates.
 
 ## Scientific status
 
@@ -22,9 +22,9 @@ The bibliographic review distinguishes metadata checks from full-text review. A 
 ## Next implementation backlog
 
 1. Expand the targeted literature review on heterogeneous beliefs, disagreement, subjective expectations, multilevel models and distributional statistics.
-2. Convert agent contracts into typed input/output schemas with validation tests.
+2. ~~Convert agent contracts into typed input/output schemas with validation tests.~~ Implemented in V1 with Draft 2020-12 schemas, valid/invalid fixtures and a pinned validator.
 3. Implement a task queue and versioned scientific memory store.
-4. Add deterministic tests for provenance, status transitions, validation and audit gates.
+4. ~~Add deterministic tests for provenance, status transitions and validation.~~ Initial deterministic tests are implemented; scientific audit gates still require human-reviewed criteria and broader adversarial fixtures.
 5. Define data-source adapters with documented licensing, access and privacy controls.
 6. Run a dry-run using synthetic data, including complex-survey replication and uncertainty propagation.
 7. Only then consider a narrowly scoped live pilot, with explicit human approval and no modification of existing WPIV/CES analyses.
