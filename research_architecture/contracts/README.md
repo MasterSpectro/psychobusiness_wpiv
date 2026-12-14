@@ -19,4 +19,16 @@ This directory defines machine-readable contracts for task intake and agent deli
 
 ## Validation status
 
-The JSON schema files are syntactically valid JSON. A JSON parse check is not equivalent to full JSON Schema validation. Before runtime integration, add a validator pinned to a declared JSON Schema implementation and test both valid and invalid fixtures, including missing provenance, invalid hashes, unsupported statuses and causal claims without an identification record.
+The contracts are validated with JSON Schema Draft 2020-12 using the pinned `jsonschema==4.23.0` test dependency. The test suite includes valid and invalid task/output fixtures, provenance and SHA-256 checks, a causal-claim identification gate, and deterministic workflow-transition rules. GitHub Actions runs the suite on pushes to the foundation branch and relevant pull requests. A passing test suite validates these contracts and rules only; it does not validate scientific findings or implement an autonomous runtime.
+
+
+## Test execution
+
+From the repository root:
+
+```bash
+python -m pip install -r research_architecture/tests/requirements-test.txt
+python -m unittest discover -s research_architecture/tests -v
+```
+
+Causal claims must include a non-empty `identification_record` describing the identification strategy and at least one supporting source. The schema gate does not certify that the strategy is valid; scientific review remains mandatory.
