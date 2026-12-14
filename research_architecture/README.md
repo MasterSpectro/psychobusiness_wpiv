@@ -7,7 +7,9 @@ This directory contains the initial scientific framework, methodological safegua
 - `FOUNDATION_V1.md`: foundational framework, including Annex A (minimum statistical protocol) and Annex B (provisional disciplinary positioning and originality criteria).
 - `CRITICAL_REVIEW_BIBLIOGRAPHY_V1.md`: internal critical review, methodological priorities and a starter bibliography.
 - `agents/AGENT_ARCHITECTURE_V1.md`: roles, contracts, workflow and governance.
-- `agents/registry.json`: machine-readable registry of specialized roles.\n- `predictive_mathematics/PPM_PROTOCOL_V1.md`: proposed protocol for leakage-safe forecast comparisons, uncertainty, calibration and drift.\n- `predictive_mathematics/synthetic_validation.py`: deterministic synthetic smoke test for temporal splits and alternative data-generating processes.
+- `agents/registry.json`: machine-readable registry of specialized roles.
+- `predictive_mathematics/PPM_PROTOCOL_V1.md`: proposed protocol for leakage-safe forecast comparisons, uncertainty, calibration and drift.
+- `predictive_mathematics/synthetic_validation.py`: deterministic synthetic smoke test for temporal splits and alternative data-generating processes.
 
 ## Current implementation status
 
@@ -24,7 +26,8 @@ The bibliographic review distinguishes metadata checks from full-text review. A 
 1. Expand the targeted literature review on heterogeneous beliefs, disagreement, subjective expectations, multilevel models and distributional statistics.
 2. ~~Convert agent contracts into typed input/output schemas with validation tests.~~ Implemented in V1 with Draft 2020-12 schemas, valid/invalid fixtures and a pinned validator.
 3. Implement a task queue and versioned scientific memory store.
-4. ~~Add deterministic tests for provenance, status transitions and validation.~~ Initial deterministic tests are implemented; scientific audit gates still require human-reviewed criteria and broader adversarial fixtures.\n5. Execute and expand PPM synthetic tests, then implement leakage-safe forecast baselines and rolling-origin evaluation on audited real datasets.
+4. ~~Add deterministic tests for provenance, status transitions and validation.~~ Initial deterministic tests are implemented; scientific audit gates still require human-reviewed criteria and broader adversarial fixtures.
+5. Execute and expand PPM synthetic tests, then implement leakage-safe forecast baselines and rolling-origin evaluation on audited real datasets.
 6. Define data-source adapters with documented licensing, access and privacy controls.
 7. Run a dry-run using synthetic data, including complex-survey replication and uncertainty propagation.
 8. Only then consider a narrowly scoped live pilot, with explicit human approval and no modification of existing WPIV/CES analyses.
