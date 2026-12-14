@@ -19,13 +19,13 @@ La proposition centrale est testable : des caractéristiques de la distribution 
 
 **Mots-clés :** états psychologiques collectifs ; distributions ; hétérogénéité ; anticipations ; économie comportementale ; psychométrie ; économétrie ; prévision ; validation.
 
-## 1. Origine, inspiration et statut intellectuel
+## 1. Fondements et statut scientifique
 
-La Psychobusiness est un programme original de recherche initié par Tété Etonam Kondo. Le livre de fiction *CORE*, de T.E. KONDO, constitue une source d'inspiration intellectuelle déclarée. Cette filiation ne vaut pas preuve scientifique et ne dispense pas de distinguer les idées narratives des propositions théoriques testables.
+La Psychobusiness est développée comme un programme de recherche interdisciplinaire consacré aux relations entre les états psychologiques des individus, leur distribution au sein des populations et les phénomènes économiques. Son développement repose sur une problématique scientifique explicite, des concepts opérationnels, des méthodes transparentes et des résultats soumis à la critique.
 
-**Limite documentaire explicite :** le texte intégral de *CORE* n'est pas inclus dans le présent dépôt au moment de cette version. Aucun passage, principe détaillé ou intention de l'auteur n'est donc attribué au livre dans ce document. L'Agent CORE ne pourra produire une extraction textuelle vérifiable qu'à partir d'une copie du texte ou d'extraits autorisés et identifiés. En attendant, la présente V1 formalise le programme scientifique sans prétendre reconstituer le contenu du roman.
+La discipline dialogue avec plusieurs champs — économie comportementale, psychologie économique, psychométrie, économie expérimentale, sociologie économique, économétrie et sciences des données. Elle ne revendique pas leur remplacement. Son éventuelle originalité devra être établie par la précision de son objet, ses constructions formelles, ses protocoles et la valeur ajoutée démontrée de ses analyses distributionnelles et dynamiques.
 
-La Psychobusiness dialogue avec plusieurs champs — économie comportementale, psychologie économique, psychométrie, économie expérimentale, sociologie économique, économétrie et sciences des données. Elle ne revendique pas leur remplacement. Son éventuelle originalité devra être établie par la précision de son objet, ses constructions formelles, ses protocoles et la valeur ajoutée démontrée de ses analyses distributionnelles et dynamiques.
+Toute revendication de nouveauté doit être précédée d'une comparaison rigoureuse avec les travaux antérieurs. La Psychobusiness ne sera pas définie par une simple nouvelle terminologie appliquée à des phénomènes déjà connus, mais par des questions distinctives, des propositions réfutables, des mesures valides et une contribution empirique reproductible.
 
 ## 2. Définition de travail
 
@@ -215,7 +215,6 @@ Les identifiants directs, données personnelles et microdonnées sensibles ne do
 
 L'architecture de travail comprend :
 - Agent directeur : planification, coordination, arbitrage et cohérence ;
-- Agent CORE : extraction traçable des idées du livre lorsque le texte source sera disponible ;
 - Agent théorique : concepts, définitions, propositions et revue des disciplines voisines ;
 - Agent épistémologie : originalité, portée, statut des connaissances et critères de preuve ;
 - Agent psychométrie : instruments, validité, invariance et mesure ;
