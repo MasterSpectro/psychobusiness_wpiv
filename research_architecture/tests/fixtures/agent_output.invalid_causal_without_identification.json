@@ -1,0 +1,21 @@
+{
+  "task_id": "PB-TEST-003",
+  "agent_id": "econometrics",
+  "run_id": "synthetic-run-0002",
+  "status": "accepted",
+  "claims": [
+    {
+      "claim_id": "C2",
+      "statement": "The intervention caused the outcome to increase.",
+      "evidence_class": "causal_conclusion",
+      "supporting_sources": [
+        "synthetic-panel-v1"
+      ],
+      "confidence_note": "Intentionally invalid: no identification record supplied."
+    }
+  ],
+  "artifacts": [],
+  "limitations": [],
+  "unresolved_questions": [],
+  "created_at": "2026-12-14T10:00:00Z"
+}
