@@ -242,3 +242,76 @@ La Psychobusiness est ici définie comme un programme de recherche testable cent
 ## Références et politique bibliographique
 
 Cette V1 n'intègre pas encore une revue systématique ni une bibliographie exhaustive. Les références devront être ajoutées après vérification de chaque source primaire, de ses métadonnées et de la proposition précise qu'elle soutient. Aucune référence ne doit être créée à partir d'une citation secondaire non contrôlée.
+
+
+## Annexe A — Protocole statistique minimal pour les études distributionnelles
+
+Cette annexe précise les exigences minimales d'une étude qui prétend tester l'apport propre des caractéristiques distributionnelles collectives. Elle ne remplace pas le protocole spécifique à chaque jeu de données.
+
+### A.1 Unité d'analyse et alignement
+
+Avant toute estimation, le protocole doit déclarer une unité d'analyse primaire unique, par exemple individu-vague, groupe-vague, entreprise-période ou pays-année. La variable cible, les prédicteurs, les covariables et les poids doivent être définis à cette même échelle ou reliés par une règle d'agrégation explicite.
+
+Pour une analyse groupe-temps, chaque ligne représente un groupe g à une période t. Les variables psychologiques collectives sont calculées exclusivement à partir des répondants éligibles du groupe g et de la vague t, avec les poids et le plan d'enquête appropriés. Les résultats économiques doivent être mesurés à une date cohérente avec l'horizon annoncé. Toute information indisponible à la date de prédiction est exclue afin d'éviter la fuite temporelle.
+
+Le protocole doit rapporter le nombre de groupes, de périodes et de cellules groupe-temps, ainsi que les tailles d'échantillon individuelles et effectives par cellule. Le nombre de répondants ne doit pas être confondu avec le nombre d'unités indépendantes pour l'inférence au niveau agrégé.
+
+### A.2 Spécification des modèles emboîtés
+
+Pour une cible Y_{g,t+h}, une architecture comparative possible est :
+
+- M0 : Y expliqué/prédit par les covariables économiques, institutionnelles, démographiques et temporelles préspécifiées ;
+- M1 : M0 augmenté par les résumés psychologiques individuels disponibles à l'échelle pertinente ;
+- M2 : M1 augmenté par un ensemble préspécifié de statistiques de distribution calculées pour le groupe g à la date t ;
+- M3 : M2 augmenté par des retards, interactions ou termes dynamiques préspécifiés.
+
+Les modèles doivent partager la même cible, le même échantillon d'évaluation, le même horizon et le même ensemble d'informations disponibles à la date de prévision. Si l'ajout d'une variable entraîne des observations manquantes, les comparaisons principales doivent être répétées sur un échantillon commun ; les résultats sur échantillons différents sont rapportés séparément.
+
+L'ordre M0–M3 est un dispositif de diagnostic, non une hiérarchie universelle. Dans certains plans, M1 n'est pas estimable ou n'a pas de sens au niveau agrégé. Le protocole doit alors expliquer la comparaison pertinente sans fabriquer une équivalence artificielle.
+
+### A.3 Estimation des statistiques collectives
+
+Pour chaque statistique collective, le dictionnaire doit indiquer : construit ou propriété visée, formule exacte, échelle admissible, pondération, traitement des valeurs manquantes, taille minimale de cellule, sensibilité aux modalités rares et méthode d'estimation de l'incertitude.
+
+Les distributions d'items ordinaux doivent être décrites au minimum par les proportions pondérées de modalités et leur incertitude. Un score moyen ne sera ajouté que si le traitement quasi métrique de l'échelle est justifié. Pour les variables continues, les résumés robustes (quantiles, écart interquartile, médiane) peuvent compléter ou remplacer les moments classiques selon la distribution.
+
+L'entropie discrète est calculée sur une partition explicitée et stable. Les analyses de sensibilité aux regroupements de catégories sont obligatoires lorsque les catégories rares ou la discrétisation peuvent modifier substantiellement le résultat. Une mesure de polarisation doit être choisie sur une justification théorique, et ne doit jamais être renommée « polarisation » si elle ne mesure que la dispersion.
+
+### A.4 Incertitude d'échantillonnage et inférence à deux niveaux
+
+Les statistiques collectives sont des estimations issues d'échantillons. Leur incertitude doit être conservée. Selon le plan de sondage, utiliser les poids de réplication fournis, une linéarisation adaptée ou un bootstrap respectant les strates et grappes. Une rééchantillonnage naïf des individus est inapproprié si le plan est complexe.
+
+Lorsque le nombre de groupes-temps est suffisant, l'inférence au second niveau doit tenir compte de la dépendance pertinente (par exemple regroupement des erreurs au niveau où les chocs sont partagés). Lorsque les groupes sont peu nombreux, les limites des estimateurs asymptotiques et des erreurs-types clusterisées doivent être explicitées ; des méthodes adaptées aux petits nombres de grappes peuvent être nécessaires.
+
+Une analyse en deux étapes qui traite les agrégats estimés comme parfaitement observés risque de sous-estimer l'incertitude. Les solutions possibles incluent l'utilisation de poids de réplication pour propager l'incertitude dans l'ensemble de la procédure, un bootstrap imbriqué respectant le plan ou un modèle hiérarchique conjoint. La méthode retenue doit être documentée et testée par simulation ou sensibilité lorsque cela est faisable.
+
+### A.5 Validation prédictive
+
+Le critère principal d'information incrémentale est défini avant l'analyse comme une différence de performance hors échantillon entre un modèle augmenté et son modèle de référence. La métrique dépend de la cible : erreur quadratique ou absolue pour une cible continue, score de Brier ou log-loss pour une probabilité, métrique de classement pour une cible ordinale ou de rang si elle est justifiée.
+
+La validation doit respecter la structure de dépendance et le temps : séparation chronologique pour les prévisions temporelles, séparation par groupe géographique lorsque la généralisation géographique est revendiquée, et séparation par unité lorsque des observations répétées pourraient autrement apparaître dans les deux ensembles. Toute normalisation, sélection de variables, imputation ou réglage d'hyperparamètres est effectuée dans les plis d'entraînement seulement.
+
+Le rapport fournit la différence de score entre modèles, son incertitude, la distribution des performances sur les plis ou périodes, et les résultats d'une référence simple. Une amélioration sur l'échantillon d'entraînement ou une significativité d'un coefficient ne suffit pas à établir un gain prédictif. L'information mutuelle conditionnelle demeure une caractérisation théorique ou une analyse complémentaire, sauf si son estimateur, sa stabilité et son protocole d'inférence ont été validés pour le cas étudié.
+
+### A.6 Dynamique et interprétation causale
+
+Un modèle dynamique ou avec retards peut améliorer la description ou la prévision sans identifier un effet causal. Toute affirmation causale doit spécifier le traitement ou choc, le résultat, le contrefactuel, les hypothèses d'identification, les facteurs de confusion, la temporalité et les tests de falsification pertinents. La seule présence de retards, d'effets fixes ou d'une antériorité temporelle ne garantit pas l'identification.
+
+À défaut d'une stratégie d'identification crédible, employer les termes « association », « relation conditionnelle » ou « amélioration prédictive », et non « effet » ou « impact causal ».
+
+### A.7 Préspécification et décision
+
+Avant d'accéder aux résultats principaux, archiver : question, hypothèse primaire, cible, unité, horizon, population, critères d'inclusion, variables, transformations, modèles, métrique principale, validation, traitement des valeurs manquantes, tests de robustesse et seuils de décision. Distinguer les analyses confirmatoires des analyses exploratoires.
+
+Les critères de décision doivent inclure la taille minimale d'un gain pertinent, l'incertitude, la stabilité entre périodes/groupes et les coûts de complexité. Un gain statistiquement détectable mais négligeable ou instable ne sera pas décrit comme une contribution prédictive substantielle.
+
+### A.8 Tableau de statut des affirmations
+
+Chaque résultat rapporté reçoit un statut explicite :
+
+- descriptif : caractérise un échantillon ou une distribution ;
+- associatif : décrit une relation conditionnelle sans identification causale ;
+- prédictif : améliore une métrique sur des données non utilisées pour l'ajustement ;
+- causal : repose sur une stratégie d'identification explicitée et défendue.
+
+Aucun résultat ne passe automatiquement d'un statut au suivant.
