@@ -4,32 +4,183 @@
   "title": "Psychobusiness agent output",
   "type": "object",
   "additionalProperties": false,
-  "required": ["task_id", "agent_id", "run_id", "status", "claims", "artifacts", "limitations", "created_at"],
+  "required": [
+    "task_id",
+    "agent_id",
+    "run_id",
+    "status",
+    "claims",
+    "artifacts",
+    "limitations",
+    "created_at"
+  ],
   "properties": {
-    "task_id": {"type": "string", "pattern": "^PB-[A-Z0-9]{3,12}-[0-9]{3,6}$"},
-    "agent_id": {"type": "string", "enum": ["director", "core", "theory", "epistemology", "psychometrics", "mathematics", "data", "econometrics", "critic", "applications", "scientific_audit"]},
-    "run_id": {"type": "string", "minLength": 8},
-    "status": {"type": "string", "enum": ["proposed", "in_progress", "needs_source", "under_critique", "under_audit", "accepted_provisional", "accepted", "rejected", "superseded"]},
+    "task_id": {
+      "type": "string",
+      "pattern": "^PB-[A-Z0-9]{3,12}-[0-9]{3,6}$"
+    },
+    "agent_id": {
+      "type": "string",
+      "enum": [
+        "director",
+        "core",
+        "theory",
+        "epistemology",
+        "psychometrics",
+        "mathematics",
+        "data",
+        "econometrics",
+        "critic",
+        "applications",
+        "scientific_audit"
+      ]
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "in_progress",
+        "needs_source",
+        "under_critique",
+        "under_audit",
+        "accepted_provisional",
+        "accepted",
+        "rejected",
+        "superseded"
+      ]
+    },
     "claims": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["claim_id", "statement", "evidence_class", "supporting_sources", "confidence_note"],
+        "required": [
+          "claim_id",
+          "statement",
+          "evidence_class",
+          "supporting_sources",
+          "confidence_note"
+        ],
         "properties": {
-          "claim_id": {"type": "string"},
-          "statement": {"type": "string", "minLength": 8},
-          "evidence_class": {"type": "string", "enum": ["observation", "hypothesis", "interpretation", "estimate", "prediction", "causal_conclusion"]},
-          "supporting_sources": {"type": "array", "items": {"type": "string"}},
-          "confidence_note": {"type": "string"},
-          "contradicting_evidence": {"type": "array", "items": {"type": "string"}}
+          "claim_id": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 8
+          },
+          "evidence_class": {
+            "type": "string",
+            "enum": [
+              "observation",
+              "hypothesis",
+              "interpretation",
+              "estimate",
+              "prediction",
+              "causal_conclusion"
+            ]
+          },
+          "supporting_sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence_note": {
+            "type": "string"
+          },
+          "contradicting_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "identification_record": {
+            "type": "string",
+            "minLength": 20
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "evidence_class": {
+                  "const": "causal_conclusion"
+                }
+              },
+              "required": [
+                "evidence_class"
+              ]
+            },
+            "then": {
+              "required": [
+                "identification_record"
+              ],
+              "properties": {
+                "supporting_sources": {
+                  "type": "array",
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "uri",
+          "sha256"
+        ],
+        "properties": {
+          "artifact_id": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "media_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
         }
       }
     },
-    "artifacts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["artifact_id", "uri", "sha256"], "properties": {"artifact_id": {"type": "string"}, "uri": {"type": "string", "format": "uri"}, "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"}, "media_type": {"type": ["string", "null"]}}}},
-    "limitations": {"type": "array", "items": {"type": "string"}},
-    "unresolved_questions": {"type": "array", "items": {"type": "string"}},
-    "requires_human_decision": {"type": "boolean", "default": true},
-    "created_at": {"type": "string", "format": "date-time"}
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requires_human_decision": {
+      "type": "boolean",
+      "default": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
   }
 }
