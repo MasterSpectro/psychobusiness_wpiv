@@ -1,0 +1,58 @@
+# Psychobusiness Predictive Mathematics (PPM) — protocole méthodologique V1
+
+**Version :** 1.0 — 14 décembre 2026  
+**Statut :** cadre méthodologique proposé ; non validé empiriquement.  
+**Périmètre :** programme transversal de méthodes prévisionnelles au service des questions de Psychobusiness.
+
+## 1. Mission et question centrale
+
+Le PPM organise la construction, la comparaison et l'audit de modèles qui évaluent si les mesures psychologiques individuelles et collectives apportent une information prévisionnelle supplémentaire sur des phénomènes économiques. Il ne présume aucun gain.
+
+P(Y[t+h] | X[t], M[t], Psi[t]) désigne la distribution prédictive de la cible future conditionnelle aux variables économiques, démographiques et institutionnelles X, aux mesures psychologiques individuelles agrégées M, et aux caractéristiques distributionnelles/dynamiques collectives Psi disponibles à l'origine de prévision.
+
+## 2. Modèles emboîtés
+
+- M0 : covariables économiques, démographiques et institutionnelles.
+- M1 : M0 + mesures psychologiques individuelles agrégées, sous réserve de validité de mesure.
+- M2 : M1 + mesures distributionnelles préspécifiées (dispersion, quantiles, asymétrie, polarisation ou entropie si leur définition est justifiée).
+- M3 : M2 + retards, changements, interactions ou trajectoires, si la fréquence et la taille d'échantillon le permettent.
+
+Les modèles doivent partager la même cible, unité, horizon et origine de prévision. Variance n'est pas synonyme de polarisation ; entropie, dispersion, polarisation et concentration sont des objets distincts.
+
+## 3. Préspécification obligatoire
+
+Avant estimation, enregistrer : unité et population ; cible, source et transformation ; horizon et calendrier des origines ; date réelle de disponibilité des prédicteurs ; pondérations et plan d'enquête ; construction des mesures psychologiques ; baselines ; fenêtres d'entraînement/validation/test ; métriques principales ; traitement des données manquantes ; analyses de sensibilité et critères d'abandon.
+
+Aucune information publiée après l'origine de prévision ne peut être utilisée. Imputation, normalisation, sélection de variables et réduction dimensionnelle doivent être ajustées uniquement dans les données d'entraînement de chaque pli.
+
+## 4. Validation et familles de modèles
+
+Privilégier la validation temporelle à origine glissante (rolling-origin) et conserver un test chronologique final intact si les données le permettent. Ajouter une validation géographique ou par pays lorsque la transportabilité est visée.
+
+Comparer au minimum une prévision naïve/saisonnière pertinente et M0. Tester M1-M3 seulement si les données le permettent. Familles candidates : ETS/Holt-Winters ou ARIMA pour séries adaptées ; VAR uniquement avec longueur temporelle suffisante ; régression linéaire/pénalisée, forêts et gradient boosting pour données tabulaires ; modèles probabilistes calibrés pour cibles probabilistes. Les modèles complexes doivent battre les références simples hors échantillon.
+
+## 5. Métriques et incertitude
+
+Cibles continues : MAE/RMSE. Cibles binaires/probabilistes : log-loss, Brier et calibration. Distributions prédictives : couverture, largeur d'intervalles et scores propres adaptés. Rapporter différences de performance, incertitude et stabilité par période et sous-population. Les tests de comparaison de prévisions doivent tenir compte des horizons chevauchants et de la dépendance temporelle.
+
+Les mesures M[t] et Psi[t] issues d'enquêtes sont estimées avec erreur. Propager cette incertitude par réplications de poids, bootstrap adapté au plan, imputations répétées ou méthode équivalente. Documenter comparabilité des items, échelles, populations, questionnaires et compositions d'échantillon.
+
+## 6. Dérive et scénarios
+
+Examiner dérive des prédicteurs et de la cible, ruptures structurelles, changements de questionnaire et dégradation de calibration. Les scénarios Monte Carlo sont conditionnels aux hypothèses ; ils ne constituent ni certitudes ni preuves causales.
+
+## 7. Niveaux de preuve
+
+Descriptif, prédictif, associatif et causal doivent rester distincts. Un gain hors échantillon de M2/M3 sur M0/M1 soutient une valeur prévisionnelle incrémentale dans le contexte testé ; il ne démontre pas automatiquement un mécanisme causal ni une loi universelle.
+
+## 8. Simulations synthétiques
+
+La batterie logicielle doit couvrir : DGP sans effet psychologique ; effet faible ; effet non linéaire/contextuel ; dérive/rupture ; mesure psychologique bruitée. Elle teste les fuites temporelles, le comportement des métriques et la robustesse du pipeline. Elle ne valide pas la théorie sur données réelles et doit pouvoir conclure à l'absence de gain.
+
+## 9. Gouvernance et statut
+
+L'agent spécialisé prépare protocoles, baselines, validation et diagnostics. L'agent critique cherche les fuites et scénarios d'échec ; l'audit est indépendant ; l'acceptation demeure soumise à approbation humaine.
+
+Livrables : fiche de préspécification, manifeste des données et dates de disponibilité, code reproductible, rapport hors échantillon, diagnostics d'incertitude/calibration, rapport de dérive et limites.
+
+**Limite :** ce document est un protocole proposé. Il ne rapporte aucun gain empirique PPM et ne transforme pas les résultats WPIV/CES existants en validation prévisionnelle.
