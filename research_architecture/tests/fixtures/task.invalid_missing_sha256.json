@@ -1,0 +1,28 @@
+{
+  "task_id": "PB-TEST-002",
+  "objective": "Check provenance validation with an intentionally incomplete input artifact.",
+  "scope": {
+    "workstream": "data_audit",
+    "unit_of_analysis": "country-year",
+    "claim_level": "descriptive"
+  },
+  "lead_agent": "data",
+  "inputs": [
+    {
+      "artifact_id": "dataset",
+      "version": "1",
+      "uri": "https://example.org/data.csv"
+    }
+  ],
+  "expected_outputs": [
+    {
+      "artifact_type": "audit",
+      "description": "A provenance audit"
+    }
+  ],
+  "acceptance_criteria": [
+    "All input artifacts have a SHA-256 checksum."
+  ],
+  "status": "proposed",
+  "created_at": "2026-12-14T10:00:00Z"
+}
