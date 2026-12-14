@@ -7,7 +7,7 @@ on:
   pull_request:
     paths:
       - "research_architecture/contracts/**"
-      - "research_architecture/tests/**"
+      - "research_architecture/tests/**"\n      - "research_architecture/predictive_mathematics/**"
       - ".github/workflows/psychobusiness-contract-tests.yml"
 
 permissions:
