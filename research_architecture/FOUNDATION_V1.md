@@ -315,3 +315,37 @@ Chaque résultat rapporté reçoit un statut explicite :
 - causal : repose sur une stratégie d'identification explicitée et défendue.
 
 Aucun résultat ne passe automatiquement d'un statut au suivant.
+
+
+## Annexe B — Positionnement provisoire par rapport aux champs voisins
+
+Cette matrice sert à organiser la comparaison bibliographique. Elle ne prétend pas établir une frontière disciplinaire définitive ni une priorité historique.
+
+| Champ voisin | Objets et acquis pertinents | Question complémentaire proposée par le programme Psychobusiness | Limite à respecter |
+|---|---|---|---|
+| Économie comportementale | Décisions économiques, biais, préférences, heuristiques et effets du contexte | Les distributions de plusieurs états psychologiques dans une population améliorent-elles la compréhension ou la prévision de résultats agrégés ? | Ne pas revendiquer comme nouveau l'effet d'un biais individuel déjà documenté |
+| Psychologie économique | Relations entre processus psychologiques et comportements économiques | Quelle information est perdue lorsque l'on résume les états psychologiques par des moyennes ou scores individuels ? | Le domaine couvre déjà un vaste ensemble de relations psychologie-économie |
+| Recherche sur les anticipations subjectives | Mesure des croyances et attentes, hétérogénéité des croyances et décisions des ménages | Les formes de distribution, le désaccord et leurs changements apportent-ils un gain robuste au-delà des niveaux et caractéristiques individuels ? | Ne pas présenter l'usage des anticipations subjectives comme une nouveauté |
+| Psychométrie | Construction, validation et comparabilité des mesures | Quelles propriétés de la distribution d'un construit mesuré sont comparables et interprétables entre groupes et périodes ? | Une statistique calculable n'est pas nécessairement un construit valide |
+| Statistique des distributions et mesure de la polarisation | Dispersion, inégalité, entropie, polarisation et concentration | Quelles propriétés sont pertinentes pour des états psychologiques et lesquelles prédisent des résultats économiques précis ? | Ne pas confondre dispersion, inégalité, désaccord, polarisation et concentration |
+| Économétrie multiniveau et données de panel | Décomposition des variations individuelles, contextuelles et temporelles | Les mesures distributionnelles ajoutent-elles une information distincte des effets individuels, contextuels et temporels ? | Éviter les inférences écologiques et les erreurs-types incompatibles avec le plan |
+
+### B.1 Revendication distinctive à mettre à l'épreuve
+
+La revendication la plus défendable à ce stade est la suivante :
+
+**La Psychobusiness propose un programme intégré de comparaison empirique dans lequel les distributions de construits psychologiques mesurés — et leurs évolutions — sont traitées comme des objets statistiques explicites, puis évaluées pour leur information incrémentale sur des comportements et résultats économiques, au-delà des niveaux individuels et des covariables de référence.**
+
+Cette formulation est une proposition de positionnement, non une preuve d'originalité. Elle devra être confrontée à une revue ciblée des travaux sur les croyances hétérogènes, le désaccord, les distributions d'anticipations, l'économétrie multiniveau et la prévision macroéconomique.
+
+### B.2 Conditions minimales pour soutenir une contribution originale
+
+Une revendication de contribution sera recevable uniquement si le programme démontre au moins :
+1. un objet précisément défini qui n'est pas simplement un renommage d'un construit existant ;
+2. une mesure adaptée et suffisamment comparable ;
+3. une hypothèse qui distingue la contribution distributionnelle des effets de niveau et de composition ;
+4. un test qui peut échouer, avec protocole et métrique annoncés ;
+5. une validation indépendante ou une réplication dans une population, période ou source distincte ;
+6. une comparaison explicite avec les meilleures spécifications issues des champs voisins.
+
+En l'absence de ces éléments, la Psychobusiness doit être décrite comme un cadre de recherche interdisciplinaire en développement, et non comme une discipline ayant établi une théorie distincte.
