@@ -1,23 +1,34 @@
 # Psychobusiness Research Architecture
 
-This directory contains the first version of the scientific governance and agent specifications.
+This directory contains the initial scientific framework, methodological safeguards and agent specifications for the Psychobusiness research programme.
 
 ## Contents
 
-- `FOUNDATION_V1.md`: foundational scientific framework.
+- `FOUNDATION_V1.md`: foundational framework, including Annex A (minimum statistical protocol) and Annex B (provisional disciplinary positioning and originality criteria).
+- `CRITICAL_REVIEW_BIBLIOGRAPHY_V1.md`: internal critical review, methodological priorities and a starter bibliography.
 - `agents/AGENT_ARCHITECTURE_V1.md`: roles, contracts, workflow and governance.
 - `agents/registry.json`: machine-readable registry of specialized roles.
 
 ## Current implementation status
 
-These files define the scientific architecture; they do **not** claim that persistent autonomous agents are running. The registry is declarative and can be used by a future orchestrator. Before enabling model-driven execution, the project must add a controlled runtime, tool permissions, task persistence, logs, retries, budget limits, and human approval gates.
+These files define a research and software architecture; they do **not** claim that persistent autonomous agents are running. The registry is declarative and can be used by a future orchestrator. Before enabling model-driven execution, the project must add a controlled runtime, tool permissions, task persistence, logs, retries, budget limits and human approval gates.
 
-## First operational backlog
+## Scientific status
 
-1. Review the foundation document against primary literature and adjacent disciplines.
-2. Add the complete authorized text of CORE or selected passages; until then the CORE agent remains `needs_source`.
-3. Convert each agent contract into typed input/output schemas.
-4. Implement a task queue and versioned memory store.
-5. Add deterministic tests for validation, provenance, status transitions and audit gates.
-6. Connect only the data sources and tools required by each task.
-7. Run a dry-run with synthetic data before any live empirical workflow.
+The foundation is a provisional research framework, not an empirically validated discipline. Its distinctive contribution remains to be established against adjacent fields and through preregistered, reproducible comparisons. The methodological annex specifies minimum requirements for units of analysis, model comparisons, uncertainty propagation, out-of-sample validation and causal language.
+
+The bibliographic review distinguishes metadata checks from full-text review. A verified citation record does not imply that every claim in the cited work has been reviewed in full.
+
+## Next implementation backlog
+
+1. Expand the targeted literature review on heterogeneous beliefs, disagreement, subjective expectations, multilevel models and distributional statistics.
+2. Convert agent contracts into typed input/output schemas with validation tests.
+3. Implement a task queue and versioned scientific memory store.
+4. Add deterministic tests for provenance, status transitions, validation and audit gates.
+5. Define data-source adapters with documented licensing, access and privacy controls.
+6. Run a dry-run using synthetic data, including complex-survey replication and uncertainty propagation.
+7. Only then consider a narrowly scoped live pilot, with explicit human approval and no modification of existing WPIV/CES analyses.
+
+## Change-control rule
+
+Changes to the scientific foundation must be versioned and reviewed. Empirical results, exploratory findings and theoretical proposals must remain separately labelled. Existing WPIV/CES analyses are maintained in their own workstreams and are not silently rewritten by this architecture.
