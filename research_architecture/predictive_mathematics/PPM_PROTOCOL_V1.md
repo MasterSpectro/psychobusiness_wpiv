@@ -57,9 +57,14 @@ Livrables : fiche de préspécification, manifeste des données et dates de disp
 
 **Limite :** ce document est un protocole proposé. Il ne rapporte aucun gain empirique PPM et ne transforme pas les résultats WPIV/CES existants en validation prévisionnelle.
 
+## 10. Prototype logiciel initial (limites explicites)
 
-## 11. Prototype logiciel initial (limites explicites)
-
-Le dépôt contient désormais un premier moteur pédagogique `forecast_engine.py` : régression OLS avec régularisation numérique minime, prévisions à un pas, fenêtre d'entraînement croissante, benchmark naïf de persistance et comparaison M0-M3. Les variables synthétiques distinguent moyenne psychologique, dispersion, asymétrie et quelques termes dynamiques/non linéaires. Le moteur n'implémente pas encore les poids d'enquête, l'incertitude d'estimation des distributions, les intervalles probabilistes, les comparaisons Diebold-Mariano, les modèles ETS/ARIMA/VAR ni la validation géographique. Il s'agit d'un prototype logiciel, pas d'un estimateur prêt pour publication.
+Le dépôt contient un premier moteur pédagogique `forecast_engine.py` : régression OLS avec régularisation numérique minime, prévisions à un pas, fenêtre d'entraînement croissante, benchmark naïf de persistance et comparaison M0-M3. Les variables synthétiques distinguent moyenne psychologique, dispersion, asymétrie et quelques termes dynamiques/non linéaires. Le moteur n'implémente pas encore les poids d'enquête, l'incertitude d'estimation des distributions, les intervalles probabilistes, les comparaisons Diebold-Mariano, les modèles ETS/ARIMA/VAR ni la validation géographique. Il s'agit d'un prototype logiciel, pas d'un estimateur prêt pour publication.
 
 Les tests unitaires vérifient la séparation temporelle, la cohérence des échantillons de prévision, la possibilité d'un scénario nul sans gain psychologique et la détection de signaux injectés dans les scénarios synthétiques. Ces tests utilisent un DGP construit par le développeur : ils vérifient que le pipeline retrouve les relations programmées et ne constituent pas une validation indépendante de la théorie.
+
+## 11. Première batterie Monte-Carlo multi-graines — statut pilote
+
+Le script `monte_carlo_benchmark.py` répète les comparaisons incrémentales M0→M1, M1→M2, M2→M3 et M0→M3 sur plusieurs graines et tailles de panel. Il rapporte les gains appariés de MAE/RMSE, leurs quantiles inter-graines et la fréquence descriptive des gains positifs. Un pilote de 30 graines, n = 200/350, six DGP et origines espacées de 20 observations est documenté dans `MONTE_CARLO_BENCHMARK_V1.md`.
+
+Ce pilote est une vérification logicielle exploratoire, pas une étude de puissance. Les fréquences positives ne sont pas des taux de rejet, p-values ou probabilités de validité. Les DGP restent construits par le développeur, les tailles d'effet/bruits ne sont pas balayés, les origines sont clairsemées et aucune donnée réelle n'est utilisée. Avant de caractériser les propriétés opératoires, augmenter le nombre de graines, varier systématiquement tailles d'effet et erreurs de mesure, densifier les origines, introduire des holdouts finaux intacts et vérifier les comportements sous nullité et dérive.
