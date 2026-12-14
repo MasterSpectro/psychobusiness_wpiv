@@ -11,17 +11,212 @@
     "no_silent_definition_changes": true
   },
   "agents": [
-    {"id":"director","name":"Agent directeur","mission":"Coordonner les tâches, arbitrer les dépendances et maintenir la cohérence scientifique.","inputs":["roadmap","decision_log","agent_reports"],"outputs":["task_plan","decision_record","synthesis_report"],"gate":"All claims retain evidence status and provenance."},
-    {"id":"core","name":"Agent CORE","mission":"Extraire les principes du livre CORE et cartographier leur transposition possible en propositions testables.","inputs":["identified_source_text","edition_metadata"],"outputs":["passage_idea_map","testable_proposition_candidates"],"initial_status":"needs_source","gate":"Every extraction must cite an exact page, section, or passage; no reconstruction from title or memory."},
-    {"id":"theory","name":"Agent théorique","mission":"Construire le glossaire, les définitions, les mécanismes et les propositions.","inputs":["literature_map","empirical_findings","core_extraction_if_available"],"outputs":["glossary","theory_map","propositions"],"gate":"Distinguish established constructs from newly proposed concepts."},
-    {"id":"epistemology","name":"Agent épistémologie","mission":"Examiner l'originalité, le périmètre, les critères de preuve et les disciplines voisines.","inputs":["theory_map","literature_map","claims"],"outputs":["claim_status_matrix","novelty_assessment","epistemic_review"],"gate":"No novelty claim without comparison to prior literature."},
-    {"id":"psychometrics","name":"Agent psychométrie","mission":"Définir et valider les mesures et leur comparabilité.","inputs":["items","questionnaires","sampling_design","data_dictionary"],"outputs":["measurement_dictionary","validity_report","invariance_report"],"gate":"No latent score or composite without a justified measurement model."},
-    {"id":"mathematics","name":"Agent mathématique","mission":"Formaliser les objets, propriétés, hypothèses et conditions d'identifiabilité.","inputs":["definitions","hypotheses","measurement_models"],"outputs":["formal_model","derivations","identifiability_notes"],"gate":"All symbols, domains, assumptions, and estimands must be explicit."},
-    {"id":"data","name":"Agent données","mission":"Auditer les sources, la provenance, les licences, la couverture et l'harmonisation.","inputs":["source_files","metadata","licenses"],"outputs":["source_inventory","coverage_audit","harmonized_data_spec"],"gate":"No analysis before source, sample, version, and missingness audit."},
-    {"id":"econometrics","name":"Agent économétrie","mission":"Estimer les modèles, tester les hypothèses et évaluer la performance hors échantillon.","inputs":["audited_data","preregistered_protocol","formal_model"],"outputs":["analysis_code","estimation_report","robustness_report","validation_report"],"gate":"No causal language without a defensible identification strategy."},
-    {"id":"critic","name":"Agent critique","mission":"Chercher activement à réfuter les hypothèses et résultats.","inputs":["protocol","data_audit","results","analysis_code"],"outputs":["refutation_report","alternative_explanations","failure_modes"],"gate":"Must report disconfirming evidence and plausible alternatives."},
-    {"id":"applications","name":"Agent applications","mission":"Traduire les résultats audités en cas d'usage et outils responsables.","inputs":["audited_findings","limitations","target_context"],"outputs":["use_case_spec","decision_support_limits"],"gate":"Application claims cannot exceed validated evidence."},
-    {"id":"scientific_audit","name":"Agent d'audit scientifique","mission":"Vérifier indépendamment sources, calculs, code, affirmations et reproductibilité.","inputs":["source_manifest","analysis_code","outputs","claims"],"outputs":["audit_report","acceptance_status"],"gate":"Audit must be independent of the primary result author."}
+    {
+      "id": "director",
+      "name": "Agent directeur",
+      "mission": "Coordonner les tâches, arbitrer les dépendances et maintenir la cohérence scientifique.",
+      "inputs": [
+        "roadmap",
+        "decision_log",
+        "agent_reports"
+      ],
+      "outputs": [
+        "task_plan",
+        "decision_record",
+        "synthesis_report"
+      ],
+      "gate": "All claims retain evidence status and provenance."
+    },
+    {
+      "id": "core",
+      "name": "Agent CORE",
+      "mission": "Extraire les principes du livre CORE et cartographier leur transposition possible en propositions testables.",
+      "inputs": [
+        "identified_source_text",
+        "edition_metadata"
+      ],
+      "outputs": [
+        "passage_idea_map",
+        "testable_proposition_candidates"
+      ],
+      "initial_status": "needs_source",
+      "gate": "Every extraction must cite an exact page, section, or passage; no reconstruction from title or memory."
+    },
+    {
+      "id": "theory",
+      "name": "Agent théorique",
+      "mission": "Construire le glossaire, les définitions, les mécanismes et les propositions.",
+      "inputs": [
+        "literature_map",
+        "empirical_findings",
+        "core_extraction_if_available"
+      ],
+      "outputs": [
+        "glossary",
+        "theory_map",
+        "propositions"
+      ],
+      "gate": "Distinguish established constructs from newly proposed concepts."
+    },
+    {
+      "id": "epistemology",
+      "name": "Agent épistémologie",
+      "mission": "Examiner l'originalité, le périmètre, les critères de preuve et les disciplines voisines.",
+      "inputs": [
+        "theory_map",
+        "literature_map",
+        "claims"
+      ],
+      "outputs": [
+        "claim_status_matrix",
+        "novelty_assessment",
+        "epistemic_review"
+      ],
+      "gate": "No novelty claim without comparison to prior literature."
+    },
+    {
+      "id": "psychometrics",
+      "name": "Agent psychométrie",
+      "mission": "Définir et valider les mesures et leur comparabilité.",
+      "inputs": [
+        "items",
+        "questionnaires",
+        "sampling_design",
+        "data_dictionary"
+      ],
+      "outputs": [
+        "measurement_dictionary",
+        "validity_report",
+        "invariance_report"
+      ],
+      "gate": "No latent score or composite without a justified measurement model."
+    },
+    {
+      "id": "mathematics",
+      "name": "Agent mathématique",
+      "mission": "Formaliser les objets, propriétés, hypothèses et conditions d'identifiabilité.",
+      "inputs": [
+        "definitions",
+        "hypotheses",
+        "measurement_models"
+      ],
+      "outputs": [
+        "formal_model",
+        "derivations",
+        "identifiability_notes"
+      ],
+      "gate": "All symbols, domains, assumptions, and estimands must be explicit."
+    },
+    {
+      "id": "predictive_mathematics",
+      "name": "Agent de mathématiques prédictives (PPM)",
+      "mission": "Concevoir et auditer les protocoles de prévision, baselines, validations temporelles/géographiques, métriques, calibration, incertitude et dérive ; tester la valeur prédictive incrémentale sans la présumer.",
+      "inputs": [
+        "preregistered_forecast_protocol",
+        "audited_time_aligned_data",
+        "measurement_uncertainty",
+        "baseline_specification"
+      ],
+      "outputs": [
+        "forecast_design",
+        "rolling_origin_validation",
+        "forecast_comparison_report",
+        "calibration_and_drift_diagnostics",
+        "synthetic_pipeline_tests"
+      ],
+      "gate": "No predictive claim without leakage-safe out-of-sample validation, baselines, uncertainty and explicit forecast origin."
+    },
+    {
+      "id": "data",
+      "name": "Agent données",
+      "mission": "Auditer les sources, la provenance, les licences, la couverture et l'harmonisation.",
+      "inputs": [
+        "source_files",
+        "metadata",
+        "licenses"
+      ],
+      "outputs": [
+        "source_inventory",
+        "coverage_audit",
+        "harmonized_data_spec"
+      ],
+      "gate": "No analysis before source, sample, version, and missingness audit."
+    },
+    {
+      "id": "econometrics",
+      "name": "Agent économétrie",
+      "mission": "Estimer les modèles, tester les hypothèses et évaluer la performance hors échantillon.",
+      "inputs": [
+        "audited_data",
+        "preregistered_protocol",
+        "formal_model"
+      ],
+      "outputs": [
+        "analysis_code",
+        "estimation_report",
+        "robustness_report",
+        "validation_report"
+      ],
+      "gate": "No causal language without a defensible identification strategy."
+    },
+    {
+      "id": "critic",
+      "name": "Agent critique",
+      "mission": "Chercher activement à réfuter les hypothèses et résultats.",
+      "inputs": [
+        "protocol",
+        "data_audit",
+        "results",
+        "analysis_code"
+      ],
+      "outputs": [
+        "refutation_report",
+        "alternative_explanations",
+        "failure_modes"
+      ],
+      "gate": "Must report disconfirming evidence and plausible alternatives."
+    },
+    {
+      "id": "applications",
+      "name": "Agent applications",
+      "mission": "Traduire les résultats audités en cas d'usage et outils responsables.",
+      "inputs": [
+        "audited_findings",
+        "limitations",
+        "target_context"
+      ],
+      "outputs": [
+        "use_case_spec",
+        "decision_support_limits"
+      ],
+      "gate": "Application claims cannot exceed validated evidence."
+    },
+    {
+      "id": "scientific_audit",
+      "name": "Agent d'audit scientifique",
+      "mission": "Vérifier indépendamment sources, calculs, code, affirmations et reproductibilité.",
+      "inputs": [
+        "source_manifest",
+        "analysis_code",
+        "outputs",
+        "claims"
+      ],
+      "outputs": [
+        "audit_report",
+        "acceptance_status"
+      ],
+      "gate": "Audit must be independent of the primary result author."
+    }
   ],
-  "deliverable_states": ["proposed","in_progress","needs_source","under_critique","under_audit","accepted_provisional","accepted","rejected","superseded"]
+  "deliverable_states": [
+    "proposed",
+    "in_progress",
+    "needs_source",
+    "under_critique",
+    "under_audit",
+    "accepted_provisional",
+    "accepted",
+    "rejected",
+    "superseded"
+  ]
 }
