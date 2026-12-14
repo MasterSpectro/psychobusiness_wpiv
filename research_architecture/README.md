@@ -11,6 +11,7 @@ This directory contains the initial scientific framework, methodological safegua
 - `predictive_mathematics/PPM_PROTOCOL_V1.md`: proposed protocol for leakage-safe forecast comparisons, uncertainty, calibration and drift.
 - `predictive_mathematics/synthetic_validation.py`: deterministic synthetic smoke test for temporal splits and alternative data-generating processes.
 - `predictive_mathematics/forecast_engine.py`: first standard-library expanding-window M0–M3 forecast engine with a naive persistence benchmark.
+- `predictive_mathematics/SYNTHETIC_BENCHMARK_RESULTS_V1.md`: fixed-seed synthetic benchmark results, with explicit limits on interpretation.
 - `tests/test_forecast_engine.py`: tests for forward-only splits, common forecast samples, and synthetic null/weak/distributional/nonlinear cases.
 
 ## Current implementation status
