@@ -56,3 +56,10 @@ L'agent spécialisé prépare protocoles, baselines, validation et diagnostics. 
 Livrables : fiche de préspécification, manifeste des données et dates de disponibilité, code reproductible, rapport hors échantillon, diagnostics d'incertitude/calibration, rapport de dérive et limites.
 
 **Limite :** ce document est un protocole proposé. Il ne rapporte aucun gain empirique PPM et ne transforme pas les résultats WPIV/CES existants en validation prévisionnelle.
+
+
+## 11. Prototype logiciel initial (limites explicites)
+
+Le dépôt contient désormais un premier moteur pédagogique `forecast_engine.py` : régression OLS avec régularisation numérique minime, prévisions à un pas, fenêtre d'entraînement croissante, benchmark naïf de persistance et comparaison M0-M3. Les variables synthétiques distinguent moyenne psychologique, dispersion, asymétrie et quelques termes dynamiques/non linéaires. Le moteur n'implémente pas encore les poids d'enquête, l'incertitude d'estimation des distributions, les intervalles probabilistes, les comparaisons Diebold-Mariano, les modèles ETS/ARIMA/VAR ni la validation géographique. Il s'agit d'un prototype logiciel, pas d'un estimateur prêt pour publication.
+
+Les tests unitaires vérifient la séparation temporelle, la cohérence des échantillons de prévision, la possibilité d'un scénario nul sans gain psychologique et la détection de signaux injectés dans les scénarios synthétiques. Ces tests utilisent un DGP construit par le développeur : ils vérifient que le pipeline retrouve les relations programmées et ne constituent pas une validation indépendante de la théorie.
