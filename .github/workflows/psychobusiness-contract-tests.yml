@@ -30,3 +30,5 @@ jobs:
         run: python -m unittest discover -s research_architecture/tests -v
       - name: Smoke-test synthetic forecast scenarios
         run: python research_architecture/predictive_mathematics/synthetic_validation.py
+      - name: Run PPM M0-M3 synthetic forecast engine
+        run: python research_architecture/predictive_mathematics/forecast_engine.py
