@@ -70,4 +70,15 @@ La décision d'harmonisation doit être soutenue par le protocole WP IV et une j
 5. Ajouter les workflows French M3 et NY Fed SCE uniquement après identification de leurs fichiers, schémas et critères de validation réels.
 6. Ne fusionner qu'après CI verte, revue des sorties agrégées et approbation scientifique.
 
+## Mise à jour après examen du run macro #4
+
+Le run `49597419390` (commit `2586a9ce6cf5f9592c44a3cda5f35d5568b39102`) a bien été déclenché et a échoué à l'étape `Run measurement unit tests`. Le journal montre :
+- 22 tests réussis et 1 échec ;
+- `tests/test_macro_features.py::test_old_instrument_harmonization` reçoit `None` ;
+- la fixture C1150 de ce test totalisait 105 points, au-delà de la tolérance de 1 point appliquée par `harmonize_probabilities`.
+
+Le comportement de production est cohérent : une allocation qui totalise 105 points doit être rejetée. La fixture a été corrigée sur la branche `research/psychobusiness-audit-remediation` (commit `a7f64841a00a50410266964eb097ab5bcd5a4863`) pour totaliser 100 points ; les proportions attendues ont été ajustées en conséquence. Aucune modification de la règle de validation des probabilités n'a été faite.
+
+**Statut CI après correction : non vérifié.** Aucun nouveau run pull_request n'est retourné pour le commit de correction. Ne pas présenter les tests comme verts avant une exécution confirmée.
+
 **Règle de publication :** un workflow vert signifie que la procédure logicielle a abouti ; il ne signifie pas que l'hypothèse de recherche est confirmée.
