@@ -1,0 +1,73 @@
+# Psychobusiness — audit technique des workflows
+
+**Date:** 15 December 2026  
+**Repository:** `MasterSpectro/psychobusiness_wpiv`  
+**Scope:** audit des workflows listés par le responsable scientifique.  
+**Important:** les statuts « Échec » ci-dessous sont ceux rapportés dans le tableau source. Les identifiants des exécutions et leurs journaux complets n'étaient pas fournis ; ils ne sont donc pas présentés comme des échecs reproduits indépendamment.
+
+## Résumé de contrôle
+
+| Workflow rapporté en échec | Éléments vérifiés dans le dépôt | Diagnostic / action |
+|---|---|---|
+| Psychobusiness contract tests | `.github/workflows/psychobusiness-contract-tests.yml` existe sur `research/psychobusiness-foundation-v1`. La PR PPM #1 a exécuté ce workflow avec succès (run 49595433908). | Succès vérifié sur la PR PPM ; vérifier les autres runs sources séparément. |
+| Psychobusiness macro measurement tests | `.github/workflows/psychobusiness-macro-measurement.yml` existait avec un déclencheur push limité à une seule branche et sans événement pull_request. | Ajout de tests unitaires macro et élargissement du déclenchement à `research/**` et `pull_request`, avec garde de découverte des tests. |
+| WPIV reproducible pipeline | `.github/workflows/wpiv-pipeline.yml` existe sur la branche multivariée. Il exécute les tests, le pipeline français, les diagnostics économiques, l'audit cross-country et l'estimation après audit. | Le statut global dépend de plusieurs étapes lourdes et de la couverture CES. Les journaux d'exécution sont nécessaires pour isoler le premier échec. |
+| WPIV economic identification diagnostics | `.github/workflows/wpiv-economic-identification-diagnostics.yml` et `scripts/economic_identification_diagnostics.py` existent. | Le script réutilise le pipeline WPIV et le même échantillon complet M3 ; l'échec ne peut être attribué sans journal et manifeste de données. |
+| WPIV dynamic-panel bias sensitivity | `.github/workflows/wpiv-dynamic-panel-bias.yml` et `analysis/wpiv_dynamic_panel_bias.py` existent. Le script refuse NumPy 2.x ; le workflow épingle NumPy 1.26.4 et pydynpd 0.2.2. | La contrainte de version est cohérente. Les résultats GMM individuels sont capturés comme statuts failed dans le JSON ; il faut contrôler le rapport, pas seulement le code de sortie. |
+| WPIV French M3 descriptive statistics | Aucun workflow ni script correspondant n'a été localisé sous les noms de fichiers attendus dans la branche examinée. | À rattacher au chemin réel ou à la branche exacte avant modification. Ne pas créer un doublon supposé. |
+| Psychobusiness NY Fed SCE external bridge validation | Aucun workflow ni script correspondant n'a été localisé sous les noms de fichiers attendus dans la branche examinée. | À rattacher au chemin réel, au schéma de correspondance et à la source SCE avant modification. Ne pas simuler une validation externe. |
+
+## Points techniques identifiés
+
+### 1. Déclenchement CI macro trop restrictif
+
+Le workflow macro initial se déclenchait sur push d'une seule branche et ne définissait pas d'événement pull request. Il ne garantissait pas non plus explicitement qu'au moins un fichier `tests/test_macro_*.py` était découvert.
+
+Actions réalisées dans cette branche de travail :
+- ajout de tests unitaires pour les deux instruments CES, l'harmonisation en six catégories, la validité des probabilités, l'entropie, les agrégats pondérés, l'effectif effectif de Kish et le calendrier des vagues ;
+- déclenchement sur les branches de recherche et les pull requests ;
+- garde explicite contre une découverte vide de tests.
+
+Ces tests sont des tests de fonctions. Ils ne valident pas la validité externe de la mesure ni la représentativité des données CES.
+
+### 2. Gate de comparabilité cross-country
+
+`scripts/audit_cross_country.py` définit les vagues attendues par une plage numérique continue :
+- cohorte six pays : toutes les vagues de 4 à 81 ;
+- cohorte onze pays : toutes les vagues de 28 à 81.
+
+Un seul trou de couverture pour un pays entraîne `partially_audited`, puis l'estimation cross-country est bloquée par `validate_audit_gate`.
+
+Ce gate est strict et potentiellement trop fort si le calendrier officiel de collecte ne garantit pas la présence de chaque pays à chaque vague. Il ne faut pas l'assouplir à l'aveugle : il faut d'abord établir un manifeste de disponibilité pays-vague à partir des métadonnées officielles CES, distinguer « vague non collectée » de « fichier manquant », puis définir la cohorte admissible avant estimation.
+
+### 3. Cohérence de l'harmonisation C1150/C1152
+
+Les branches n'ont pas toutes le même statut de validation de la grille :
+- `main` déclare l'harmonisation inter-instruments non validée et configure l'analyse post-vague 31 ;
+- la branche multivariée applique une transformation en six catégories commune.
+
+La décision d'harmonisation doit être soutenue par le protocole WP IV et une justification du support commun. Aucun changement automatique de `validated: false` vers `true` n'est acceptable.
+
+### 4. Limites de validation des modèles
+
+- Le benchmark synthétique et les tests unitaires valident le comportement logiciel, pas les hypothèses économiques.
+- Les diagnostics d'identification économique sont exploratoires et ne remplacent pas une stratégie d'identification causale.
+- Difference-GMM est une sensibilité dynamique, pas une preuve causale ; les tests AR(2), Hansen, la prolifération instrumentale et la stabilité des résultats doivent être examinés.
+- Les sorties doivent rester agrégées : aucun identifiant ni micro-enregistrement CES dans les artefacts.
+
+## État de vérification de cette intervention
+
+- PR PPM #1 : workflow de contrats exécuté avec succès (run 49595433908).
+- PR macro audit #2 : tests et déclencheurs CI ajoutés ; aucune nouvelle exécution n'a pu être confirmée à partir des données de runs disponibles.
+- Les six autres échecs rapportés ne sont pas déclarés corrigés : les journaux et identifiants de runs sources manquent pour reproduire les causes exactes.
+
+## Conditions pour clôturer l'audit
+
+1. Récupérer, pour chaque échec source, l'URL du run ou son identifiant et le journal du premier step en échec.
+2. Exécuter la suite de tests sur la branche cible et vérifier les rapports JSON produits par les jobs lourds.
+3. Construire le manifeste officiel pays-vague et valider les critères d'admissibilité.
+4. Valider le protocole d'harmonisation C1150/C1152 avant toute estimation multi-période.
+5. Ajouter les workflows French M3 et NY Fed SCE uniquement après identification de leurs fichiers, schémas et critères de validation réels.
+6. Ne fusionner qu'après CI verte, revue des sorties agrégées et approbation scientifique.
+
+**Règle de publication :** un workflow vert signifie que la procédure logicielle a abouti ; il ne signifie pas que l'hypothèse de recherche est confirmée.
