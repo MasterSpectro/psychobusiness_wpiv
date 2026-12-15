@@ -82,3 +82,26 @@ Le comportement de production est cohérent : une allocation qui totalise 105 po
 **Statut CI après correction : non vérifié.** Aucun nouveau run pull_request n'est retourné pour le commit de correction. Ne pas présenter les tests comme verts avant une exécution confirmée.
 
 **Règle de publication :** un workflow vert signifie que la procédure logicielle a abouti ; il ne signifie pas que l'hypothèse de recherche est confirmée.
+
+
+## Mise à jour — validation macro et diagnostic WPIV
+
+### Tests macro
+Le run 49599018437 est terminé avec succès. Les étapes de découverte et d’exécution des tests sont vertes. La cause du run précédent 49597419390 était une fixture C1150 totalisant 105 points ; elle a été corrigée à 100 points sans modifier la règle de validation de la fonction.
+
+Ces tests valident les contrats logiciels, pas la validité externe de la mesure ni la représentativité des données CES.
+
+### Pipeline WPIV reproductible
+Le run 49597392595 a téléchargé les fichiers CES mensuels et trimestriels, installé les dépendances déclarées et lancé les tests scientifiques. Il s’est arrêté avant les étapes d’audit et d’estimation : trois modules (test_macro_audit, test_macro_download et test_macro_features) n’ont pas pu être importés car pytest n’était pas installé. Les autres tests exécutés dans ce run ont réussi.
+
+Le workflow .github/workflows/wpiv-pipeline.yml a été corrigé sur research/psychobusiness-multivariate-validation (commit 23add674dc3f086c21295d3c391522c721fb4f79) pour installer explicitement pytest après requirements.txt. La nouvelle exécution n’est pas encore confirmée ; les étapes de pipeline, de diagnostics et d’audit de couverture restent donc non vérifiées.
+
+### État actualisé
+- Psychobusiness contract tests : succès vérifié sur la PR PPM #1.
+- Psychobusiness macro measurement tests : succès vérifié, run 49599018437.
+- WPIV reproducible pipeline : correctif de dépendance enregistré, CI après correctif non vérifiée.
+- WPIV economic identification diagnostics et dynamic-panel bias sensitivity : workflows/scripts localisés, mais aucun run dédié avec rapport exploitable n’a été confirmé.
+- French M3 descriptive statistics et NY Fed SCE external bridge : chemins exacts toujours non localisés ; aucun workflow fictif ajouté.
+
+### Garde scientifique
+Le gate de couverture continue pays-vague ne doit pas être assoupli avant construction d’un manifeste officiel de disponibilité. La divergence de statut C1150/C1152 entre branches doit être résolue par le protocole WPIV, pas par une modification opportuniste de configuration. Les tests logiciels et les données synthétiques ne constituent pas une validation empirique.
