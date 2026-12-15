@@ -8,7 +8,9 @@ from pathlib import Path
 from forecast_engine import generate_panel, compare_models
 
 SCENARIOS = ("null", "weak_mean", "dispersion", "nonlinear", "drift", "noisy_measure")
+# Each pair is (baseline, augmented). Gain = baseline error - augmented error.
 COMPARISONS = (("M0", "M1"), ("M1", "M2"), ("M2", "M3"), ("M0", "M3"))
+
 
 def quantile(values, p):
     xs = sorted(values)
@@ -17,6 +19,7 @@ def quantile(values, p):
     pos = (len(xs) - 1) * p
     lo, hi = math.floor(pos), math.ceil(pos)
     return xs[lo] if lo == hi else xs[lo] * (hi - pos) + xs[hi] * (pos - lo)
+
 
 def summarize(values):
     if not values:
@@ -32,6 +35,7 @@ def summarize(values):
         "negative_gain_rate": sum(v < 0 for v in values) / len(values),
         "zero_gain_rate": sum(v == 0 for v in values) / len(values),
     }
+
 
 def run(seeds=100, sizes=(250, 500), base_seed=20261214,
         min_train_fraction=.32, step=1):
@@ -59,8 +63,10 @@ def run(seeds=100, sizes=(250, 500), base_seed=20261214,
     for n in sizes:
         min_train = max(20, int(n * min_train_fraction))
         for scenario in SCENARIOS:
-            mae_gains = {f"{a}_vs_{b}": [] for a, b in COMPARISONS}
-            rmse_gains = {f"{a}_vs_{b}": [] for a, b in COMPARISONS}
+            mae_gains = {f"{augmented}_vs_{baseline}": []
+                         for baseline, augmented in COMPARISONS}
+            rmse_gains = {f"{augmented}_vs_{baseline}": []
+                          for baseline, augmented in COMPARISONS}
             for seed_offset in range(seeds):
                 fitted = {
                     row["model"]: row
@@ -69,10 +75,14 @@ def run(seeds=100, sizes=(250, 500), base_seed=20261214,
                         min_train=min_train, step=step,
                     )
                 }
-                for a, b in COMPARISONS:
-                    key = f"{a}_vs_{b}"
-                    mae_gains[key].append(fitted[a]["mae"] - fitted[b]["mae"])
-                    rmse_gains[key].append(fitted[a]["rmse"] - fitted[b]["rmse"])
+                for baseline, augmented in COMPARISONS:
+                    key = f"{augmented}_vs_{baseline}"
+                    mae_gains[key].append(
+                        fitted[baseline]["mae"] - fitted[augmented]["mae"]
+                    )
+                    rmse_gains[key].append(
+                        fitted[baseline]["rmse"] - fitted[augmented]["rmse"]
+                    )
             output["results"].append({
                 "n": n, "scenario": scenario, "min_train": min_train,
                 "seeds": seeds,
@@ -80,6 +90,7 @@ def run(seeds=100, sizes=(250, 500), base_seed=20261214,
                 "rmse_gain": {k: summarize(v) for k, v in rmse_gains.items()},
             })
     return output
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
@@ -100,11 +111,11 @@ if __name__ == "__main__":
     Path(args.output).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {args.output} ({len(result['results'])} scenario-size cells)")
     for cell in result["results"]:
-        g = cell["mae_gain"]["M0_vs_M3"]
+        gain = cell["mae_gain"]["M3_vs_M0"]
         print(
             f"n={cell['n']} scenario={cell['scenario']} "
-            f"M3-vs-M0 MAE gain median={g['median']:.4f} "
-            f"q05={g['q05']:.4f} q95={g['q95']:.4f} "
-            f"improvement={g['positive_gain_rate']:.1%} "
-            f"degradation={g['negative_gain_rate']:.1%}"
+            f"M3-vs-M0 MAE gain median={gain['median']:.4f} "
+            f"q05={gain['q05']:.4f} q95={gain['q95']:.4f} "
+            f"improvement={gain['positive_gain_rate']:.1%} "
+            f"degradation={gain['negative_gain_rate']:.1%}"
         )
