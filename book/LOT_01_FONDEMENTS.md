@@ -1,0 +1,239 @@
+# Partie I — Fonder le champ Psychobusiness
+
+**Lot 1 — version de travail, 15 décembre 2026**  
+**Auteur : Tété Etonam Kondo**
+
+## Chapitre 1 — Pourquoi étudier ensemble psychologie et économie ?
+
+### 1.1. L'économie est aussi une science des représentations
+
+Les décisions économiques se déroulent dans un environnement matériel : revenus, prix, emploi, accès au crédit, patrimoine, institutions et contraintes de temps. Mais les individus ne répondent pas mécaniquement à cet environnement. Ils agissent à partir d'informations incomplètes, d'expériences passées, de croyances, d'anticipations et d'interprétations.
+
+Deux ménages exposés à une même hausse des prix peuvent réviser différemment leurs anticipations. L'un peut croire que la hausse sera temporaire ; l'autre, qu'elle annonce une dégradation durable. L'un peut disposer d'une épargne de précaution ; l'autre, être contraint de réduire immédiatement ses dépenses. La différence observée ne peut donc pas être comprise par le seul niveau moyen des prix. Il faut aussi étudier ce que les personnes savent, pensent, anticipent et peuvent effectivement faire.
+
+Cela ne signifie pas que les perceptions remplacent les conditions économiques. Une croyance ne paie pas un loyer et une attitude ne supprime pas une contrainte budgétaire. L'objet scientifique consiste précisément à analyser les interactions entre représentations subjectives et conditions objectives, sans réduire l'une à l'autre.
+
+### 1.2. Des disciplines complémentaires, non interchangeables
+
+La psychologie étudie notamment les processus de perception, d'apprentissage, de jugement, de mémoire, de motivation et de décision. L'économie analyse les choix sous contraintes, les marchés, les institutions, les incitations, les agrégats et leurs évolutions. La sociologie et les sciences politiques éclairent les normes, les réseaux, les rapports de pouvoir et la confiance institutionnelle. La statistique et l'économétrie fournissent des outils pour mesurer les régularités et quantifier l'incertitude.
+
+Psychobusiness ne prétend pas absorber ces disciplines ni leur substituer une nouvelle terminologie. Son ambition est de construire un cadre de recherche où les phénomènes psychologiques et économiques sont articulés par des concepts définis et des hypothèses testables.
+
+Une interdisciplinarité sérieuse ne consiste pas à juxtaposer des mots issus de plusieurs domaines. Elle exige :
+- des définitions opérationnelles ;
+- des variables observables ou des instruments de mesure justifiés ;
+- des hypothèses qui distinguent les mécanismes concurrents ;
+- des méthodes adaptées aux données ;
+- des critères permettant de conclure que l'hypothèse n'est pas soutenue.
+
+### 1.3. L'objet central : le rapport subjectif à l'économie
+
+Le domaine d'étude proposé peut être résumé comme l'analyse des relations entre cinq familles de phénomènes :
+
+1. **Conditions économiques :** revenu, emploi, prix, patrimoine, contraintes, accès aux services et contexte institutionnel.
+2. **Représentations économiques :** perceptions de la situation, croyances, interprétation de l'information et confiance.
+3. **Anticipations :** attentes relatives aux prix, revenus, emploi, dépenses, logement et activité future.
+4. **Dispositions et capacités :** connaissances financières, tolérance au risque, horizon de planification, préférences et compétences.
+5. **Comportements et résultats :** épargne, consommation, investissement, endettement, recherche d'emploi et décisions entrepreneuriales.
+
+Ces familles ne sont pas cinq facteurs psychologiques universels. Elles constituent un inventaire de domaines susceptibles d'être reliés par des modèles différents. Le sens et l'intensité des relations peuvent dépendre de l'âge, du revenu, du pays, de l'environnement institutionnel, de la période et de l'expérience individuelle.
+
+### 1.4. Une proposition scientifique modeste, mais ambitieuse
+
+La proposition générale de Psychobusiness est la suivante :
+
+> Les décisions et anticipations économiques ne dépendent pas seulement des conditions matérielles et des incitations ; elles sont également associées à la manière dont les agents perçoivent, interprètent et anticipent leur environnement, ainsi qu'à leurs connaissances, préférences et contraintes. Ces relations peuvent être étudiées empiriquement, sous réserve de mesures valides et de dispositifs d'identification adaptés.
+
+Cette proposition est suffisamment générale pour guider un programme de recherche, mais elle ne constitue pas à elle seule une théorie confirmée. Elle doit être décomposée en hypothèses précises.
+
+Par exemple :
+- Une incertitude subjective plus élevée est-elle associée à une révision des anticipations de dépenses ?
+- Le désaccord entre répondants apporte-t-il une information distincte de la moyenne des anticipations ?
+- Les connaissances financières améliorent-elles la cohérence des anticipations, ou sont-elles surtout liées à la confiance déclarée ?
+- Les relations mesurées dans un pays se retrouvent-elles dans un autre ?
+- Les variables subjectives améliorent-elles réellement les prévisions futures par rapport à des modèles fondés sur les seules variables économiques usuelles ?
+
+Chaque question appelle un protocole propre. Une réponse positive à l'une ne valide pas automatiquement les autres.
+
+### 1.5. Le risque du psychologisme
+
+Le psychologisme consiste à expliquer un phénomène économique principalement par des états mentaux, en négligeant les contraintes, les institutions et les rapports sociaux. Il serait erroné d'expliquer l'endettement d'un ménage uniquement par son impulsivité lorsque son revenu est insuffisant pour couvrir les dépenses essentielles. Il serait tout aussi erroné d'attribuer une faible épargne à un défaut de discipline sans mesurer la capacité réelle d'épargner.
+
+Psychobusiness doit donc distinguer :
+- ce qu'une personne souhaite faire ;
+- ce qu'elle croit pouvoir faire ;
+- ce qu'elle déclare prévoir ;
+- ce qu'elle fait effectivement ;
+- ce que les circonstances lui permettent de faire.
+
+Ces cinq dimensions peuvent diverger. Les confondre produit des explications simplistes et des recommandations injustes.
+
+### 1.6. Le risque inverse : l'économisme réducteur
+
+L'erreur inverse consiste à considérer les individus comme des unités parfaitement informées dont les décisions seraient entièrement déterminées par les prix, les revenus et les contraintes observables. Les anticipations, l'incertitude, la confiance et les expériences peuvent modifier la façon dont une information identique est interprétée.
+
+Le programme Psychobusiness ne choisit donc ni le psychologisme ni l'économisme. Il propose de tester la contribution spécifique des variables subjectives, tout en contrôlant autant que possible les conditions économiques et institutionnelles pertinentes.
+
+### 1.7. Conséquence méthodologique
+
+Pour chaque étude, il faudra identifier au moins quatre éléments :
+1. l'environnement économique auquel les personnes sont exposées ;
+2. les représentations subjectives mesurées ;
+3. la décision ou l'anticipation étudiée ;
+4. les facteurs de confusion et les mécanismes alternatifs plausibles.
+
+Une enquête transversale peut documenter une association, mais ne permet généralement pas d'établir le sens causal. Un panel permet d'étudier les évolutions au sein des personnes, sans éliminer automatiquement les facteurs de confusion variant dans le temps. Une expérience peut renforcer l'identification causale, à condition que le traitement, l'assignation et les résultats soient correctement définis.
+
+## Chapitre 2 — Définir Psychobusiness : objet, concepts et frontières
+
+### 2.1. Définition de travail
+
+**Psychobusiness est un programme interdisciplinaire de recherche sur les relations entre les processus psychologiques et sociaux des agents économiques, leurs anticipations, leurs décisions et les résultats économiques observables, dans leurs contextes matériels et institutionnels.**
+
+Le terme désigne à la fois :
+- un domaine de questions ;
+- un vocabulaire conceptuel à stabiliser ;
+- un ensemble de méthodes empiriques ;
+- un programme cumulatif de validation et de réplication.
+
+Il ne désigne pas encore une théorie unifiée dotée d'un mécanisme unique, ni une échelle psychométrique universelle, ni un indice global validé.
+
+### 2.2. Les niveaux d'analyse
+
+Le programme distingue plusieurs niveaux qui ne doivent pas être confondus.
+
+**Niveau individuel.** Croyances, connaissances, préférences, incertitude, anticipations et décisions d'une personne.
+
+**Niveau du ménage.** Ressources partagées, négociations, contraintes communes, consommation, épargne et projets.
+
+**Niveau collectif.** Désaccord, normes, réseaux, information partagée, confiance sociale et perceptions agrégées.
+
+**Niveau institutionnel.** Crédibilité des politiques, confiance dans les institutions, accès aux marchés et qualité des règles.
+
+**Niveau macroéconomique.** Inflation, activité, emploi, crédit, revenu agrégé et dynamique des anticipations.
+
+Une relation observée au niveau individuel ne peut pas être transposée directement au niveau macroéconomique. Une moyenne nationale n'est pas une personne et un résultat individuel ne démontre pas un mécanisme agrégé. Toute analyse doit expliciter son unité d'observation et son niveau d'inférence.
+
+### 2.3. Variables observées, dimensions statistiques et construits latents
+
+Trois notions sont particulièrement importantes.
+
+Un **indicateur observé** est une réponse, une mesure ou une variable enregistrée dans les données. Par exemple, une réponse sur l'évolution anticipée des prix.
+
+Une **dimension statistique** est une combinaison de variables construite par une méthode mathématique, telle qu'un axe d'analyse des correspondances multiples ou une composante canonique. Elle résume une structure dans un échantillon donné.
+
+Un **construit latent** est une propriété théorique non observée directement, inférée à partir d'indicateurs selon un modèle de mesure explicite. Sa validation exige notamment une cohérence conceptuelle, une structure de mesure défendable, une fiabilité suffisante et des tests de validité discriminante et d'invariance lorsque les comparaisons le requièrent.
+
+Une composante statistique reproductible n'est donc pas automatiquement un trait psychologique. Une corrélation entre blocs n'établit pas qu'ils mesurent une même variable latente. Un indice composite peut être utile à la prédiction ou au suivi, sans être une échelle psychométrique.
+
+### 2.4. Le cadre n'impose pas un facteur unique
+
+Les comportements économiques peuvent résulter de mécanismes multiples et parfois contradictoires. La confiance peut faciliter une décision dans un contexte et conduire à une prise de risque excessive dans un autre. Une connaissance financière plus élevée peut réduire certaines erreurs, mais aussi rendre une personne plus consciente des risques. Une incertitude élevée peut retarder une décision ou accélérer une dépense de précaution.
+
+Il serait donc prématuré d'imposer un score unique qui classerait les personnes sur une supposée « intelligence économique psychologique ». Le programme privilégie d'abord des dimensions séparées, mesurées et validées indépendamment.
+
+### 2.5. Frontières avec les domaines voisins
+
+Psychobusiness entretient des relations avec l'économie comportementale, la psychologie économique, la finance comportementale, la psychométrie, la sociologie économique et l'économie expérimentale. Il ne revendique pas la découverte de ces domaines. Sa contribution potentielle doit se situer dans une architecture empirique intégrée, une clarification des niveaux d'analyse, des mesures adaptées et des tests de valeur ajoutée prédictive ou explicative.
+
+La nouveauté d'un champ ne se démontre pas par son nom. Elle se démontre par des questions distinctives, des méthodes rigoureuses, des résultats reproductibles et une contribution qui améliore l'état des connaissances.
+
+## Chapitre 3 — De l'intuition à l'hypothèse falsifiable
+
+### 3.1. Une intuition n'est pas encore une hypothèse
+
+« Les perceptions influencent l'économie » est une intuition générale. Pour devenir une hypothèse scientifique, elle doit préciser :
+- quelle perception ;
+- mesurée comment ;
+- chez quelle population ;
+- à quel moment ;
+- quel résultat économique ;
+- quelle direction ou forme de relation est attendue ;
+- quelles explications concurrentes seront examinées.
+
+Exemple de formulation testable : « Dans une population donnée, une hausse de l'incertitude subjective mesurée à la vague t est associée à une révision des anticipations de dépenses à la vague t+1, conditionnellement aux anticipations antérieures et aux covariables préspécifiées. »
+
+Cette formulation ne prouve pas une causalité. Elle définit une association temporelle qui peut être estimée et réfutée.
+
+### 3.2. Hypothèses, estimands et critères de décision
+
+Un protocole doit distinguer l'hypothèse théorique, l'estimand statistique et la règle de décision. L'hypothèse théorique porte sur un mécanisme ou une relation. L'estimand précise la quantité que l'étude cherche à estimer dans une population définie. La règle de décision précise les analyses, intervalles d'incertitude, seuils et tests de robustesse.
+
+Une valeur p inférieure à un seuil ne constitue pas une mesure de l'importance pratique, et une valeur p supérieure au seuil ne prouve pas l'absence de relation. Les tailles d'effet, intervalles de confiance, qualité des mesures, puissance et robustesse doivent être examinés conjointement.
+
+### 3.3. Les explications concurrentes
+
+Toute hypothèse doit être confrontée à des explications alternatives. Une relation entre incertitude et anticipations peut refléter :
+- un choc économique commun ;
+- une information nouvelle reçue par tous les répondants ;
+- une variation de composition de l'échantillon ;
+- une erreur de mesure ;
+- une causalité inverse ;
+- une variable omise ;
+- un changement de formulation de l'enquête.
+
+Une bonne étude ne cherche pas seulement des résultats compatibles avec sa théorie. Elle cherche aussi à déterminer quelles observations pourraient la mettre en défaut.
+
+### 3.4. Les résultats nuls et les résultats contraires
+
+Un résultat nul peut indiquer une absence de relation substantielle, une mesure trop imprécise, une puissance insuffisante ou une hétérogénéité qui masque des effets opposés. Il doit être interprété avec son intervalle d'incertitude et le protocole.
+
+Un résultat contraire à l'hypothèse n'est pas un échec éditorial à dissimuler. Il constitue une information qui permet de préciser les conditions de validité ou d'abandonner une proposition.
+
+### 3.5. Les niveaux de preuve
+
+Le programme utilisera une hiérarchie pratique :
+- **Niveau A — descriptif :** qualité, distributions et couverture des données ;
+- **Niveau B — associatif :** relations statistiques documentées ;
+- **Niveau C — prédictif :** amélioration hors échantillon par rapport à des références ;
+- **Niveau D — transportabilité :** réplication sur périodes, pays ou échantillons indépendants ;
+- **Niveau E — causal :** effet identifié par un dispositif causal crédible.
+
+Cette hiérarchie n'est pas une échelle universelle de qualité, mais un garde-fou contre les glissements de langage. Une analyse peut être excellente au niveau descriptif sans apporter de preuve causale.
+
+## Chapitre 4 — Ce que les premières recherches CES permettent de dire
+
+### 4.1. Pourquoi utiliser la Consumer Expectations Survey ?
+
+La Consumer Expectations Survey de la Banque centrale européenne fournit des réponses répétées sur les anticipations et perceptions économiques des ménages. Elle permet d'étudier des dimensions individuelles et collectives, et d'examiner certaines évolutions dans le temps et entre pays.
+
+Son intérêt est important, mais son périmètre est défini par ses instruments, ses populations, ses vagues et ses procédures de collecte. Les variables CES ne couvrent pas toute la psychologie économique. Elles ne mesurent pas directement chaque décision réelle et ne permettent pas de transformer automatiquement des réponses déclaratives en comportements observés.
+
+### 4.2. Ce que le programme WPIV cherche à tester
+
+Le programme WPIV étudie, dans le protocole français, les relations entre l'incertitude subjective individuelle sur les anticipations d'inflation, le désaccord au sein de groupes de répondants et les anticipations ultérieures de dépenses des ménages. L'incertitude individuelle est construite à partir d'une entropie de Shannon normalisée sur six catégories de probabilité. Le désaccord collectif est construit à partir de la dispersion pondérée des anticipations dans des cellules groupe-vague, avec calcul leave-one-out.
+
+Le résultat principal C6120 à la vague suivante est une anticipation de dépenses, pas une consommation effectivement réalisée. Cette distinction est essentielle : prévoir une dépense et dépenser sont deux événements différents.
+
+### 4.3. Les résultats français ne valident pas les hypothèses principales
+
+Le protocole gelé rapporte, dans l'échantillon français, pour H1 une estimation pondérée de l'incertitude individuelle de β = −0,2549 avec p = 0,154 ; pour H2, le coefficient de désaccord collectif est β = +0,00750 avec p = 0,802. Les analyses de covariance à deux dimensions ne changent pas cette conclusion : les deux hypothèses confirmatoires ne sont pas soutenues au seuil de 5 % dans l'échantillon et la spécification considérés.
+
+Il serait incorrect de transformer ces résultats en preuve que l'incertitude ou le désaccord n'ont jamais d'effet. Ils indiquent que les hypothèses confirmatoires définies dans ce protocole ne reçoivent pas de soutien statistique suffisant dans ces estimations. C'est un résultat important qui doit rester visible dans le livre.
+
+### 4.4. Les résultats internationaux sont exploratoires
+
+Les estimations internationales documentées dans le dépôt montrent des associations négatives entre l'incertitude individuelle et certaines anticipations de dépenses dans les cohortes de six et onze pays, alors que le désaccord collectif n'est pas statistiquement distingué de zéro dans les spécifications rapportées. Des analyses temporelles suggèrent une hétérogénéité selon la cohorte et le point de coupure.
+
+Ces résultats ne constituent ni une réplication indépendante du test français ni une preuve causale. Les échantillons, les périodes, les règles de couverture et les instruments doivent être examinés. Les différences entre cohortes interdisent de parler d'un effet universel.
+
+### 4.5. Ce que les analyses multivariées apportent — et n'apportent pas
+
+Les analyses multivariées du programme CES documentent des structures descriptives et des associations entre blocs de réponses. Elles contribuent à cartographier les relations entre attitudes, connaissances et anticipations. Toutefois, les documents de cadrage du dépôt indiquent explicitement qu'aucune dimension latente globale ni aucun indice composite général Psychobusiness n'est validé à ce stade.
+
+La conclusion raisonnable est donc celle d'un programme empirique prometteur mais encore en validation, et non celle d'une science déjà démontrée dans toutes ses dimensions.
+
+## Encadré — Le principe de preuve de Psychobusiness
+
+Psychobusiness ne sera crédible que si le programme accepte trois issues : confirmation partielle, révision ou réfutation. Les résultats nuls, les échecs de réplication et les limites de mesure doivent être publiés avec la même transparence que les résultats favorables.
+
+Le succès du programme ne se mesurera pas au nombre de coefficients significatifs, mais à sa capacité à produire des connaissances cumulatives, reproductibles, utiles et correctement limitées.
+
+## Références de base à vérifier et compléter dans la bibliographie finale
+
+- Kahneman, D., & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. *Econometrica*, 47(2), 263–291.
+- Manski, C. F. (2004). Measuring Expectations. *Econometrica*, 72(5), 1329–1376.
+- Shannon, C. E. (1948). A Mathematical Theory of Communication. *Bell System Technical Journal*, 27, 379–423, 623–656.
+- Le Roux, B., & Rouanet, H. (2010). *Multiple Correspondence Analysis*. SAGE.
+- Greenacre, M. (2017). *Correspondence Analysis in Practice* (3rd ed.). CRC Press.
+- Les documents et dictionnaires officiels de la BCE relatifs à la Consumer Expectations Survey devront être cités avec leur version et leur date exactes dans les chapitres empiriques.
