@@ -1,0 +1,76 @@
+# Psychobusiness — registre des preuves et décisions scientifiques
+
+**Version : 1.0 — 15 décembre 2026**  
+**Usage :** registre de contrôle du livre et du programme de recherche. Les statuts doivent être actualisés à partir d'artefacts ou de rapports vérifiables, jamais à partir d'une impression générale.
+
+## 1. Ce que les données soutiennent actuellement
+
+| Proposition / résultat | État documenté | Interprétation autorisée |
+|---|---|---|
+| Mesure française WPIV de l'incertitude individuelle et du désaccord | Protocole gelé et pipeline reproductible documentés | Les variables peuvent être construites selon le protocole sous les règles de qualité décrites |
+| H1 confirmatoire française : incertitude individuelle associée à l'anticipation de dépenses suivante | β = −0,2549 ; p = 0,154 dans l'estimation pondérée de référence | Hypothèse non soutenue au seuil de 5 % dans cette spécification |
+| H2 confirmatoire française : désaccord collectif associé à l'anticipation de dépenses suivante | β = +0,00750 ; p = 0,802 | Hypothèse non soutenue au seuil de 5 % dans cette spécification |
+| Test conjoint H1/H2 | χ²(2) = 2,096 ; p = 0,351 | Pas de soutien conjoint dans la spécification confirmatoire rapportée |
+| Sensibilité non pondérée H1 | p = 0,027 sur le même échantillon | Sensibilité à la pondération ; ce n'est pas une réplication indépendante et cela ne remplace pas l'estimation pondérée primaire |
+| Holdout temporel WPIV | Pas d'amélioration prédictive matérielle de M3 sur M0 rapportée dans le protocole gelé | La valeur prédictive incrémentale n'est pas démontrée dans ce test |
+| Alternatives M3 utilisant IQR/MAD | Pas de soutien à H2 au seuil de 5 % dans les résultats documentés | Les alternatives de dispersion n'établissent pas l'hypothèse dans ces spécifications |
+| Analyses internationales WPIV | Associations négatives de U_it rapportées dans les cohortes six et onze pays ; D_g,t non significatif dans les estimations décrites | Résultats exploratoires, sensibles aux cohortes et non causaux ; pas de confirmation indépendante |
+| Analyses multivariées CES | Structures descriptives reproductibles et associations inter-blocs rapportées | Faisabilité empirique et cartographie exploratoire ; aucun construit latent global ni indice Psychobusiness général validé |
+| Prototype WLS à poids | Tests unitaires de contrat réussis | Prototype d'estimation ponctuelle ; pas d'inférence complète pour plans de sondage complexes |
+
+## 2. Ce qui n'est pas encore démontré
+
+- Que Psychobusiness constitue un construit psychologique unique ou une échelle psychométrique générale.
+- Qu'un indice composite général possède une validité de mesure, une invariance et une utilité décisionnelle suffisantes.
+- Que les relations exploratoires sont causales.
+- Que les variables Psychobusiness améliorent de manière stable les prévisions macroéconomiques hors échantillon par rapport à des modèles de référence.
+- Que les résultats se transportent à de nouveaux pays, périodes et populations.
+- Que les résultats obtenus sur les anticipations déclarées prédisent les comportements effectivement réalisés.
+- Que les résultats CES se reproduisent dans une collecte indépendante ou une source externe.
+
+## 3. Garde-fous de démonstration
+
+### Gate A — Données et provenance
+Fichiers officiels versionnés, empreintes, dictionnaires, règles d'éligibilité, clés d'appariement, couverture pays-vague, exclusions et confidentialité documentés.
+
+### Gate B — Validité des mesures
+Définition conceptuelle de chaque variable, preuve de contenu, cohérence avec les instruments, sensibilité aux catégories, fiabilité et invariance lorsqu'elles sont requises.
+
+### Gate C — Reproductibilité analytique
+Code versionné, tests, environnement, résultats agrégés, réplication des tableaux et analyses de sensibilité préspécifiées.
+
+### Gate D — Confirmation hors échantillon
+Spécifications gelées avant ouverture des nouvelles données ; holdout temporel ou géographique ; comparaison à des références ; absence de fuite d'information ; intervalles d'incertitude.
+
+### Gate E — Réplication et transportabilité
+Nouvelles périodes, nouveaux pays ou échantillons indépendants ; mesure comparable ; hétérogénéité documentée ; réplication par une équipe indépendante si possible.
+
+### Gate F — Causalité et utilité
+Expériences, quasi-expériences ou autres stratégies d'identification crédibles ; résultats comportementaux pertinents ; analyse des coûts, risques et effets indésirables avant toute recommandation opérationnelle.
+
+Aucun gate ne peut être déclaré franchi sur la seule base d'une CI verte.
+
+## 4. Priorités de recherche ordonnées
+
+1. Terminer et auditer le run WPIV en cours, conserver les rapports agrégés et vérifier les résultats pays par pays.
+2. Réconcilier les divergences C1150/C1152 et la couverture pays-vague avec les métadonnées officielles avant toute harmonisation déclarée validée.
+3. Finaliser l'audit de préparation à soumission des deux articles sans transformer les résultats nuls en résultats positifs.
+4. Compléter le protocole macro : séries candidates, sources, fréquence, décalages, benchmark, fenêtres d'entraînement et de test, métriques et règles d'exclusion.
+5. Enregistrer le protocole macro avant d'ouvrir les vagues confirmatoires postérieures à la vague 81 ou une nouvelle collecte indépendante.
+6. Réaliser une évaluation prédictive en rolling-origin et comparer les modèles Psychobusiness à des références macro et naïves.
+7. Organiser une validation externe indépendante ; le pont NY Fed SCE et les sources alternatives ne sont pas considérés validés tant que les schémas, appariements et résultats n'ont pas été audités.
+8. Préparer un protocole de collecte originale en Afrique de l'Ouest, avec adaptation linguistique, prétest cognitif, plan d'échantillonnage et consentement.
+9. Tester les mécanismes causaux uniquement avec un design adapté et un préenregistrement distinct.
+10. Publier les résultats favorables, nuls et contraires avec les données agrégées, scripts et limites nécessaires à la reproduction.
+
+## 5. Statut opérationnel au 15 décembre 2026
+
+- Macro measurement CI : run 49599018437 terminé avec succès ; cela valide les tests de contrat logiciel concernés, pas la validité empirique.
+- WPIV reproducible pipeline : run 49599603940 ; tests scientifiques, audit CES, construction des variables, descriptifs, diagnostics économiques et audit de comparabilité terminés avec succès ; estimation pays par pays et groupée encore en cours au dernier contrôle.
+- Weekly research code integrity : PR #3 ouverte ; son premier run a échoué parce que la branche par défaut ne contient pas de fichier requirements.txt ni les répertoires de recherche avancée. Le workflow a été corrigé pour refléter exactement le contenu de main ; le second run doit être vérifié.
+- Livre : lots 1 et 2 en cours de rédaction dans une branche dédiée ; ils ne sont pas encore fusionnés.
+- Préenregistrement macro : version 0.1 présente comme projet de protocole ; non enregistrée et non confirmatoire.
+
+## 6. Règle de rédaction
+
+Toute phrase du livre qui affirme « les résultats démontrent », « Psychobusiness prédit » ou « Psychobusiness explique » doit être reliée à un résultat identifié dans ce registre et à son niveau de preuve. À défaut, employer une formulation de proposition, d'hypothèse ou de piste de recherche.
