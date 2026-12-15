@@ -33,7 +33,7 @@ class MacroMeasurementTests(unittest.TestCase):
         self.assertAlmostEqual(float(result.sum()), 1.0)
 
     def test_invalid_probability_allocations_are_rejected(self):
-        row = {f"c1152_{i}": 10 for i in range(1, 11)}
+        row = {f"c1152_{i}": 9 for i in range(1, 11)}
         self.assertIsNone(harmonize_probabilities(row, 31))
         row = {f"c1152_{i}": 10 for i in range(1, 11)}
         row["c1152_1"] = -1
