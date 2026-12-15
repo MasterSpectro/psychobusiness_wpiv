@@ -32,6 +32,10 @@ class MonteCarloBenchmarkTests(unittest.TestCase):
         self.assertEqual(a, b)
         self.assertEqual(len(a["results"]), 6)
         self.assertEqual(a["design"]["seeds"], 2)
+        self.assertEqual(
+            set(a["results"][0]["mae_gain"]),
+            {"M1_vs_M0", "M2_vs_M1", "M3_vs_M2", "M3_vs_M0"},
+        )
 
 if __name__ == "__main__":
     unittest.main()
