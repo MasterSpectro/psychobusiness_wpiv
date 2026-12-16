@@ -1,0 +1,25 @@
+# Registre bibliographique vérifié — Psychobusiness
+
+## Chapitre 2 : références contrôlées au niveau des métadonnées
+
+| Référence | Métadonnées contrôlées | Source de contrôle | Statut |
+|---|---|---|---|
+| Ajzen (1991), *The theory of planned behavior* | *Organizational Behavior and Human Decision Processes*, 50(2), 179–211. DOI 10.1016/0749-5978(91)90020-T | Elsevier / ScienceDirect | Métadonnées vérifiées |
+| Fishbein & Ajzen (1975), *Belief, Attitude, Intention, and Behavior* | Addison-Wesley, Reading, MA, 578 p. | Library of Congress et catalogue bibliographique | Métadonnées vérifiées |
+| Manski (2004), *Measuring expectations* | *Econometrica*, 72(5), 1329–1376. DOI 10.1111/j.1468-0262.2004.00537.x | Wiley / Econometrica | Métadonnées vérifiées |
+| Mayer, Davis & Schoorman (1995), *An integrative model of organizational trust* | *Academy of Management Review*, 20(3), 709–734. DOI 10.5465/amr.1995.9508080335 | Academy of Management Review | Métadonnées vérifiées |
+| Tourangeau, Rips & Rasinski (2000), *The Psychology of Survey Response* | Cambridge University Press, 2000, 416 p. DOI 10.1017/CBO9780511819322 | Cambridge University Press | Métadonnées vérifiées |
+
+## Limite du contrôle bibliographique
+
+« Métadonnées vérifiées » signifie que le titre, les auteurs, l'année, la revue ou l'éditeur, les pages et le DOI lorsqu'il existe ont été confrontés à une page éditeur ou à un catalogue reconnu. Cela ne signifie pas que le texte intégral a été lu, ni que chaque proposition du chapitre a été validée par une revue systématique.
+
+Avant publication, il faudra contrôler les passages effectivement mobilisés, ajouter les pages précises lorsqu'une idée spécifique est attribuée à un ouvrage, et vérifier les droits de reproduction éventuels. Les citations sont des paraphrases ; aucun extrait long n'est reproduit.
+
+## Sources consultées
+
+- https://www.sciencedirect.com/science/article/pii/074959789190020T
+- https://www.loc.gov/item/74021455/
+- https://onlinelibrary.wiley.com/doi/10.1111/j.1468-0262.2004.00537.x
+- https://journals.aom.org/doi/10.5465/amr.1995.9508080335
+- https://www.cambridge.org/core/books/psychology-of-survey-response/46DE3D6F7C1399BCDC78D9441C630372
