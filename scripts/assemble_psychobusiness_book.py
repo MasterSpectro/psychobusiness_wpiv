@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Deterministically assemble the six Psychobusiness manuscript lots into one Markdown draft."""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+BOOK = ROOT / "book"
+LOTS = [
+    "LOT_01_FONDEMENTS.md",
+    "LOT_02_MESURE_CONCEPTS.md",
+    "LOT_03_METHODES_INFRASTRUCTURE.md",
+    "LOT_04_PROGRAMME_EMPIRIQUE_CES.md",
+    "LOT_05_VALIDATION_PREDICTION_CAUSALITE.md",
+    "LOT_06_APPLICATIONS_AFRIQUE_ETHIQUE.md",
+]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--output",
+        default="book/PSYCHOBUSINESS_MANUSCRIPT_DRAFT.md",
+        help="Output path relative to the repository root.",
+    )
+    args = parser.parse_args()
+
+    missing = [name for name in LOTS if not (BOOK / name).is_file()]
+    if missing:
+        raise FileNotFoundError("Missing manuscript lots: " + ", ".join(missing))
+
+    parts = []
+    toc = []
+    for name in LOTS:
+        text = (BOOK / name).read_text(encoding="utf-8").strip()
+        if not text:
+            raise ValueError(f"Manuscript lot is empty: {name}")
+        parts.append(text)
+        for line in text.splitlines():
+            if line.startswith("## Chapitre ") or line.startswith("## Annexe "):
+                toc.append(line[3:])
+
+    front_matter = """# Psychobusiness
+
+## Cadre empirique pour l'étude des relations entre perceptions, connaissances, confiance et anticipations économiques
+
+**Auteur : Tété Etonam Kondo (T.E. KONDO)**
+
+**Manuscrit de travail — consolidation des six lots**
+
+---
+
+## Table des matières
+
+""" + "\n".join(f"- {entry}" for entry in toc) + """
+
+---
+
+## Note éditoriale
+
+Ce document consolide les six lots de rédaction. Il demeure un manuscrit de travail soumis à relecture scientifique, vérification bibliographique, contrôle des droits d'utilisation des sources et édition finale. Les résultats sont présentés selon leur niveau de preuve ; les associations ne sont pas assimilées à des effets causaux.
+
+---
+
+"""
+    output = (ROOT / args.output).resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(front_matter + "\n\n---\n\n".join(parts) + "\n", encoding="utf-8")
+    print(f"Assembled {len(LOTS)} lots and {len(toc)} headings into {output.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()
