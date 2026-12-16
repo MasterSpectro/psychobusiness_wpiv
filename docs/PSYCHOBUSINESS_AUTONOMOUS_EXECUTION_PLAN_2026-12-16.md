@@ -167,3 +167,20 @@ Le programme ne sera pas déclaré terminé par la seule réussite des workflows
 **Interprétation :** deux graines par cellule ne permettent qu'un diagnostic de code très exploratoire. Le FPR élevé persiste ; aucun gradient robuste de bruit/colinéarité n'est établi. Les valeurs ne sont pas des estimations populationnelles.
 
 **Suite :** accroître le nombre de graines et tailles d'échantillon ; ajouter une grille de bruit des résultats ; tester la stabilité sous distributions alternatives et mécanismes de confusion ; commencer la recherche de jeux de données indépendants admissibles pour validation hors échantillon.
+
+
+## Journal d'exécution — 16 décembre 2026, admissibilité d'une source externe indépendante
+
+**Branche :** `research/ehcvm-togo-data-admissibility-v1` ; **PR #18** ouverte en brouillon, non fusionnée, empilée sur la PR #17.
+
+- Qualification de l'EHCVM Togo 2021–2022 (INSEED/UEMOA/Banque mondiale), référence `TGO_2021_EHCVM-2_v02_M), comme candidat de validation empirique ciblée.
+- Variables subjectives documentées : pauvreté perçue du pays, niveau de vie compte tenu du revenu, comparaison aux voisins et à la capitale, rang subjectif riche/moyen/pauvre/très pauvre, montant minimal mensuel pour une vie décente.
+- Outcomes matériels documentés : consommation par personne `pcexp`, consommation totale `dtot`, seuil national `zref`, déflateurs et pondérations.
+- Métadonnées de sondage : 540 grappes, 12 ménages par grappe, deux vagues ; identifiant `grappe` et poids `poids` documentés.
+- **Strates du plan ménage non confirmées** par les documents consultés : aucune variable strate reconstruite à partir de région × milieu.
+- Accord de confidentialité non accepté ; aucun microfichier téléchargé ou analysé.
+- Le protocole proposé compare une référence socio-économique à un modèle augmenté par perceptions, avec séparation par grappes et validation hors échantillon.
+
+**Interprétation :** cette source peut tester un sous-domaine — pauvreté subjective et bien-être matériel — mais pas une théorie générale de traits psychologiques. Aucun résultat empirique ou design-based n'est encore calculé.
+
+**Suite :** obtenir la documentation officielle complète du plan de sondage ménage et clarifier les strates ; préparer le dictionnaire analytique et le protocole de validation sans microdonnées ; attendre l'accès autorisé avant toute exécution sur fichiers.
