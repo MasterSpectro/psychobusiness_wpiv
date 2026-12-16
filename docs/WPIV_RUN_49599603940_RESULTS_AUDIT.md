@@ -149,3 +149,23 @@ Les variables Q2302 et Q2352 sont des probabilités subjectives à trois mois de
 - `quarterly_employment_analysis.json`
 - `secondary_analyses.json`
 - `wave_descriptives.csv`
+
+
+## 10. Descriptifs du même échantillon M3 — run 49724866190
+
+Un workflow dédié aux descriptifs du même échantillon M3 a terminé avec succès (run [49724866190](https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/49724866190)). Il confirme (N=140\,352), 13 475 répondants et 77 vagues (4–80). Le nombre moyen de vagues observées par répondant est 10,42 ; la médiane est 8, avec un minimum de 1 et un maximum de 43.
+
+| Variable | Moyenne pondérée WGT | Écart-type pondéré | Médiane pondérée |
+|---|---:|---:|---:|
+| C6120 à t+1 | 2,301 | 7,933 | 0,0 |
+| C6120 à t | 2,369 | 8,113 | 0,0 |
+| C1120, anticipation ponctuelle des prix | 3,969 | 6,238 | 2,5 |
+| U_it, entropie normalisée | 0,293 | 0,285 | 0,279 |
+| Moyenne leave-one-out du groupe | 3,867 | 1,152 | 3,652 |
+| D_gt, écart-type pondéré leave-one-out | 6,720 | 1,964 | 6,393 |
+| C3010, situation financière passée | 2,655 | 0,845 | 3,0 |
+| C3110, situation financière attendue | 2,714 | 0,848 | 3,0 |
+
+La composition pondérée par âge est : 21,20 % (18–34 ans), 32,08 % (35–49), 27,41 % (50–70) et 19,31 % (71+). La composition pondérée par quintile de revenu va de 18,34 % pour le premier quintile à 20,89 % pour le cinquième.
+
+Ces descriptifs sont conditionnels à l'échantillon complet M3. Les poids sont utilisés pour les moyennes et écarts-types descriptifs ; ces écarts-types ne sont pas des erreurs-types tenant compte du plan de sondage.
