@@ -5,6 +5,9 @@ returned report contains aggregate diagnostics only; it never echoes rows,
 identifiers, respondent values or direct identifiers.
 """
 import csv
+import hashlib
+import json
+import argparse
 from datetime import datetime
 from math import isfinite
 from pathlib import Path
@@ -28,6 +31,10 @@ def audit_survey_csv(path, *, dataset_id, target_fields, predictor_fields,
     path = Path(path)
     if not path.is_file():
         raise FileNotFoundError(str(path))
+    digest = hashlib.sha256()
+    with path.open("rb") as binary:
+        for chunk in iter(lambda: binary.read(1024*1024), b""):
+            digest.update(chunk)
     targets = tuple(target_fields)
     predictors = tuple(predictor_fields)
     components = set(target_component_fields)
@@ -102,6 +109,8 @@ def audit_survey_csv(path, *, dataset_id, target_fields, predictor_fields,
         "dataset_id": dataset_id,
         "status": "metadata_only_local_audit",
         "file_name": path.name,
+        "file_sha256": digest.hexdigest(),
+        "file_size_bytes": path.stat().st_size,
         "n_rows": n_rows,
         "n_groups": len(group_strata),
         "n_strata": len(set(group_strata.values())),
@@ -126,3 +135,23 @@ def audit_survey_csv(path, *, dataset_id, target_fields, predictor_fields,
             "Field names and missing codes must be supplied from the official codebook, never guessed.",
         ],
     }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Audit local survey CSV without exporting respondent records.")
+    parser.add_argument("--config", required=True, help="JSON configuration with local path and field names.")
+    parser.add_argument("--output", required=True, help="Destination for aggregate-only JSON diagnostics.")
+    args = parser.parse_args()
+    config = json.loads(Path(args.config).read_text(encoding="utf-8"))
+    source_path = config.pop("path")
+    report = audit_survey_csv(source_path, **config)
+    destination = Path(args.output)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(report, indent=2, sort_keys=True)+"\\n", encoding="utf-8")
+    print(json.dumps({
+        "status": report["status"],
+        "n_rows": report["n_rows"],
+        "complete_case_rows": report["complete_case_rows_for_declared_model"],
+        "file_sha256": report["file_sha256"],
+        "output": str(destination),
+    }))
