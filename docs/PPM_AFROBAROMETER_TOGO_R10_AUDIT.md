@@ -81,3 +81,8 @@ Les champs `REGION`, `URBRUR`, `LOCATION.LEVEL.1`, `DATEINTR`, `withinwt_ea` et 
 Les modalités des items Q6, Q7A–Q7E et Q37A–Q37M sont des libellés textuels. Il faut une table de correspondance exacte et le traitement officiel des non-réponses avant toute conversion numérique. Q6 mesure l'anticipation déclarée des conditions économiques nationales à 12 mois ; Q7A–Q7E sont les cinq items rétrospectifs de pauvreté vécue. Aucun LPI n'a été calculé à ce stade.
 
 Le rapport détaillé, contenant uniquement des statistiques agrégées et l'empreinte SHA-256 du fichier, est dans `docs/PPM_AFROBAROMETER_TOGO_R10_FILE_AUDIT_2026-12-16.md`. Le CSV individuel n'est pas versionné.
+
+
+## 7. Vérification du fichier SPSS reçu
+
+Le dictionnaire SPSS annonce 1 200 cas et 376 variables. Il comprend `WITHINWT` (« Facteur de pondération nationale ») et `V373_A` (« Facteur de pondération nationale (nouveau) »), mais l'en-tête indique un index de pondération actif égal à zéro. Le CSV audité auparavant comporte 373 colonnes et les noms `withinwt_ea` et `withinwt_hh`. L'équivalence des poids et l'identité stricte des deux exports ne sont pas démontrées. Aucun champ PSU/cluster/strate explicite n'a été trouvé dans le dictionnaire SPSS non plus. Voir le rapport de fichier détaillé pour les contrôles et limites.
