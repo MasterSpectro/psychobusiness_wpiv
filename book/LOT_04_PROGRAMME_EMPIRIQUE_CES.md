@@ -186,7 +186,7 @@ Les analyses multivariées montrent que plusieurs blocs de réponses CES présen
 
 ## Références officielles et méthodologiques
 
-- European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata guide*, mise à jour du 23 octobre 2026. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
+- European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata guide*, 2026, version 10. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
 - European Central Bank. (2026). *Consumer Expectations Survey: Guide to the computation of aggregate statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
 - European Central Bank. (2026). *Consumer Expectations Survey in depth*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/indepth/html/index.en.html
 - European Central Bank. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. Occasional Paper Series No. 287.
