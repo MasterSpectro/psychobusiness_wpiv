@@ -208,7 +208,7 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
         for target in targets:
             actual, predicted = by_target[target]["actual"], by_target[target]["predicted"]
             output[model][target] = _metrics(actual, predicted) if actual else {"n": 0, "status": "not_estimable"}
-        if all(output[model][t].get("n", 0) for t in targets):
+        if len(targets) > 1 and all(output[model][t].get("n", 0) for t in targets):
             output[model]["normalized_joint_rmse"] = _aggregate(
                 {t: output[model][t] for t in targets}, rows[:min_train])
     return {
