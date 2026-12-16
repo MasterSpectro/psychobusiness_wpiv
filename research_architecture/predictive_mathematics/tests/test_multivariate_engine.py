@@ -1,5 +1,6 @@
 import sys
 import unittest
+from math import sin, cos, pi
 from dataclasses import replace
 from pathlib import Path
 
@@ -136,9 +137,32 @@ class MultivariateEngineTests(unittest.TestCase):
 
 
     def test_multigroup_solver_matches_independent_block_coordinate_descent(self):
-        rows = generate_multivariate_panel(n=180, seed=2026, scenario="shared_signal")[:150]
+        rows = generate_multivariate_panel(n=156, seed=2026, scenario="shared_signal")
         features = tuple(BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"][:3])
         targets = ("outcome_economic", "outcome_financial")
+        # Orthogonal periodic design isolates optimizer agreement from
+        # pathological collinearity while retaining a genuine multi-group case.
+        rows = [
+            replace(
+                row,
+                macro_growth=sin(2 * pi * i / 13),
+                macro_inflation=cos(2 * pi * i / 13),
+                macro_employment=sin(4 * pi * i / 13),
+                outcome_economic=(
+                    0.8 * sin(2 * pi * i / 13)
+                    - 0.3 * cos(2 * pi * i / 13)
+                    + 0.1 * sin(4 * pi * i / 13)
+                    + 0.05 * sin(6 * pi * i / 13)
+                ),
+                outcome_financial=(
+                    -0.2 * sin(2 * pi * i / 13)
+                    + 0.7 * cos(2 * pi * i / 13)
+                    + 0.4 * sin(4 * pi * i / 13)
+                    + 0.05 * cos(6 * pi * i / 13)
+                ),
+            )
+            for i, row in enumerate(rows)
+        ]
         fitted = _fit_multitask_group_lasso(rows, features, targets, 0.2)
         self.assertTrue(fitted[-2], "proximal solver must converge")
         self.assertLessEqual(fitted[-1], 1e-6)
