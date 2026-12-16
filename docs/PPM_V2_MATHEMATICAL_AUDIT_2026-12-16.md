@@ -364,3 +364,10 @@ La branche `research/ppm-v2-independent-multigroup-reference` ajoute une étape 
 `python -m unittest discover -s research_architecture/predictive_mathematics/tests -v`.
 
 Les anciens runs verts attestent de la réussite des étapes qu'ils exécutaient, mais ne doivent pas être cités comme preuve que la suite spécifique du solveur group lasso a été exécutée. La validation du solveur ne sera revendiquée qu'après réussite du nouveau run couvrant explicitement ce dossier.
+
+
+### 19.2 Résultat négatif conservé : limite de précision sur un signal quasi orthogonal
+
+Le test de bout en bout construit un signal non nul dont la corrélation standardisée maximale est inférieure à l'ancien seuil de 10⁻¹². Le solveur exécute effectivement les itérations (il ne prend pas la branche de solution exactement nulle), mais ne satisfait pas le résidu KKT relatif de 10⁻⁶. Le test exige donc un statut explicite de non-convergence et un résidu supérieur au seuil.
+
+Ce résultat négatif est conservé : le correctif ne prétend pas rendre tous les signaux arbitrairement faibles identifiables en arithmétique flottante. Il empêche surtout le système de déclarer convergente une solution qui ne passe pas le diagnostic KKT. Une stratégie de mise à l'échelle ou une précision numérique différente pourrait être étudiée séparément, avec analyse des effets sur l'objectif et les tolérances ; aucune tolérance n'est relâchée pour faire passer artificiellement le test.
