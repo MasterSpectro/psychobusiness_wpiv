@@ -1,0 +1,58 @@
+name: Psychobusiness six-lot book assembly
+
+on:
+  push:
+    branches: ["research/psychobusiness-science-book-v1"]
+    paths:
+      - "book/LOT_*.md"
+      - "book/BIBLIOGRAPHIE_GENERALE.md"
+      - "scripts/assemble_psychobusiness_book.py"
+      - "scripts/audit_psychobusiness_book.py"
+      - ".github/workflows/psychobusiness-book-assembly.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: psychobusiness-book-assembly-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  assemble-manuscript:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout manuscript branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Assemble all six lots
+        run: python scripts/assemble_psychobusiness_book.py
+
+      - name: Audit manuscript structure
+        run: python scripts/audit_psychobusiness_book.py
+
+      - name: Commit refreshed manuscript and audit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add book/PSYCHOBUSINESS_MANUSCRIPT_DRAFT.md book/BOOK_AUDIT_REPORT.json
+          if ! git diff --cached --quiet; then
+            git commit -m "docs(book): refresh consolidated manuscript and audit report"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+
+      - name: Upload consolidated Markdown draft
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-six-lot-manuscript-draft
+          path: |
+            book/PSYCHOBUSINESS_MANUSCRIPT_DRAFT.md
+            book/BOOK_AUDIT_REPORT.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,28 @@
+# Livre Psychobusiness — chantier éditorial
+
+Ce dossier accueille le livre de synthèse du programme de recherche Psychobusiness. Le manuscrit est rédigé par lots courts, versionnés et audités. Les chapitres ne sont assemblés dans le manuscrit intégral qu'après contrôle scientifique, cohérence terminologique et vérification des références.
+
+## Règles éditoriales non négociables
+
+1. Distinguer les résultats confirmatoires, les analyses secondaires, les explorations et les hypothèses théoriques.
+2. Ne jamais transformer une corrélation, une prédiction ou une structure descriptive en preuve causale.
+3. Ne pas présenter Psychobusiness comme une discipline déjà validée : le livre documente la construction d'un programme scientifique falsifiable.
+4. Ne pas postuler un facteur psychologique général, une typologie universelle ou un indice global tant que leur validité n'est pas établie.
+5. Séparer les construits, les indicateurs, les variables observées et les résultats.
+6. Rapporter les résultats nuls, les échecs de mesure, les limites de transportabilité et les incertitudes.
+7. N'inclure aucune microdonnée, aucun identifiant de répondant ni aucune sortie permettant une ré-identification.
+8. Vérifier toutes les références bibliographiques avant la version finale.
+
+## Organisation
+
+- `00_architecture_editoriale.md` : architecture générale, public, méthode de rédaction et critères de validation.
+- `chapters/` : chapitres rédigés par lots.
+- `appendices/` : définitions, formules, protocoles et détails de reproductibilité.
+- `references/` : bibliographie vérifiée.
+- `PSYCHOBUSINESS_BOOK_COMPLETE.md` : compilation finale, créée seulement après validation de tous les chapitres.
+
+## État initial
+
+Le programme dispose déjà de manuscrits empiriques CES, de validations multivariées, d'analyses WPIV distinctes et d'une validation externe partielle NY Fed SCE. Le livre doit intégrer ces résultats avec leur statut réel, sans confondre les axes de recherche.
+
+Les analyses confirmatoires WPIV françaises disponibles ne soutiennent pas H1 ni H2 au seuil de 5 %. Les validations multivariées soutiennent des associations modestes et reproductibles, mais pas une échelle générale. Le chapitre empirique devra conserver ces distinctions.
