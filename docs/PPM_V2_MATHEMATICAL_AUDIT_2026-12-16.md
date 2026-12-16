@@ -300,3 +300,14 @@ En conséquence :
 - une incertitude de généralisation vers de nouvelles grappes peut nécessiter une procédure externe de rééchantillonnage des grappes, préspécifiée et séparée de la sélection des hyperparamètres.
 
 Aucune procédure d'intervalle de confiance n'est ajoutée à ce stade : sans authentification des identifiants PSU/strates et sans estimand d'incertitude préspécifié, produire un intervalle serait prématuré.
+
+
+## 17. Contrôle KKT indépendant du critère de déplacement
+
+Le critère de déplacement relatif des coefficients ne suffisait pas à établir la convergence vers une solution satisfaisant les conditions d'optimalité. Le solveur calcule maintenant, après stabilisation des coefficients, un résidu KKT normalisé pour le problème
+\[
+\frac{1}{2n}\lVert Y-XB\rVert_F^2+\lambda\sum_j\lVert B_{j,:}\rVert_2.
+\]
+Pour chaque groupe actif, il vérifie la stationnarité du gradient augmenté du sous-gradient de la pénalité ; pour chaque groupe nul, il vérifie que la norme du gradient ne dépasse pas lambda. Le statut convergé exige à la fois un déplacement relatif inférieur à 10⁻⁸ et un résidu KKT normalisé inférieur ou égal à 10⁻⁶. Le résidu est renvoyé avec les coefficients afin de rendre le diagnostic auditable.
+
+Un test analytique de petite dimension construit une solution satisfaisant exactement les conditions KKT pour un groupe actif et un groupe nul, puis vérifie qu'une solution nulle inadéquate est rejetée par le diagnostic. Ces tests doivent encore passer la CI sur la tête de branche courante. Le résidu KKT constitue un diagnostic numérique utile, non une preuve formelle d'exactitude en arithmétique flottante ni une validation empirique.
