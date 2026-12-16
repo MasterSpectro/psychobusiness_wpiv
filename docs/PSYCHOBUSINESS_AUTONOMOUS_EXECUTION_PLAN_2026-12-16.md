@@ -240,3 +240,19 @@ Le modèle de demande de documentation officielle est disponible dans la branche
 ### Pré-enregistrement de réplication EHCVM1 → EHCVM2
 
 Un brouillon de protocole est disponible dans `docs/EHCVM_CROSSWAVE_ANALYSIS_PREREGISTRATION_DRAFT.md`. Il préspécifie l'apport prédictif incrémental des perceptions, un résultat primaire de bien-être matériel, les modèles socio-économiques de référence, les validations par grappe, le transfert temporel, les métriques et les règles de conclusion. Il distingue le transfert temporel global du transfert sur grappes tenues à l'écart. Le group lasso n'est pas imposé à une question à outcome unique. Le protocole demeure conditionné à l'accès autorisé et à la vérification des poids, strates, déflateurs et identifiants panel.
+
+
+## Journal d'exécution — 16 décembre 2026, mise à jour du plan Afrobarometer Togo R10
+
+**Branche :** `research/afrobarometer-togo-r10-design-audit-v1` ; **PR #22** ouverte en brouillon, non fusionnée, empilée sur la PR #21.
+
+- Lecture du codebook technique officiel Togo R10 (préparé juillet 2025) : stratification région × milieu urbain/rural ; PSU sélectionnées PPPS ; huit ménages par PSU ; terrain 14–30 novembre 2024 ; n=1 200 ; cadre RGPH5 novembre 2022.
+- Taux de réponse officiel 56,34 %, substitution EA 0,6 %.
+- Définitions de poids précisées : withinwt_ea corrige la population de l'EA ; withinwt_hh corrige population EA et taille du ménage.
+- Syntaxe LPI officielle confirmée ; la reconstruction locale du LPI sur le CSV fourni (1 192 cas complets) est maintenant documentée comme reproduisant la formule du codebook.
+- Les exports CSV/SAV fournis ne contiennent toujours pas d'identifiant PSU/EA ni de champ de strate opérationnel ; le codebook ne donne pas de méthode de variance détaillée ou de poids répliqués.
+- Les dimensions REGION et URBRUR ne sont pas transformées en identifiant de strate sans confirmation du nombre et de la définition des strates.
+- Registre de données, audit, protocole pilote et pré-enregistrement actualisés.
+- Modèle de demande technique à Afrobarometer/CROP préparé ; aucun courriel envoyé.
+
+**Décision :** l'audit du plan d'échantillonnage est désormais plus complet, mais la validation groupée par PSU et l'inférence design-based restent bloquées. Les résultats LPI demeurent descriptifs ; aucune revendication prédictive n'est ajoutée.
