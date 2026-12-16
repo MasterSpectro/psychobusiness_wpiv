@@ -265,4 +265,11 @@ Après inspection, un risque concret a été corrigé dans `multivariate_engine.
 
 Un test négatif vérifie le rejet d'une source manquante, d'une mauvaise date source et d'une valeur retardée altérée. Ce changement est conçu pour prévenir une classe de fuite/mauvais alignement ; il ne prouve pas que les données réelles ont elles-mêmes une provenance correcte. Les producteurs de panels doivent fournir les timestamps source exacts et une convention explicite pour les intervalles irréguliers.
 
-**Statut au moment de rédaction :** code et test ajoutés ; run CI déclenché sur le commit `f32d63170411d83c08ab34ad9ee7eb514331874d`, résultat à auditer avant de déclarer le contrôle validé.
+**Statut au moment de rédaction :** code et test ajoutés ; run CI déclenché sur le commit `f32d63170411d83c08ab34ad9ee7eb514331874d`, résultat vérifié : run 49817965256 terminé avec succès, y compris la suite unitaire et les étapes de benchmark du workflow.
+
+
+## 14. CI du contrôle de provenance M3 — succès
+
+Le commit `f32d63170411d83c08ab34ad9ee7eb514331874d` a déclenché le run GitHub Actions `49817965256` (**Psychobusiness contract tests**). Le job `contract-tests` est terminé avec succès. La découverte/exécution des tests unitaires, les smoke tests, le moteur M0–M3, le benchmark Monte-Carlo multi-seeds et le téléversement de l'artefact ont tous réussi.
+
+Le nouveau test `test_rejects_unverifiable_or_misaligned_lag_provenance` est inclus dans la suite unitaire et le workflow est vert. La conclusion autorisée est que le contrôle de provenance implémenté passe les scénarios de test définis ; elle ne garantit pas que les métadonnées source d'un panel réel sont exactes ou complètes. Les producteurs de données doivent encore fournir des dates sources vérifiables.
