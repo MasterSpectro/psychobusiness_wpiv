@@ -124,6 +124,11 @@ Le benchmark comprend 4 DGP × 3 pénalités × 30 graines = 12 cellules et 360 
 - Dans le DGP à signal latent partagé, les variables sont des proxys et non des effets directs ; aucun rappel de support direct n'est défini. La sélection des proxys ne doit pas être interprétée causalement.
 - Le group lasso n'est donc pas uniformément supérieur. Son avantage apparent à forte pénalité sous DGP nul s'accompagne d'un compromis de rappel sous DGP suppressor et d'une stabilité plus faible dans le scénario latent partagé.
 
+
+### Limite de comparabilité des pénalités entre estimateurs
+
+Le benchmark fixe le même **rapport nominal** de pénalité (0,03 / 0,10 / 0,30), mais les `lambda_max` ne sont pas définis de la même manière : le group lasso utilise un maximum joint de norme de lignes multi-sorties, tandis que le lasso indépendant calcule un maximum L1 propre à chaque cible. Les pénalités effectives ne sont donc pas strictement appariées en intensité de régularisation. Les écarts group lasso / lasso du tableau sont descriptifs et ne constituent pas un benchmark de supériorité équitable. Une comparaison plus forte devra régler chaque méthode dans la même validation imbriquée, avec le même critère prédictif et le même découpage, et ajouter une analyse à sparsité comparable. Cette réserve renforce la conclusion prudente : aucune supériorité du group lasso n'est établie.
+
 ### Conclusion mise à jour
 
 Le benchmark plus large confirme le diagnostic initial : la sélection est fortement dépendante de la pénalité. Il apporte un signal intéressant en faveur du group lasso pour réduire les faux positifs sous DGP nul à pénalité forte, mais ne montre pas de dominance générale sur le lasso indépendant. Les résultats restent entièrement synthétiques et ne valident pas les variables psychologiques dans des données réelles.
