@@ -1,13 +1,14 @@
-"""Survey-weighted OLS point-estimation prototype for PPM.
+"""Survey-weighted least-squares point-estimation prototype for PPM.
 
-This module applies positive case weights to OLS normal equations. It does not
-estimate design-based standard errors or account for strata, clusters, replicate
-weights, finite-population corrections, or nonresponse adjustments.
+The default is unregularized weighted least squares. A ridge penalty is available
+only when explicitly requested. This module does not estimate design-based
+standard errors or account for strata, clusters, replicate weights,
+finite-population corrections, or nonresponse adjustments.
 """
 from math import isfinite
 
 
-def fit_weighted_ols(rows, feature_names, weights):
+def fit_weighted_ols(rows, feature_names, weights, ridge_penalty=0.0):
     """Fit an intercept model by weighted least squares.
 
     Rows expose feature attributes and target_next. Weights are non-negative
@@ -28,6 +29,9 @@ def fit_weighted_ols(rows, feature_names, weights):
         if not isfinite(value) or value < 0:
             raise ValueError("weights must be finite and non-negative")
         checked.append(value)
+    ridge_penalty = float(ridge_penalty)
+    if not isfinite(ridge_penalty) or ridge_penalty < 0:
+        raise ValueError("ridge_penalty must be finite and non-negative")
     total_weight = sum(checked)
     if not isfinite(total_weight) or total_weight <= 0:
         raise ValueError("sum of weights must be positive")
@@ -53,8 +57,9 @@ def fit_weighted_ols(rows, feature_names, weights):
             for j in range(p):
                 xtwx[i][j] += weight * values[i] * values[j]
 
-    for i in range(1, p):
-        xtwx[i][i] += 1e-8
+    if ridge_penalty > 0:
+        for i in range(1, p):
+            xtwx[i][i] += ridge_penalty
     coefficients = _solve(xtwx, xtwy)
     sum_squares = sum(weight * weight for weight in checked)
     effective_n = total_weight * total_weight / sum_squares
@@ -64,6 +69,7 @@ def fit_weighted_ols(rows, feature_names, weights):
         "n_positive_weight": len(positive),
         "sum_weights": total_weight,
         "effective_sample_size": effective_n,
+        "ridge_penalty": ridge_penalty,
     }
 
 
