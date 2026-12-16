@@ -10,14 +10,14 @@ def fixture_rows():
         {
             "wpid_random": "respondent-1", "wgt": 1.2, "fin24a": 1, "fin24b": 4,
             "fin45": 2, "saved": 1, "borrowed": 0, "account": 1,
-            "dig_account": 1, "age": 30, "female": 0, "educ": 3,
-            "inc_q": 3, "emp_in": 1, "urbanicity": 1,
+            "dig_account": 1, "age": 30, "female": 1, "educ": 3,
+            "inc_q": 3, "emp_in": 1, "urbanicity": 2,
         },
         {
             "wpid_random": "respondent-2", "wgt": 0.8, "fin24a": 4, "fin24b": 5,
             "fin45": 8, "saved": 0, "borrowed": 1, "account": 0,
-            "dig_account": 0, "age": 40, "female": 1, "educ": 2,
-            "inc_q": 1, "emp_in": 0, "urbanicity": 0,
+            "dig_account": 0, "age": 40, "female": 2, "educ": 2,
+            "inc_q": 1, "emp_in": 2, "urbanicity": 1,
         },
     ]
 
@@ -37,6 +37,13 @@ class GlobalFindexTogoContractTests(unittest.TestCase):
         self.assertEqual(report["nonresponse_category_counts"]["fin24b"], 1)
         self.assertEqual(report["nonresponse_category_counts"]["fin45"], 1)
         self.assertEqual(report["invalid_category_counts"]["fin45"], 0)
+
+    def test_sociodemographic_codes_follow_codebook_not_binary_zero_one(self):
+        rows = fixture_rows()
+        rows[0]["female"] = 0
+        report = validate_global_findex_togo_records(rows)
+        self.assertEqual(report["status"], "data_quality_review_required")
+        self.assertEqual(report["invalid_category_counts"]["female"], 1)
 
     def test_missing_subjective_response_requires_review(self):
         rows = fixture_rows()
