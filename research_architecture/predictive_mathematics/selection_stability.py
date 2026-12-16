@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 from hashlib import sha256
 from itertools import combinations
+from math import isfinite
 import json
 from pathlib import Path
 from statistics import mean
@@ -69,8 +70,8 @@ def run_selection_stability(
         not 0 < ratio <= 1 for ratio in penalty_ratios
     ):
         raise ValueError("penalty ratios must lie in (0, 1]")
-    if selection_threshold <= 0:
-        raise ValueError("selection threshold must be positive")
+    if not isfinite(selection_threshold) or selection_threshold <= 0:
+        raise ValueError("selection threshold must be finite and positive")
 
     features = tuple(BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"])
     targets = tuple(TARGETS)
