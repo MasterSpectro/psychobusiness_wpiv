@@ -15,7 +15,7 @@
 ## 2. Sources, données et droits
 
 - [ ] Vérifier les versions exactes des microdonnées ECB CES et les dates d'accès.
-- [ ] Obtenir une clarification écrite de la BCE sur la publication et la commercialisation d'un livre contenant des résultats dérivés des microdonnées.
+- [ ] Obtenir une clarification écrite de la BCE sur la publication et la commercialisation d'un livre contenant des résultats dérivés des microdonnées (brouillon : `docs/ECB_CES_PUBLICATION_RIGHTS_REQUEST_DRAFT.md`).
 - [ ] Respecter l'attribution, la mention d'utilisation et la transmission d'une copie de recherche demandées par la BCE.
 - [ ] Vérifier les conditions d'utilisation de la NY Fed SCE et les règles de citation.
 - [ ] Ne publier aucune microdonnée, ligne individuelle ou information permettant la réidentification.
