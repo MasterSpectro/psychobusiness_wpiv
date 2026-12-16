@@ -114,3 +114,10 @@ The CES microdata guide and ECB disclaimer must be checked before any public or 
 - Lot 4 — CES empirical programme and results: drafted with current run 49599603940 and official ECB source references.
 - Lot 5 — predictive validation, external replication and causal research design: pending further workflows and protocol work.
 - Lot 6 — applications, West Africa, ethics and future research: pending.
+
+
+## 11. Validation externe partielle — NY Fed SCE
+
+Le run 49724893316 a réussi. Dans deux extractions SCE (2020–2024 et 2025–2026), les associations pondérées entre scores objectifs de numératie/littératie financière et dispersion de la distribution d'inflation Q9_iqr sont négatives. Les résultats ajustés HC3 conservent ce signe. Il s'agit d'une validation externe partielle d'un sous-mécanisme, non d'une réplication exacte de la mesure CES, non d'une validation de WPIV H1/H2 et non d'une preuve causale. Le rapport est `docs/NYFED_SCE_EXTERNAL_BRIDGE_RUN_49724893316.md`.
+
+Cette preuve renforce la plausibilité d'une relation entre connaissance financière et incertitude subjective, mais reste limitée à une enquête américaine, à des répondants nouvellement recrutés et à une inférence qui n'est pas entièrement fondée sur le plan de sondage. Elle ne valide pas une échelle globale de Psychobusiness.
