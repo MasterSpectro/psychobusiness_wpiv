@@ -28,6 +28,8 @@ jobs:
         run: python -m unittest research_architecture.predictive_mathematics.tests.test_multivariate_engine -v
       - name: Run weighted cross-sectional holdout tests
         run: python -m unittest research_architecture.predictive_mathematics.tests.test_cross_sectional_engine -v
+      - name: Run local survey data audit tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_survey_data_audit -v
       - name: Run PPM V2 DGP falsification suite
         run: python research_architecture/predictive_mathematics/multivariate_engine.py --n 180 --seeds 5 --step 20 --output artifacts/ppm_v2_multivariate.json
       - name: Upload synthetic benchmark
