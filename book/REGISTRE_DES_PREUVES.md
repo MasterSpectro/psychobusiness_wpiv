@@ -154,3 +154,12 @@ Le premier rapport LOCO a révélé que le champ nommé `country_only_baseline` 
 - Relecture scientifique globale, vérification bibliographique, homogénéisation terminologique, édition et assemblage final : non achevés.
 
 Le manuscrit est donc complet dans sa structure et ses six lots de travail, mais il n'est pas encore un livre final prêt à publier. Les résultats des workflows en cours doivent être intégrés avant la consolidation finale.
+
+
+## 16. Leave-one-country-out avec benchmark démographique — terminé
+
+Le run 49725489963 a terminé avec succès sur 19 272 observations complètes de la vague 81, en excluant chaque pays de l'entraînement à tour de rôle. Le modèle démographie + variables Psychobusiness améliore le (R^2) pondéré par rapport à la démographie seule sur quatre issues sur six : anticipation des prix (+0,0284), incertitude prix (+0,0215), incertitude immobilière (+0,0170) et incertitude revenus (+0,0166). Les gains sont négatifs pour l'anticipation immobilière (−0,0021) et l'anticipation de revenus (−0,0003).
+
+Le premier benchmark mal nommé « country-only » a été corrigé avant ce run : il s'agissait d'une moyenne pondérée globale d'entraînement. Le test renforcé utilise maintenant une comparaison démographie seule contre démographie + variables Psychobusiness. Le rapport audité est `docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md`.
+
+**Interprétation :** preuve prometteuse de valeur prédictive transportable à l'intérieur de la CES pour certaines issues, au-delà de caractéristiques démographiques. Ce n'est ni une validation indépendante, ni une preuve causale, ni une validation de WPIV U_it/D_gt. Les différences de performance n'ont pas encore d'intervalles d'incertitude.
