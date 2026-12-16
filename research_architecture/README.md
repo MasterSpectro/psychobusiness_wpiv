@@ -59,3 +59,12 @@ The new sensitivity run is a synthetic software stress test. It does not establi
 - `../docs/PPM_REVALIDATION_2026-12-16.md`: MasterSpectro PPM CI provenance, V1.1 work and pending validation status.
 
 **État V1.1 au 16-12-2026 :** CI run `49744160050` terminé avec succès. Grille 144 cellules / 7 200 panels, holdout final 12 cellules / 600 panels. Artifact agrégé `16973553992` (SHA-256 `e9158aa3c062db91d83ce674356245cd073e36aedabb735ad895a7486ac24c14`). Voir le rapport `docs/PPM_REVALIDATION_2026-12-16.md` pour les résultats et les limites.
+
+## PPM V1.2 — poids répliqués
+
+- `survey_design/replicate_variance.py` : covariance générique à partir d'estimations répliquées ; les facteurs et le centrage doivent être fournis explicitement par la documentation du plan.
+- `survey_design/tests/test_replicate_variance.py` : tests de formule et d'intégration WLS.
+- `docs/PPM_REPLICATE_WEIGHT_DESIGN_V1.md` : contrat, formule et limites.
+- `.github/workflows/ppm-survey-design.yml` : CI ciblée, run en cours au 16-12-2026.
+
+Cette interface ne constitue pas encore une inférence valide sur une enquête réelle : aucune métadonnée de plan ni aucun poids répliqué officiel n'est branché.
