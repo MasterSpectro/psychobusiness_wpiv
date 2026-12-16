@@ -55,7 +55,7 @@ def main() -> None:
     if found:
         raise SystemExit("Editorial placeholders remain: " + ", ".join(found))
 
-    if "## Bibliographie générale" not in text:
+    if "# Bibliographie générale" not in text:
         raise SystemExit("General bibliography missing from assembled manuscript")
     if "Spectro-Etonam01/psychobusiness_wpiv" in text:
         raise SystemExit("Old repository owner reference remains in manuscript")
