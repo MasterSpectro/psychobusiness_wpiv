@@ -190,3 +190,5 @@ La fixture a été corrigée sur la branche de recherche par le commit `c2a80c6b
 Cette correction renforce la séparation entre un test logiciel défectueux et la validité de la fonction de production : la fonction a correctement rejeté la fixture non valide.
 
 Une troisième exécution de push-validation du même workflow (run 49729171924) a également terminé avec succès sur le commit courant de la branche automation.
+
+La PR #2 a ensuite été réconciliée avec sa branche de base : le test de tolérance a été isolé dans `tests/test_macro_tolerance.py`, tandis que `tests/test_macro_measurement.py` a été aligné sur la base courante. GitHub indique maintenant la PR #2 comme mergeable ; les tests CI de cette branche sont en cours.
