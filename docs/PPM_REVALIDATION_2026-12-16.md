@@ -26,13 +26,15 @@ Sous le DGP nul, M3 améliore M0 en MAE dans 49 % des graines à n=200 et 50 % �
 - OLS et WLS non régularisés par défaut ; la pénalité ridge doit être explicitement demandée.
 - Tests logiciels : succès, y compris les tests d'identité DGP à effet/bruit nuls, de séparation temporelle, de pondération et de régularisation explicite.
 
-Workflow V1.1 : run `49744160050`, terminé avec succès. Le benchmark de référence à 100 graines, la suite de tests, la grille effet/bruit et le holdout final ont tous réussi.
+Workflows V1.1 :
+- run `49744160050` : terminé avec succès ;
+- run `49744284767` : terminé avec succès, relance documentaire identique.
+Le benchmark de référence à 100 graines, la suite de tests, la grille effet/bruit et le holdout final ont tous réussi dans les deux exécutions. Les trois fichiers JSON des deux artifacts sont strictement identiques.
 
-Artifact agrégé :
-- ID : `16973553992`
-- SHA-256 : `e9158aa3c062db91d83ce674356245cd073e36aedabb735ad895a7486ac24c14`
-- Expiration annoncée : 15 janvier 2027
-- Contenu : `ppm_monte_carlo_baseline_v3.json`, `ppm_sensitivity_grid_v1.json`, `ppm_final_holdout_v1.json`.
+Artifacts agrégés :
+- run `49744160050`, ID `16973553992`, SHA-256 `e9158aa3c062db91d83ce674356245cd073e36aedabb735ad895a7486ac24c14` ;
+- run `49744284767`, ID `16973802818`, SHA-256 `d9e5c1e8f7a723548ef4aaef3884359144ee12b2f6f2f22689d9557da4592fe0`.
+Les deux artifacts expirent en janvier 2027. Chacun contient `ppm_monte_carlo_baseline_v3.json`, `ppm_sensitivity_grid_v1.json` et `ppm_final_holdout_v1.json`.
 
 La reproduction du benchmark à 100 graines après suppression de la régularisation implicite est numériquement identique aux résumés antérieurs à la précision affichée : l'écart maximal observé sur les statistiques comparées est inférieur à 2 × 10⁻¹⁰.
 
