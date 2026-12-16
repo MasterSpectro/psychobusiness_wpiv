@@ -145,3 +145,7 @@ def main():
                       "overlap":len(overlap),"new_test_n":len(test_new),"outcomes":len(outputs),
                       "output":str(out.relative_to(ROOT))}))
 if __name__=="__main__":main()
+
+
+# Reproducibility note: this analysis is exploratory unless its protocol and
+# external validation criteria have been independently registered and reviewed.
