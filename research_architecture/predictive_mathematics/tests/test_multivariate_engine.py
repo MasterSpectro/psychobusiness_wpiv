@@ -107,6 +107,13 @@ class MultivariateEngineTests(unittest.TestCase):
         self.assertLess(_group_lasso_kkt_residual(x, y, beta, lam), 1e-12)
         bad_beta = [[0.0, 0.0], [0.0, 0.0]]
         self.assertGreater(_group_lasso_kkt_residual(x, y, bad_beta, lam), 0.1)
+        # A nonzero but tiny active group must use the active KKT
+        # equation; classifying it as a zero group can hide wrong direction.
+        tiny_beta = [[1e-14, 0.0], [0.0, 0.0]]
+        tiny_y = [[1e-14, 0.0], [0.0, 1.0]]
+        self.assertGreater(
+            _group_lasso_kkt_residual(x, tiny_y, tiny_beta, lam), 0.5
+        )
 
     def test_group_lasso_kkt_normalization_detects_tiny_signal_violation(self):
         from multivariate_engine import _group_lasso_kkt_residual
