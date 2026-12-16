@@ -84,3 +84,6 @@ def main():
  out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
  print(json.dumps({"status":report["status"],"raw_n":len(raw),"complete_case_n":len(x),"countries":len(report["countries"]),"output":str(out.relative_to(ROOT))}))
 if __name__=="__main__":main()
+
+
+# Reproducibility note: keep the five institutional trust items separate unless the ordinal measurement gate passes.
