@@ -87,12 +87,14 @@ def validate_ehcvm_tables(
     required_fields = {
         "subjective": set(ID_FIELDS) | set(SUBJECTIVE_CODES) | {"s20aq06"},
         "welfare": set(ID_FIELDS) | set(NONNEGATIVE_WELFARE_FIELDS) | set(POSITIVE_WELFARE_FIELDS),
-        "weights": set(ID_FIELDS) | {"poids", "grappe"},
+        "weights": set(ID_FIELDS),
     }
     missing_columns = {}
     for name, table in tables.items():
         columns = set().union(*(set(row.keys()) for row in table["rows"])) if table["rows"] else set()
         missing_columns[name] = sorted(required_fields[name] - columns)
+        if name == "weights" and not (set(WEIGHT_FIELDS) & columns):
+            missing_columns[name].append("one_of:poids|hhweight")
 
     duplicate_or_missing_keys = any(
         table["duplicate_key_rows"] or table["missing_key_rows"]
@@ -117,8 +119,12 @@ def validate_ehcvm_tables(
         elif name == "welfare":
             field_rules.update({field: ("nonnegative", None) for field in NONNEGATIVE_WELFARE_FIELDS})
             field_rules.update({field: ("positive", None) for field in POSITIVE_WELFARE_FIELDS})
+            if any("hhweight" in row for row in table["rows"]):
+                field_rules["hhweight"] = ("positive", None)
         elif name == "weights":
-            field_rules["poids"] = ("positive", None)
+            for weight_field in WEIGHT_FIELDS:
+                if any(weight_field in row for row in table["rows"]):
+                    field_rules[weight_field] = ("positive", None)
         for field, (rule, allowed) in field_rules.items():
             invalid_count = missing_count = 0
             for row in table["rows"]:
@@ -151,15 +157,24 @@ def validate_ehcvm_tables(
         structural_blockers.append("no_common_household_keys")
     if any(unmatched_by_table.values()):
         structural_blockers.append("unmatched_household_keys")
-    if missing_values["weights"].get("poids", 0):
-        structural_blockers.append("missing_weight_values")
     if any(
         count
         for table in invalid_values.values()
         for field, count in table.items()
-        if field in {"poids", "hhweight"}
+        if field in WEIGHT_FIELDS
     ):
         structural_blockers.append("invalid_weight_values")
+    available_weight_fields = [
+        field for field in WEIGHT_FIELDS
+        if any(field in row for row in tables["weights"]["rows"])
+    ]
+    selected_weight_field = (
+        "poids" if "poids" in available_weight_fields
+        else "hhweight" if "hhweight" in available_weight_fields
+        else None
+    )
+    if selected_weight_field and missing_values["weights"].get(selected_weight_field, 0):
+        structural_blockers.append("missing_weight_values")
 
     data_quality_flags = [
         f"invalid_values:{table}:{field}:{count}"
@@ -219,6 +234,8 @@ def validate_ehcvm_tables(
             "official_strata_source_supplied": bool(official_strata_source),
             "variance_metadata_source_supplied": bool(variance_metadata_source),
             "region_by_residence_strata_inferred": False,
+            "weight_fields_available": available_weight_fields,
+            "weight_field_used_for_contract": selected_weight_field,
         },
         "privacy": {
             "microdata_written": False,
