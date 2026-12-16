@@ -33,6 +33,8 @@ class AlternativeHypothesisTests(unittest.TestCase):
         self.assertIn("x_psych_interaction", MODEL_FEATURES["H_INTERACTION"])
         self.assertIn("psych_sd_post_break", MODEL_FEATURES["H_REGIME"])
         self.assertIn("psych_mean_lag", MODEL_FEATURES["H_LAGGED_STATE"])
+        self.assertIn("NAIVE_PERSISTENCE", MODEL_FEATURES)
+        self.assertEqual(MODEL_FEATURES["NAIVE_PERSISTENCE"], ())
 
     def test_benchmark_is_reproducible_and_reports_null(self):
         kwargs = dict(seeds=3, sizes=(80,), base_seed=123, step=5)
@@ -45,6 +47,7 @@ class AlternativeHypothesisTests(unittest.TestCase):
         self.assertEqual(len(null), 1)
         self.assertIn("frequency_mae_gain_positive_vs_M0",
                       null[0]["models"]["H_COMBINED"])
+        self.assertIn("NAIVE_PERSISTENCE", null[0]["models"])
 
     def test_rejects_invalid_inputs(self):
         with self.assertRaises(ValueError):
