@@ -4,7 +4,7 @@
 
 ## 5.1. Une enquête n'est pas un simple tableau de réponses
 
-Une enquête de ménages est un dispositif de production de données. Les réponses observées dépendent de la population cible, de la base de sondage, du plan de sélection, du questionnaire, du mode de collecte, du calendrier, de la non-réponse et des procédures de traitement.
+Une enquête de ménages est un dispositif de production de données. Les manuels de méthodologie d'enquête et d'échantillonnage rappellent que la qualité d'une estimation dépend du plan, de la collecte et du traitement, pas seulement du nombre de réponses (Groves et al., 2009 ; Lohr, 2021). Les réponses observées dépendent de la population cible, de la base de sondage, du plan de sélection, du questionnaire, du mode de collecte, du calendrier, de la non-réponse et des procédures de traitement.
 
 Un fichier contenant des milliers de lignes ne garantit donc pas que les observations représentent la population souhaitée. Le volume de données ne remplace ni la qualité du plan ni la documentation de sa réalisation.
 
@@ -55,7 +55,7 @@ Les poids extrêmes peuvent aussi augmenter la variance. Le trimming ou la winso
 
 ## 5.5. Strates, grappes et variance d'échantillonnage
 
-La variance d'une estimation dépend du plan de sondage. Deux échantillons de même taille peuvent fournir des précisions différentes selon la stratification, le regroupement, les probabilités de sélection et les corrections appliquées.
+La variance d'une estimation dépend du plan de sondage. Les méthodes d'analyse des enquêtes complexes doivent intégrer les strates, grappes et poids selon le plan effectivement utilisé (Lumley, 2010). Deux échantillons de même taille peuvent fournir des précisions différentes selon la stratification, le regroupement, les probabilités de sélection et les corrections appliquées.
 
 La variance de Kish fondée sur les poids est parfois utilisée comme indicateur descriptif de taille effective. Elle ne remplace pas une variance complète tenant compte des strates et des unités primaires de sondage. La taille effective ne doit donc pas être interprétée comme le nombre réel d'observations indépendantes.
 
@@ -73,7 +73,7 @@ Les familles de méthodes comprennent notamment :
 - jackknife ou delete-a-group jackknife ;
 - bootstrap adapté au plan.
 
-Les formules de variance dépendent du schéma, du nombre de réplications, des facteurs globaux et individuels et de la convention de centrage. Il n'existe pas un facteur universel applicable à toutes les matrices de poids répliqués.
+Les formules de variance dépendent du schéma, du nombre de réplications, des facteurs globaux et individuels et de la convention de centrage. Les méthodes pratiques de conception et de pondération documentent ces procédures et leurs hypothèses (Valliant, Dever & Kreuter, 2018). Il n'existe pas un facteur universel applicable à toutes les matrices de poids répliqués.
 
 Le chercheur doit consulter la documentation officielle et conserver les métadonnées associées. Une covariance calculée avec des facteurs erronés peut produire une précision artificielle.
 
@@ -164,9 +164,11 @@ Une enquête est un processus d'observation construit, et non une fenêtre parfa
 
 Pour Psychobusiness, la rigueur commence avant la régression. Comprendre comment les données ont été produites est indispensable pour interpréter les indicateurs psychologiques, estimer leur incertitude et évaluer les modèles prédictifs. Sans cette documentation, la sophistication mathématique ne peut garantir la validité de l'inférence.
 
-## Références de travail à vérifier
+## Références bibliographiques — métadonnées vérifiées
 
-- Groves, R. M., et al. (2009). *Survey Methodology* (2nd ed.).
-- Lohr, S. L. (2021). *Sampling: Design and Analysis* (3rd ed.).
-- Lumley, T. (2010). *Complex Surveys: A Guide to Analysis Using R*.
-- Valliant, R., Dever, J. A., & Kreuter, F. (2018). *Practical Tools for Designing and Weighting Survey Samples* (2nd ed.).
+- Groves, R. M., Fowler, F. J., Couper, M. P., Lepkowski, J. M., Singer, E., & Tourangeau, R. (2009). *Survey Methodology* (2nd ed.). Hoboken, NJ: Wiley.
+- Lohr, S. L. (2021). *Sampling: Design and Analysis* (3rd ed.). Boca Raton, FL: CRC Press.
+- Lumley, T. (2010). *Complex Surveys: A Guide to Analysis Using R*. Hoboken, NJ: Wiley. https://doi.org/10.1002/9780470580066
+- Valliant, R., Dever, J. A., & Kreuter, F. (2018). *Practical Tools for Designing and Weighting Survey Samples* (2nd ed.). Cham: Springer. https://doi.org/10.1007/978-3-319-93632-1
+
+Les métadonnées bibliographiques ont été confrontées aux pages éditeurs et notices de catalogue. Les textes intégraux n'ont pas tous été consultés ; les références ne valent pas revue systématique.
