@@ -199,3 +199,18 @@ Le programme ne sera pas déclaré terminé par la seule réussite des workflows
 - Run CI `49914996752` : succès ; **68 tests** exécutés, smoke tests, moteur M0–M3, benchmark Monte-Carlo et artefact téléversé avec succès.
 
 **Suite :** authentifier le document officiel de plan de sondage et rapprocher les noms de poids de la version téléchargée ; préparer le crosswalk EHCVM1/EHCVM2 et les tests de données avant tout accès microdonnées.
+
+
+## Journal d'exécution — 16 décembre 2026, contrat EHCVM1 et poids multi-niveaux
+
+**Branche :** `research/ehcvm-crosswave-contract-v1` ; **PR #20** ouverte en brouillon, non fusionnée, empilée sur la PR #19.
+
+- Ajout d'un contrat EHCVM1 2018–2019 sur la clé ménage-vague `(grappe, menage, vague)`.
+- Distinction explicite entre `welfare.hhweight` (poids ménage, 6 171 lignes) et `ehcvm_ponderations.hhweight` (fichier documenté au niveau grappe, 540 lignes).
+- Aucune propagation automatique du poids grappe aux ménages.
+- Contrôle des doublons exacts, ménage répété à travers les vagues, couverture des grappes, valeurs des questions `s20q01–s20q06`, outcomes et non-appariements.
+- Les ménages non appariés sont signalés et comptés, non supprimés silencieusement.
+- Inférence design-based bloquée sans champ de strate officiel et documentation de variance.
+- CI run `49916013491` : succès ; 77 tests globaux et 10 tests EHCVM dédiés réussis ; smoke tests, moteur M0–M3, benchmark Monte-Carlo et artefact réussis.
+
+**Portée :** contrat logiciel et fixtures synthétiques uniquement ; aucune microdonnée réelle téléchargée ou analysée. La validation empirique temporelle reste conditionnée à l'accès autorisé, à l'harmonisation des définitions et à la vérification du panel.
