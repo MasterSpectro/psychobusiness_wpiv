@@ -223,6 +223,91 @@ Les analyses multivariées du programme CES documentent des structures descripti
 
 La conclusion raisonnable est donc celle d'un programme empirique prometteur mais encore en validation, et non celle d'une science déjà démontrée dans toutes ses dimensions.
 
+
+## Chapitre 5 — Ce qui compte comme preuve scientifique
+
+### 5.1. Une affirmation doit être reliée à une observation
+
+Une proposition théorique peut être cohérente et pourtant ne pas être soutenue par les données. Pour devenir une affirmation empirique, elle doit être reliée à une observation définie, à une mesure, à une population et à une méthode d'analyse.
+
+La chaîne de preuve comprend au minimum :
+1. une question précise ;
+2. une définition opérationnelle des concepts ;
+3. une source de données dont la provenance est connue ;
+4. des règles de nettoyage et d'exclusion documentées ;
+5. un modèle adapté à la question ;
+6. une quantification de l'incertitude ;
+7. des analyses de sensibilité ;
+8. une interprétation limitée par le dispositif.
+
+Une rupture dans cette chaîne peut modifier le sens du résultat. Une estimation numérique ne compense pas une variable mal définie ou un échantillon qui ne correspond pas à la population annoncée.
+
+### 5.2. Cinq types de résultats à distinguer
+
+**Résultat descriptif.** Il décrit les données observées : effectifs, distributions, taux de réponse, moyennes, dispersions et valeurs manquantes. Il permet de savoir ce que contient le fichier, pas nécessairement ce qui se passe dans la population entière.
+
+**Résultat associatif.** Il décrit une relation statistique entre variables, conditionnellement au modèle et à l'échantillon. Il peut être compatible avec plusieurs mécanismes, y compris la causalité inverse et les variables omises.
+
+**Résultat prédictif.** Il montre qu'un modèle prédit des observations non utilisées pour son ajustement. Il doit être comparé à une référence pertinente et évalué sur un holdout qui respecte la structure temporelle ou géographique.
+
+**Résultat de transportabilité.** Il montre que les relations ou performances se maintiennent dans une autre période, un autre pays ou une population distincte. La comparabilité des instruments et des populations doit être justifiée.
+
+**Résultat causal.** Il estime un effet sous un dispositif d'identification crédible et des hypothèses explicites. Une régression, même complexe, ne devient pas causale par la seule présence de contrôles ou d'effets fixes.
+
+Ces catégories peuvent se compléter, mais ne sont pas interchangeables.
+
+### 5.3. Ce qui ne constitue pas une preuve suffisante
+
+Plusieurs éléments sont utiles, mais ne suffisent pas à valider une théorie :
+- une valeur p inférieure à 0,05 dans un seul échantillon ;
+- un (R^2) élevé dans les données d'entraînement ;
+- une corrélation qui correspond à l'intuition de l'auteur ;
+- un modèle qui converge ;
+- une suite de tests logiciels réussis ;
+- une simulation Monte Carlo sans données empiriques correspondantes ;
+- un résultat répété après avoir choisi la spécification qui lui est favorable ;
+- un système d'intelligence artificielle qui produit une explication convaincante.
+
+Une CI verte montre que le code et les tests exécutés satisfont leurs conditions. Elle ne prouve pas que les variables mesurent le concept annoncé, que le modèle est bien identifié ou que l'hypothèse est vraie.
+
+### 5.4. La reproductibilité comme condition nécessaire
+
+Un résultat doit pouvoir être retracé jusqu'aux données et aux décisions qui l'ont produit. Cela suppose de conserver les versions des fichiers, leurs empreintes, le code, l'environnement, les paramètres, les journaux d'exécution et les rapports agrégés.
+
+La reproductibilité permet de vérifier qu'une analyse a été exécutée comme annoncé. Elle ne garantit pas que le protocole soit pertinent ou que l'interprétation soit valide. Un résultat peut être parfaitement reproductible et néanmoins biaisé.
+
+### 5.5. Préenregistrement et séparation des usages
+
+Le préenregistrement précise les hypothèses, variables, modèles, exclusions et critères de décision avant l'accès aux données confirmatoires. Il réduit la liberté analytique rétrospective et rend plus visible la distinction entre analyses confirmatoires et exploratoires.
+
+L'exploration reste essentielle : elle sert à découvrir des structures, détecter des anomalies et formuler de nouvelles hypothèses. Mais une hypothèse née d'une exploration doit être testée sur de nouvelles données ou dans un protocole indépendant avant d'être présentée comme confirmée.
+
+### 5.6. Triangulation et réplication
+
+La confiance augmente lorsque plusieurs approches indépendantes convergent : instruments distincts, sources différentes, périodes nouvelles, populations différentes et méthodes adaptées. La convergence ne signifie pas que toutes les études doivent produire exactement le même coefficient. Elle exige de comprendre pourquoi les résultats convergent ou divergent.
+
+Une réplication indépendante est plus informative qu'une multiplication de spécifications dans un même fichier. Une validation externe doit utiliser une source qui n'a pas servi à choisir le modèle et des critères définis avant l'analyse.
+
+### 5.7. La réfutabilité comme règle de travail
+
+Une hypothèse scientifique doit pouvoir échouer. Avant l'analyse, le chercheur doit préciser quel résultat l'amènerait à conclure que l'hypothèse n'est pas soutenue, que la mesure est insuffisante ou que le mécanisme doit être révisé.
+
+Psychobusiness ne doit pas être protégé contre les résultats contraires par une reformulation permanente de ses concepts. Si une mesure ne fonctionne pas, elle doit être corrigée ou abandonnée. Si une relation ne se réplique pas, sa portée doit être réduite. Si un indice n'a pas de structure valide, il ne doit pas être utilisé comme un construit.
+
+### 5.8. Un registre des preuves plutôt qu'un récit de succès
+
+Chaque résultat important doit être inscrit dans un registre qui indique :
+- la question et l'hypothèse ;
+- la source, la période et la population ;
+- la mesure et sa version ;
+- le modèle et l'estimand ;
+- l'estimation, l'incertitude et les métriques ;
+- le niveau de preuve atteint ;
+- les limites et les tests non réalisés ;
+- les décisions prises ensuite.
+
+Le registre évite qu'un résultat exploratoire soit présenté comme confirmatoire dans un chapitre ultérieur. Il conserve aussi la mémoire des résultats nuls et des corrections méthodologiques.
+
 ## Encadré — Le principe de preuve de Psychobusiness
 
 Psychobusiness ne sera crédible que si le programme accepte trois issues : confirmation partielle, révision ou réfutation. Les résultats nuls, les échecs de réplication et les limites de mesure doivent être publiés avec la même transparence que les résultats favorables.
