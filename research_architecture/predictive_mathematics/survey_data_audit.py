@@ -43,7 +43,7 @@ def audit_survey_csv(path, *, dataset_id, target_fields, predictor_fields,
         raise ValueError("target components cannot appear among predictors")
     if set(targets).intersection(predictors):
         raise ValueError("target fields cannot appear among predictors")
-    required = set(targets + predictors + (
+    required = set(targets + predictors + tuple(components) + (
         group_field, stratum_field, weight_field, timestamp_field
     ))
     if id_field:
