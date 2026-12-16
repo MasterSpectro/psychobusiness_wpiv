@@ -194,7 +194,7 @@ def _group_lasso_kkt_residual(x, y, beta, lam):
     for j in range(p):
         beta_norm = sqrt(sum(value * value for value in beta[j]))
         grad_norm = sqrt(sum(value * value for value in gradients[j]))
-        if beta_norm > 1e-12:
+        if beta_norm > 0.0:
             violation = sqrt(sum(
                 (gradients[j][k] + lam * beta[j][k] / beta_norm) ** 2
                 for k in range(q)
