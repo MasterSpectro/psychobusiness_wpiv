@@ -68,3 +68,12 @@ The new sensitivity run is a synthetic software stress test. It does not establi
 - `.github/workflows/ppm-survey-design.yml` : CI ciblée run `49745545137`, terminée avec succès le 16-12-2026.
 
 Cette interface ne constitue pas encore une inférence valide sur une enquête réelle : aucune métadonnée de plan ni aucun poids répliqué officiel n'est branché.
+
+## PPM V1.3 — propagation de l'incertitude psychométrique
+
+- `predictive_mathematics/measurement_uncertainty.py` : tirages Monte Carlo conditionnels à des matrices de covariance des indicateurs psychométriques.
+- `predictive_mathematics/tests/test_measurement_uncertainty.py` : identité sous covariance nulle, recalcul des variables dérivées, validation PSD, reproductibilité et contrat de sortie.
+- `docs/PPM_MEASUREMENT_UNCERTAINTY_V1.md` : méthode, contrat d'entrée, hypothèses et limites.
+- `.github/workflows/ppm-measurement-uncertainty.yml` : CI ciblée pour le nouveau module.
+
+La méthode accepte des matrices 3×3 par vague pour `psych_mean`, `psych_sd` et `psych_skew`. Les matrices peuvent être estimées à partir de poids répliqués officiels. Les erreurs entre vagues sont supposées indépendantes dans ce prototype ; les panels longitudinaux exigent une covariance intertemporelle conservée par réplications alignées. Aucune donnée réelle n'est branchée.
