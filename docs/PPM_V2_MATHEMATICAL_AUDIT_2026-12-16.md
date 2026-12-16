@@ -341,3 +341,16 @@ Cette modification renforce le diagnostic numérique ; elle ne transforme pas le
 ### 19.1 Classification des groupes actifs de très faible norme
 
 Un second cas limite concernait le seuil absolu de 10⁻¹² utilisé pour distinguer les groupes actifs des groupes nuls dans le contrôle KKT. Un coefficient non nul mais très petit pouvait être classé comme nul ; le test de sous-gradient d'un groupe nul ne vérifie alors plus la direction du sous-gradient exigée pour un groupe actif. La correction classe comme actif tout groupe dont la norme calculée est strictement positive (les groupes exactement nuls issus du seuillage proximal restent nuls). Un test construit un groupe actif de norme 10⁻¹⁴ dont la direction viole la stationnarité et vérifie que le résidu la détecte.
+
+
+## 20. Référence numérique indépendante pour plusieurs groupes
+
+Le cas analytique à un groupe ne permettait pas de vérifier les interactions entre plusieurs blocs de coefficients. Un test supplémentaire implémente, uniquement dans la suite de tests, une descente cyclique par blocs indépendante du solveur proximal de production. À chaque bloc, la minimisation conditionnelle possède une mise à jour fermée par seuillage groupé ; les résidus sont actualisés incrémentalement.
+
+Sur un panel synthétique déclaré, quatre prédicteurs et deux cibles, le test :
+- reconstruit les matrices standardisées à partir des paramètres d'entraînement du solveur ;
+- calcule une solution de référence par descente cyclique par blocs, avec un plafond d'itérations et un critère d'arrêt explicites ;
+- compare les valeurs de l'objectif convexe pénalisé du solveur proximal et de la référence ;
+- vérifie séparément les conditions KKT de la solution de référence, sans appeler le diagnostic KKT de production.
+
+Cette comparaison constitue un contrôle numérique indépendant sur un problème multi-groupes de petite dimension. Elle ne prouve pas l'unicité générale, ne remplace pas une validation sur données réelles et ne démontre aucune supériorité prédictive ou causale.
