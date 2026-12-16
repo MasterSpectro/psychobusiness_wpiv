@@ -1,5 +1,6 @@
 import sys
 import unittest
+import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
@@ -66,6 +67,18 @@ class SelectionStabilityTests(unittest.TestCase):
         )
         self.assertTrue(all(cell["convergence_rate"] == 1.0 for cell in result["cells"]))
         self.assertTrue(all(len(cell["seed_records"]) == 3 for cell in result["cells"]))
+        print("PPM_SELECTION_STABILITY_SUMMARY=" + json.dumps([
+            {
+                "scenario": cell["scenario"],
+                "penalty_ratio": cell["penalty_ratio"],
+                "mean_pairwise_jaccard": cell["mean_pairwise_jaccard"],
+                "psychological_selection_frequency": cell["psychological_selection_frequency"],
+                "psychological_support_recall": cell["psychological_support_recall"],
+                "psychological_false_positive_rate": cell["psychological_false_positive_rate"],
+                "mean_selected_group_count": cell["mean_selected_group_count"],
+            }
+            for cell in result["cells"]
+        ], sort_keys=True))
 
     def test_rejects_invalid_stability_design(self):
         with self.assertRaises(ValueError):
