@@ -55,3 +55,5 @@ Changes to the scientific foundation must be versioned and reviewed. Empirical r
 The new sensitivity run is a synthetic software stress test. It does not establish predictive validity on real survey data. Survey-weighted inference remains blocked until the full sample design (weights, strata, PSUs/replicate weights and nonresponse adjustments) is available.
 
 - `predictive_mathematics/PPM_SENSITIVITY_GRID_V1.md`: pre-specified effect/noise grid, origin density, holdout design and interpretation limits.
+
+- `../docs/PPM_REVALIDATION_2026-12-16.md`: MasterSpectro PPM CI provenance, V1.1 work and pending validation status.
