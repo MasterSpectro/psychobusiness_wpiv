@@ -77,6 +77,13 @@ class SelectionStabilityTests(unittest.TestCase):
                 "psychological_support_recall": cell["psychological_support_recall"],
                 "psychological_false_positive_rate": cell["psychological_false_positive_rate"],
                 "mean_selected_group_count": cell["mean_selected_group_count"],
+                "independent_lasso": {
+                    "mean_pairwise_jaccard": cell["independent_lasso"]["mean_pairwise_jaccard"],
+                    "psychological_selection_frequency": cell["independent_lasso"]["psychological_selection_frequency"],
+                    "psychological_support_recall": cell["independent_lasso"]["psychological_support_recall"],
+                    "psychological_false_positive_rate": cell["independent_lasso"]["psychological_false_positive_rate"],
+                    "mean_selected_group_count": cell["independent_lasso"]["mean_selected_group_count"],
+                },
             }
             for cell in result["cells"]
         ], sort_keys=True))
