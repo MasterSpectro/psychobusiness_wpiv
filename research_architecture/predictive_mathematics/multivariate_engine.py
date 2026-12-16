@@ -577,3 +577,35 @@ if __name__ == "__main__":
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, indent=2, sort_keys=True)+"\n", encoding="utf-8")
     print(json.dumps({"status": report["status"], "cells": report["n_cells"], "output": str(path)}))
+
+
+# Independent ridge adapter used by the fair-estimator comparison protocol.
+def fit_independent_ridge(rows, features, targets, penalty):
+    """Fit one standardized ridge model per target on the same training rows.
+
+    This adapter deliberately shares the existing train-only standardization
+    and closed-form ridge solver. It does not share coefficients or tuning
+    across targets; hyperparameter selection belongs to the caller.
+    """
+    features, targets = tuple(features), tuple(targets)
+    if not rows or not features or not targets:
+        raise ValueError("ridge requires non-empty rows, features, and targets")
+    if len(set(targets)) != len(targets):
+        raise ValueError("ridge targets must be unique")
+    if not isfinite(float(penalty)) or float(penalty) < 0:
+        raise ValueError("ridge penalty must be finite and non-negative")
+    return {
+        target: _fit_standardized(rows, features, target, float(penalty))
+        for target in targets
+    }
+
+
+def predict_independent_ridge(row, features, fitted_models):
+    """Predict each independently fitted ridge target using a common API."""
+    features = tuple(features)
+    if not features or not fitted_models:
+        raise ValueError("ridge prediction requires features and fitted models")
+    return {
+        target: _predict(row, features, fitted)
+        for target, fitted in fitted_models.items()
+    }
