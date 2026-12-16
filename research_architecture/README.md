@@ -107,3 +107,16 @@ Le banc V1.5 n'est qu'un falsificateur logiciel synthétique. Il ne démontre au
 - `data_sources/togo_pilot/variable_mapping_template.csv`: gabarit de dictionnaire de variables et de plan d'enquête.
 
 Aucune microdonnée n'est stockée dans GitHub. L'analyse réelle ne commencera qu'après validation du questionnaire, des codes, des dates, des poids, des strates et des grappes.
+
+
+## PPM V2 — multivariate predictive core
+
+A separate development branch, `research/ppm-v2-multivariate-core`, introduces:
+- `predictive_mathematics/multivariate_engine.py`: chronological ridge forecasting, nested in-window penalty selection, per-outcome metrics, a predeclared normalized joint score, macro and persistence baselines, and single-psychometric-variable ablations.
+- `predictive_mathematics/tests/test_multivariate_engine.py`: deterministic tests for predictor/outcome dimensional separation, ablations and DGP contracts.
+- `../docs/PPM_V2_MULTIVARIATE_PROGRAMME.md`: mathematical model taxonomy, falsification hypotheses and empirical validation contract.
+- `.github/workflows/ppm-v2-multivariate.yml`: dedicated synthetic CI benchmark.
+
+The initial synthetic suite declares ten mechanisms: null, shared latent signal, independent dimensions, suppressor structure, context interaction, nonlinearity, cross-lag, heterogeneity, correlated outcome innovations and a polarization proxy. It is a software stress test only. The current multi-output ridge has separable per-target losses; it does not yet establish an advantage for genuine multi-task learning. A subsequent stage must compare shared-rank/covariance models against independent target models.
+
+No CES/WPIV confirmatory analysis or microdata are modified or committed.
