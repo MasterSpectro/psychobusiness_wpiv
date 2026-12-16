@@ -6,3 +6,6 @@
 from research_architecture.predictive_mathematics.tests.test_multivariate_engine import (  # noqa: F401
     MultivariateEngineTests,
 )
+from research_architecture.predictive_mathematics.tests.test_selection_stability import (  # noqa: F401
+    SelectionStabilityTests,
+)
