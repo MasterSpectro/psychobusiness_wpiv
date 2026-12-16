@@ -105,3 +105,8 @@ La documentation officielle de la BCE limite l'usage des microdonnées CES aux f
 Le script `scripts/assemble_psychobusiness_book.py` assemble les six lots dans `book/PSYCHOBUSINESS_MANUSCRIPT_DRAFT.md`. Le workflow `.github/workflows/psychobusiness-book-assembly.yml` vérifie l'assemblage à chaque mise à jour d'un lot et publie un artefact consolidé. Une première consolidation de 30 chapitres et deux annexes est maintenant versionnée dans la branche du manuscrit.
 
 Le fichier consolidé reste un brouillon. La version finale exigera une relecture intégrale, une bibliographie unique vérifiée, une harmonisation du style, le contrôle des droits de publication des données CES et l'intégration des résultats de validation encore en cours.
+
+
+## Bibliographie et consolidation éditoriale
+
+Les références des lots sont regroupées dans `book/BIBLIOGRAPHIE_GENERALE.md`. Le script d'assemblage retire les listes de références locales des six lots et ajoute une bibliographie générale unique à la fin du manuscrit. Les références institutionnelles conservent leurs liens officiels ; les références bibliographiques doivent encore être contrôlées sur les pages de titre avant publication.
