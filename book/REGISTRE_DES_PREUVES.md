@@ -186,3 +186,15 @@ Ces résultats renforcent la preuve de deux ponts statistiques interblocs au sei
 Le run 49726995545 a audité 168 185 répondants. Les taux de bonnes réponses vont de 34,51 % (B5050) à 79,38 % (B5020). Le KR-20 des quatre items est 0,462 ; la corrélation de Spearman entre autoévaluation et score objectif est 0,204. Le fichier Background ne fournit pas de poids, donc l'analyse est non pondérée.
 
 **Décision :** ne pas présenter ces quatre items comme une échelle unidimensionnelle validée. Conserver les items, les réponses « ne sait pas » et l'autoévaluation comme indicateurs distincts ou score exploratoire clairement étiqueté. Rapport : `docs/FINANCIAL_KNOWLEDGE_RUN_49726995545.md`.
+
+
+## 20. CCA MasterSpectro — trois vagues terminées
+
+Les runs CCA bootstrap et LOCO CCA ont maintenant terminé les vagues 73, 76 et 81 :
+- 199/199 réplications bootstrap réussies par vague ;
+- les deux premières corrélations canoniques WGT ont des intervalles bootstrap entièrement positifs dans les trois vagues ;
+- LOCO CCA : les deux premières directions sont positives dans les 11 pays sur les trois vagues ;
+- après correction de Holm, la première composante est significative dans 11/11 pays pour chaque vague ; la deuxième dans 10/11 pays en vagues 73 et 76 et 11/11 en vague 81 ;
+- la troisième composante est faible et n'est pas retenue.
+
+Cette preuve soutient deux ponts statistiques interblocs reproductibles au sein de la CES, pas des facteurs psychologiques latents ni une causalité. Le LOCO utilise le centrage dans le pays test et n'est pas une prévision individuelle prospective sans calibration. Rapport consolidé : `docs/CCA_BOOTSTRAP_LOCO_MASTERSPECTRO_2026-12-16.md`.
