@@ -138,6 +138,6 @@ Le critère scientifique central est donc simple : chaque hypothèse doit pouvoi
 
 - Beck, N., Dovern, J., & Vogl, S. (2025). Mind the naive forecast! A rigorous evaluation of forecasting models for time series with low predictability. *Applied Intelligence*, 55, Article 395. https://doi.org/10.1007/s10489-025-06268-w
 - Kleen, O. (2024). Scaling and measurement error sensitivity of scoring rules for distribution forecasts. *Journal of Applied Econometrics*, 39(5), 833–849. https://doi.org/10.1002/jae.3056
-- Marcotte, É., Zantedeschi, V., Drouin, A., & Chapados, N. (2023). Regions of Reliability in the Evaluation of Multivariate Probabilistic Forecasts. *Proceedings of the 40th International Conference on Machine Learning*, PMLR 202, 23962–23980.
+- Marcotte, É., Zantedeschi, V., Drouin, A., & Chapados, N. (2023). Regions of Reliability in the Evaluation of Multivariate Probabilistic Forecasts. *Proceedings of the 40th International Conference on Machine Learning*, PMLR 202, 23958–24004.
 - Martin, G. M., Loaiza-Maya, R., Maneesoonthorn, W., Frazier, D. T., & Ramírez-Hassan, A. (2022). Optimal probabilistic forecasts: When do they work? *International Journal of Forecasting*, 38(1), 384–406. https://doi.org/10.1016/j.ijforecast.2021.05.008
 - Patton, A. J. (2020). Comparing Possibly Misspecified Forecasts. *Journal of Business & Economic Statistics*, 38(4), 796–809. https://doi.org/10.1080/07350015.2019.1585256
