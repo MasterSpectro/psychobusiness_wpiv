@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "project": "PPM_TOGO_EMPIRICAL_PILOT",
+  "status": "metadata_reviewed_raw_data_not_downloaded",
+  "privacy_rule": "Never commit respondent-level microdata or re-identification keys to this repository.",
+  "datasets": [
+    {
+      "dataset_id": "afrobarometer_togo_round10",
+      "title": "Togo Round 10 data (2025)",
+      "producer": "Afrobarometer",
+      "country": "Togo",
+      "reference_period": "Round 10; exact fieldwork dates to be verified from questionnaire and technical documentation",
+      "units": ["individual"],
+      "formats_advertised": ["CSV", "SAV"],
+      "metadata_url": "https://www.afrobarometer.org/survey-resource/togo-round-10-data-2024/",
+      "candidate_domains": ["economic perceptions", "lived experiences", "trust", "attitudes"],
+      "candidate_outcomes": [],
+      "survey_design_fields_to_verify": ["final_weight", "stratum", "primary_sampling_unit", "region"],
+      "limitations": ["Cross-sectional respondent sample; not an individual panel.", "Exact variable availability and item comparability require questionnaire/codebook review."],
+      "access_status": "public_download_subject_to_data_usage_policy",
+      "raw_data_downloaded": false
+    },
+    {
+      "dataset_id": "ehcvm_togo_2021_2022_v02",
+      "title": "Enquête Harmonisée sur les Conditions de Vie des Ménages, 2021-2022",
+      "producer": "INSEED Togo; World Bank; WAEMU Commission",
+      "reference_id": "TGO_2021_EHCVM-2_v02_M",
+      "country": "Togo",
+      "reference_period": "2021-10 to 2022-07; two seasonal waves",
+      "units": ["household", "individual", "community"],
+      "metadata_url": "https://microdata.worldbank.org/catalog/6279",
+      "candidate_domains": ["saving", "credit", "consumption", "food_security", "employment", "shocks", "subjective_poverty"],
+      "candidate_outcomes": [],
+      "survey_design_fields_to_verify": ["final_weight", "stratum", "primary_sampling_unit", "wave", "region"],
+      "limitations": ["Two waves cover distinct sample halves; do not treat as a household panel.", "Public-use confidentiality agreement applies.", "Variable and design-field names must be checked in DDI/codebook."],
+      "access_status": "public_use_microdata_with_confidentiality_agreement",
+      "raw_data_downloaded": false
+    },
+    {
+      "dataset_id": "global_findex_togo_2024",
+      "title": "The Global Findex Database 2025: Connectivity and Financial Inclusion in the Digital Economy",
+      "producer": "World Bank",
+      "reference_id": "TGO_2024_FINDEX_v02_M",
+      "country": "Togo",
+      "reference_period": "2024; repeated cross-sectional rounds also include 2011, 2014, 2017, 2021",
+      "units": ["individual", "country_aggregate"],
+      "metadata_url": "https://www.worldbank.org/en/publication/globalfindex/download-data",
+      "candidate_domains": ["account_ownership", "formal_saving", "borrowing", "digital_payments", "financial_resilience"],
+      "candidate_outcomes": [],
+      "survey_design_fields_to_verify": ["final_weight", "stratum", "primary_sampling_unit"],
+      "limitations": ["Five waves are not an annual time series.", "Country aggregates are not substitutes for individual microdata.", "Exact psychological items must be checked in the questionnaire."],
+      "access_status": "public_data",
+      "raw_data_downloaded": false
+    }
+  ]
+}
