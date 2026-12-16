@@ -41,9 +41,9 @@ Aucune famille ne reçoit de privilège théorique. PCA/PLS/CCA sont des outils 
 
 ## 4. Niveaux emboîtés préspécifiés
 
-- **M0** : variables macroéconomiques et institutionnelles disponibles.
+- **M0** : référence économique, institutionnelle et structurelle (macroéconomie, confiance/stabilité institutionnelles, éducation et ressources du ménage lorsque ces variables sont disponibles).
 - **M1** : M0 + vecteur psychométrique non agrégé ; chaque dimension conserve son identité.
-- **M2** : M1 + moments/distribution, interactions psychométriques préspécifiées et régularisation.
+- **M2** : M1 + dispersion, asymétrie et indicateurs de polarisation calculés au niveau de groupe à partir des microdonnées, puis termes non linéaires et interactions psychométriques préspécifiées. La variance seule ne démontre pas une distribution bimodale.
 - **M3** : M2 + retards, interactions contexte × psychologie et dynamique, seulement si leur horodatage est admissible.
 - **PSYCH_ONLY** : contrôle de la capacité propre du bloc psychologique.
 - **SINGLE_j** : ablation de chaque dimension pour vérifier que le gain conjoint dépasse la meilleure dimension seule.
@@ -102,7 +102,7 @@ Pour les probabilités, utiliser Brier/log-loss et calibration ; pour les distri
 
 ## 8. Banc logiciel initial
 
-`multivariate_engine.py` met en place ridge standardisée avec sélection du paramètre par validation chronologique interne, scores par cible, score conjoint préspécifié, références macro et persistance, ainsi que des ablations univariées. Le banc génère dix DGP : nul, facteur partagé, dimensions indépendantes, suppression, interaction, non-linéarité, cross-lag, hétérogénéité, innovations corrélées et proxy de polarisation.
+`multivariate_engine.py` met en place ridge standardisée avec sélection du paramètre par validation chronologique interne, scores par cible, score conjoint préspécifié, références macro/institutionnelles/structurelles et persistance, ainsi que des ablations univariées. Le moteur rejette les horodatages désordonnés, les valeurs non finies et toute comparaison qui ne conserve pas exactement les mêmes origines de prévision. Le banc génère dix DGP : nul, facteur partagé, dimensions indépendantes, suppression, interaction, non-linéarité, cross-lag, hétérogénéité, innovations corrélées et proxy de polarisation.
 
 **Limite majeure :** la première version compare des régressions ridge multi-sorties dont les pertes par cible sont séparables ; elle ne prétend pas encore démontrer un avantage d'apprentissage multi-tâches. Une extension distincte devra comparer covariance d'erreur, pénalisation de rang et partage de représentation aux modèles par cible indépendants.
 
