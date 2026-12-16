@@ -77,3 +77,7 @@ Cette interface ne constitue pas encore une inférence valide sur une enquête r
 - `.github/workflows/ppm-measurement-uncertainty.yml` : CI ciblée, run `49764206278` terminé avec succès ; artifact synthétique `16982511640` (30 cellules, 900 tirages).
 
 La méthode accepte des matrices 3×3 par vague pour `psych_mean`, `psych_sd` et `psych_skew`. Les matrices peuvent être estimées à partir de poids répliqués officiels. Les erreurs entre vagues sont supposées indépendantes dans ce prototype ; les panels longitudinaux exigent une covariance intertemporelle conservée par réplications alignées. Aucune donnée réelle n'est branchée.
+
+### V1.4 — covariance psychométrique conjointe
+
+Le module accepte désormais une matrice de covariance 3T×3T pour préserver les dépendances intertemporelles entre les indicateurs moyenne, écart-type et asymétrie. Les facteurs de Cholesky sont pré-calculés une fois par exécution. La voie 3×3 par vague reste disponible avec son hypothèse d'indépendance temporelle explicite. Voir `docs/PPM_JOINT_TEMPORAL_MEASUREMENT_UNCERTAINTY_V1.md`.
