@@ -89,8 +89,8 @@ def main():
             pred=np.asarray(fit.predict(xv.to_numpy()),float)
             mb=metrics(te[y],np.repeat(base,len(te)),wte)
             mm=metrics(te[y],pred,wte)
-            per_country[held]["outcomes"][y]={"country_only_baseline":mb,"background_model":mm,
-                "incremental_test_r2":(mm["weighted_r2"]-mb["weighted_r2"]) if mm["weighted_r2"] is not None and mb["weighted_r2"] is not None else None}
+            per_country[held]["outcomes"][y]={"training_weighted_mean_baseline":mb,"background_attributes_model":mm,
+                "test_weighted_r2_gain_vs_training_mean":(mm["weighted_r2"]-mb["weighted_r2"]) if mm["weighted_r2"] is not None and mb["weighted_r2"] is not None else None}
             collected[y]["actual"].extend(te[y].astype(float).tolist())
             collected[y]["baseline"].extend(np.repeat(base,len(te)).tolist())
             collected[y]["model"].extend(pred.tolist())
@@ -99,8 +99,10 @@ def main():
     for y,z in collected.items():
         pooled[y]={"country_only_baseline":metrics(z["actual"],z["baseline"],z["weights"]),
                    "background_model":metrics(z["actual"],z["model"],z["weights"])}
-        pooled[y]["incremental_weighted_r2"]=pooled[y]["background_model"]["weighted_r2"]-pooled[y]["country_only_baseline"]["weighted_r2"]
+        pooled[y]["pooled_weighted_r2_gain_vs_training_mean"]=pooled[y]["background_model"]["weighted_r2"]-pooled[y]["country_only_baseline"]["weighted_r2"]
     report={"status":"leave_one_country_out_wave81","wave":81,"n_complete":int(len(d)),
+      "baseline_definition":"Weighted mean outcome in the ten-country training sample; not a country-only baseline.",
+      "predictors":"Background attributes only; the held-out country is excluded from predictors.",
       "countries":countries,"country_results":per_country,"pooled_out_of_country_results":pooled,
       "guardrails":[
        "Each country is entirely excluded from model training and predicted from the other ten countries.",
