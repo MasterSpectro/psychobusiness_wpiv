@@ -188,3 +188,5 @@ La première exécution du workflow hebdomadaire contre la branche complète (`4
 La fixture a été corrigée sur la branche de recherche par le commit `c2a80c6bf5e9d298bb700811a1f9159810a901ae` : allocation valide à 100 points et proportions attendues recalculées. La macro measurement CI du nouveau commit (run 49729106203) est terminée avec succès. Le rerun WPIV pipeline (49729106214) et les deux exécutions de l'intégrité hebdomadaire (49729141523 et 49729165664) étaient encore en cours au dernier contrôle.
 
 Cette correction renforce la séparation entre un test logiciel défectueux et la validité de la fonction de production : la fonction a correctement rejeté la fixture non valide.
+
+Une troisième exécution de push-validation du même workflow (run 49729171924) a également terminé avec succès sur le commit courant de la branche automation.
