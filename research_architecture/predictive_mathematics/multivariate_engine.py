@@ -188,7 +188,7 @@ def _group_lasso_kkt_residual(x, y, beta, lam):
         for j in range(p)
     ]
     violations = []
-    scale = max([1.0, abs(lam)] + [
+    scale = max([1e-12, abs(lam)] + [
         sqrt(sum(value * value for value in row)) for row in gradients
     ])
     for j in range(p):
@@ -233,7 +233,7 @@ def _fit_multitask_group_lasso(rows, features, targets, penalty_ratio):
                      for k in range(q)] for j in range(p)]
     lambda_max = max(sqrt(sum(v*v for v in row)) for row in correlations)
     lam = penalty_ratio*lambda_max
-    if lambda_max < 1e-12:
+    if lambda_max == 0.0:
         zero_beta = [[0.0]*q for _ in range(p)]
         kkt = _group_lasso_kkt_residual(x, y, zero_beta, lam)
         return xmean, xscale, ymean, yscale, zero_beta, lam, 0, True, kkt
