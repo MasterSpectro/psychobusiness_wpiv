@@ -113,4 +113,8 @@ Le module `research_architecture/predictive_mathematics/measurement_uncertainty.
 
 Le protocole est documenté dans `docs/PPM_MEASUREMENT_UNCERTAINTY_V1.md`. Les matrices peuvent être obtenues à partir des poids répliqués officiels et des facteurs propres au plan. Le prototype suppose toutefois l'indépendance des erreurs entre vagues ; pour un panel longitudinal ou des échantillons chevauchants, il faudra préserver la covariance intertemporelle via des réplications alignées. La normale multivariée, l'incertitude des seules mesures psychométriques et la borne minimale de l'écart-type sont des hypothèses explicites.
 
-Tests ajoutés dans `research_architecture/predictive_mathematics/tests/test_measurement_uncertainty.py`. La CI dédiée est définie dans `.github/workflows/ppm-measurement-uncertainty.yml`. À la date de rédaction, le workflow n'a pas encore été confirmé comme terminé ; aucun résultat de validation CI n'est revendiqué ici. Aucun jeu de données réel n'est branché et aucune performance empirique n'est revendiquée.
+Tests ajoutés dans `research_architecture/predictive_mathematics/tests/test_measurement_uncertainty.py`. CI dédiée : run `49764206278`, terminée avec succès. Les six tests du module et les quatorze tests de régression du moteur PPM ont réussi.
+
+Le benchmark synthétique a exécuté 30 cellules (six DGP × cinq multiplicateurs de variance) et 900 tirages Monte Carlo. L'artifact `ppm-measurement-uncertainty-v1` est disponible sous l'ID `16982511640`, avec le SHA-256 `ca8eb823fa96a1025e76ac239b0d5b272694863e77a448b82ee8bbe87196d08f`. Il expire le 16 mars 2027.
+
+Cette réussite valide l'exécution reproductible du pipeline sur des données synthétiques, pas la qualité de matrices de covariance empiriques. Aucun jeu de données réel n'est branché et aucune performance empirique n'est revendiquée.
