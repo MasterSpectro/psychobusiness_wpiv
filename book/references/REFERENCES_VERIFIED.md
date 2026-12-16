@@ -68,3 +68,18 @@ Sources consultées :
 - https://www.sharonlohr.com/sampling-design-and-analysis-3e
 - https://onlinelibrary.wiley.com/doi/book/10.1002/9780470580066
 - https://link.springer.com/book/10.1007/978-3-319-93632-1
+
+## Chapitre 6 : références contrôlées au niveau des métadonnées
+
+| Référence | Métadonnées contrôlées | Source de contrôle | Statut |
+|---|---|---|---|
+| Dominitz & Manski (1997), *Using Expectations Data to Study Subjective Income Expectations* | *Journal of the American Statistical Association*, 92(439), 855–867. DOI 10.1080/01621459.1997.10474041 | Taylor & Francis | Métadonnées vérifiées |
+| Gneiting & Raftery (2007), *Strictly Proper Scoring Rules* | *Journal of the American Statistical Association*, 102(477), 359–378. DOI 10.1198/016214506000001437 | JASA / University of Washington | Métadonnées vérifiées |
+| Shannon (1948), *A Mathematical Theory of Communication* | *The Bell System Technical Journal*, 27(3), 379–423. DOI 10.1002/j.1538-7305.1948.tb01338.x | Wiley | Métadonnées vérifiées |
+| Manski (2004), *Measuring Expectations* | *Econometrica*, 72(5), 1329–1376. DOI 10.1111/j.1468-0262.2004.00537.x | Wiley / Econometrica | Vérifié au chapitre 2 |
+
+Sources consultées :
+- https://www.tandfonline.com/doi/abs/10.1080/01621459.1997.10474041
+- https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf
+- https://onlinelibrary.wiley.com/doi/10.1002/j.1538-7305.1948.tb01338.x
+- https://onlinelibrary.wiley.com/doi/10.1111/j.1468-0262.2004.00537.x
