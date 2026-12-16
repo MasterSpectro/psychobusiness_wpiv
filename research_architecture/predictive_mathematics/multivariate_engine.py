@@ -13,23 +13,26 @@ from random import Random
 TARGETS = ("outcome_economic", "outcome_financial")
 MACRO = ("macro_growth", "macro_inflation", "macro_employment")
 PSYCH = ("belief_confidence", "belief_uncertainty", "belief_expectation")
+STRUCTURAL = ("institutional_trust", "institutional_stability",
+              "demographic_education", "household_resources")
+DISTRIBUTION = ("belief_dispersion", "belief_skewness", "belief_polarization")
+BASELINE = MACRO + STRUCTURAL
+JOINT_FEATURES = PSYCH + DISTRIBUTION + (
+    "psych_confidence_sq", "psych_uncertainty_sq",
+    "psych_expectation_sq", "psych_confidence_uncertainty",
+    "psych_confidence_expectation", "psych_uncertainty_expectation",
+    "belief_polarization_sq",
+)
 BASE_FEATURES = {
-    "M0_MACRO": MACRO,
-    "M1_MACRO_PLUS_PSYCH_VECTOR": MACRO + PSYCH,
-    "M2_JOINT_DISTRIBUTION": MACRO + PSYCH + (
-        "psych_confidence_sq", "psych_uncertainty_sq",
-        "psych_expectation_sq", "psych_confidence_uncertainty",
-        "psych_confidence_expectation", "psych_uncertainty_expectation",
-    ),
-    "M3_DYNAMIC_INTERACTIONS": MACRO + PSYCH + (
-        "psych_confidence_sq", "psych_uncertainty_sq",
-        "psych_expectation_sq", "psych_confidence_uncertainty",
-        "psych_confidence_expectation", "psych_uncertainty_expectation",
+    "M0_MACRO": BASELINE,
+    "M1_MACRO_PLUS_PSYCH_VECTOR": BASELINE + PSYCH,
+    "M2_JOINT_DISTRIBUTION": BASELINE + JOINT_FEATURES,
+    "M3_DYNAMIC_INTERACTIONS": BASELINE + JOINT_FEATURES + (
         "lag_confidence", "lag_uncertainty", "lag_expectation",
         "macro_growth_x_confidence", "macro_inflation_x_uncertainty",
         "macro_employment_x_expectation",
     ),
-    "PSYCH_ONLY": PSYCH,
+    "PSYCH_ONLY": PSYCH + DISTRIBUTION,
 }
 RIDGE_GRID = (0.01, 0.1, 1.0, 10.0, 100.0)
 
@@ -40,9 +43,16 @@ class PanelRow:
     macro_growth: float
     macro_inflation: float
     macro_employment: float
+    institutional_trust: float
+    institutional_stability: float
+    demographic_education: float
+    household_resources: float
     belief_confidence: float
     belief_uncertainty: float
     belief_expectation: float
+    belief_dispersion: float
+    belief_skewness: float
+    belief_polarization: float
     lag_confidence: float
     lag_uncertainty: float
     lag_expectation: float
@@ -52,6 +62,7 @@ class PanelRow:
     psych_confidence_uncertainty: float
     psych_confidence_expectation: float
     psych_uncertainty_expectation: float
+    belief_polarization_sq: float
     macro_growth_x_confidence: float
     macro_inflation_x_uncertainty: float
     macro_employment_x_expectation: float
@@ -259,6 +270,13 @@ def generate_multivariate_panel(n=240, seed=20261216, scenario="shared_signal"):
     y1 = y2 = 0.0
     for t in range(n):
         macro = [rng.gauss(0, 1) for _ in range(3)]
+        institutional_trust = rng.gauss(0, 1)
+        institutional_stability = 0.4*institutional_trust + rng.gauss(0, 0.8)
+        demographic_education = rng.gauss(0, 1)
+        household_resources = 0.3*demographic_education + rng.gauss(0, 1)
+        belief_dispersion = max(0.05, 0.8 + 0.25*abs(rng.gauss(0, 1)))
+        belief_skewness = rng.gauss(0, 0.35)
+        belief_polarization = abs(rng.gauss(0, 1))
         latent = rng.gauss(0, 1)
         p1 = 0.65*latent + rng.gauss(0, 0.65)
         p2 = -0.25*latent + rng.gauss(0, 0.75)
@@ -285,20 +303,25 @@ def generate_multivariate_panel(n=240, seed=20261216, scenario="shared_signal"):
             effect1 = (0.7 if macro[2] > 0 else -0.2)*p1
             effect2 = (0.65 if macro[0] > 0 else -0.15)*p3
         elif scenario == "polarization_proxy":
-            effect1, effect2 = 0.5*(abs(p2)-0.7), 0.4*p2*p2
+            effect1, effect2 = 0.5*(belief_polarization-0.8), 0.4*belief_polarization*belief_polarization
         # Correlated outcome innovations are an explicit separate mechanism.
         e1, e2 = rng.gauss(0, 0.65), rng.gauss(0, 0.65)
         if scenario == "correlated_noise":
             common = rng.gauss(0, 0.55)
             e1 += common
             e2 += common
-        y1 = 0.25*y1 + 0.35*macro[0] - 0.2*macro[1] + effect1 + e1
-        y2 = 0.20*y2 + 0.25*macro[2] + 0.15*macro[1] + effect2 + e2
+        y1 = 0.25*y1 + 0.35*macro[0] - 0.2*macro[1] + 0.15*institutional_trust + 0.1*household_resources + effect1 + e1
+        y2 = 0.20*y2 + 0.25*macro[2] + 0.15*macro[1] + 0.1*institutional_stability + 0.1*demographic_education + effect2 + e2
         values = (p1, p2, p3)
         row = PanelRow(
             time=t, macro_growth=macro[0], macro_inflation=macro[1],
-            macro_employment=macro[2], belief_confidence=p1,
-            belief_uncertainty=p2, belief_expectation=p3,
+            macro_employment=macro[2], institutional_trust=institutional_trust,
+            institutional_stability=institutional_stability,
+            demographic_education=demographic_education,
+            household_resources=household_resources,
+            belief_confidence=p1, belief_uncertainty=p2, belief_expectation=p3,
+            belief_dispersion=belief_dispersion, belief_skewness=belief_skewness,
+            belief_polarization=belief_polarization,
             lag_confidence=previous[0], lag_uncertainty=previous[1],
             lag_expectation=previous[2],
             psych_confidence_sq=p1*p1, psych_uncertainty_sq=p2*p2,
