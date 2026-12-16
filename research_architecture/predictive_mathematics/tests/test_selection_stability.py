@@ -47,6 +47,26 @@ class SelectionStabilityTests(unittest.TestCase):
         self.assertIsNotNone(direct["psychological_support_recall"])
         self.assertIsNone(direct["psychological_false_positive_rate"])
 
+    def test_factorial_grid_covers_declared_scenarios_and_penalties(self):
+        result = run_selection_stability(
+            n=90,
+            seeds=3,
+            base_seed=161803,
+            scenarios=("null", "shared_signal", "independent_dimensions", "suppressor"),
+            penalty_ratios=(0.03, 0.1, 0.3),
+        )
+        self.assertEqual(result["n_cells"], 12)
+        self.assertEqual(
+            {cell["scenario"] for cell in result["cells"]},
+            {"null", "shared_signal", "independent_dimensions", "suppressor"},
+        )
+        self.assertEqual(
+            {cell["penalty_ratio"] for cell in result["cells"]},
+            {0.03, 0.1, 0.3},
+        )
+        self.assertTrue(all(cell["convergence_rate"] == 1.0 for cell in result["cells"]))
+        self.assertTrue(all(len(cell["seed_records"]) == 3 for cell in result["cells"]))
+
     def test_rejects_invalid_stability_design(self):
         with self.assertRaises(ValueError):
             run_selection_stability(n=79, seeds=2)
