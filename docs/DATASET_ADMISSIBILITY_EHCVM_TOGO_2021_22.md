@@ -26,6 +26,19 @@ Les dictionnaires publics recensent les fichiers ci-dessous. Les noms sont ceux 
 
 Les fichiers de consommation, d'épargne/crédit, de sécurité alimentaire et les questionnaires des deux vagues devront être examinés avant de figer les variables et les hypothèses. Les variables de niveau ménage et les réponses d'un répondant individuel ne doivent pas être fusionnées sans vérifier l'unité d'observation et les règles de réponse.
 
+## 3.1. Codage documenté des variables subjectives
+
+Les pages de dictionnaire documentent les modalités suivantes (les effectifs affichés par le catalogue sont des nombres de cas du fichier, pas des estimations représentatives de la population) :
+
+- `s20aq01` : perception du pays comme pauvre — Oui / Non / Ne sait pas.
+- `s20aq02` : niveau de vie compte tenu du revenu — Bien / Assez bien / Passablement / Difficilement / Ne sait pas.
+- `s20aq03` : comparaison aux voisins — Nettement mieux / Un peu mieux / Pareillement / Moins bien / Ne sait pas.
+- `s20aq04` : comparaison aux habitants de la capitale — mêmes catégories de comparaison, avec une modalité Non-concerné.
+- `s20aq05` : rang subjectif — Riche / Moyen / Pauvre / Très pauvre / Ne sait pas.
+- `s20aq06` : montant minimum mensuel nécessaire pour une vie décente — variable continue en FCFA selon le dictionnaire.
+
+Les modalités « Ne sait pas », « Non-concerné » et les valeurs manquantes doivent être traitées comme modalités non ordinales/non-réponses, jamais comme des rangs numériques. Les sens des échelles doivent être documentés explicitement avant tout score. Le montant `s20aq06` appelle une analyse de distribution et une règle préspécifiée pour les valeurs extrêmes ; aucun seuil de winsorisation ou transformation ne doit être choisi après observation des résultats.
+
 ## 3. Plan de sondage : éléments confirmés et informations manquantes
 
 Les métadonnées du catalogue indiquent :
