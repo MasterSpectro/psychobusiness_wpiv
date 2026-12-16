@@ -40,11 +40,11 @@ La composition du groupe peut évoluer. Si la part des ménages urbains augmente
 
 ## 3.4. Erreur écologique et erreur atomistique
 
-L'erreur écologique consiste à déduire des propriétés individuelles à partir d'associations observées entre groupes. Si les pays ayant une confiance institutionnelle moyenne plus élevée présentent également une croissance moyenne plus forte, on ne peut pas conclure que, dans chaque pays, les individus les plus confiants connaissent une croissance personnelle plus élevée. La relation agrégée peut refléter des facteurs institutionnels ou historiques.
+L'erreur écologique consiste à déduire des propriétés individuelles à partir d'associations observées entre groupes. La reconstruction de relations individuelles à partir de données agrégées constitue un problème d'inférence spécifique, qui ne peut être résolu par une simple lecture des corrélations entre groupes (King, 1997). Si les pays ayant une confiance institutionnelle moyenne plus élevée présentent également une croissance moyenne plus forte, on ne peut pas conclure que, dans chaque pays, les individus les plus confiants connaissent une croissance personnelle plus élevée. La relation agrégée peut refléter des facteurs institutionnels ou historiques.
 
 L'erreur atomistique procède dans l'autre sens : elle suppose que les relations observées entre individus décrivent nécessairement les relations entre groupes. Une association individuelle entre connaissance financière et épargne ne permet pas de déduire que les pays ayant un niveau moyen de connaissance plus élevé auront automatiquement un taux d'épargne supérieur.
 
-Ces deux erreurs sont évitées en définissant le niveau auquel l'hypothèse porte réellement. Une analyse multiniveau peut séparer les variations individuelles et collectives, mais elle ne rend pas automatiquement causale une relation. Le choix du niveau d'analyse doit précéder l'interprétation.
+Ces deux erreurs sont évitées en définissant le niveau auquel l'hypothèse porte réellement. Une analyse multiniveau peut séparer les variations individuelles et collectives, mais elle ne rend pas automatiquement causale une relation. Les modèles multiniveaux offrent un cadre pour représenter le regroupement et les variations entre contextes, sous réserve d'une spécification et d'un plan d'échantillonnage adaptés (Hox, Moerbeek & van de Schoot, 2017 ; Merlo et al., 2006). Le choix du niveau d'analyse doit précéder l'interprétation.
 
 ## 3.5. Décomposer les relations individuelles et collectives
 
@@ -87,7 +87,7 @@ La comparaison internationale requiert au minimum :
 - une analyse des valeurs manquantes et de la non-réponse ;
 - une évaluation de la comparabilité des mesures.
 
-L'invariance de mesure est particulièrement importante lorsque l'on compare des construits latents. Avant de comparer des moyennes de facteurs, il faut vérifier que la structure de mesure est suffisamment comparable entre groupes. Si les items ne fonctionnent pas de la même manière, une différence de score peut être difficile à interpréter.
+L'invariance de mesure est particulièrement importante lorsque l'on compare des construits latents. Elle constitue une condition méthodologique centrale pour interpréter les comparaisons de moyennes ou de relations entre groupes (Vandenberg & Lance, 2000). Avant de comparer des moyennes de facteurs, il faut vérifier que la structure de mesure est suffisamment comparable entre groupes. Si les items ne fonctionnent pas de la même manière, une différence de score peut être difficile à interpréter.
 
 L'invariance n'est pas une formalité à obtenir à tout prix. Un échec d'invariance peut révéler que le construit s'exprime différemment, que les items sont culturellement situés ou que le questionnaire ne mesure pas la même chose. Ce résultat doit être rapporté et peut justifier des comparaisons plus limitées.
 
@@ -139,10 +139,11 @@ Les niveaux individuel, collectif, temporel et institutionnel sont liés, mais i
 
 Psychobusiness doit donc considérer l'échelle d'analyse comme une partie de sa définition scientifique. Une relation n'a de sens qu'en référence à une unité, une population, une période et un contexte clairement établis.
 
-## Références de travail à vérifier
+## Références bibliographiques — métadonnées vérifiées
 
-- Firebaugh, G. (1978). A rule for inferring individual-level relationships from aggregate data.
-- Hox, J. J., Moerbeek, M., & van de Schoot, R. (2017). *Multilevel Analysis: Techniques and Applications*.
-- King, G. (1997). *A Solution to the Ecological Inference Problem: Reconstructing Individual Behavior from Aggregate Data*.
-- Merlo, J., et al. (2006). A brief conceptual tutorial of multilevel analysis in social epidemiology.
-- Vandenberg, R. J., & Lance, C. E. (2000). A review and synthesis of the measurement invariance literature.
+- Hox, J. J., Moerbeek, M., & van de Schoot, R. (2017). *Multilevel Analysis: Techniques and Applications* (3rd ed.). New York: Routledge.
+- King, G. (1997). *A Solution to the Ecological Inference Problem: Reconstructing Individual Behavior from Aggregate Data*. Princeton: Princeton University Press.
+- Merlo, J., Chaix, B., Ohlsson, H., Beckman, A., Johnell, K., Hjerpe, P., Råstam, L., & Larsen, K. (2006). A brief conceptual tutorial of multilevel analysis in social epidemiology: Using measures of clustering in multilevel logistic regression to investigate contextual phenomena. *Journal of Epidemiology and Community Health, 60*(4), 290–297. https://doi.org/10.1136/jech.2004.029454
+- Vandenberg, R. J., & Lance, C. E. (2000). A review and synthesis of the measurement invariance literature: Suggestions, practices, and recommendations for organizational research. *Organizational Research Methods, 3*(1), 4–70. https://doi.org/10.1177/109442810031002
+
+Les métadonnées bibliographiques ont été confrontées aux pages éditeurs, aux catalogues de bibliothèques ou aux bases biomédicales reconnues. Les textes intégraux n'ont pas tous été consultés ; les références ne valent pas revue systématique.
