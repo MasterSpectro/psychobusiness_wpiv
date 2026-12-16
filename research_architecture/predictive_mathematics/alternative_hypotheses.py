@@ -105,14 +105,33 @@ def generate_alternative_panel(n=240, seed=20261217, scenario="null", effect_sca
 def evaluate_candidate(rows, model, min_train=80, step=5):
     features = MODEL_FEATURES[model]
     errors, predictions = [], []
+    fallback_count = 0
     for train_idx, test_idx in rolling_origin_splits(
         len(rows), min_train=min_train, step=step
     ):
         train = [rows[i] for i in train_idx]
-        coefficients = None if model == "NAIVE_PERSISTENCE" else fit_ols(train, features)
+        coefficients = None
+        fallback_coefficients = None
+        if model not in ("NAIVE_PERSISTENCE", "M0_MACRO"):
+            try:
+                coefficients = fit_ols(train, features)
+            except ValueError as exc:
+                if str(exc) != "Singular design matrix":
+                    raise
+                # Predeclared fallback: when a candidate is not identifiable in
+                # the current expanding window, issue the macro-only M0 forecast.
+                fallback_coefficients = fit_ols(train, MODEL_FEATURES["M0_MACRO"])
+                fallback_count += len(test_idx)
+        elif model == "M0_MACRO":
+            coefficients = fit_ols(train, features)
         for i in test_idx:
             row = rows[i]
-            forecast = row.target_current if model == "NAIVE_PERSISTENCE" else predict(row, features, coefficients)
+            if model == "NAIVE_PERSISTENCE":
+                forecast = row.target_current
+            elif fallback_coefficients is not None:
+                forecast = predict(row, MODEL_FEATURES["M0_MACRO"], fallback_coefficients)
+            else:
+                forecast = predict(row, features, coefficients)
             errors.append(row.target_next - forecast)
             predictions.append((row.time, row.target_next, forecast))
     if not errors:
@@ -122,6 +141,7 @@ def evaluate_candidate(rows, model, min_train=80, step=5):
         "n_forecasts": len(errors),
         "mae": sum(abs(e) for e in errors) / len(errors),
         "rmse": math.sqrt(sum(e * e for e in errors) / len(errors)),
+        "fallback_forecasts_to_M0": fallback_count,
         "predictions": predictions,
     }
 
@@ -146,7 +166,7 @@ def run_alternative_benchmark(seeds=30, sizes=(180, 260), base_seed=20261217,
     for n in sizes:
         min_train = max(30, int(n * 0.4))
         for scenario in SCENARIOS:
-            scores = {m: {"mae": [], "rmse": []} for m in models}
+            scores = {m: {"mae": [], "rmse": [], "fallbacks": []} for m in models}
             counts = set()
             for offset in range(seeds):
                 rows = generate_alternative_panel(
@@ -161,6 +181,7 @@ def run_alternative_benchmark(seeds=30, sizes=(180, 260), base_seed=20261217,
                 for model, result in fitted.items():
                     scores[model]["mae"].append(result["mae"])
                     scores[model]["rmse"].append(result["rmse"])
+                    scores[model]["fallbacks"].append(result["fallback_forecasts_to_M0"])
             if len(counts) != 1:
                 raise RuntimeError("candidate models do not share a common forecast sample")
             baseline = scores["M0_MACRO"]["mae"]
@@ -174,6 +195,7 @@ def run_alternative_benchmark(seeds=30, sizes=(180, 260), base_seed=20261217,
                     "q05_mae_gain_vs_M0": _quantile(gains, 0.05),
                     "q95_mae_gain_vs_M0": _quantile(gains, 0.95),
                     "frequency_mae_gain_positive_vs_M0": sum(g > 0 for g in gains) / seeds,
+                    "mean_fallback_forecasts_to_M0": sum(scores[model]["fallbacks"]) / seeds,
                 }
             results.append({
                 "n": n, "scenario": scenario, "seeds": seeds,
