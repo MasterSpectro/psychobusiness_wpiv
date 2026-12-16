@@ -40,3 +40,5 @@ Les analyses confirmatoires WPIV françaises disponibles ne soutiennent pas H1 n
 - Chapitre 4 : premier brouillon rédigé dans `chapters/04_construits_indicateurs_validite.md`, couvrant les modèles réflexifs/formatifs, la fiabilité, la validité, l'invariance et les limites d'un indice global.
 
 - Chapitre 4 : premier brouillon rédigé dans `chapters/04_construits_indicateurs_validite.md`, avec références contrôlées au niveau des métadonnées.
+
+- Chapitre 5 : premier brouillon rédigé dans `chapters/05_enquetes_menages_et_panels.md`, couvrant les plans complexes, poids, réplications, non-réponse, panels, harmonisation et confidentialité.
