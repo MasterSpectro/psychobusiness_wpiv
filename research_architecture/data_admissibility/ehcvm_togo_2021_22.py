@@ -6,7 +6,7 @@ and field names, never household or respondent identifiers.
 """
 from __future__ import annotations
 
-from math import isclose, isfinite
+from math import isfinite
 from typing import Iterable, Mapping
 
 ID_FIELDS = ("grappe", "menage")
@@ -19,7 +19,7 @@ SUBJECTIVE_CODES = {
 }
 NONNEGATIVE_WELFARE_FIELDS = ("pcexp", "dtot")
 POSITIVE_WELFARE_FIELDS = ("zref",)
-WEIGHT_FIELDS = ("poids", "hhweight")
+WEIGHT_FIELDS = ("poids",)
 
 
 def _missing(value) -> bool:
@@ -175,18 +175,6 @@ def validate_ehcvm_tables(
     )
     if selected_weight_field and missing_values["weights"].get(selected_weight_field, 0):
         structural_blockers.append("missing_weight_values")
-    weight_alias_conflict_count = 0
-    if {"poids", "hhweight"}.issubset(available_weight_fields):
-        for row in tables["weights"]["rows"]:
-            poids = _finite_number(row.get("poids"))
-            hhweight = _finite_number(row.get("hhweight"))
-            if poids is not None and hhweight is not None and not isclose(
-                poids, hhweight, rel_tol=1e-9, abs_tol=1e-12
-            ):
-                weight_alias_conflict_count += 1
-        if weight_alias_conflict_count:
-            structural_blockers.append("conflicting_weight_alias_values")
-
     data_quality_flags = [
         f"invalid_values:{table}:{field}:{count}"
         for table, fields in invalid_values.items()
@@ -238,7 +226,6 @@ def validate_ehcvm_tables(
         "missing_value_counts": missing_values,
         "structural_blockers": structural_blockers,
         "data_quality_flags": data_quality_flags,
-        "weight_alias_conflict_count": weight_alias_conflict_count,
         "design_based_requirements": {
             "psu_field": "grappe",
             "weight_field": selected_weight_field,
