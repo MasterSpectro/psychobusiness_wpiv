@@ -11,6 +11,7 @@ from measurement_uncertainty import (
     draw_psychometric_panel,
     propagate_psychometric_uncertainty,
 )
+from measurement_uncertainty_benchmark import run_benchmark
 
 
 def covariance_panel(n, diagonal=(0.0, 0.0, 0.0)):
@@ -69,6 +70,20 @@ class MeasurementUncertaintyTests(unittest.TestCase):
         self.assertGreaterEqual(first["rolling_origin"]["frequency_gain_positive"], 0.0)
         self.assertLessEqual(first["rolling_origin"]["frequency_gain_positive"], 1.0)
         self.assertIn("not design-based confidence intervals", first["interpretation_limit"])
+
+    def test_synthetic_benchmark_grid_contract(self):
+        result = run_benchmark(n=100, n_draws=2, seed=77)
+        self.assertEqual(result["n_cells"], 30)
+        self.assertEqual(result["n_total_monte_carlo_draws"], 60)
+        self.assertEqual(result["status"], "synthetic_software_stress_test")
+        zero_cells = [
+            cell for cell in result["results"]
+            if cell["measurement_variance_multiplier"] == 0.0
+        ]
+        self.assertEqual(len(zero_cells), 6)
+        for cell in zero_cells:
+            summary = cell["result"]["rolling_origin"]["gain_mae_M0_minus_M3"]
+            self.assertAlmostEqual(summary["p05"], summary["p95"])
 
     def test_rejects_incomplete_covariance_panel_and_invalid_draw_count(self):
         with self.assertRaises(ValueError):
