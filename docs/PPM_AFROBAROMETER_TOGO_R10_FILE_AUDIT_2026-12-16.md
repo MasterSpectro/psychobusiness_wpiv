@@ -131,3 +131,35 @@ Répartition catégorielle pondérée parmi les 1 192 cas complets :
 Ces statistiques sont descriptives et calculées à partir du fichier fourni. Les pourcentages pondérés ne sont pas accompagnés d'intervalles de confiance respectant le plan de sondage, car les identifiants PSU/strates ne sont pas présents dans le CSV. Elles ne constituent pas un test prédictif ni une preuve de validité du modèle Psychobusiness.
 
 **Contrôle important :** la reproduction du score LPI est maintenant effectuée. Le blocage principal du protocole empirique reste l'absence des identifiants PSU/strates, nécessaire à la validation groupée prévue et à l'incertitude fondée sur le plan d'échantillonnage.
+
+
+## 9. Contrôle complémentaire du fichier SPSS (.sav) fourni
+
+Un second fichier, au format SPSS `.sav`, a été reçu et son dictionnaire interne ainsi que son en-tête binaire ont été examinés localement. L'examen a porté sur les métadonnées du dictionnaire, sans exporter ni publier de lignes répondants.
+
+| Élément | Résultat |
+|---|---|
+| Format / version | SPSS Statistics 30, format `$FL2` |
+| Date/heure inscrite dans l'en-tête | 14 février 2025, 15:23:43 |
+| Nombre de cas annoncé dans l'en-tête | 1 200 |
+| Variables du dictionnaire | 376 |
+| Compression | activée |
+| Index de pondération actif dans l'en-tête | 0 (aucune variable de pondération activée dans le fichier) |
+| Variable `WITHINWT` | présente, libellé « Facteur de pondération nationale » |
+| Variable `V373_A` | présente, libellé « Facteur de pondération nationale (nouveau) » |
+
+Les variables d'identification géographique visibles dans le dictionnaire comprennent `REGION`, `URBRUR` et `LOCATION` (libellé « Préfecture »). Les variables `EA_SVC_*`, `EA_FAC_*`, `EA_SEC_*` et `EA_ROAD` sont des caractéristiques de l'aire d'énumération, pas des identifiants PSU démontrés. Aucun nom de variable explicitement identifiable comme PSU, grappe, cluster ou strate n'a été trouvé parmi les 376 entrées.
+
+### Comparaison avec le CSV
+
+Le CSV précédemment audité comporte 373 colonnes et deux colonnes de poids nommées `withinwt_ea` et `withinwt_hh`. Le dictionnaire SPSS expose 376 variables, dont `WITHINWT` et `V373_A`, mais pas ces deux noms CSV exacts. Le fichier SPSS porte une date de février 2025 et ne peut donc pas être présumé strictement identique au CSV actualisé sans comparaison des données et des métadonnées de version.
+
+**Point de vigilance majeur :** le fait que le dictionnaire SPSS contienne des variables de poids ne signifie pas qu'elles soient appliquées comme poids actifs dans le fichier. L'index de pondération actif de l'en-tête vaut zéro. Il ne faut pas confondre ce réglage avec l'existence de colonnes de poids.
+
+L'examen actuel est un audit de dictionnaire/en-tête, pas une lecture complète des valeurs des 1 200 cas. La comparaison numérique des poids SPSS avec les deux poids du CSV reste à réaliser avec un lecteur SPSS compatible.
+
+### Décision après réception du SAV
+
+Le fichier SPSS reçu **ne résout pas le blocage PSU/strates** : aucune variable d'identification de grappe ou de strate n'a été trouvée dans son dictionnaire. Le split PSU et l'inférence design-based restent donc non exécutables à partir des deux fichiers fournis. Il faut une documentation de plan d'échantillonnage distincte ou une version enrichie contenant les identifiants de sélection, si Afrobarometer les communique.
+
+Le fichier `.sav` n'a pas été versé dans GitHub. Aucune donnée individuelle n'a été publiée.
