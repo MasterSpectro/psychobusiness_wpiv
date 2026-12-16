@@ -221,3 +221,17 @@ Le programme ne sera pas déclaré terminé par la seule réussite des workflows
 Le catalogue central UEMOA confirme 11 strates et 6 171 ménages pour l'EHCVM1 2018 et 11 strates et 6 462 ménages pour l'EHCVM2 2021/22. Le champ opérationnel de strate ménage n'est toujours pas identifié dans les dictionnaires publics des fichiers de pondérations. Les poids EHCVM1 sont distincts par niveau : le fichier `ehcvm_ponderations_tgo2018` comporte 540 lignes au niveau grappe, tandis que `ehcvm_welfare_tgo2018` contient `hhweight` au niveau ménage. Le contrat EHCVM1 respecte cette distinction et refuse toute propagation du poids grappe.
 
 Le modèle de demande de documentation officielle est disponible dans la branche PR #18 ; il n'a pas été envoyé. Il demande les définitions de strates, poids, variance, panel et harmonisation des vagues, sans solliciter de données nominatives.
+
+
+## Journal d'exécution — 16 décembre 2026, harmonisation EHCVM1/EHCVM2
+
+**Branche :** `research/ehcvm-subjective-harmonization-v1` ; **PR #21** ouverte en brouillon, non fusionnée, empilée sur la PR #20.
+
+- Crosswalk des six questions subjectives communes : `s20q01–s20q06` → `s20aq01–s20aq06`.
+- Les modalités « Ne sait pas » et « Non-concerné » restent des catégories explicites, non des rangs numériques.
+- Les cinq items catégoriels sont harmonisés sous des libellés canoniques ; les codes non documentés sont rejetés.
+- Le montant minimal décent est conservé brut, sans prétendre à sa comparabilité temporelle en l'absence d'audit des unités, prix, déflateurs et valeurs extrêmes.
+- Les identifiants ménage/grappe/vague et les items non communs ne sont pas copiés dans la sortie harmonisée.
+- Run CI `49916599926` : succès ; **84 tests globaux** et **10 tests EHCVM dédiés** réussis ; smoke tests, moteur M0–M3, benchmark Monte-Carlo et artefact réussis.
+
+**Portée :** harmonisation logicielle des modalités documentées ; aucune microdonnée réelle n'a été traitée et aucune équivalence empirique entre les éditions n'est encore démontrée.
