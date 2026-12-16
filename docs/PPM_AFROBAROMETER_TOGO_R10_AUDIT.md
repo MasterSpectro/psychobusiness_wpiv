@@ -1,7 +1,7 @@
 # Audit documentaire — Afrobarometer Togo Round 10
 
 **Audit documentaire :** 16 décembre 2026  
-**Données individuelles :** non téléchargées et non stockées dans GitHub.  
+**Données individuelles :** CSV officiel fourni par l'utilisateur et audité localement ; aucune microdonnée stockée dans GitHub.  
 **Statut :** questionnaire et codebook officiels consultés ; les noms des identifiants de grappe/strates et le dictionnaire du fichier brut restent à contrôler avant import.
 
 ## 1. Métadonnées vérifiées
@@ -70,3 +70,14 @@ Pour une vraie prévision temporelle, il faudra relier les réponses datées à 
 **Feu vert conditionnel** pour un benchmark transversal exploratoire et une étude de mesure des perceptions, sous réserve de validation des identifiants de plan et des règles de score.  
 **Feu rouge** pour toute revendication de prévision temporelle future à partir de R10 seul.  
 **Aucune microdonnée n'a été téléchargée, modifiée ou commitée.**
+
+
+## 6. Résultat de l'audit du CSV reçu le 16 décembre 2026
+
+Le contrôle du fichier local confirme 1 200 lignes, 373 colonnes, 1 200 identifiants répondants distincts, aucune cellule CSV vide et des dates valides du 14 au 30 novembre 2024. Les non-réponses sont toutefois représentées par des modalités textuelles (par exemple « Ne sait pas » et « Refuse de répondre »), donc le taux de cellules vides ne mesure pas le taux de non-réponse.
+
+Les champs `REGION`, `URBRUR`, `LOCATION.LEVEL.1`, `DATEINTR`, `withinwt_ea` et `withinwt_hh` sont présents. Aucun champ PSU/cluster/strate explicite n'a été identifié. `RESPNO` est un identifiant individuel unique et ne doit pas être détourné en PSU ; `LOCATION.LEVEL.1` ne doit pas être assimilé à une grappe. Le split PSU annoncé dans le protocole n'est donc pas réalisable avec ce CSV seul.
+
+Les modalités des items Q6, Q7A–Q7E et Q37A–Q37M sont des libellés textuels. Il faut une table de correspondance exacte et le traitement officiel des non-réponses avant toute conversion numérique. Q6 mesure l'anticipation déclarée des conditions économiques nationales à 12 mois ; Q7A–Q7E sont les cinq items rétrospectifs de pauvreté vécue. Aucun LPI n'a été calculé à ce stade.
+
+Le rapport détaillé, contenant uniquement des statistiques agrégées et l'empreinte SHA-256 du fichier, est dans `docs/PPM_AFROBAROMETER_TOGO_R10_FILE_AUDIT_2026-12-16.md`. Le CSV individuel n'est pas versionné.
