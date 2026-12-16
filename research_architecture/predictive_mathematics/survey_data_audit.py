@@ -147,7 +147,7 @@ if __name__ == "__main__":
     report = audit_survey_csv(source_path, **config)
     destination = Path(args.output)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(json.dumps(report, indent=2, sort_keys=True)+"\\n", encoding="utf-8")
+    destination.write_text(json.dumps(report, indent=2, sort_keys=True)+"\n", encoding="utf-8")
     print(json.dumps({
         "status": report["status"],
         "n_rows": report["n_rows"],
