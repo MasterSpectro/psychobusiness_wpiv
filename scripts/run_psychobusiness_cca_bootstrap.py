@@ -177,3 +177,6 @@ def main():
     print(json.dumps({"status":report["status"],"wave":WAVE,"n":len(x),"countries":len(report["countries"]),"bootstrap":B,"output":str(out.relative_to(ROOT))}))
 
 if __name__=="__main__":main()
+
+
+# Reproducibility note: CCA directions are statistical bridges, not latent psychological factors.
