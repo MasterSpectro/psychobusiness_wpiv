@@ -221,3 +221,24 @@ L'audit final CFA à un groupe et multigroupe ne valide pas le facteur réflexif
 À l'inverse, le pont « connaissances objectives ↔ incertitude anticipative » reçoit un soutien externe partiel dans le NY Fed SCE. Dans les périodes 2020–2024 (8 184 nouveaux répondants complets) et 2025–2026 (1 551), les corrélations pondérées entre scores de numératie/littératie et l'IQR des anticipations d'inflation sont négatives, avec IC bootstrap 95 % entièrement négatifs. Les régressions pondérées conservent ce signe après contrôle de l'âge, de l'éducation, du revenu, de la région et de la médiane anticipée d'inflation Q9_cent50. Une sensibilité utilisant log(Q9_var), avec les mêmes contrôles, confirme les six coefficients négatifs pour les trois scores dans les deux périodes. Le soutien externe partiel est donc robuste à deux mesures de dispersion. Cette analyse ne reproduit pas la CCA CES exacte et ne démontre aucune causalité.
 
 Rapport : [validation externe NY Fed SCE](psychobusiness_nyfed_sce_external_bridge_validation.md).
+
+
+## 7. Mise à jour du test WPIV longitudinal — run 49599603940 (15 décembre 2026)
+
+Le pipeline complet a terminé avec succès et ses rapports agrégés ont été audités dans `docs/WPIV_RUN_49599603940_RESULTS_AUDIT.md`. Cette exécution porte sur 231 240 lignes françaises auditées, 15 110 répondants dans le panel construit et 140 352 observations complètes pour les modèles principaux.
+
+### Résultat français confirmatoire
+
+Dans la spécification pondérée gelée, H1 (`U_it`) n'est pas soutenue : β = −0,2549, SE = 0,1786, p = 0,1536. H2 (`D_gt`) n'est pas soutenue : β = +0,00750, SE = 0,0299, p = 0,8019. Le test conjoint donne χ²(2) = 2,096, p = 0,3507. Les sensibilités à double regroupement ne changent pas cette conclusion (p = 0,161 pour U et p = 0,785 pour D).
+
+### Test prédictif
+
+Sur 12 825 observations temporellement tenues à l'écart, M3 obtient MAE = 3,3071 contre 3,3105 pour M0, mais RMSE = 7,5808 contre 7,5733. L'écart de MAE est d'environ 0,10 % et le RMSE se dégrade légèrement. Aucune amélioration prédictive matérielle n'est démontrée.
+
+### Résultats internationaux
+
+Les modèles groupés donnent une association négative de U_it : six pays β = −0,3642 (p = 0,000062), onze pays β = −0,2404 (p = 0,0183). Le désaccord D_gt n'est pas soutenu dans ces modèles (p = 0,764 et p = 0,792). Les tests de dispersion des coefficients nationaux ne détectent pas d'hétérogénéité statistiquement nette, sans prouver l'équivalence des pays. Les résultats par pays restent souvent imprécis ; ils doivent être qualifiés d'exploratoires. Une sensibilité stricte recalculant l'effectif effectif dans l'échantillon M3 exact conserve l'association négative groupée de U_it, mais ne soutient toujours pas D_gt.
+
+### Interprétation
+
+La preuve disponible est asymétrique : le signal international de U_it mérite réplication, mais le test confirmatoire français est nul et le holdout ne montre pas de gain prédictif utile. Les données disponibles ne démontrent pas une théorie causale générale ni un indice Psychobusiness global. Le programme doit maintenant privilégier la réplication indépendante, la validation externe, les tests prédictifs rolling-origin et la clarification de la comparabilité des instruments.
