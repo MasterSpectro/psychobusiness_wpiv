@@ -327,6 +327,7 @@ def generate_multivariate_panel(n=240, seed=20261216, scenario="shared_signal"):
             psych_confidence_sq=p1*p1, psych_uncertainty_sq=p2*p2,
             psych_expectation_sq=p3*p3, psych_confidence_uncertainty=p1*p2,
             psych_confidence_expectation=p1*p3, psych_uncertainty_expectation=p2*p3,
+            belief_polarization_sq=belief_polarization*belief_polarization,
             macro_growth_x_confidence=macro[0]*p1,
             macro_inflation_x_uncertainty=macro[1]*p2,
             macro_employment_x_expectation=macro[2]*p3,
