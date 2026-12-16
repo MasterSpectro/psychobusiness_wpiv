@@ -351,3 +351,18 @@ Rapport détaillé : `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md`. Re
 - **Limite :** l'adaptateur ne réalise pas encore de réglage imbriqué, ne définit pas `alpha_max` ni une grille commune, et ne constitue pas une comparaison empirique ou un benchmark complet. Les tests doivent être exécutés par CI avant toute acceptation.
 
 **Suite :** exécuter les tests PPM ciblés et le workflow CI ; implémenter ensuite le générateur déterministe de plis communs et les contrôles d'absence de fuite.
+
+
+## Journal d'exécution — 16 décembre 2026, génération des plis imbriqués communs
+
+**Branche :** `research/ppm-v2-nested-folds-v1`, empilée sur la PR #28.
+
+- Le CI de la PR #28 (run `49934606532`) est terminé avec succès : tous les jobs et étapes listés, dont les tests PPM, les contrats EHCVM/Global Findex et les benchmarks synthétiques, sont au vert.
+- Nouveau module `research_architecture/predictive_mathematics/nested_cv.py` : génération déterministe de plis K-fold répétés et de partitions imbriquées externes/internes. Les indices restent exprimés dans l'espace des lignes d'origine, ce qui facilite leur réutilisation identique par tous les estimateurs.
+- Les plis internes sont construits exclusivement à partir des indices d'entraînement externes. La fonction ne reçoit aucun modèle et ne réalise aucun réglage : elle ne peut donc pas consulter de résultat externe pour choisir un hyperparamètre.
+- Tests ajoutés : déterminisme, couverture complète et équilibrée des observations, disjonction train/test, confinement des plis internes dans le train externe et rejet de configurations invalides.
+- **Limite méthodologique explicite :** le K-fold aléatoire est destiné aux lignes échangeables/i.i.d. Il ne doit pas être utilisé pour des données temporelles ou groupées ; un plan de partition temporel/groupé distinct doit être préspécifié pour ces DGP.
+- Commits : module `cb45b1d8f6790ba2210b62f7e9c0c22471bb621a`, tests `7baff5c1c4b1285e62e9655928154f3dae950640`.
+- Validation CI de ce lot en attente au moment de la création de la PR ; aucun résultat de benchmark ou de validation empirique n'est revendiqué.
+
+**Suite :** vérifier le CI, puis implémenter le réglage imbriqué à perte primaire commune, avec réglage indépendant de G, L et R et prédiction de référence nulle. Ajouter les traces des hyperparamètres, les règles déterministes d'égalité et les métriques par cible.
