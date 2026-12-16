@@ -43,7 +43,8 @@ jobs:
           git add book/PSYCHOBUSINESS_MANUSCRIPT_DRAFT.md book/BOOK_AUDIT_REPORT.json
           if ! git diff --cached --quiet; then
             git commit -m "docs(book): refresh consolidated manuscript and audit report"
-            git push
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
           fi
 
       - name: Upload consolidated Markdown draft
