@@ -110,3 +110,8 @@ Le fichier consolidé reste un brouillon. La version finale exigera une relectur
 ## Bibliographie et consolidation éditoriale
 
 Les références des lots sont regroupées dans `book/BIBLIOGRAPHIE_GENERALE.md`. Le script d'assemblage retire les listes de références locales des six lots et ajoute une bibliographie générale unique à la fin du manuscrit. Les références institutionnelles conservent leurs liens officiels ; les références bibliographiques doivent encore être contrôlées sur les pages de titre avant publication.
+
+
+## État de consolidation
+
+Le manuscrit consolidé `book/PSYCHOBUSINESS_MANUSCRIPT_DRAFT.md` contient 30 chapitres, deux annexes et une bibliographie générale unique (environ 17 900 mots). Il est généré par le script d'assemblage et versionné dans cette branche. Il s'agit d'une version de travail complète en structure, pas encore d'une édition prête à publier.
