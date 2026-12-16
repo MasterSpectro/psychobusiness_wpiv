@@ -67,7 +67,7 @@ def generate_panel(n=500, seed=20261214, scenario="null", effect_scale=1.0,
         elif scenario == "nonlinear":
             effect = effect_scale * 0.95 * ((sd - 0.9) ** 2 - 0.20)
         elif scenario == "drift" and t >= n // 2:
-            effect = 0.95 * (sd - 0.9)
+            effect = effect_scale * 0.95 * (sd - 0.9)
         y_next = 0.35 * y + 0.65 * x + effect + rng.gauss(0, 0.45)
         rows.append(ForecastRow(
             time=t, x=x, psych_mean=observed_mean, psych_sd=observed_sd,
