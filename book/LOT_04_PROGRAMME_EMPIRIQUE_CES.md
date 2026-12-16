@@ -199,7 +199,7 @@ Les deux ponts retenus provisoirement sont :
 
 Ces résultats sont des combinaisons statistiques de variables hétérogènes. Ils ne valident ni une échelle de littératie financière (KR-20 = 0,462), ni des facteurs psychologiques réflexifs, ni une causalité. Le test LOCO CCA utilise les moyennes marginales du pays test pour le centrage ; il transporte des directions d'association intra-pays, mais ne constitue pas une prévision individuelle prospective sans calibration locale.
 
-Les résultats et leurs limites sont documentés dans `docs/INSTITUTIONAL_TRUST_BLOCK_WAVE80_RUN_49727001894.md`, `docs/FINANCIAL_KNOWLEDGE_RUN_49726995545.md`, `docs/CCA_BOOTSTRAP_LOCO_MASTERSPECTRO_2026-12-16.md`, `docs/psychobusiness_cca_wave81_full_loadings.md` et `docs/CCA_LOCO_WAVE81_RUN_49726853035.md`.
+Les résultats et leurs limites sont documentés dans `docs/INSTITUTIONAL_TRUST_BLOCK_WAVE80_RUN_49727001894.md`, `docs/ORDINAL_CFA_TRUST_INVARIANCE_RUN_49727008359.md`, `docs/FINANCIAL_KNOWLEDGE_RUN_49726995545.md`, `docs/CCA_BOOTSTRAP_LOCO_MASTERSPECTRO_2026-12-16.md`, `docs/psychobusiness_cca_wave81_full_loadings.md` et `docs/CCA_LOCO_WAVE81_RUN_49726853035.md`.
 
 ### 20.8. Pont externe avec la Survey of Consumer Expectations de la Federal Reserve Bank of New York
 
