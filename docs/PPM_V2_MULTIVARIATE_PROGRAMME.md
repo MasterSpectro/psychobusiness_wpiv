@@ -124,3 +124,27 @@ Un modèle n'est retenu que s'il :
 7. se transporte vers une période/population indépendante.
 
 Une simulation qui retrouve un mécanisme injecté ne satisfait aucun de ces critères empiriques. Les données togolaises ne seront utilisées qu'après audit du questionnaire, du dictionnaire, des dates de collecte, du plan de sondage, des poids et de l'admissibilité temporelle des variables.
+
+
+## 10. Validation transversale pondérée pour enquêtes
+
+Une enquête en coupe unique ne doit pas être injectée dans le moteur chronologique. Le module \`cross_sectional_engine.py\` évalue séparément la généralisation vers des grappes non vues :
+\[
+\mathcal I_{\mathrm{train}}\cap\mathcal I_{\mathrm{test}}=\varnothing
+\quad\text{au niveau des PSU, avec affectation des PSU à l'intérieur des strates.}
+\]
+Le modèle ridge pondéré minimise :
+\[
+\widehat B_\lambda=\arg\min_B
+\sum_{i\in\mathrm{train}}w_i(y_i-\alpha-x_i^\top B)^2
++\lambda\|B\|_2^2,
+\]
+avec centrage et mise à l'échelle estimés uniquement dans l'entraînement. Les scores MAE/RMSE pondérés décrivent la performance prédictive dans l'échantillon test ; ils ne sont pas des variances de sondage ni des intervalles de confiance design-based.
+
+Le module \`survey_data_audit.py\` lit un CSV local et produit uniquement des diagnostics agrégés, le hash SHA-256 du fichier, les comptes de valeurs manquantes, les contrôles de dates, de poids, d'identifiants et de cohérence PSU-strate. Le fichier individuel n'est ni copié ni transmis. Les fichiers SAV/Stata doivent être convertis localement selon les règles d'accès de la source. Les noms de PSU, strates et poids doivent venir du dictionnaire officiel ; le pipeline refuse de les deviner.
+
+## 11. État de maturité
+
+- **Implémenté et testé :** ridge chronologique, group lasso multi-tâches, ridge transversale pondérée avec holdout groupé, audit CSV local, DGP synthétiques.
+- **Catalogue théorique, comparateurs à implémenter :** elastic net, group penalties pondérées, modèles ordinaux, GAM/splines, forêts et boosting, PLS/CCA régularisées, régression à rang réduit, VAR/VARX, modèles d'état et switching, modèles bayésiens hiérarchiques, quantiles et distributions prédictives.
+- **Bloqué par l'accès et la structure des données :** exécution empirique Togo. Aucun résultat réel n'est calculé avant audit du fichier, de son horodatage, de son plan de sondage, des cibles et des conditions d'utilisation.
