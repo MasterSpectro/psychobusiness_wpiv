@@ -33,6 +33,6 @@ Les analyses confirmatoires WPIV françaises disponibles ne soutiennent pas H1 n
 - Chapitre 2 : premier brouillon rédigé dans `chapters/02_croyances_connaissances_perceptions_anticipations.md`. Il distingue connaissance, croyance, perception, attitude, confiance, anticipation, incertitude subjective, préférence, intention et comportement.
 - Les deux chapitres restent des versions de travail. Ils ne doivent pas être compilés dans le manuscrit complet avant audit bibliographique, cohérence terminologique et vérification des affirmations empiriques.
 
-- Registre des références du chapitre 2 : `references/REFERENCES_VERIFIED_CHAPTER_02.md`. Les métadonnées bibliographiques ont été contrôlées sur les pages éditeurs ou catalogues ; les textes intégraux n'ont pas tous été examinés.
+- Registre bibliographique des chapitres 2 et 3 : `references/REFERENCES_VERIFIED_CHAPTER_02.md`. Les métadonnées bibliographiques ont été contrôlées sur les pages éditeurs ou catalogues ; les textes intégraux n'ont pas tous été examinés.
 
 - Chapitre 3 : premier brouillon rédigé dans `chapters/03_niveaux_analyse_transportabilite.md`, couvrant les niveaux individuel, collectif, temporel et institutionnel, les erreurs écologique/atomistique, la décomposition within/between et la transportabilité.
