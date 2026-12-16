@@ -320,7 +320,8 @@ if __name__ == "__main__":
     from pathlib import Path
     parser = argparse.ArgumentParser()
     parser.add_argument("--n", type=int, default=180)
-    parser.add_argument("--seeds", type=int, default=12)\n    parser.add_argument("--step", type=int, default=4)
+    parser.add_argument("--seeds", type=int, default=12)
+    parser.add_argument("--step", type=int, default=4)
     parser.add_argument("--output", default="artifacts/ppm_v2_multivariate.json")
     args = parser.parse_args()
     report = run_dgp_suite(n=args.n, seeds=args.seeds, step=args.step)
