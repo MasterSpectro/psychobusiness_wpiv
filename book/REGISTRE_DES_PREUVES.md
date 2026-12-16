@@ -205,3 +205,10 @@ Cette preuve soutient deux ponts statistiques interblocs reproductibles au sein 
 Le run 49727001894 a terminé avec succès sur 18 679 cas complets et onze pays. L'ACP sur corrélations de Spearman pondérées donne 80,91 % de variance expliquée par le premier axe et un alpha standardisé de 0,941. Les deux moitiés stratifiées sont proches (alpha 0,943 et 0,939).
 
 **Interprétation :** forte cohérence descriptive du bloc dans cette vague. Ce n'est pas une preuve d'unidimensionnalité latente, de validité ou d'invariance. La CFA ordinale dédiée est en cours de réexécution ; jusqu'à son audit, ne pas produire de score latent ni comparer des moyennes nationales. Rapport : `docs/INSTITUTIONAL_TRUST_BLOCK_WAVE80_RUN_49727001894.md`.
+
+
+## 22. CFA ordinale du bloc confiance — terminée, conclusion prudente
+
+Le run 49727008359 a terminé l'analyse WLSMV des cinq items C8011 sur les vagues 74, 77 et 80. Le modèle configural présente un RMSEA robuste élevé (≈0,317), malgré des CFI robustes ≈0,988 et SRMR ≈0,028. Les modèles à seuils contraints ont des indices absolus plus favorables, mais les tests de différence rejettent les contraintes de seuils entre pays et entre vagues. L'égalité des charges est mieux soutenue temporellement (p=0,329) que par pays (p<0,001) ; le split-half est mitigé.
+
+**Décision :** l'invariance complète et un facteur réflexif unique ne sont pas établis. Garder les cinq items séparés ; ne pas publier de score latent ou comparer les moyennes latentes entre pays/vagues. Les analyses sont non pondérées et ne sont pas design-based. Rapport : `docs/ORDINAL_CFA_TRUST_INVARIANCE_RUN_49727008359.md`.
