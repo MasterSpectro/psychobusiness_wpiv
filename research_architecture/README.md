@@ -74,6 +74,6 @@ Cette interface ne constitue pas encore une inférence valide sur une enquête r
 - `predictive_mathematics/measurement_uncertainty.py` : tirages Monte Carlo conditionnels à des matrices de covariance des indicateurs psychométriques.
 - `predictive_mathematics/tests/test_measurement_uncertainty.py` : identité sous covariance nulle, recalcul des variables dérivées, validation PSD, reproductibilité et contrat de sortie.
 - `docs/PPM_MEASUREMENT_UNCERTAINTY_V1.md` : méthode, contrat d'entrée, hypothèses et limites.
-- `.github/workflows/ppm-measurement-uncertainty.yml` : CI ciblée pour le nouveau module.
+- `.github/workflows/ppm-measurement-uncertainty.yml` : CI ciblée, run `49764206278` terminé avec succès ; artifact synthétique `16982511640` (30 cellules, 900 tirages).
 
 La méthode accepte des matrices 3×3 par vague pour `psych_mean`, `psych_sd` et `psych_skew`. Les matrices peuvent être estimées à partir de poids répliqués officiels. Les erreurs entre vagues sont supposées indépendantes dans ce prototype ; les panels longitudinaux exigent une covariance intertemporelle conservée par réplications alignées. Aucune donnée réelle n'est branchée.
