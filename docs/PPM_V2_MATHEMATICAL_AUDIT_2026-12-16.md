@@ -311,3 +311,16 @@ Le critère de déplacement relatif des coefficients ne suffisait pas à établi
 Pour chaque groupe actif, il vérifie la stationnarité du gradient augmenté du sous-gradient de la pénalité ; pour chaque groupe nul, il vérifie que la norme du gradient ne dépasse pas lambda. Le statut convergé exige à la fois un déplacement relatif inférieur à 10⁻⁸ et un résidu KKT normalisé inférieur ou égal à 10⁻⁶. Le résidu est renvoyé avec les coefficients afin de rendre le diagnostic auditable.
 
 Un test analytique de petite dimension construit une solution satisfaisant exactement les conditions KKT pour un groupe actif et un groupe nul, puis vérifie qu'une solution nulle inadéquate est rejetée par le diagnostic. Ces tests doivent encore passer la CI sur la tête de branche courante. Le résidu KKT constitue un diagnostic numérique utile, non une preuve formelle d'exactitude en arithmétique flottante ni une validation empirique.
+
+
+## 18. Référence analytique indépendante — cas à un groupe
+
+Pour un seul groupe de prédicteurs standardisé avec \(X^\top X/n=1\), le problème multi-sortie se réduit à
+\[
+\min_{b\in\mathbb R^q}\frac{1}{2n}\lVert Y-Xb\rVert_2^2+\lambda\lVert b\rVert_2.
+\]
+En posant \(c=X^\top Y/n\), la solution fermée est
+\[
+b^*=\left(1-\frac{\lambda}{\lVert c\rVert_2}\right)_+c.
+\]
+Un test compare désormais le coefficient calculé par le solveur proximal à cette solution fermée sur des données synthétiques standardisées, pour deux sorties. Il contrôle aussi la pénalité sélectionnée, le statut de convergence et le résidu KKT. C'est une référence analytique exacte pour ce cas restreint ; elle ne remplace pas une comparaison à un solveur de référence sur des problèmes multi-groupes généraux.
