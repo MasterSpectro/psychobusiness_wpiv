@@ -138,7 +138,7 @@ def run_selection_stability(
                 for left, right in combinations(all_selected, 2)
             ]
             psych_support = set(
-                SCENARIO_SUPPORT[scenario]["psychological_support"]
+                (SCENARIO_SUPPORT[scenario]["psychological_support"] or [])
             )
             selected_psych = [
                 set(record["selected_psychological_groups"])
