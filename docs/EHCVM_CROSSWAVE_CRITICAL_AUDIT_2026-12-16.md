@@ -57,7 +57,7 @@ Action obligatoire : établir une note de comparabilité des agrégats de consom
 
 - Le contrat de schéma teste des fixtures synthétiques, pas les microdonnées ni les questionnaires.
 - Le module d'harmonisation valide les codes autorisés, mais ne vérifie pas lui-même l'équivalence sémantique inter-édition.
-- La fonction EHCVM2 accepte poids ou hhweight et sélectionne poids s'il est présent ; si les deux champs existent simultanément, le contrat ne contrôle pas leur égalité ou leur provenance. Il faudra signaler les deux champs et demander une décision fondée sur le dictionnaire, pas choisir silencieusement.
+- La fonction EHCVM2 accepte poids ou hhweight ; si les deux champs existent simultanément, une nouvelle règle bloque désormais l'analyse lorsque leurs valeurs diffèrent (tolérance numérique stricte). Deux tests couvrent les cas identiques et contradictoires. Cette garde n'établit toutefois pas que les deux noms sont des alias légitimes : leur provenance doit toujours être vérifiée dans les dictionnaires.
 - Le contrat EHCVM1 conserve des rôles distincts pour poids ménage et poids grappe, ce qui est une bonne protection, mais la signification et l'échelle de chacun doivent être confirmées.
 - Les tests de validation groupée sont contractuels ; il faudra encore vérifier l'absence de fuite dans le pipeline complet, notamment normalisation, imputation, sélection et tuning.
 - Le bootstrap par grappe pour la variabilité de performance ne remplace pas automatiquement la variance du plan de sondage.
