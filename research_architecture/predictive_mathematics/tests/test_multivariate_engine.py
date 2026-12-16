@@ -119,6 +119,14 @@ class MultivariateEngineTests(unittest.TestCase):
         residual = _group_lasso_kkt_residual(x, y, beta, 0.1e-10)
         self.assertGreater(residual, 0.8)
 
+    def test_group_lasso_kkt_normalization_detects_sub_floor_violation(self):
+        from multivariate_engine import _group_lasso_kkt_residual
+        x = [[1.0], [-1.0]]
+        y = [[1e-20], [-1e-20]]
+        beta = [[0.0]]
+        residual = _group_lasso_kkt_residual(x, y, beta, 0.1e-20)
+        self.assertGreater(residual, 0.8)
+
     def test_group_lasso_reports_convergence_and_zero_signal_solution(self):
         rows = generate_multivariate_panel(n=120, seed=62, scenario="null")
         features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
