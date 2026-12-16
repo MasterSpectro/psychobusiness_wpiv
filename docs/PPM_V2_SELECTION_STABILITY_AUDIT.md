@@ -86,3 +86,21 @@ Ces paramètres ne sont pas des paramètres estimés sur des données réelles. 
 La suite CI ajoute une grille exploratoire de quatre configurations (chargement latent × bruit psychologique : 0,5 ou 1,5), deux scénarios (nul et dimensions indépendantes), un ratio de pénalité (0,10) et deux graines par cellule, soit huit cellules. Les deux sélecteurs doivent converger dans chacune. La suite ne cherche pas à optimiser le modèle ni à sélectionner les paramètres qui produisent les meilleurs résultats ; elle vérifie la robustesse logicielle et documente les changements de comportement.
 
 La taille d'échantillon reste paramétrable via `n` et le CLI, mais la première grille de sensibilité ne croise pas encore plusieurs tailles. L'effet du bruit de résultat est paramétrable mais doit encore être intégré à une grille de sensibilité dédiée.
+
+
+## Résultats de la grille bruit × chargement latent
+
+Le run CI `49913515530` a réussi : 59 tests, smoke tests, moteur M0–M3, benchmark Monte-Carlo et téléversement de l'artefact du benchmark. La grille de sensibilité comprend huit cellules, deux scénarios, quatre couples de paramètres et deux graines par cellule.
+
+| Chargement latent | Bruit psychologique | FPR psychologique group lasso | FPR psychologique lasso indépendant | Jaccard group / lasso |
+|---:|---:|---:|---:|---:|
+| 0,5 | 0,5 | 0,833 | 0,833 | 0,90 / 0,90 |
+| 0,5 | 1,5 | 0,833 | 0,833 | 0,90 / 0,90 |
+| 1,5 | 0,5 | 0,833 | 0,667 | 0,90 / 1,00 |
+| 1,5 | 1,5 | 0,833 | 0,833 | 0,90 / 0,90 |
+
+Dans les quatre cellules du DGP `independent_dimensions`, le rappel du support direct est de 1,0 pour les deux méthodes. Les Jaccard de cette grille varient de 0,70 à 0,80 pour le group lasso et de 0,80 à 0,90 pour le lasso indépendant.
+
+**Interprétation prudente :** avec seulement deux graines par cellule, ces chiffres sont des diagnostics exploratoires très fragiles. Le taux élevé de sélection psychologique sous DGP nul persiste dans les quatre configurations ; aucun gradient monotone robuste attribuable au chargement latent ou au bruit n'est démontré. Les Jaccard fondés sur deux graines ne sont qu'une seule comparaison par cellule. Il faut davantage de graines, d'échantillons et de niveaux de bruit/colinéarité avant toute conclusion sur la robustesse statistique.
+
+**Statut :** les tests vérifient que le DGP paramétré, les deux sélecteurs et les contrôles de convergence fonctionnent sur la grille déclarée. Ils ne démontrent ni stabilité populationnelle, ni validité de mesure, ni prédiction réelle, ni causalité.
