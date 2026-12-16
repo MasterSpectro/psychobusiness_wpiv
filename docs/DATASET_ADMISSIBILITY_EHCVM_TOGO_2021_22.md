@@ -78,6 +78,19 @@ Le catalogue central UEMOA indique 11 strates pour l'EHCVM2 Togo (6462 ménages,
 - Fiche EHCVM2 Togo : https://phmecv.uemoa.int/nada/index.php/catalog/66
 - Copie documentaire à authentifier : https://fr.scribd.com/document/829694838/qsdf
 
+### Crosswalk provisoire des mesures subjectives
+
+| Domaine | EHCVM 2018–2019 | EHCVM 2021–2022 | Règle provisoire |
+|---|---|---|---|
+| Pays perçu comme pauvre | `s20q01` | `s20aq01` | Oui / Non / Ne sait pas ; comparer les codes après vérification du questionnaire |
+| Niveau de vie compte tenu du revenu | `s20q02` | `s20aq02` | Bien / Assez bien / Passablement / Difficilement / Ne sait pas |
+| Comparaison aux voisins | `s20q03` | `s20aq03` | Nettement mieux / Un peu mieux / Pareillement / Moins bien / Ne sait pas |
+| Comparaison à la capitale | `s20q04` | `s20aq04` | Même échelle, avec Non-concerné ; ne pas assimiler cette modalité à Ne sait pas |
+| Rang subjectif | `s20q05` | `s20aq05` | Riche / Moyen / Pauvre / Très pauvre / Ne sait pas |
+| Minimum mensuel pour une vie décente | `s20q06` | `s20aq06` | Variable continue ; comparabilité non acquise, vérifier unités, prix, valeurs extrêmes |
+
+Les autres items de section 20 ne sont pas automatiquement harmonisables : en 2018–2019, `s20q07–s20q13` portent notamment sur les difficultés à payer certaines dépenses et les causes de la pauvreté ; en 2021–2022, `s20aq07` porte sur la composition des charges couvertes par le montant jugé nécessaire. Ces variables doivent rester hors du noyau comparatif tant qu'une correspondance substantielle n'est pas démontrée.
+
 ### Réplication temporelle EHCVM1 → EHCVM2
 
 Un plan de réplication possible, à pré-enregistrer après accès :
