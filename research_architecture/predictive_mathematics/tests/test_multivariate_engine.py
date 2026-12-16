@@ -86,7 +86,7 @@ class MultivariateEngineTests(unittest.TestCase):
             BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
         )
         fitted = _fit_multitask_group_lasso(
-            rows[:24], features, ("outcome_economic", "outcome_financial"), 0.3
+            rows[:13], features, ("outcome_economic", "outcome_financial"), 0.3
         )
         self.assertTrue(fitted[-1], "solver must report convergence under collinearity and p>n")
         self.assertLessEqual(fitted[-2], 2000)
