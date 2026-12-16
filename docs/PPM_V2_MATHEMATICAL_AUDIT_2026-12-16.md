@@ -324,3 +324,10 @@ En posant \(c=X^\top Y/n\), la solution fermée est
 b^*=\left(1-\frac{\lambda}{\lVert c\rVert_2}\right)_+c.
 \]
 Un test compare désormais le coefficient calculé par le solveur proximal à cette solution fermée sur des données synthétiques standardisées, pour deux sorties. Il contrôle aussi la pénalité sélectionnée, le statut de convergence et le résidu KKT. C'est une référence analytique exacte pour ce cas restreint ; elle ne remplace pas une comparaison à un solveur de référence sur des problèmes multi-groupes généraux.
+
+
+## 19. Référence numérique indépendante — plusieurs groupes
+
+Un test supplémentaire compare le solveur proximal multi-sorties à un algorithme cyclique indépendant de descente par blocs, implémenté uniquement dans la suite de tests et limité à un petit problème synthétique. À chaque mise à jour, le bloc d'un prédicteur est recalculé par seuillage groupé exact conditionnellement aux autres blocs. Le test compare les coefficients et la valeur de l'objectif pénalisé entre les deux méthodes, en plus d'exiger le statut convergé et un résidu KKT acceptable du solveur proximal.
+
+Cette comparaison est indépendante de l'algorithme proximal mais reste une validation numérique sur données synthétiques et dimensions réduites. La descente par blocs est elle-même itérative ; sa convergence est contrôlée explicitement et son plafond de balayages provoque un échec de test plutôt qu'une acceptation silencieuse. Elle ne constitue pas une validation empirique du modèle ni une garantie de sélection correcte des variables sur des données réelles.
