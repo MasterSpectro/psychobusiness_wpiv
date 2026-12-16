@@ -19,6 +19,7 @@ Audit des workflows déjà lancés sur le dépôt privé `MasterSpectro/psychobu
 | PPM poids répliqués V1.2 | 49745545137 | `research/ppm-survey-weights-prototype` | `replicate-weight-tests` | tests ciblés |
 | PPM contract CI | 49745552000 | `research/ppm-survey-weights-prototype` | `contract-tests` | — |
 | PPM incertitude psychométrique V1.3 | 49764206278 | `research/ppm-survey-weights-prototype` | tests, régression moteur, benchmark | 16982511640 |
+| PPM covariance temporelle conjointe V1.4 | 49765063130 | `research/ppm-survey-weights-prototype` | tests, régression moteur, benchmark | 16983375465 |
 
 Les artifacts WPIV, reviewer, CCA et temporal indiqués ci-dessus ont une expiration annoncée au 23 décembre 2026 ou au 15 janvier 2027 selon le run. Les artifacts PPM V1.1 expirent en janvier 2027 ; l'artifact PPM V1.3 expire le 16 mars 2027. Il faut télécharger et archiver localement les livrables nécessaires avant leur expiration.
 
@@ -30,6 +31,7 @@ Les artifacts WPIV, reviewer, CCA et temporal indiqués ci-dessus ont une expira
 - Temporal holdout : artifact `16971853276`, SHA-256 `a5b6849e149813fa392bff58f6c3045708a84761874e5b69780efca4f4e413b8`.
 - Leave-one-country-out : artifact `16972461869`, SHA-256 `0fd6d6c73b5c26dd3906693a9f539f4900e3a9a0370318ca3f3beab1fc1ae7e3`.
 - PPM V1.3 : artifact `16982511640`, SHA-256 `ca8eb823fa96a1025e76ac239b0d5b272694863e77a448b82ee8bbe87196d08f`.
+- PPM V1.4 : artifact `16983375465`, SHA-256 `8a06edc022fe13b1bb3fb0d00de0a7f2ce7accc526d8605af860d50f364438df`.
 
 ## PR et gouvernance
 
