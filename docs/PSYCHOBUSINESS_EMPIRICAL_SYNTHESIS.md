@@ -242,3 +242,14 @@ Les modèles groupés donnent une association négative de U_it : six pays β = 
 ### Interprétation
 
 La preuve disponible est asymétrique : le signal international de U_it mérite réplication, mais le test confirmatoire français est nul et le holdout ne montre pas de gain prédictif utile. Les données disponibles ne démontrent pas une théorie causale générale ni un indice Psychobusiness global. Le programme doit maintenant privilégier la réplication indépendante, la validation externe, les tests prédictifs rolling-origin et la clarification de la comparabilité des instruments.
+
+
+## 8. Validation prédictive supplémentaire — Background–Monthly
+
+Le holdout temporel strict vague 73 → vague 81 (run 49724879009) utilise 19 364 observations d'entraînement et 19 272 de test, dont 10 895 nouveaux répondants absents de la vague d'entraînement. Le modèle Background + pays améliore le R² pondéré sur les six issues par rapport au modèle pays seul, mais les gains varient fortement : parmi les nouveaux répondants, ils sont de +4,09 points pour l'anticipation des prix, +4,72 pour l'incertitude prix, +0,37 pour l'anticipation immobilière, +2,78 pour l'incertitude immobilière, presque nul pour l'anticipation des revenus et +3,46 pour l'incertitude des revenus. Rapport : `docs/BACKGROUND_MONTHLY_TEMPORAL_HOLDOUT_RUN_49724879009.md`.
+
+## 9. Validation leave-one-country-out
+
+Le run 49725489963 entraîne chaque modèle sur dix pays et le teste sur le pays entièrement laissé de côté. Avec un benchmark démographique, l'ajout de variables Background améliore le R² pondéré sur quatre issues sur six : anticipation des prix (+0,0284), incertitude prix (+0,0215), incertitude immobilière (+0,0170) et incertitude revenus (+0,0166). Il n'améliore pas les anticipations immobilières ni les anticipations de revenus. Rapport : `docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md`.
+
+Ces deux tests soutiennent la valeur prédictive de certaines caractéristiques Background pour certaines distributions d'anticipations dans la CES. Ils ne démontrent pas que toutes les dimensions Psychobusiness prédisent tous les résultats, et ne valident pas directement les mesures WPIV U_it/D_gt. Le LOCO reste une validation géographique interne à la même enquête et les différences de performance n'ont pas encore d'intervalles d'incertitude.
