@@ -69,6 +69,32 @@ class MultivariateEngineTests(unittest.TestCase):
             )
 
 
+
+    def test_group_lasso_matches_one_group_closed_form_reference(self):
+        rows = generate_multivariate_panel(n=100, seed=64, scenario="shared_signal")[:80]
+        feature = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"][0]
+        targets = ("outcome_economic", "outcome_financial")
+        fitted = _fit_multitask_group_lasso(rows, (feature,), targets, 0.3)
+
+        x_raw = [float(getattr(row, feature)) for row in rows]
+        x_mean = sum(x_raw) / len(x_raw)
+        x_sd = (sum((value-x_mean)**2 for value in x_raw) / len(x_raw)) ** 0.5
+        z = [(value-x_mean)/x_sd for value in x_raw]
+        correlations = []
+        for target in targets:
+            y_raw = [float(getattr(row, target)) for row in rows]
+            y_mean = sum(y_raw) / len(y_raw)
+            y_sd = (sum((value-y_mean)**2 for value in y_raw) / len(y_raw)) ** 0.5
+            y_z = [(value-y_mean)/y_sd for value in y_raw]
+            correlations.append(sum(a*b for a, b in zip(z, y_z))/len(rows))
+        correlation_norm = sum(value*value for value in correlations) ** 0.5
+        expected = [(1.0-0.3)*value for value in correlations]
+        self.assertTrue(fitted[-2], "solver must satisfy its convergence checks")
+        self.assertLessEqual(fitted[-1], 1e-6)
+        for actual, reference in zip(fitted[4][0], expected):
+            self.assertAlmostEqual(actual, reference, places=6)
+        self.assertAlmostEqual(fitted[5], 0.3*correlation_norm, places=10)
+
     def test_group_lasso_kkt_residual_checks_active_and_zero_groups(self):
         from multivariate_engine import _group_lasso_kkt_residual
         x = [[1.0, 0.0], [0.0, 1.0]]
