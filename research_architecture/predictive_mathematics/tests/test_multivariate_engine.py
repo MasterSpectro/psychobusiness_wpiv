@@ -1,5 +1,6 @@
 import sys
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
@@ -42,6 +43,17 @@ class MultivariateEngineTests(unittest.TestCase):
         self.assertEqual(result["n_scenarios"], 10)
         self.assertEqual(result["n_cells"], 10)
         self.assertEqual(result["status"], "synthetic_software_stress_test")
+
+    def test_rejects_unsorted_duplicate_and_nonfinite_panel_values(self):
+        rows = generate_multivariate_panel(n=90, scenario="null")
+        with self.assertRaises(ValueError):
+            evaluate_multivariate([rows[1], rows[0]] + rows[2:], min_train=30)
+        duplicated = [rows[0], replace(rows[1], time=rows[0].time)] + rows[2:]
+        with self.assertRaises(ValueError):
+            evaluate_multivariate(duplicated, min_train=30)
+        invalid = [replace(rows[0], belief_uncertainty=float("nan"))] + rows[1:]
+        with self.assertRaises(ValueError):
+            evaluate_multivariate(invalid, min_train=30)
 
     def test_rejects_invalid_panel_and_target(self):
         with self.assertRaises(ValueError):
