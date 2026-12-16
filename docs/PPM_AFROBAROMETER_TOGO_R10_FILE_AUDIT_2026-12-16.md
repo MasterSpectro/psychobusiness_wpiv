@@ -135,7 +135,7 @@ Ces statistiques sont descriptives et calculées à partir du fichier fourni. Le
 
 ## 9. Contrôle complémentaire du fichier SPSS (.sav) fourni
 
-Un second fichier, au format SPSS `.sav`, a été reçu et son dictionnaire interne ainsi que son en-tête binaire ont été examinés localement. L'examen a porté sur les métadonnées du dictionnaire, sans exporter ni publier de lignes répondants.
+Un second fichier, au format SPSS `.sav`, a été reçu et son dictionnaire interne ainsi que son en-tête binaire ont été examinés localement. L'examen a porté sur les métadonnées du dictionnaire, sans exporter ni publier de lignes répondants. Son empreinte SHA-256 est `6a2b96630ed1f54a2d3d1d20aa18da11681c952f10d909785bf92b413189fabb`.
 
 | Élément | Résultat |
 |---|---|
