@@ -148,3 +148,40 @@ Le module \`survey_data_audit.py\` lit un CSV local et produit uniquement des di
 - **Implémenté et testé :** ridge chronologique, group lasso multi-tâches, ridge transversale pondérée avec holdout groupé, audit CSV local, DGP synthétiques.
 - **Catalogue théorique, comparateurs à implémenter :** elastic net, group penalties pondérées, modèles ordinaux, GAM/splines, forêts et boosting, PLS/CCA régularisées, régression à rang réduit, VAR/VARX, modèles d'état et switching, modèles bayésiens hiérarchiques, quantiles et distributions prédictives.
 - **Bloqué par l'accès et la structure des données :** exécution empirique Togo. Aucun résultat réel n'est calculé avant audit du fichier, de son horodatage, de son plan de sondage, des cibles et des conditions d'utilisation.
+
+
+## 12. Comparaison statistique des prévisions et règle de décision
+
+Pour deux modèles A et B évalués aux mêmes origines, définir la différence de perte :
+\[
+d_t=L(e_{A,t})-L(e_{B,t}).
+\]
+Alors \(\bar d>0\) favorise B. Les erreurs doivent être appariées sur les mêmes dates, horizons, cibles et observations. Pour des horizons qui se chevauchent, \(d_t\) est autocorrélé : l'incertitude doit tenir compte de cette dépendance, par exemple via une variance HAC/Newey-West et un test de Diebold-Mariano corrigé en petit échantillon, ou un bootstrap par blocs temporels. Une comparaison de moyennes naïve des erreurs n'est pas valide dans ce cas.
+
+Pour plusieurs cibles, conserver les pertes propres à chaque cible. Une perte agrégée n'est admissible que si ses poids et normalisations sont préspécifiés avant le test final. Le gain doit aussi dépasser un seuil de pertinence opérationnelle \(\delta_{\min}\), défini avant analyse :
+\[
+\text{retenir B seulement si } \bar d > \delta_{\min}
+\]
+et si la stabilité, la calibration et les contrôles de robustesse sont satisfaisants. La significativité statistique seule ne suffit pas.
+
+Pour les enquêtes, les répétitions de splits par PSU ne sont pas des observations indépendantes. Les intervalles de confiance doivent respecter le plan de sondage : poids répliqués officiels, bootstrap de grappes dans les strates ou autre estimateur design-based documenté. Les poids de sondage dans la fonction de perte corrigent la contribution à l'estimand pondéré ; ils ne calculent pas à eux seuls la variance de cette perte.
+
+### Règle de sélection hiérarchique
+
+1. Définir cible, horizon, population, information disponible et perte avant estimation.
+2. Éliminer les modèles non identifiables ou qui fuient l'information future.
+3. Sélectionner les hyperparamètres exclusivement dans les plis d'entraînement.
+4. Comparer tous les candidats sur un échantillon de test commun et intact.
+5. Tester la stabilité par origine, région, groupe, période et sous-population.
+6. Vérifier calibration, intervalles prédictifs, résidus et dégradation en régime différent.
+7. Contrôler la multiplicité des hypothèses testées ; publier les résultats négatifs et les analyses exploratoires séparément.
+8. Ne retenir un modèle complexe que si le gain incrémental est stable et utile face à M0 et aux baselines naïves.
+
+### Diagnostic d'échec
+
+- **Gain train, perte test :** surapprentissage ou fuite.
+- **Gain moyen, forte instabilité :** dépendance à une période ou à un groupe.
+- **MAE correcte, mauvaise calibration :** prévision centrale utile, incertitude peu fiable.
+- **Gain seulement sur une cible :** modèle spécifique à cette cible, pas modèle multivarié universel.
+- **Group lasso meilleur sur une cible, pire sur l'autre :** transfert négatif possible ; conserver les modèles séparés.
+- **Aucune extension ne bat M0 :** l'hypothèse d'information incrémentale n'est pas soutenue pour cette cible, cette population et cet horizon.
