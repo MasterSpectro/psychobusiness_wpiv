@@ -105,3 +105,25 @@ Le workflow .github/workflows/wpiv-pipeline.yml a été corrigé sur research/ps
 
 ### Garde scientifique
 Le gate de couverture continue pays-vague ne doit pas être assoupli avant construction d’un manifeste officiel de disponibilité. La divergence de statut C1150/C1152 entre branches doit être résolue par le protocole WPIV, pas par une modification opportuniste de configuration. Les tests logiciels et les données synthétiques ne constituent pas une validation empirique.
+
+
+## Mise à jour vérifiée — 16 décembre 2026
+
+Les journaux GitHub et l'artefact du run WPIV ont maintenant été contrôlés directement.
+
+| Exécution | Statut final | Conclusion vérifiée |
+|---|---|---|
+| WPIV reproducible pipeline — run 49599603940 | completed | success |
+| Macro measurement tests — run 49599018437 | completed | success |
+| Weekly research code integrity — run 49604680108 | completed | success |
+| Weekly research integrity — run 49604330749 | completed | failure sur la première version, ensuite corrigée |
+
+### WPIV pipeline : cause de l'échec précédent et correction
+
+Le run 49597392595 échouait dans la découverte des tests parce que `pytest` n'était pas installé, alors que la découverte `unittest` importait des modules de tests utilisant pytest. Le workflow a été corrigé en installant explicitement pytest. Le run 49599603940, sur le commit `23add674dc3f086c21295d3c391522c721fb4f79`, a ensuite terminé toutes les étapes : tests, pipeline français, diagnostics économiques, audit de couverture/comparabilité, estimations internationales et téléversement des rapports agrégés. Les détails empiriques sont consignés dans `docs/WPIV_RUN_49599603940_RESULTS_AUDIT.md`.
+
+### Interprétation à ne pas perdre de vue
+
+La CI WPIV est verte, mais H1 et H2 françaises ne sont pas soutenues dans la spécification gelée ; le test prédictif ne montre pas de gain matériel de M3 ; les associations négatives de l'entropie dans les cohortes internationales sont exploratoires et demandent réplication. Le workflow hebdomadaire de code a aussi une exécution verte sur le contenu actuel de `main), mais il ne couvre que le socle qui se trouve sur cette branche. Sa planification hebdomadaire ne devient active qu'après fusion de la PR #3 dans la branche par défaut.
+
+Les PR #1 à #4 restent ouvertes et en brouillon au dernier contrôle. Aucune n'a été fusionnée.
