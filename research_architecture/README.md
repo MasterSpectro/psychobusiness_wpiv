@@ -95,3 +95,6 @@ Nouvelle exécution complète V1.1 : run `49764178491` réussi ; artifact `16982
 - `.github/workflows/ppm-alternative-hypotheses.yml`: CI dédiée avec tests et benchmark multi-graines.
   
 Le banc V1.5 n'est qu'un falsificateur logiciel synthétique. Il ne démontre aucun mécanisme psychologique réel. La prochaine étape est de comparer ces candidats sur un jeu réel horodaté, avec plan d'enquête documenté et validation temporelle/géographique indépendante. Aucun modèle ne doit être retenu si son avantage disparaît face à la persistance ou à M0.
+
+  
+**V1.5 validation finale (16-12-2026) :** PR draft #5, run de tests/benchmark `49771210434` et workflow contrats `49771210645` terminés avec succès. Artifact `16985950868`, SHA-256 `ee13dfcee9d33082c6c095acceb648556045ff5c814e6ae83618dc9401c863dd`. Résultats et limites dans `docs/PPM_ALTERNATIVE_HYPOTHESES_V1.md`. Cette validation porte uniquement sur le comportement du logiciel sous DGP synthétiques déclarés ; elle ne valide pas empiriquement la Psychobusiness.
