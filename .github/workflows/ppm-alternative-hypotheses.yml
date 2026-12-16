@@ -1,0 +1,38 @@
+name: PPM alternative hypotheses and falsification
+on:
+  push:
+    branches: ["research/ppm-alternative-hypotheses-v1"]
+    paths:
+      - "research_architecture/predictive_mathematics/**"
+      - ".github/workflows/ppm-alternative-hypotheses.yml"
+  pull_request:
+    branches: ["research/ppm-survey-weights-prototype"]
+    paths:
+      - "research_architecture/predictive_mathematics/**"
+      - ".github/workflows/ppm-alternative-hypotheses.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  alternative-hypotheses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout alternative hypothesis branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run alternative hypothesis tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_alternative_hypotheses -v
+      - name: Run existing PPM regression suite
+        run: python -m unittest discover -s research_architecture/tests -p "test_forecast_engine.py" -v
+      - name: Run alternative hypothesis Monte Carlo benchmark
+        run: python research_architecture/predictive_mathematics/alternative_hypotheses.py --seeds 30 --sizes 180,260 --step 5 --output artifacts/ppm_alternative_hypotheses_v1.json
+      - name: Upload alternative hypothesis results
+        uses: actions/upload-artifact@v4
+        with:
+          name: ppm-alternative-hypotheses-v1
+          path: artifacts/ppm_alternative_hypotheses_v1.json
+          if-no-files-found: error
