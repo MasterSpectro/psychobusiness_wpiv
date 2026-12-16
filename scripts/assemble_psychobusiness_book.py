@@ -59,6 +59,18 @@ def main() -> None:
 
 **Manuscrit de travail — consolidation des six lots**
 
+## Résumé
+
+Psychobusiness est proposé comme un programme de recherche empirique interdisciplinaire consacré aux relations entre perceptions économiques, croyances, connaissances financières, confiance, incertitude subjective et anticipations. L'ouvrage construit un cadre conceptuel modulaire, définit des règles de mesure et examine des données d'enquête, notamment l'ECB Consumer Expectations Survey et, à titre de pont externe partiel, la New York Fed Survey of Consumer Expectations.
+
+Les résultats actuels soutiennent deux relations canoniques interblocs reproductibles sur trois vagues CES et une valeur prédictive partielle de certaines caractéristiques Background pour des anticipations Monthly. Ils ne soutiennent pas les deux hypothèses WPIV confirmatoires françaises dans la spécification pondérée gelée, ne démontrent pas de gain prédictif matériel du modèle WPIV M3 et n'établissent aucun effet causal. Les mesures de connaissance financière et de confiance ne justifient pas encore un score latent global. L'ouvrage défend ainsi une architecture testable et réfutable, tout en séparant clairement les résultats soutenus, les résultats exploratoires et les hypothèses non confirmées.
+
+**Mots-clés :** anticipations économiques, croyances, incertitude subjective, enquêtes, psychométrie, analyse multivariée, prévision, validation externe, causalité.
+
+## Positionnement scientifique
+
+Ce manuscrit ne prétend pas qu'une discipline universelle ou une théorie causale appelée Psychobusiness est déjà validée. Il expose un programme de recherche en construction, ses résultats reproductibles, ses limites, ses conditions de réfutation et les expériences nécessaires à une validation indépendante.
+
 ---
 
 ## Table des matières
