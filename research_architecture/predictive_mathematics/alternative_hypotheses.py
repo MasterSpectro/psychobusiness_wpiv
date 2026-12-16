@@ -30,6 +30,7 @@ class AlternativeRow:
     target_next: float
 
 MODEL_FEATURES = {
+    "NAIVE_PERSISTENCE": (),
     "M0_MACRO": ("x",),
     "H_MEAN": ("x", "psych_mean"),
     "H_DISPERSION": ("x", "psych_sd_centered"),
@@ -108,10 +109,10 @@ def evaluate_candidate(rows, model, min_train=80, step=5):
         len(rows), min_train=min_train, step=step
     ):
         train = [rows[i] for i in train_idx]
-        coefficients = fit_ols(train, features)
+        coefficients = None if model == "NAIVE_PERSISTENCE" else fit_ols(train, features)
         for i in test_idx:
             row = rows[i]
-            forecast = predict(row, features, coefficients)
+            forecast = row.target_current if model == "NAIVE_PERSISTENCE" else predict(row, features, coefficients)
             errors.append(row.target_next - forecast)
             predictions.append((row.time, row.target_next, forecast))
     if not errors:
