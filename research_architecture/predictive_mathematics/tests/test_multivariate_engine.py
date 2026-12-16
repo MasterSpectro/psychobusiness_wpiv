@@ -1,0 +1,54 @@
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve()
+sys.path.insert(0, str(HERE.parents[1]))
+
+from multivariate_engine import (
+    BASE_FEATURES, evaluate_multivariate, generate_multivariate_panel,
+    run_dgp_suite,
+)
+
+
+class MultivariateEngineTests(unittest.TestCase):
+    def test_declared_dgp_suite_and_reproducibility(self):
+        a = generate_multivariate_panel(n=90, seed=77, scenario="shared_signal")
+        b = generate_multivariate_panel(n=90, seed=77, scenario="shared_signal")
+        self.assertEqual(a, b)
+        self.assertEqual(len(BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]), 6)
+
+    def test_separates_predictor_and_outcome_dimensions(self):
+        rows = generate_multivariate_panel(n=100, seed=4, scenario="independent_dimensions")
+        one = evaluate_multivariate(rows, min_train=30, step=5, targets=("outcome_economic",))
+        both = evaluate_multivariate(rows, min_train=30, step=5)
+        self.assertEqual(one["outcome_dimension"], "one_or_multiple_outcomes_scored_separately")
+        self.assertIn("outcome_economic", one["models"]["M1_MACRO_PLUS_PSYCH_VECTOR"])
+        self.assertNotIn("outcome_financial", one["models"]["M1_MACRO_PLUS_PSYCH_VECTOR"])
+        self.assertIn("outcome_financial", both["models"]["M1_MACRO_PLUS_PSYCH_VECTOR"])
+        self.assertEqual(both["predictor_dimension"], "multivariate_vector_and_single_feature_ablations")
+
+    def test_single_feature_ablation_and_macro_baseline_are_present(self):
+        rows = generate_multivariate_panel(n=100, seed=5, scenario="suppressor")
+        result = evaluate_multivariate(rows, min_train=30, step=5)
+        self.assertIn("M0_MACRO", result["models"])
+        self.assertIn("SINGLE_BELIEF_CONFIDENCE", result["models"])
+        self.assertIn("M1_MACRO_PLUS_PSYCH_VECTOR", result["models"])
+        self.assertIn("normalized_joint_rmse", result["models"]["M1_MACRO_PLUS_PSYCH_VECTOR"])
+
+    def test_deterministic_suite_contract(self):
+        result = run_dgp_suite(n=90, seeds=1, min_train=30, step=10)
+        self.assertEqual(result["n_scenarios"], 10)
+        self.assertEqual(result["n_cells"], 10)
+        self.assertEqual(result["status"], "synthetic_software_stress_test")
+
+    def test_rejects_invalid_panel_and_target(self):
+        with self.assertRaises(ValueError):
+            generate_multivariate_panel(n=20, scenario="null")
+        rows = generate_multivariate_panel(n=90, scenario="null")
+        with self.assertRaises(ValueError):
+            evaluate_multivariate(rows, min_train=30, targets=("invented_target",))
+
+
+if __name__ == "__main__":
+    unittest.main()
