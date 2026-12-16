@@ -43,8 +43,8 @@ Les paramètres de génération sont contrôlés ; l'évaluation utilise le mêm
 
 ## 4. Résultats V1.5 — benchmark synthétique exécuté
 
-**Workflow :** run `49770898950`, succès. Tests spécifiques V1.5 et régression du moteur PPM : succès.  
-**Artifact :** `ppm-alternative-hypotheses-v1`, ID `16986330034`, SHA-256 `a07a125fa53668c359e4117f9bbd9987badd657b665592f8b866ae262541babc`, expiration 16 mars 2027.  
+**Workflow final :** run `49771210434`, succès. Tests spécifiques V1.5 et régression du moteur PPM : succès. Workflow de contrats Psychobusiness `49771210645` : succès.  
+**Artifact final :** `ppm-alternative-hypotheses-v1`, ID `16985950868`, SHA-256 `ee13dfcee9d33082c6c095acceb648556045ff5c814e6ae83618dc9401c863dd`, expiration 16 mars 2027. Une première exécution a échoué sur une matrice singulière ; le repli transparent sur M0 a été ajouté, testé et validé dans l'exécution finale.  
 **Plan :** 30 graines par cellule, n = 180 et 260, 6 DGP, 9 modèles, 22 et 32 origines de prévision par panel.
 
 Gains MAE médians positifs contre M0 indiquent que le candidat a réduit l'erreur dans la moitié centrale des réplications. La fréquence de gain positif est descriptive sur 30 graines ; ce n'est ni une p-value, ni une probabilité que l'hypothèse soit vraie.
@@ -63,7 +63,7 @@ Gains MAE médians positifs contre M0 indiquent que le candidat a réduit l'erre
 - Sous le DGP nul, le modèle combiné H_COMBINED fait moins bien que M0 en MAE moyenne : 0,4974 contre 0,4654 pour n=180, et 0,4683 contre 0,4612 pour n=260. La complexité n'apporte donc pas un gain gratuit.
 - Sous le DGP de rupture, H_REGIME retombe sur M0 pendant les premières origines où le régime post-rupture n'est pas encore identifiable. Le nombre moyen de prévisions de repli est de 6 pour n=180 et 9 pour n=260 ; ces replis sont comptabilisés, pas dissimulés.
 - Les modèles spécialisés sont meilleurs que H_COMBINED dans plusieurs scénarios. Une combinaison de variables peut diluer le signal et accroître la variance.
-- La persistance naïve est moins performante que M0 dans ces DGP particuliers, parce que la variable macro x a été construite comme prédicteur du résultat. Ce classement est un résultat du simulateur, pas une conclusion sur des données économiques réelles.
+- La persistance naïve est moins performante que M0 dans ces DGP particuliers, parce que la variable macro x a été construite comme prédicteur du résultat. M0 bat la persistance dans 87 % à 100 % des graines selon les cellules ; le gain médian est compris entre 0,1456 et 0,2726 MAE. Ce classement est un résultat du simulateur, pas une conclusion sur des données économiques réelles. La sortie JSON contient désormais les gains appariés contre les deux références, M0 et persistance.
 - Le benchmark confirme que le banc peut retrouver les structures qu'il a lui-même injectées et qu'il ne favorise pas systématiquement les modèles plus riches. Il ne prouve pas que ces structures existent dans les comportements réels.
 
 ## 5. Hypothèses mathématiques de deuxième vague
