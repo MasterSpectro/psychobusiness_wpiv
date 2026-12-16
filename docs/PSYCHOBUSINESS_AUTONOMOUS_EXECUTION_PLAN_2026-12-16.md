@@ -151,3 +151,19 @@ Le programme ne sera pas déclaré terminé par la seule réussite des workflows
 **Interprétation :** aucune supériorité générale n'est établie. Les deux méthodes partagent le même défaut de sélection excessive aux pénalités faibles. Les résultats sont synthétiques, sur trois graines et ne valent pas validation populationnelle.
 
 **Suite :** étendre les stress-tests aux niveaux de bruit, de colinéarité et de taille d'échantillon ; mesurer la sensibilité à la distribution des graines ; comparer la prédiction hors échantillon aux modèles ridge (sans lui attribuer artificiellement un support parcimonieux) ; rechercher une réplication indépendante sur données réelles admissibles.
+
+
+## Journal d'exécution — 16 décembre 2026, sensibilité DGP au bruit et à la colinéarité
+
+**Branche :** `research/ppm-v2-dgp-sensitivity-v1` ; **PR #17** ouverte en brouillon, non fusionnée, empilée sur la PR #16.
+
+- Paramétrisation des chargements latents, du bruit psychologique et du bruit des résultats.
+- Inclusion des paramètres dans les configurations hachées et dans le CLI.
+- Grille CI de huit cellules : deux DGP (nul et support direct), quatre couples chargement/bruit (0,5 ou 1,5), deux graines par cellule.
+- Run CI `49913515530` : succès ; 59 tests, smoke tests, moteur M0–M3, benchmark Monte-Carlo et téléversement d'artefact réussis.
+- Dans le DGP nul, FPR psychologique descriptif du group lasso : 0,833 dans les quatre cellules ; lasso indépendant : 0,833, 0,833, 0,667 et 0,833.
+- Dans le DGP à support direct, rappel descriptif 1,0 pour les deux sélecteurs dans les quatre cellules.
+
+**Interprétation :** deux graines par cellule ne permettent qu'un diagnostic de code très exploratoire. Le FPR élevé persiste ; aucun gradient robuste de bruit/colinéarité n'est établi. Les valeurs ne sont pas des estimations populationnelles.
+
+**Suite :** accroître le nombre de graines et tailles d'échantillon ; ajouter une grille de bruit des résultats ; tester la stabilité sous distributions alternatives et mécanismes de confusion ; commencer la recherche de jeux de données indépendants admissibles pour validation hors échantillon.

@@ -459,13 +459,18 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
     }
 
 
-def generate_multivariate_panel(n=240, seed=20261216, scenario="shared_signal"):
+def generate_multivariate_panel(n=240, seed=20261216, scenario="shared_signal", *, latent_loading_scale=1.0, psych_noise_scale=1.0, outcome_noise_scale=1.0):
     """Generate auditable multivariate DGPs with distinct psychological mechanisms."""
     allowed = {"null", "shared_signal", "independent_dimensions", "suppressor",
                "interaction", "nonlinear", "cross_lag", "heterogeneous",
                "correlated_noise", "polarization_proxy"}
     if n < 80 or scenario not in allowed:
         raise ValueError("n >= 80 and a declared scenario are required")
+    scales = (latent_loading_scale, psych_noise_scale, outcome_noise_scale)
+    if any(not isfinite(float(value)) or float(value) < 0 for value in scales):
+        raise ValueError("DGP sensitivity scales must be finite and non-negative")
+    if psych_noise_scale == 0 or outcome_noise_scale == 0:
+        raise ValueError("psychological and outcome noise scales must be positive")
     rng = Random(seed)
     rows, previous = [], [0.0, 0.0, 0.0]
     y1 = y2 = 0.0
@@ -479,9 +484,9 @@ def generate_multivariate_panel(n=240, seed=20261216, scenario="shared_signal"):
         belief_skewness = rng.gauss(0, 0.35)
         belief_polarization = abs(rng.gauss(0, 1))
         latent = rng.gauss(0, 1)
-        p1 = 0.65*latent + rng.gauss(0, 0.65)
-        p2 = -0.25*latent + rng.gauss(0, 0.75)
-        p3 = 0.30*latent + rng.gauss(0, 0.70)
+        p1 = 0.65*latent_loading_scale*latent + rng.gauss(0, 0.65*psych_noise_scale)
+        p2 = -0.25*latent_loading_scale*latent + rng.gauss(0, 0.75*psych_noise_scale)
+        p3 = 0.30*latent_loading_scale*latent + rng.gauss(0, 0.70*psych_noise_scale)
         if scenario == "polarization_proxy":
             p2 = abs(rng.gauss(0.8, 0.7)) * (1 if rng.random() > 0.5 else -1)
         effect1 = effect2 = 0.0
@@ -506,9 +511,9 @@ def generate_multivariate_panel(n=240, seed=20261216, scenario="shared_signal"):
         elif scenario == "polarization_proxy":
             effect1, effect2 = 0.5*(belief_polarization-0.8), 0.4*belief_polarization*belief_polarization
         # Correlated outcome innovations are an explicit separate mechanism.
-        e1, e2 = rng.gauss(0, 0.65), rng.gauss(0, 0.65)
+        e1, e2 = rng.gauss(0, 0.65*outcome_noise_scale), rng.gauss(0, 0.65*outcome_noise_scale)
         if scenario == "correlated_noise":
-            common = rng.gauss(0, 0.55)
+            common = rng.gauss(0, 0.55*outcome_noise_scale)
             e1 += common
             e2 += common
         y1 = 0.25*y1 + 0.35*macro[0] - 0.2*macro[1] + 0.15*institutional_trust + 0.1*household_resources + effect1 + e1

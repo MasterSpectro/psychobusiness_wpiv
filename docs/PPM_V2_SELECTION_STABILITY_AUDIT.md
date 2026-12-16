@@ -71,3 +71,36 @@ Dans le DGP `independent_dimensions`, le rappel descriptif du support direct est
 - Une première exécution avait détecté un défaut de test d'échelle (coefficient standardisé comparé à l'échelle brute) ; le test a été corrigé pour comparer la solution fermée dans l'échelle standardisée. Le solveur lasso a également été optimisé par mises à jour de matrice de Gram.
 
 Cette validation porte sur le code et les tests ; elle ne valide pas la théorie Psychobusiness, les construits psychologiques, les relations causales ni les performances en population réelle.
+
+
+## Sensibilité contrôlée du DGP : colinéarité et bruit
+
+Le générateur expose désormais trois paramètres numériques, tous enregistrés dans la configuration et son empreinte SHA-256 :
+
+- `latent_loading_scale` multiplie les chargements des trois indicateurs psychologiques sur le facteur latent commun. Une valeur plus élevée augmente la composante commune des indicateurs ;
+- `psych_noise_scale` multiplie les écarts-types des bruits propres aux indicateurs. Une valeur plus élevée réduit en général leur corrélation induite par le facteur commun ;
+- `outcome_noise_scale` multiplie les innovations des résultats.
+
+Ces paramètres ne sont pas des paramètres estimés sur des données réelles. Ils permettent de construire des stress-tests où le niveau de colinéarité et le bruit de mesure varient de façon contrôlée. Ils ne modifient pas la définition des scénarios de support direct ou nul.
+
+La suite CI ajoute une grille exploratoire de quatre configurations (chargement latent × bruit psychologique : 0,5 ou 1,5), deux scénarios (nul et dimensions indépendantes), un ratio de pénalité (0,10) et deux graines par cellule, soit huit cellules. Les deux sélecteurs doivent converger dans chacune. La suite ne cherche pas à optimiser le modèle ni à sélectionner les paramètres qui produisent les meilleurs résultats ; elle vérifie la robustesse logicielle et documente les changements de comportement.
+
+La taille d'échantillon reste paramétrable via `n` et le CLI, mais la première grille de sensibilité ne croise pas encore plusieurs tailles. L'effet du bruit de résultat est paramétrable mais doit encore être intégré à une grille de sensibilité dédiée.
+
+
+## Résultats de la grille bruit × chargement latent
+
+Le run CI `49913515530` a réussi : 59 tests, smoke tests, moteur M0–M3, benchmark Monte-Carlo et téléversement de l'artefact du benchmark. La grille de sensibilité comprend huit cellules, deux scénarios, quatre couples de paramètres et deux graines par cellule.
+
+| Chargement latent | Bruit psychologique | FPR psychologique group lasso | FPR psychologique lasso indépendant | Jaccard group / lasso |
+|---:|---:|---:|---:|---:|
+| 0,5 | 0,5 | 0,833 | 0,833 | 0,90 / 0,90 |
+| 0,5 | 1,5 | 0,833 | 0,833 | 0,90 / 0,90 |
+| 1,5 | 0,5 | 0,833 | 0,667 | 0,90 / 1,00 |
+| 1,5 | 1,5 | 0,833 | 0,833 | 0,90 / 0,90 |
+
+Dans les quatre cellules du DGP `independent_dimensions`, le rappel du support direct est de 1,0 pour les deux méthodes. Les Jaccard de cette grille varient de 0,70 à 0,80 pour le group lasso et de 0,80 à 0,90 pour le lasso indépendant.
+
+**Interprétation prudente :** avec seulement deux graines par cellule, ces chiffres sont des diagnostics exploratoires très fragiles. Le taux élevé de sélection psychologique sous DGP nul persiste dans les quatre configurations ; aucun gradient monotone robuste attribuable au chargement latent ou au bruit n'est démontré. Les Jaccard fondés sur deux graines ne sont qu'une seule comparaison par cellule. Il faut davantage de graines, d'échantillons et de niveaux de bruit/colinéarité avant toute conclusion sur la robustesse statistique.
+
+**Statut :** les tests vérifient que le DGP paramétré, les deux sélecteurs et les contrôles de convergence fonctionnent sur la grille déclarée. Ils ne démontrent ni stabilité populationnelle, ni validité de mesure, ni prédiction réelle, ni causalité.
