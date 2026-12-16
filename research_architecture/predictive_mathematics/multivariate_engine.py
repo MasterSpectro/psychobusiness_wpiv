@@ -153,6 +153,117 @@ def _choose_penalty(rows, features, target, min_inner=12):
     return best[1] if best else 1.0
 
 
+MULTITASK_RATIO_GRID = (0.01, 0.03, 0.1, 0.3, 1.0)
+
+
+def _fit_multitask_group_lasso(rows, features, targets, penalty_ratio):
+    """Row-sparse multi-task regression via proximal gradient.
+
+    Minimize (1/(2n))*||Y-XB||_F^2 + lambda*sum_j ||B[j,:]||_2
+    after train-only centering/scaling. The group penalty selects predictors
+    jointly across outcomes; it does not model residual covariance.
+    """
+    n, p, q = len(rows), len(features), len(targets)
+    if n < 12 or p == 0 or q == 0:
+        raise ValueError("insufficient rows/features/targets for multi-task model")
+    xraw = [_features(r, features) for r in rows]
+    yraw = [[float(getattr(r, t)) for t in targets] for r in rows]
+    xmean = [sum(x[j] for x in xraw)/n for j in range(p)]
+    xscale = []
+    for j in range(p):
+        v = sum((x[j]-xmean[j])**2 for x in xraw)/n
+        xscale.append(sqrt(v) if v > 1e-16 else 1.0)
+    ymean = [sum(y[k] for y in yraw)/n for k in range(q)]
+    yscale = []
+    for k in range(q):
+        v = sum((y[k]-ymean[k])**2 for y in yraw)/n
+        yscale.append(sqrt(v) if v > 1e-16 else 1.0)
+    x = [[(row[j]-xmean[j])/xscale[j] for j in range(p)] for row in xraw]
+    y = [[(row[k]-ymean[k])/yscale[k] for k in range(q)] for row in yraw]
+    correlations = [[sum(x[i][j]*y[i][k] for i in range(n))/n
+                     for k in range(q)] for j in range(p)]
+    lambda_max = max(sqrt(sum(v*v for v in row)) for row in correlations)
+    lam = penalty_ratio*lambda_max
+    if lambda_max < 1e-12:
+        return xmean, xscale, ymean, yscale, [[0.0]*q for _ in range(p)], lam, 0
+
+    # Power iteration estimates the Lipschitz constant ||X'X/n||_2.
+    v = [1.0/sqrt(p)]*p
+    for _ in range(80):
+        xv = [sum(xi[j]*v[j] for j in range(p)) for xi in x]
+        nxt = [sum(x[i][j]*xv[i] for i in range(n))/n for j in range(p)]
+        norm = sqrt(sum(z*z for z in nxt))
+        if norm < 1e-14:
+            break
+        v = [z/norm for z in nxt]
+    xv = [sum(xi[j]*v[j] for j in range(p)) for xi in x]
+    lipschitz = sum(z*z for z in xv)/n
+    step = 1.0/max(lipschitz, 1e-12)
+    beta = [[0.0]*q for _ in range(p)]
+    accelerated = [[0.0]*q for _ in range(p)]
+    momentum = 1.0
+    iterations = 0
+    for iteration in range(1, 801):
+        residual = [[sum(x[i][j]*accelerated[j][k] for j in range(p))-y[i][k]
+                     for k in range(q)] for i in range(n)]
+        grad = [[sum(x[i][j]*residual[i][k] for i in range(n))/n
+                 for k in range(q)] for j in range(p)]
+        z = [[accelerated[j][k]-step*grad[j][k] for k in range(q)]
+             for j in range(p)]
+        updated = []
+        for j in range(p):
+            norm = sqrt(sum(value*value for value in z[j]))
+            shrink = max(0.0, 1.0-step*lam/norm) if norm > 0 else 0.0
+            updated.append([value*shrink for value in z[j]])
+        delta = sqrt(sum((updated[j][k]-beta[j][k])**2
+                         for j in range(p) for k in range(q)))
+        scale = 1.0+sqrt(sum(beta[j][k]**2 for j in range(p) for k in range(q)))
+        next_momentum = (1.0+sqrt(1.0+4.0*momentum*momentum))/2.0
+        factor = (momentum-1.0)/next_momentum
+        accelerated = [[updated[j][k]+factor*(updated[j][k]-beta[j][k])
+                        for k in range(q)] for j in range(p)]
+        beta, momentum = updated, next_momentum
+        iterations = iteration
+        if delta/scale < 1e-7:
+            break
+    return xmean, xscale, ymean, yscale, beta, lam, iterations
+
+
+def _predict_multitask(row, features, fitted):
+    xmean, xscale, ymean, yscale, beta, _, _ = fitted
+    z = [(float(getattr(row, f))-xmean[j])/xscale[j]
+         for j, f in enumerate(features)]
+    q = len(ymean)
+    return [ymean[k]+yscale[k]*sum(z[j]*beta[j][k] for j in range(len(features)))
+            for k in range(q)]
+
+
+def _choose_multitask_penalty(rows, features, targets):
+    if len(rows) < 24:
+        return 0.1
+    cut = max(12, int(len(rows)*0.75))
+    train, valid = rows[:cut], rows[cut:]
+    if len(valid) < 3:
+        return 0.1
+    best = None
+    for ratio in MULTITASK_RATIO_GRID:
+        try:
+            fitted = _fit_multitask_group_lasso(train, features, targets, ratio)
+            predictions = [_predict_multitask(row, features, fitted) for row in valid]
+            loss = 0.0
+            for k, target in enumerate(targets):
+                errors = [float(row.__getattribute__(target))-pred[k]
+                          for row, pred in zip(valid, predictions)]
+                rmse = sqrt(sum(e*e for e in errors)/len(errors))
+                loss += rmse/(fitted[3][k] or 1.0)
+            loss /= len(targets)
+        except (ValueError, ZeroDivisionError):
+            continue
+        if best is None or loss < best[0]:
+            best = (loss, ratio)
+    return best[1] if best else 0.1
+
+
 def _metrics(actual, predicted):
     errors = [a-p for a, p in zip(actual, predicted)]
     return {"n": len(errors),
@@ -197,7 +308,7 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
     _validate_panel(rows, targets)
     if tuple(targets) not in (("outcome_economic",), ("outcome_financial",), TARGETS):
         raise ValueError("targets must be one supported outcome or both outcomes")
-    models = list(BASE_FEATURES)
+    models = list(BASE_FEATURES) + ["M1_MULTI_TASK_GROUP_LASSO"]
     # Single-variable psychological ablations guard against false claims that
     # a joint vector beats a simple, stronger single indicator.
     for feature in PSYCH:
@@ -213,6 +324,15 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
             persistence[target]["actual"].append(float(getattr(test, target)))
             persistence[target]["predicted"].append(float(getattr(train[-1], target)))
         for model in models:
+            if model == "M1_MULTI_TASK_GROUP_LASSO":
+                features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
+                penalty_ratio = _choose_multitask_penalty(train, features, targets)
+                fitted = _fit_multitask_group_lasso(train, features, targets, penalty_ratio)
+                forecasts = _predict_multitask(test, features, fitted)
+                for k, target in enumerate(targets):
+                    records[model][target]["actual"].append(float(getattr(test, target)))
+                    records[model][target]["predicted"].append(forecasts[k])
+                continue
             if model.startswith("SINGLE_"):
                 feature = next(f for f in PSYCH if model == "SINGLE_"+f.upper())
                 features = (feature,)
@@ -243,10 +363,11 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
         "status": "completed_synthetic_or_user_supplied_panel",
         "evaluation": "expanding_window_with_nested_chronological_ridge_selection",
         "predictor_dimension": "multivariate_vector_and_single_feature_ablations",
+        "multi_task_model": "row_group_lasso_shared_feature_selection_across_outcomes",
         "outcome_dimension": "one_or_multiple_outcomes_scored_separately",
         "min_train": min_train, "step": step, "origins": origins,
         "models": output,
-        "selection_rule": "ridge penalty selected within each training window using chronological inner validation",
+        "selection_rule": "ridge penalties selected per target within each training window; multi-task group-lasso ratio selected on joint normalized loss in chronological inner validation",
         "joint_loss": "equal-weight mean of target RMSE divided by target SD estimated on initial training block",
         "limitations": [
             "no survey weights, strata, PSUs or replicate weights are inferred",
