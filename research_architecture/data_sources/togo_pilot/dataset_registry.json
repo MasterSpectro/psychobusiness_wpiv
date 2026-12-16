@@ -173,7 +173,9 @@
         "formal_saving",
         "borrowing",
         "digital_payments",
-        "financial_resilience"
+        "financial_resilience",
+        "financial_worry",
+        "subjective_resilience"
       ],
       "candidate_outcomes": [
         "saved",
