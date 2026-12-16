@@ -67,7 +67,7 @@ Aucun gate ne peut être déclaré franchi sur la seule base d'une CI verte.
 
 - Macro measurement CI : run 49599018437 terminé avec succès ; cela valide les tests de contrat logiciel concernés, pas la validité empirique.
 - WPIV reproducible pipeline : run 49599603940 ; tests scientifiques, audit CES, construction des variables, descriptifs, diagnostics économiques et audit de comparabilité terminés avec succès ; estimation pays par pays et groupée encore en cours au dernier contrôle.
-- Weekly research code integrity : runs 49729141523 et 49729165664 terminés avec succès sur la branche complète de recherche ; compilation, 44 tests unittest, 23 tests macro pytest et présence des protocoles vérifiées. La PR #3 reste ouverte ; le déclenchement hebdomadaire du lundi 06:17 UTC ne sera actif qu'après fusion dans `main`.
+- Weekly research code integrity : runs 49729141523, 49729165664 et 49729171924 terminés avec succès sur la branche complète de recherche ; compilation, 44 tests unittest, 23 tests macro pytest et présence des protocoles vérifiées. La PR #3 reste ouverte ; le déclenchement hebdomadaire du lundi 06:17 UTC ne sera actif qu'après fusion dans `main`.
 - Livre : lots 1 et 2 en cours de rédaction dans une branche dédiée ; ils ne sont pas encore fusionnés.
 - Préenregistrement macro : version 0.1 présente comme projet de protocole ; non enregistrée et non confirmatoire.
 
