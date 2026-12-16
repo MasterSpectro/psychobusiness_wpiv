@@ -65,8 +65,8 @@ def _soft_threshold(value: float, threshold: float) -> float:
     return 0.0
 
 
-def _fit_single_task_lasso(rows, features, target, penalty_ratio, max_iter=5000):
-    """Independent coordinate-descent lasso for one standardized outcome.
+def _fit_single_task_lasso(rows, features, target, penalty_ratio, max_iter=3000):
+    """Independent coordinate-descent lasso using a Gram-matrix update.
 
     Objective: (1/(2n))*||y-Xb||^2 + lambda*||b||_1.
     Each outcome gets its own lambda_max and coefficient vector. This is an
@@ -85,37 +85,35 @@ def _fit_single_task_lasso(rows, features, target, penalty_ratio, max_iter=5000)
     x = [[(row[j] - means[j]) / scales[j] for j in range(p)] for row in xraw]
     ymean = sum(yraw) / n
     y = [value - ymean for value in yraw]
-    norms = [sum(row[j] * row[j] for row in x) / n for j in range(p)]
-    correlations = [
-        sum(x[i][j] * y[i] for i in range(n)) / n for j in range(p)
+    gram = [
+        [sum(row[j] * row[k] for row in x) / n for k in range(p)]
+        for j in range(p)
     ]
-    lambda_max = max((abs(value) for value in correlations), default=0.0)
+    xy = [sum(x[i][j] * y[i] for i in range(n)) / n for j in range(p)]
+    lambda_max = max((abs(value) for value in xy), default=0.0)
     lam = penalty_ratio * lambda_max
     beta = [0.0] * p
     if lambda_max < 1e-12:
         return beta, lam, 0, True, 0.0
 
-    residual = list(y)
     converged = False
     kkt_residual = float("inf")
     iterations = 0
     for iteration in range(1, max_iter + 1):
         max_delta = 0.0
         for j in range(p):
-            if norms[j] <= 1e-16:
+            diagonal = gram[j][j]
+            if diagonal <= 1e-16:
                 continue
-            old = beta[j]
-            rho = sum(x[i][j] * (residual[i] + x[i][j] * old)
-                      for i in range(n)) / n
-            new = _soft_threshold(rho, lam) / norms[j]
-            delta = new - old
-            if delta:
-                for i in range(n):
-                    residual[i] -= x[i][j] * delta
-                beta[j] = new
-                max_delta = max(max_delta, abs(delta))
+            partial = xy[j] - sum(
+                gram[j][k] * beta[k] for k in range(p) if k != j
+            )
+            new = _soft_threshold(partial, lam) / diagonal
+            delta = new - beta[j]
+            beta[j] = new
+            max_delta = max(max_delta, abs(delta))
         gradient = [
-            -sum(x[i][j] * residual[i] for i in range(n)) / n
+            sum(gram[j][k] * beta[k] for k in range(p)) - xy[j]
             for j in range(p)
         ]
         violations = []
@@ -126,11 +124,11 @@ def _fit_single_task_lasso(rows, features, target, penalty_ratio, max_iter=5000)
                 violations.append(max(0.0, abs(gradient[j]) - lam))
         scale = max([1.0, abs(lam)] + [abs(value) for value in gradient])
         kkt_residual = max(violations, default=0.0) / scale
+        iterations = iteration
         if max_delta < 1e-9 and kkt_residual <= 1e-7:
             converged = True
             break
     return beta, lam, iterations, converged, kkt_residual
-
 
 def _selection_summary(records, psych_features, support_type, psych_support):
     selected_sets = [set(record["selected_groups"]) for record in records]
