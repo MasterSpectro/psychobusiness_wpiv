@@ -190,3 +190,8 @@ Pour les enquêtes, les répétitions de splits par PSU ne sont pas des observat
 ## 13. Gouvernance d'exécution indépendante
 
 Le plan opérationnel transversal est versionné dans [`docs/PSYCHOBUSINESS_AUTONOMOUS_EXECUTION_PLAN_2026-12-16.md`](../docs/PSYCHOBUSINESS_AUTONOMOUS_EXECUTION_PLAN_2026-12-16.md). Il définit les chantiers qui continuent indépendamment du pilote Afrobarometer, les portes de validation, les limites de revendication et les critères de clôture. Cette référence ne modifie pas le gel WPIV/CES.
+
+
+## 14. Audit mathématique indépendant de la spécification
+
+L'audit ciblé des équations, de la ridge multi-sorties, du group lasso, des poids, des scores multi-cibles et de la validation groupée est consigné dans [`docs/PPM_V2_MATHEMATICAL_AUDIT_2026-12-16.md`](PPM_V2_MATHEMATICAL_AUDIT_2026-12-16.md). Il distingue les propriétés démontrées algébriquement des tests logiciels encore à exécuter. En particulier, la ridge multi-sorties à pénalité Frobenius est séparable conditionnellement à λ ; le group lasso par lignes partage la sélection des variables, pas la covariance des innovations. Cet audit n'atteste pas que les tests MATH-01 à MATH-10 ont déjà été exécutés.
