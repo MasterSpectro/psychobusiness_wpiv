@@ -168,11 +168,7 @@ def validate_ehcvm_tables(
         field for field in WEIGHT_FIELDS
         if any(field in row for row in tables["weights"]["rows"])
     ]
-    selected_weight_field = (
-        "poids" if "poids" in available_weight_fields
-        else "hhweight" if "hhweight" in available_weight_fields
-        else None
-    )
+    selected_weight_field = "poids" if "poids" in available_weight_fields else None
     if selected_weight_field and missing_values["weights"].get(selected_weight_field, 0):
         structural_blockers.append("missing_weight_values")
     data_quality_flags = [
