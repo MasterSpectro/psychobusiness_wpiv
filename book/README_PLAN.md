@@ -1,7 +1,7 @@
 # Psychobusiness — projet de livre scientifique
 
 **Auteur : Tété Etonam Kondo**  
-**Version de travail : 0.1 — 15 décembre 2026**  
+**Version de travail : 0.2 — 16 décembre 2026**  
 **Statut :** manuscrit en construction par lots. Les conclusions empiriques restent subordonnées aux audits, aux résultats reproductibles et aux réplications indépendantes.
 
 ## Titre de travail
