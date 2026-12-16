@@ -315,3 +315,12 @@ Le run CI `49918874487` a produit 12 cellules synthétiques (4 DGP × 3 pénalit
 - Artefact GitHub Actions `ppm-simulation-results`, ID `17055227956`, contenant `ppm_v2_selection_stability.json` et `monte_carlo_results_v2.json`.
 
 **Portée :** les résultats valident le comportement logiciel sur des DGP synthétiques connus ; ils ne valident ni le construit Psychobusiness, ni la prédiction sur données réelles, ni la causalité.
+
+
+### Benchmark étendu terminé — 16 décembre 2026
+
+Le workflow `49919809250` a réussi sur le commit de la PR #26. L'artefact `ppm-simulation-results` (ID `17055227956`) a été téléchargé et analysé. Le benchmark group lasso comprend 4 DGP × 3 pénalités × 30 graines (n=250), avec 100 % de convergence dans les 12 cellules et résidus KKT moyens de l'ordre de 10⁻⁷. Le Monte-Carlo M0–M3 comprend 100 graines, n=200/350 et six DGP.
+
+Résultat négatif/nuancé : dans le DGP nul, FPR psychologique group lasso = 0,956 / 0,789 / 0,067 aux pénalités 0,03 / 0,10 / 0,30. Le lasso indépendant obtient 0,956 / 0,789 / 0,144. Le group lasso n'est toutefois pas uniformément supérieur : le lasso est plus stable dans le DGP latent partagé à certaines pénalités et conserve un meilleur rappel dans le DGP suppressor à pénalité forte. Dans le Monte-Carlo prédictif, M2 vs M1 dégrade le RMSE moyen sous DGP nul, moyenne faible et mesure bruitée, mais l'améliore sous dispersion et dérive. L'apport prédictif dépend du DGP.
+
+Rapport détaillé : `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md`. Registre mis à jour : `docs/PSYCHOBUSINESS_CLAIM_EVIDENCE_LEDGER_V1.md`. Ces résultats restent synthétiques (T3), sans validation empirique de Psychobusiness.
