@@ -179,3 +179,12 @@ Les PR #1 (prototype PPM), #2 (audit/remédiation macro), #3 (workflow d'intégr
 ### 9.6. Conclusion d'audit
 
 Le dépôt MasterSpectro contient désormais un registre des preuves, des rapports de validation reproductibles, des workflows de contrôle et un manuscrit consolidé. Les résultats les plus favorables concernent les relations interblocs CCA et la valeur prédictive de certaines variables Background–Monthly. Les hypothèses confirmatoires françaises WPIV restent non soutenues, la validité des construits globaux n'est pas établie et aucune causalité n'est identifiée. Psychobusiness doit être présenté comme un programme de recherche empirique interdisciplinaire en structuration.
+
+
+### 9.7. Vérification hebdomadaire sur la branche de recherche
+
+La première exécution du workflow hebdomadaire contre la branche complète (`49728891692`) a échoué dans le test `test_old_instrument_harmonization`. La fixture C1150 du test totalisait 105 points alors que la fonction de production rejette correctement les allocations qui ne totalisent pas 100 ± tolérance. Il s'agissait d'une fixture invalide, pas d'une erreur de la fonction de mesure.
+
+La fixture a été corrigée sur la branche de recherche par le commit `c2a80c6bf5e9d298bb700811a1f9159810a901ae` : allocation valide à 100 points et proportions attendues recalculées. La macro measurement CI du nouveau commit (run 49729106203) est terminée avec succès. Le rerun WPIV pipeline (49729106214) et les deux exécutions de l'intégrité hebdomadaire (49729141523 et 49729165664) étaient encore en cours au dernier contrôle.
+
+Cette correction renforce la séparation entre un test logiciel défectueux et la validité de la fonction de production : la fonction a correctement rejeté la fixture non valide.
