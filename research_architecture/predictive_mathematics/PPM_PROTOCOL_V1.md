@@ -70,3 +70,21 @@ Le script `monte_carlo_benchmark.py` répète les comparaisons incrémentales M0
 Le protocole de référence exécuté le 14 décembre 2026 comprend 100 graines (20261214–20261313), n = 200/350, six DGP (nul, effet moyen faible, dispersion, non-linéarité, dérive, mesure bruitée), une validation expanding-window à un pas, des origines espacées de 40 observations et un minimum d'entraînement de 32 %. Les résultats sont documentés dans `MONTE_CARLO_BENCHMARK_V1.md`. Le workflow CI exécute également ce protocole et conserve le JSON agrégé comme artefact.
 
 Ce banc est un stress-test logiciel conditionnel aux DGP définis par le développeur, pas une étude de puissance ni une validation empirique. Les fréquences inter-graines ne sont ni des p-values, ni des taux de rejet, ni des probabilités de validité théorique. Les origines restent clairsemées (4 ou 6 selon la taille du panel), les tailles d'effet et erreurs de mesure ne sont pas balayées systématiquement, et aucun holdout chronologique final indépendant, poids d'enquête, bootstrap de plan, propagation de l'erreur de mesure ou validation géographique n'est implémenté. Les dégradations sous nullité et bruit de mesure sont explicitement rapportées. Les étapes suivantes restent la densification des origines, la grille de tailles d'effet/bruit et l'ajout d'un holdout final intact avant toute interprétation des propriétés opératoires.
+
+
+## 10. Sensibilité des effets, erreur de mesure et test chronologique final
+
+La batterie PPM V1.1 complète le benchmark multi-graines par une grille contrôlée. Elle fait varier séparément :
+
+- l'intensité du signal injecté dans les DGP à effet moyen, de dispersion, non linéaire et de dérive : 0 ; 0,5 ; 1 ; 1,5 ;
+- le bruit de mesure appliqué aux indicateurs psychologiques observés : 0 ; 0,5 ; 1 ; 1,5 ;
+- la taille du panel : 200 et 350 ;
+- 50 graines indépendantes par cellule.
+
+Les scénarios nul et mesure bruitée ne reçoivent aucun effet structurel ; ils servent à vérifier qu'un modèle enrichi n'est pas artificiellement favorisé. Les gains sont calculés dans le sens « erreur du modèle de base moins erreur du modèle augmenté ». Les comparaisons incluent la persistance naïve contre M0, M0→M1, M1→M2, M2→M3 et M0→M3.
+
+La grille utilise un pas de 10 observations pour les origines temporelles, contre 40 dans le pilote initial, avec une fenêtre d'entraînement minimale de 32 % et un horizon d'un pas. Tous les modèles d'une réplication partagent exactement les mêmes origines et observations de test.
+
+Un second test chronologique final réserve les 20 % dernières observations de chaque panel. Les coefficients sont estimés une seule fois sur le premier bloc, puis évalués sur la partie finale intacte. Aucun choix de modèle ou réglage n'est effectué à partir de cette partie finale.
+
+Ces deux exercices demeurent des tests synthétiques du comportement logiciel sous les DGP déclarés. Les fréquences de gains positifs/négatifs ne sont ni des p-values, ni une puissance statistique, ni des preuves empiriques sur une population réelle. Une validation sur données réelles auditées et un plan d'enquête explicite restent indispensables.
