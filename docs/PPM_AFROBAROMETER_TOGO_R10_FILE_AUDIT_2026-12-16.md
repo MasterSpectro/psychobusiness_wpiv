@@ -190,3 +190,18 @@ La prochaine demande technique doit être adressée à Afrobarometer et à son p
 Le partenaire national indiqué dans le résumé technique est CROP ; Afrobarometer publie l'adresse de contact `administration@crop-africa.org`. La demande de documentation doit être formulée avant tout split par grappe ou calcul d'incertitude respectant le plan.
 
 **Statut :** les ressources publiques identifiées confirment le dessin d'échantillonnage, mais ne fournissent pas dans les exports consultés les clés PSU/strates nécessaires. Le blocage reste ouvert.
+
+
+## 11. Mise à jour après lecture du codebook technique officiel
+
+Le codebook officiel préparé en juillet 2025 confirme que le plan est national, probabiliste, stratifié, en grappes et à plusieurs degrés ; les dimensions de stratification sont région et milieu urbain/rural ; les PSU sont tirées avec probabilité proportionnelle à la taille ; la taille de grappe est de huit ménages. Le cadre est le RGPH5 de novembre 2022 ; le taux de substitution des aires d'énumération est de 0,6 %. Le taux de réponse publié est de 56,34 %.
+
+Le codebook décrit deux poids nationaux :
+- withinwt_ea corrige la taille de population de l'aire d'énumération ;
+- withinwt_hh corrige la taille de population de l'aire et la taille du ménage, et constitue le candidat principal pour un estimand individuel, sous réserve de vérifier l'équivalence CSV/SAV.
+
+Le codebook ne donne pas, dans les exports contrôlés, le nom de la variable d'identification PSU ni un identifiant explicite de strate. Il confirme les dimensions de stratification, mais cela n'autorise pas à créer un identifiant PSU ni à fabriquer un champ de strate à partir de REGION × URBRUR sans confirmation du nombre et de la définition exacts des strates. La méthode de variance et les poids de réplication ne sont pas documentés dans le fichier.
+
+La syntaxe LPI officielle est confirmée : Q7A–Q7E sont recodés en 0–4 ; toute autre modalité devient manquante ; le score est la moyenne des cinq items ; les catégories sont 0, 0,2–1,0, 1,2–2,0 et 2,2–4,0. Le calcul local de la section 8 reproduit cette syntaxe sur les 1 192 répondants complets.
+
+**Décision mise à jour :** le dessin d'échantillonnage et les poids sont documentés officiellement, mais la validation groupée par PSU et l'inférence design-based restent bloquées par l'absence de la clé PSU/strate dans les exports fournis et l'absence de méthode de variance détaillée.
