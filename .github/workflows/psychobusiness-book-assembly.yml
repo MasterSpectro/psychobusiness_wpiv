@@ -5,6 +5,7 @@ on:
     branches: ["research/psychobusiness-science-book-v1"]
     paths:
       - "book/LOT_*.md"
+      - "book/BIBLIOGRAPHIE_GENERALE.md"
       - "scripts/assemble_psychobusiness_book.py"
       - ".github/workflows/psychobusiness-book-assembly.yml"
   workflow_dispatch:
