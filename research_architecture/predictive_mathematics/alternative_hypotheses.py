@@ -185,9 +185,11 @@ def run_alternative_benchmark(seeds=30, sizes=(180, 260), base_seed=20261217,
             if len(counts) != 1:
                 raise RuntimeError("candidate models do not share a common forecast sample")
             baseline = scores["M0_MACRO"]["mae"]
+            naive_baseline = scores["NAIVE_PERSISTENCE"]["mae"]
             model_summary = {}
             for model in models:
                 gains = [b - m for b, m in zip(baseline, scores[model]["mae"])]
+                naive_gains = [b - m for b, m in zip(naive_baseline, scores[model]["mae"])]
                 model_summary[model] = {
                     "mean_mae": sum(scores[model]["mae"]) / seeds,
                     "mean_rmse": sum(scores[model]["rmse"]) / seeds,
@@ -195,6 +197,10 @@ def run_alternative_benchmark(seeds=30, sizes=(180, 260), base_seed=20261217,
                     "q05_mae_gain_vs_M0": _quantile(gains, 0.05),
                     "q95_mae_gain_vs_M0": _quantile(gains, 0.95),
                     "frequency_mae_gain_positive_vs_M0": sum(g > 0 for g in gains) / seeds,
+                    "median_mae_gain_vs_naive": _quantile(naive_gains, 0.5),
+                    "q05_mae_gain_vs_naive": _quantile(naive_gains, 0.05),
+                    "q95_mae_gain_vs_naive": _quantile(naive_gains, 0.95),
+                    "frequency_mae_gain_positive_vs_naive": sum(g > 0 for g in naive_gains) / seeds,
                     "mean_fallback_forecasts_to_M0": sum(scores[model]["fallbacks"]) / seeds,
                 }
             results.append({
