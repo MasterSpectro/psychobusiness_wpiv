@@ -185,3 +185,8 @@ Pour les enquêtes, les répétitions de splits par PSU ne sont pas des observat
 - **Gain seulement sur une cible :** modèle spécifique à cette cible, pas modèle multivarié universel.
 - **Group lasso meilleur sur une cible, pire sur l'autre :** transfert négatif possible ; conserver les modèles séparés.
 - **Aucune extension ne bat M0 :** l'hypothèse d'information incrémentale n'est pas soutenue pour cette cible, cette population et cet horizon.
+
+
+## 13. Gouvernance d'exécution indépendante
+
+Le plan opérationnel transversal est versionné dans [`docs/PSYCHOBUSINESS_AUTONOMOUS_EXECUTION_PLAN_2026-12-16.md`](../docs/PSYCHOBUSINESS_AUTONOMOUS_EXECUTION_PLAN_2026-12-16.md). Il définit les chantiers qui continuent indépendamment du pilote Afrobarometer, les portes de validation, les limites de revendication et les critères de clôture. Cette référence ne modifie pas le gel WPIV/CES.
