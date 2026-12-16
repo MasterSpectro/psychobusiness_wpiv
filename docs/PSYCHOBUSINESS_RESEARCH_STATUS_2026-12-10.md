@@ -126,7 +126,7 @@ Le run 49724893316 trouve des associations négatives entre les scores de numér
 
 ### 10.5 Multivarié : architecture retenue
 
-Deux ponts CCA interblocs sont conservés provisoirement ; la MFA n'établit pas de facteur général dominant ; la CFA ordinale de confiance institutionnelle n'autorise pas un score latent unidimensionnel ; KR-20 des quatre items de connaissance reste faible (0,462). Les nouvelles exécutions MasterSpectro ont terminé les bootstraps 73 et 81 (199/199 réplications réussies). Les deux premières corrélations WGT de test sont 0,292/0,234 en vague 73 et 0,264/0,177 en vague 81, avec IC bootstrap entièrement positifs. Le LOCO CCA vague 81 donne des corrélations médianes 0,2445/0,1791, positives dans les onze pays et Holm significatives dans les onze pays au seuil de 5 %. La vague 76 et les LOCO 73/76 restent en cours.
+Deux ponts CCA interblocs sont conservés provisoirement ; la MFA n'établit pas de facteur général dominant ; la CFA ordinale de confiance institutionnelle n'autorise pas un score latent unidimensionnel ; KR-20 des quatre items de connaissance reste faible (0,462). Les nouvelles exécutions MasterSpectro ont terminé les bootstraps 73, 76 et 81 (199/199 réplications réussies par vague). Les deux premières corrélations WGT de test sont 0,292/0,234 en vague 73, 0,238/0,148 en vague 76 et 0,264/0,177 en vague 81, avec IC bootstrap entièrement positifs. Le LOCO CCA donne des corrélations médianes pondérées 0,228/0,184 (vague 73), 0,231/0,178 (vague 76) et 0,2445/0,1791 (vague 81). Les deux directions sont positives dans les onze pays à chaque vague ; après Holm, la première est significative dans 11/11 pays et la seconde dans 10/11 ou 11/11 selon la vague. La troisième composante reste faible.
 
 ### 10.6 Conclusion révisée
 
