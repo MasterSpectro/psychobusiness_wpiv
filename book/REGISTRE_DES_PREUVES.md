@@ -121,3 +121,23 @@ The CES microdata guide and ECB disclaimer must be checked before any public or 
 Le run 49724893316 a réussi. Dans deux extractions SCE (2020–2024 et 2025–2026), les associations pondérées entre scores objectifs de numératie/littératie financière et dispersion de la distribution d'inflation Q9_iqr sont négatives. Les résultats ajustés HC3 conservent ce signe. Il s'agit d'une validation externe partielle d'un sous-mécanisme, non d'une réplication exacte de la mesure CES, non d'une validation de WPIV H1/H2 et non d'une preuve causale. Le rapport est `docs/NYFED_SCE_EXTERNAL_BRIDGE_RUN_49724893316.md`.
 
 Cette preuve renforce la plausibilité d'une relation entre connaissance financière et incertitude subjective, mais reste limitée à une enquête américaine, à des répondants nouvellement recrutés et à une inférence qui n'est pas entièrement fondée sur le plan de sondage. Elle ne valide pas une échelle globale de Psychobusiness.
+
+
+## 12. Test temporel Background–Monthly, vagues 73→81
+
+Le run 49724879009 a terminé avec succès. Il entraîne les modèles sur la vague 73 (19 364 observations) et les teste sur la vague 81 (19 272 observations), dans les onze pays. Les deux vagues partagent 8 377 répondants ; 10 895 répondants du test n'étaient pas observés dans la vague d'entraînement.
+
+Les variables Background améliorent le (R^2) pondéré hors échantillon sur les six issues, par rapport au modèle pays seul, mais les gains sont hétérogènes. Parmi les nouveaux répondants, les gains sont de +4,09 points pour l'anticipation des prix, +4,72 pour l'incertitude des prix, +0,37 pour l'anticipation immobilière, +2,78 pour l'incertitude immobilière, environ +0,01 pour l'anticipation des revenus et +3,46 pour l'incertitude des revenus.
+
+**Interprétation :** validation temporelle interne prometteuse de l'information apportée par les caractéristiques Background pour certaines anticipations Monthly. Ce test ne valide pas directement les variables WPIV (U_{it}) ou (D_{gt}), et ne constitue pas une validation externe indépendante. Les MAM sont des approximations par milieux de classes ; les ERPS sont des caractéristiques ordinales.
+
+## 13. Validation leave-one-country-out — révision du benchmark en cours
+
+Le premier rapport LOCO a révélé que le champ nommé `country_only_baseline` correspondait en réalité à une moyenne pondérée globale des dix pays d'entraînement. Cette appellation a été corrigée. Le protocole a ensuite été renforcé pour comparer une moyenne d'entraînement, un modèle démographique seul et un modèle démographie + variables Psychobusiness. Le run de la version renforcée est en cours ; aucune conclusion LOCO finale ne doit être reprise avant audit de son nouvel artefact.
+
+## 14. Travaux encore en cours au moment de cette mise à jour
+
+- Sensibilités reviewer : exclusion de la France dans les cohortes internationales et exclusion des valeurs C1120 −100/+100 dans les modèles français.
+- Sensibilité dynamique : effets fixes sans retard et différence-GMM Arellano–Bond.
+- Pont externe NY Fed SCE : terminé et audité (section 11).
+- Leave-one-country-out avec benchmark démographique : exécution en cours.
