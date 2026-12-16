@@ -113,8 +113,8 @@ Aucune microdonnée n'est stockée dans GitHub. L'analyse réelle ne commencera 
 
 A separate development branch, `research/ppm-v2-multivariate-core`, introduces:
 - `predictive_mathematics/multivariate_engine.py`: chronological ridge forecasting, nested in-window penalty selection, per-outcome metrics, a predeclared normalized joint score, macro and persistence baselines, and single-psychometric-variable ablations.
-- `predictive_mathematics/tests/test_multivariate_engine.py`: deterministic tests for predictor/outcome dimensional separation, ablations and DGP contracts.
-- `../docs/PPM_V2_MULTIVARIATE_PROGRAMME.md`: mathematical model taxonomy, falsification hypotheses and empirical validation contract.
+- `predictive_mathematics/tests/test_multivariate_engine.py`: deterministic tests for predictor/outcome dimensional separation, ablations and DGP contracts.\n- `predictive_mathematics/cross_sectional_engine.py`: weighted grouped holdout for single-round surveys; PSU-level splits, stratum-aware assignment, train-only scaling and weighted ridge metrics.\n- `predictive_mathematics/tests/test_cross_sectional_engine.py`: tests for PSU isolation, deterministic splits, weights and multi-outcome scoring.
+- `../docs/PPM_V2_MULTIVARIATE_PROGRAMME.md`: mathematical model taxonomy, falsification hypotheses and empirical validation contract.\n- `../docs/PPM_AFROBAROMETER_TOGO_R10_AUDIT.md` and `../docs/PPM_TOGO_R10_TARGET_PREREGISTRATION_DRAFT.md`: official Round 10 codebook/questionnaire audit and cross-sectional target design.
 - `.github/workflows/ppm-v2-multivariate.yml`: dedicated synthetic CI benchmark.
 
 The initial synthetic suite declares ten mechanisms: null, shared latent signal, independent dimensions, suppressor structure, context interaction, nonlinearity, cross-lag, heterogeneity, correlated outcome innovations and a polarization proxy. It is a software stress test only. The current multi-output ridge has separable per-target losses; it does not yet establish an advantage for genuine multi-task learning. A subsequent stage must compare shared-rank/covariance models against independent target models.
