@@ -343,10 +343,16 @@ if __name__ == "__main__":
     parser.add_argument("--n", type=int, default=120)
     parser.add_argument("--seeds", type=int, default=12)
     parser.add_argument("--base-seed", type=int, default=20261216)
+    parser.add_argument("--latent-loading-scale", type=float, default=1.0)
+    parser.add_argument("--psych-noise-scale", type=float, default=1.0)
+    parser.add_argument("--outcome-noise-scale", type=float, default=1.0)
     parser.add_argument("--output", default="artifacts/ppm_v2_selection_stability.json")
     args = parser.parse_args()
     report = run_selection_stability(
-        n=args.n, seeds=args.seeds, base_seed=args.base_seed
+        n=args.n, seeds=args.seeds, base_seed=args.base_seed,
+        latent_loading_scale=args.latent_loading_scale,
+        psych_noise_scale=args.psych_noise_scale,
+        outcome_noise_scale=args.outcome_noise_scale,
     )
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
