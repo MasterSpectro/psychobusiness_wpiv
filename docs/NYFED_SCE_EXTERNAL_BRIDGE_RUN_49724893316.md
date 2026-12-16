@@ -71,7 +71,7 @@ Cette relation est compatible avec l'idée que les capacités de traitement de l
 
 ## 6. Décision
 
-<badge>Preuve externe partielle obtenue</badge>
+**Preuve externe partielle obtenue.**
 
 Le pont NY Fed SCE constitue un élément indépendant et utile pour la dimension « connaissances financières ↔ incertitude subjective ». Il renforce la plausibilité empirique d'un sous-mécanisme du programme Psychobusiness, mais ne valide ni une théorie globale, ni un indice composite, ni une relation causale.
 
