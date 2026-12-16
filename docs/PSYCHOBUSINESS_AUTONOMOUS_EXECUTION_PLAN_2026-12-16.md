@@ -296,3 +296,8 @@ Le document `docs/PSYCHOBUSINESS_MULTI_DATASET_VALIDATION_MATRIX.md` distingue t
 ### Registre des affirmations et niveaux de preuve
 
 Le registre `docs/PSYCHOBUSINESS_CLAIM_EVIDENCE_LEDGER_V1.md` classe les affirmations PB-01 à PB-08 selon des niveaux T0–T7 (théorie, mathématiques, logiciel, simulation, descriptif, prédictif, réplication, confirmatoire). Il précise les résultats qui réfuteraient chaque hypothèse et interdit de présenter les tests synthétiques ou la CI comme preuve de validité empirique. Au 16 décembre 2026, aucun niveau T5–T7 n'est encore établi.
+
+
+### Résultats préliminaires de stabilité de sélection
+
+Le run CI `49918874487` a produit 12 cellules synthétiques (4 DGP × 3 pénalités, 3 graines, n=90). Le rapport `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md` conserve les résultats négatifs : sous DGP nul, le taux de faux positifs psychologiques est 1,00 à pénalité 0,03, 0,889 à 0,10 et 0,111 à 0,30. Le lasso indépendant donne des résultats proches ; le group lasso n'a pas démontré de supériorité. Ce test de trois graines est trop petit pour une conclusion robuste ; un benchmark plus large est requis.
