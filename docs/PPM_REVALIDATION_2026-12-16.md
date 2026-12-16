@@ -119,10 +119,14 @@ Le benchmark synthétique a exécuté 30 cellules (six DGP × cinq multiplicateu
 
 Cette réussite valide l'exécution reproductible du pipeline sur des données synthétiques, pas la qualité de matrices de covariance empiriques. Aucun jeu de données réel n'est branché et aucune performance empirique n'est revendiquée.
 
-## V1.4 — covariance psychométrique conjointe (implémentée, CI à confirmer)
+## V1.4 — covariance psychométrique conjointe (CI réussie)
 
 La V1.3 supposait l'indépendance des erreurs de mesure entre vagues. V1.4 ajoute une covariance conjointe de dimension 3T×3T pour préserver les dépendances intertemporelles, notamment lorsque les mêmes répondants sont suivis ou que les réplications du plan sont alignées entre vagues.
 
 Le module pré-calcule les facteurs de Cholesky et les réutilise pour les tirages. Les tests ajoutés contrôlent la préservation d'une corrélation intertemporelle connue, le contrat de dimension, le chemin de propagation sur holdout et l'exclusivité des contrats de covariance. Le protocole est documenté dans `docs/PPM_JOINT_TEMPORAL_MEASUREMENT_UNCERTAINTY_V1.md`.
+
+- Workflow V1.4 : run `49765063130`, terminé avec succès.
+- Les six tests du module de mesure, les quatorze tests de régression du moteur et le benchmark synthétique 30 cellules / 900 tirages ont réussi.
+- Artifact `16983375465`, SHA-256 `8a06edc022fe13b1bb3fb0d00de0a7f2ce7accc526d8605af860d50f364438df`, expiration le 16 mars 2027.
 
 Cette extension est un développement logiciel. La covariance conjointe doit être estimée à partir de réplications officielles alignées et des facteurs documentés du plan ; aucun plan réel n'est encore connecté.
