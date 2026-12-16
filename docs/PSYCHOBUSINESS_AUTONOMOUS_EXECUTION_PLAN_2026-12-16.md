@@ -214,3 +214,10 @@ Le programme ne sera pas déclaré terminé par la seule réussite des workflows
 - CI run `49916013491` : succès ; 77 tests globaux et 10 tests EHCVM dédiés réussis ; smoke tests, moteur M0–M3, benchmark Monte-Carlo et artefact réussis.
 
 **Portée :** contrat logiciel et fixtures synthétiques uniquement ; aucune microdonnée réelle téléchargée ou analysée. La validation empirique temporelle reste conditionnée à l'accès autorisé, à l'harmonisation des définitions et à la vérification du panel.
+
+
+### Précisions documentaires EHCVM1/EHCVM2
+
+Le catalogue central UEMOA confirme 11 strates et 6 171 ménages pour l'EHCVM1 2018 et 11 strates et 6 462 ménages pour l'EHCVM2 2021/22. Le champ opérationnel de strate ménage n'est toujours pas identifié dans les dictionnaires publics des fichiers de pondérations. Les poids EHCVM1 sont distincts par niveau : le fichier `ehcvm_ponderations_tgo2018` comporte 540 lignes au niveau grappe, tandis que `ehcvm_welfare_tgo2018` contient `hhweight` au niveau ménage. Le contrat EHCVM1 respecte cette distinction et refuse toute propagation du poids grappe.
+
+Le modèle de demande de documentation officielle est disponible dans la branche PR #18 ; il n'a pas été envoyé. Il demande les définitions de strates, poids, variance, panel et harmonisation des vagues, sans solliciter de données nominatives.
