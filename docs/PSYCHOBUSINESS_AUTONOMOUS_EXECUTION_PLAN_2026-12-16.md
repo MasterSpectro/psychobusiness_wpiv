@@ -271,3 +271,8 @@ Un brouillon de protocole est disponible dans `docs/EHCVM_CROSSWAVE_ANALYSIS_PRE
 - Aucun microfichier téléchargé ou analysé ; fiche d'admissibilité et registre de données mis à jour.
 
 **Portée :** candidat de réplication exploratoire sur la résilience financière et les comportements d'inclusion, distinct de la pauvreté subjective EHCVM et du LPI Afrobarometer. Pas de conclusion prédictive ou causale avant analyse autorisée et validation adéquate.
+
+
+### Matrice de validation multi-sources
+
+Le document `docs/PSYCHOBUSINESS_MULTI_DATASET_VALIDATION_MATRIX.md` distingue trois sous-domaines empiriques : pauvreté subjective et consommation (EHCVM), privation vécue/perceptions publiques (Afrobarometer), préoccupations et résilience financières (Global Findex). Il interdit de fusionner ces mesures dans un score unique sans théorie de mesure et invariance, distingue les statuts d'accès et les limites de sondage, et ordonne les demandes de métadonnées avant toute validation confirmatoire.
