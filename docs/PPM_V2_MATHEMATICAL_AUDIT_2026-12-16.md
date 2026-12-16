@@ -201,3 +201,44 @@ La spécification PPM V2 doit être clarifiée sur les points suivants avant de 
 5. distinguer validation groupée, inférence de sondage et transportabilité.
 
 **Conclusion :** les mathématiques documentées sont utilisables comme base de spécification, sous ces précisions. Les tests MATH-01 à MATH-10 constituent un plan de vérification ; ils ne sont pas réputés exécutés par le présent audit. Aucun résultat empirique, causal ou confirmatoire nouveau n'est revendiqué.
+
+
+## 11. Addendum après inspection du code source — 16 décembre 2026
+
+L'inspection a ensuite été étendue aux fichiers `multivariate_engine.py`, `cross_sectional_engine.py` et à leurs tests unitaires sur le commit de base PPM V2. Les constats suivants sont désormais vérifiés dans le code, mais les nouveaux tests ajoutés dans cette PR n'ont pas encore été exécutés par une CI.
+
+### 11.1 Propriétés confirmées par inspection
+
+- Les modèles ridge ordinaires sont ajustés séparément par cible dans la boucle de `evaluate_multivariate`. Leurs coefficients ne sont donc pas mutualisés entre sorties.
+- Le modèle nommé `M1_MULTI_TASK_GROUP_LASSO` appelle un solveur distinct avec pénalité de norme L2 par ligne ; le code précise explicitement que la covariance résiduelle n'est pas modélisée.
+- Le solveur ridge transversal normalise les poids d'entraînement à une moyenne égale à un avant le calcul des produits croisés. Cette convention rend l'ajustement invariant à une multiplication uniforme des poids, sous réserve des tolérances numériques.
+- Les métriques transversales pondérées utilisent les poids de test non normalisés, mais les ratios MAE/RMSE restent invariants à une multiplication uniforme de ces poids.
+- Le split transversal conserve les grappes entières à l'intérieur des strates. Les strates avec une seule grappe restent intégralement dans l'entraînement et sont signalées dans `singleton_strata_train_only`.
+- Le score conjoint temporel est calculé avec les écarts-types des cibles dans le bloc initial d'entraînement ; le score conjoint transversal utilise les écarts-types pondérés du bloc d'entraînement de chaque split.
+
+### 11.2 Tests ajoutés dans cette branche
+
+Deux tests ciblés ont été ajoutés aux suites existantes :
+
+- `test_ridge_target_models_are_separable_when_scored_jointly` : compare les métriques de chaque modèle ridge par cible entre une évaluation mono-cible et une évaluation bi-cible sur les mêmes données, mêmes origines et mêmes réglages.
+- `test_uniform_weight_rescaling_preserves_weighted_ridge_results` : multiplie uniformément tous les poids par dix et compare les groupes de test, RMSE pondérées et pénalités sélectionnées.
+
+**Statut : ajoutés, non encore exécutés dans cette PR.** Leur présence dans le dépôt ne doit pas être présentée comme une réussite de test.
+
+### 11.3 Point de vigilance supplémentaire — provenance des retards
+
+Le validateur temporel contrôle l'ordre strict et l'unicité des timestamps ainsi que la finitude des champs, mais il ne vérifie pas que `lag_confidence`, `lag_uncertainty` et `lag_expectation` correspondent effectivement aux observations antérieures admissibles. Le DGP synthétique construit correctement ces retards, mais un panel fourni par un utilisateur pourrait contenir des retards mal alignés ou une fuite d'information sans être détecté par le contrôle actuel.
+
+**Action requise avant usage empirique :** documenter la provenance et l'horodatage de chaque variable retardée ; ajouter un champ de date source ou un audit de correspondance explicite entre la ligne courante et sa ligne source. Ne pas supposer qu'un simple tri des timestamps suffit à authentifier les retards, en particulier en présence de vagues manquantes ou d'intervalles irréguliers.
+
+### 11.4 État révisé des tests
+
+| Test | État dans cette PR |
+|---|---|
+| Séparabilité de l'ajustement ridge par cible | Test ajouté ; exécution CI en attente |
+| Invariance à l'échelle uniforme des poids | Test ajouté ; exécution CI en attente |
+| Cohérence des retards et absence de fuite temporelle | Risque identifié ; audit automatisé à développer |
+| Convergence et optimalité numérique du group lasso | Tests de qualité/convergence supplémentaires à développer |
+| Incertitude des performances entre splits groupés | Non estimée par les répétitions de seeds actuelles ; méthode à spécifier |
+
+**Conclusion révisée :** la normalisation des poids est déjà présente dans le code ; la faiblesse n'est pas son absence, mais l'absence d'un test de non-régression dédié avant cette PR. Le risque de provenance des variables retardées est plus important pour la validité empirique et reste non résolu. Le code et les tests ajoutés doivent encore passer les workflows concernés avant d'être considérés comme vérifiés.
