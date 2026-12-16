@@ -83,3 +83,22 @@ Sources consultées :
 - https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf
 - https://onlinelibrary.wiley.com/doi/10.1002/j.1538-7305.1948.tb01338.x
 - https://onlinelibrary.wiley.com/doi/10.1111/j.1468-0262.2004.00537.x
+
+## Chapitre 7 : références contrôlées au niveau des métadonnées
+
+| Référence | Métadonnées contrôlées | Source de contrôle | Statut |
+|---|---|---|---|
+| Beck, Dovern & Vogl (2025), *Mind the naive forecast!* | *Applied Intelligence*, 55, Article 395. DOI 10.1007/s10489-025-06268-w | Springer Nature | Métadonnées vérifiées |
+| Kleen (2024), *Scaling and measurement error sensitivity of scoring rules for distribution forecasts* | *Journal of Applied Econometrics*, 39(5), 833–849. DOI 10.1002/jae.3056 | Wiley | Métadonnées vérifiées |
+| Marcotte, Zantedeschi, Drouin & Chapados (2023), *Regions of Reliability in the Evaluation of Multivariate Probabilistic Forecasts* | *Proceedings of the 40th International Conference on Machine Learning*, PMLR 202, 23958–24004 | PMLR | Métadonnées vérifiées |
+| Martin et al. (2022), *Optimal probabilistic forecasts: When do they work?* | *International Journal of Forecasting*, 38(1), 384–406. DOI 10.1016/j.ijforecast.2021.05.008 | Elsevier / ScienceDirect | Métadonnées vérifiées |
+| Patton (2020), *Comparing Possibly Misspecified Forecasts* | *Journal of Business & Economic Statistics*, 38(4), 796–809. DOI 10.1080/07350015.2019.1585256 | Taylor & Francis / Duke Scholars | Métadonnées vérifiées |
+
+Sources consultées :
+- https://link.springer.com/article/10.1007/s10489-025-06268-w
+- https://onlinelibrary.wiley.com/doi/10.1002/jae.3056
+- https://proceedings.mlr.press/v202/marcotte23a.html
+- https://www.sciencedirect.com/science/article/pii/S0169207021000807
+- https://www.tandfonline.com/doi/full/10.1080/07350015.2019.1585256
+
+Limite : contrôle des métadonnées et des résumés disponibles ; il ne s'agit pas d'une revue systématique en texte intégral.
