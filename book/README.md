@@ -46,3 +46,6 @@ Les analyses confirmatoires WPIV françaises disponibles ne soutiennent pas H1 n
 - Chapitre 5 : références bibliographiques contrôlées au niveau des métadonnées et ajoutées au registre commun.
 
 - Chapitre 6 : premier brouillon rédigé dans `chapters/06_anticipations_probabilistes_incertitude.md`, avec références bibliographiques contrôlées au niveau des métadonnées.
+
+- Chapitre 7 : premier brouillon rédigé dans `chapters/07_prevision_falsification_modeles_concurrents.md`. Il distingue prédiction et causalité, formalise les hypothèses concurrentes, les références naïves, la validation temporelle, les scores et les règles d'abandon.
+- Chapitre 7 : références méthodologiques ajoutées au registre commun ; métadonnées contrôlées, lecture intégrale à poursuivre avant édition finale.
