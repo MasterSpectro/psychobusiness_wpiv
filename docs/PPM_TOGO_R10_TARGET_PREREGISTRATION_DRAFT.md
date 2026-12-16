@@ -1,8 +1,8 @@
 # Pré-enregistrement provisoire — pilote Afrobarometer Togo R10
 
-**Statut :** protocole de travail ; non exécuté sur microdonnées.  
+**Statut :** protocole de travail bloqué ; audit local du CSV effectué le 16 décembre 2026 ; aucune analyse prédictive réelle exécutée.  
 **Source :** Afrobarometer Togo Round 10, terrain du 14 au 30 novembre 2024, n = 1 200.  
-**Nature du test :** généralisation transversale vers des grappes non observées, pas prévision temporelle future.
+**Nature du test envisagé :** généralisation transversale vers des grappes non observées, pas prévision temporelle future. Le CSV livré ne contient pas de champ PSU/cluster ni de strate explicitement identifiable : le split PSU et l'inférence design-based sont donc bloqués.
 
 ## 1. Question empirique
 
