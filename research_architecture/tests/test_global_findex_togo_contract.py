@@ -31,6 +31,14 @@ class GlobalFindexTogoContractTests(unittest.TestCase):
         self.assertEqual(report["invalid_weight_count"], 0)
         self.assertFalse(report["privacy"]["respondent_identifiers_in_report"])
 
+    def test_published_weight_range_is_accepted_without_mean_one_assumption(self):
+        rows = fixture_rows()
+        rows[0]["wgt"] = 0.245520006592973
+        rows[1]["wgt"] = 4.17384011208055
+        report = validate_global_findex_togo_records(rows)
+        self.assertEqual(report["status"], "exploratory_weighted_analysis_candidate")
+        self.assertEqual(report["invalid_weight_count"], 0)
+
     def test_nonresponse_codes_are_separate_from_ordinal_categories(self):
         report = validate_global_findex_togo_records(fixture_rows())
         self.assertEqual(report["nonresponse_category_counts"]["fin24a"], 1)
