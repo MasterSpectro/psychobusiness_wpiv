@@ -36,15 +36,22 @@ jobs:
         run: python research_architecture/predictive_mathematics/synthetic_validation.py
       - name: Run PPM M0-M3 synthetic forecast engine
         run: python research_architecture/predictive_mathematics/forecast_engine.py
+      - name: Run PPM V2 selection-stability benchmark
+        run: >-
+          python research_architecture/predictive_mathematics/selection_stability.py
+          --n 250 --seeds 30 --base-seed 20261216
+          --output ppm_v2_selection_stability.json
       - name: Run PPM multi-seed Monte-Carlo benchmark
         run: >-
           python research_architecture/predictive_mathematics/monte_carlo_benchmark.py
           --seeds 100 --sizes 200,350 --step 40
           --output monte_carlo_results_v2.json
-      - name: Upload aggregate Monte-Carlo results
+      - name: Upload aggregate simulation results
         uses: actions/upload-artifact@v4
         with:
-          name: ppm-monte-carlo-results
-          path: monte_carlo_results_v2.json
+          name: ppm-simulation-results
+          path: |
+            monte_carlo_results_v2.json
+            ppm_v2_selection_stability.json
           if-no-files-found: error
           retention-days: 14
