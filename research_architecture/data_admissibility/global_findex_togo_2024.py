@@ -12,9 +12,9 @@ CATEGORY_FIELDS = {
     "borrowed": {0, 1},
     "account": {0, 1},
     "dig_account": {0, 1},
-    "female": {0, 1},
-    "emp_in": {0, 1},
-    "urbanicity": {0, 1},
+    "female": {1, 2},
+    "emp_in": {1, 2},
+    "urbanicity": {1, 2},
     "inc_q": {1, 2, 3, 4, 5},
 }
 NONRESPONSE_CODES = {
