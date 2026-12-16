@@ -188,7 +188,7 @@ def _group_lasso_kkt_residual(x, y, beta, lam):
         for j in range(p)
     ]
     violations = []
-    scale = max([1e-12, abs(lam)] + [
+    scale = max([1e-300, abs(lam)] + [
         sqrt(sum(value * value for value in row)) for row in gradients
     ])
     for j in range(p):
