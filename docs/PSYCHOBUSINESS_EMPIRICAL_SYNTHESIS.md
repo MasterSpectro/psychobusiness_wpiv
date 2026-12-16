@@ -253,3 +253,8 @@ Le holdout temporel strict vague 73 → vague 81 (run 49724879009) utilise 19 36
 Le run 49725489963 entraîne chaque modèle sur dix pays et le teste sur le pays entièrement laissé de côté. Avec un benchmark démographique, l'ajout de variables Background améliore le R² pondéré sur quatre issues sur six : anticipation des prix (+0,0284), incertitude prix (+0,0215), incertitude immobilière (+0,0170) et incertitude revenus (+0,0166). Il n'améliore pas les anticipations immobilières ni les anticipations de revenus. Rapport : `docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md`.
 
 Ces deux tests soutiennent la valeur prédictive de certaines caractéristiques Background pour certaines distributions d'anticipations dans la CES. Ils ne démontrent pas que toutes les dimensions Psychobusiness prédisent tous les résultats, et ne valident pas directement les mesures WPIV U_it/D_gt. Le LOCO reste une validation géographique interne à la même enquête et les différences de performance n'ont pas encore d'intervalles d'incertitude.
+
+
+## 10. Sensibilité aux panels dynamiques
+
+Le run 49724872292 vérifie les retards et estime des modèles sans résultat retardé ainsi que plusieurs spécifications différence-GMM. Le modèle pondéré sans C6120_t donne β(U_it)=−0,324, p=0,085 ; la version non pondérée donne p=0,008, confirmant une sensibilité aux poids. Quatre spécifications GMM sur cinq échouent au diagnostic AR(2) et/ou Hansen. La seule spécification avec diagnostics non rejetés ne soutient ni U_it (p=0,772) ni D_gt (p=0,771). Cette analyse ne modifie pas la spécification confirmatoire et ne fournit aucune preuve causale. Voir `docs/WPIV_DYNAMIC_PANEL_BIAS_RUN_49724872292.md`.
