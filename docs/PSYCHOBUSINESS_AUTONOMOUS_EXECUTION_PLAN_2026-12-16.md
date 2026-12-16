@@ -134,3 +134,20 @@ Le programme ne sera pas déclaré terminé par la seule réussite des workflows
 **Portée :** la suite vérifie la stabilité descriptive du sélecteur dans les DGP synthétiques et les contrôles du logiciel. Elle ne prouve pas la stabilité dans une population réelle, la validité de mesure, la prédiction hors échantillon ou la causalité.
 
 **Suite :** examiner les distributions de sélection et leurs échecs par cellule, augmenter la gamme de colinéarité et de signal/bruit, comparer à ridge et lasso par cible, puis passer à une réplication indépendante sur données réelles admissibles.
+
+
+## Journal d'exécution — 16 décembre 2026, comparaison des sélecteurs PPM V2
+
+**Branche :** `research/ppm-v2-lasso-baseline-comparison-v1` ; **PR #16** ouverte en brouillon, non fusionnée, empilée sur la PR #15.
+
+- Ajout d'un lasso indépendant par résultat, par descente coordonnée et mises à jour de matrice de Gram.
+- Conditions KKT propres au lasso et test de référence analytique à un prédicteur.
+- Comparaison group lasso / lasso indépendant sur 4 DGP × 3 ratios de pénalité × 3 graines.
+- Empreinte de configuration enrichie des estimateurs, règles de pénalisation et tolérances KKT.
+- Run CI `49912902337` : succès ; 58 tests, smoke tests, moteur M0–M3, benchmark Monte-Carlo et téléversement d'artefact réussis.
+- Sous DGP nul, les deux méthodes retiennent trop fréquemment les variables psychologiques aux ratios 0,03 et 0,10 (FPR descriptif respectivement 1,00 et 0,889). Au ratio 0,30, FPR 0,111 pour les deux, avec Jaccard 0,440 (group lasso) et 0,565 (lasso indépendant).
+- Dans le DGP suppressor au ratio 0,30, rappel descriptif 0,889 pour group lasso et 1,00 pour lasso indépendant ; Jaccard 0,476 et 0,709.
+
+**Interprétation :** aucune supériorité générale n'est établie. Les deux méthodes partagent le même défaut de sélection excessive aux pénalités faibles. Les résultats sont synthétiques, sur trois graines et ne valent pas validation populationnelle.
+
+**Suite :** étendre les stress-tests aux niveaux de bruit, de colinéarité et de taille d'échantillon ; mesurer la sensibilité à la distribution des graines ; comparer la prédiction hors échantillon aux modèles ridge (sans lui attribuer artificiellement un support parcimonieux) ; rechercher une réplication indépendante sur données réelles admissibles.
