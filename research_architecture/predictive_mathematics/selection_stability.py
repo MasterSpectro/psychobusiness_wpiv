@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse
 from hashlib import sha256
 from itertools import combinations
-from math import isfinite
+from math import isfinite, sqrt
 import json
 from pathlib import Path
 from statistics import mean
