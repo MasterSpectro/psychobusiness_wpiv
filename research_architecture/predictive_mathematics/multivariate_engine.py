@@ -68,6 +68,9 @@ class PanelRow:
     macro_employment_x_expectation: float
     outcome_economic: float
     outcome_financial: float
+    # Timestamp of the observation from which lag_* fields were copied.
+    # None is allowed only for the first row, whose lag is not estimable.
+    lag_source_time: int | None = None
 
 
 def _features(row, names):
@@ -302,10 +305,36 @@ def _validate_panel(rows, targets):
                 raise ValueError(f"non-finite or missing value in required field: {name}")
 
 
+
+def _validate_lag_provenance(rows):
+    """Verify each lag block against the immediately preceding observed row."""
+    for index, row in enumerate(rows):
+        source_time = getattr(row, "lag_source_time", None)
+        if index == 0:
+            if source_time is not None:
+                raise ValueError("the first row cannot claim an in-panel lag source")
+            continue
+        previous = rows[index - 1]
+        if source_time is None or float(source_time) != float(previous.time):
+            raise ValueError("lag_source_time must identify the immediately preceding observed row")
+        for lag_name, source_name in (
+            ("lag_confidence", "belief_confidence"),
+            ("lag_uncertainty", "belief_uncertainty"),
+            ("lag_expectation", "belief_expectation"),
+        ):
+            lag_value = float(getattr(row, lag_name))
+            source_value = float(getattr(previous, source_name))
+            tolerance = 1e-9 * max(1.0, abs(lag_value), abs(source_value))
+            if abs(lag_value - source_value) > tolerance:
+                raise ValueError(f"{lag_name} does not match {source_name} at lag_source_time")
+
+
+
 def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
     if len(rows) <= min_train or min_train < 20 or step < 1:
         raise ValueError("need > min_train rows; min_train >= 20 and step >= 1")
     _validate_panel(rows, targets)
+    _validate_lag_provenance(rows)
     if tuple(targets) not in (("outcome_economic",), ("outcome_financial",), TARGETS):
         raise ValueError("targets must be one supported outcome or both outcomes")
     models = list(BASE_FEATURES) + ["M1_MULTI_TASK_GROUP_LASSO"]
@@ -338,9 +367,10 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
                 features = (feature,)
             else:
                 features = BASE_FEATURES[model]
+            model_train = train[1:] if model == "M3_DYNAMIC_INTERACTIONS" else train
             for target in targets:
-                penalty = _choose_penalty(train, features, target)
-                fitted = _fit_standardized(train, features, target, penalty)
+                penalty = _choose_penalty(model_train, features, target)
+                fitted = _fit_standardized(model_train, features, target, penalty)
                 forecast = _predict(test, features, fitted)
                 records[model][target]["actual"].append(float(getattr(test, target)))
                 records[model][target]["predicted"].append(forecast)
@@ -452,7 +482,8 @@ def generate_multivariate_panel(n=240, seed=20261216, scenario="shared_signal"):
             macro_growth_x_confidence=macro[0]*p1,
             macro_inflation_x_uncertainty=macro[1]*p2,
             macro_employment_x_expectation=macro[2]*p3,
-            outcome_economic=y1, outcome_financial=y2)
+            outcome_economic=y1, outcome_financial=y2,
+            lag_source_time=(t-1 if t > 0 else None))
         rows.append(row)
         previous = values
     return rows
