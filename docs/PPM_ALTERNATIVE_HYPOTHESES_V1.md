@@ -37,13 +37,13 @@ Le module `alternative_hypotheses.py` crée six DGP indépendants :
 - effet de dispersion activé après une rupture temporelle ;
 - persistance d'un état psychologique retardé.
 
-Il compare, sur des origines glissantes identiques : M0 macro, H_MEAN, H_DISPERSION, H_THRESHOLD, H_INTERACTION, H_REGIME, H_LAGGED_STATE et H_COMBINED. Le rapport présente MAE/RMSE, médiane et quantiles des gains appariés contre M0, et fréquence descriptive de gain positif par graine.
+Il compare, sur des origines glissantes identiques : persistance naïve (dernière valeur observée de la cible), M0 macro, H_MEAN, H_DISPERSION, H_THRESHOLD, H_INTERACTION, H_REGIME, H_LAGGED_STATE et H_COMBINED. Les gains sont calculés par rapport à M0 macro ; la persistance reste un benchmark séparé à examiner avant toute conclusion. Le rapport présente MAE/RMSE, médiane et quantiles des gains appariés contre M0, et fréquence descriptive de gain positif par graine.
 
 Les paramètres de génération sont contrôlés ; l'évaluation utilise le même échantillon temporel pour chaque candidat. Le banc est déterministe à graine fixée et inclut obligatoirement le DGP nul.
 
 ## 4. Règles d'interprétation et décision
 
-1. Un candidat ne peut être déclaré prometteur que s'il bat M0 et la persistance sur des fenêtres hors échantillon, pas seulement sur l'échantillon d'ajustement.
+1. Un candidat ne peut être déclaré prometteur que s'il bat M0 et la persistance naïve sur des fenêtres hors échantillon, pas seulement sur l'échantillon d'ajustement.
 2. La sélection de variables, des seuils, des hyperparamètres et des poids d'ensemble doit être imbriquée dans la fenêtre d'entraînement. Le test final demeure intact.
 3. Rapporter la distribution des gains, les périodes/sous-groupes de dégradation, les intervalles d'incertitude et les résultats nuls.
 4. Une hypothèse qui ne gagne que dans un DGP artificiel est considérée comme une vérification logicielle du mécanisme injecté, non comme une découverte sur la population.
