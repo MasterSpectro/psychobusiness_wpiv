@@ -85,3 +85,25 @@ Le module accepte désormais une matrice de covariance 3T×3T pour préserver le
 La CI de l'extension V1.4 a réussi (run `49765063130`) ; artifact synthétique `16983375465` (30 cellules, 900 tirages).
 
 Nouvelle exécution complète V1.1 : run `49764178491` réussi ; artifact `16982848205` (SHA-256 `646e685fb8852bb90d79afc4ab60b99f9e918833667394fbf5af6302ca1fe6e7`).
+
+
+## PPM V1.5 — hypotheses alternatives et falsification
+
+- `predictive_mathematics/alternative_hypotheses.py`: DGP séparés pour nul, effet moyen, seuil asymétrique, interaction contexte-psychologie, rupture de régime et état psychologique retardé.
+- `predictive_mathematics/tests/test_alternative_hypotheses.py`: reproductibilité, échantillons de prévision communs, contrats de modèles et contrôle nul.
+- `../docs/PPM_ALTERNATIVE_HYPOTHESES_V1.md`: hypothèses concurrentes, critères d'abandon, protocole de comparaison et références méthodologiques.
+- `.github/workflows/ppm-alternative-hypotheses.yml`: CI dédiée avec tests et benchmark multi-graines.
+  
+Le banc V1.5 n'est qu'un falsificateur logiciel synthétique. Il ne démontre aucun mécanisme psychologique réel. La prochaine étape est de comparer ces candidats sur un jeu réel horodaté, avec plan d'enquête documenté et validation temporelle/géographique indépendante. Aucun modèle ne doit être retenu si son avantage disparaît face à la persistance ou à M0.
+
+  
+**V1.5 validation finale (16-12-2026) :** PR draft #5, run de tests/benchmark `49771210434` et workflow contrats `49771210645` terminés avec succès. Artifact `16985950868`, SHA-256 `ee13dfcee9d33082c6c095acceb648556045ff5c814e6ae83618dc9401c863dd`. Résultats et limites dans `docs/PPM_ALTERNATIVE_HYPOTHESES_V1.md`. Cette validation porte uniquement sur le comportement du logiciel sous DGP synthétiques déclarés ; elle ne valide pas empiriquement la Psychobusiness.
+
+  
+## Pilote empirique Togo — préparation des données
+
+- `../docs/PPM_TOGO_EMPIRICAL_PILOT_DESIGN_V1.md`: protocole de transition vers des données réelles, limites temporelles des enquêtes et plan de validation.
+- `data_sources/togo_pilot/dataset_registry.json`: registre des trois sources candidates (Afrobarometer Togo R10, EHCVM Togo 2021/22, Global Findex 2025 Togo). Le statut précise que les métadonnées ont été examinées mais que les microdonnées ne sont pas encore téléchargées.
+- `data_sources/togo_pilot/variable_mapping_template.csv`: gabarit de dictionnaire de variables et de plan d'enquête.
+
+Aucune microdonnée n'est stockée dans GitHub. L'analyse réelle ne commencera qu'après validation du questionnaire, des codes, des dates, des poids, des strates et des grappes.

@@ -1,0 +1,40 @@
+name: PPM V2 multivariate falsification
+on:
+  push:
+    branches: ["research/ppm-v2-multivariate-core"]
+    paths:
+      - "research_architecture/predictive_mathematics/**"
+      - ".github/workflows/ppm-v2-multivariate.yml"
+      - "docs/PPM_V2_MULTIVARIATE_PROGRAMME.md"
+  pull_request:
+    branches: ["research/ppm-alternative-hypotheses-v1"]
+    paths:
+      - "research_architecture/predictive_mathematics/**"
+      - ".github/workflows/ppm-v2-multivariate.yml"
+      - "docs/PPM_V2_MULTIVARIATE_PROGRAMME.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  multivariate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run PPM V2 unit tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_multivariate_engine -v
+      - name: Run weighted cross-sectional holdout tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_cross_sectional_engine -v
+      - name: Run local survey data audit tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_survey_data_audit -v
+      - name: Run PPM V2 DGP falsification suite
+        run: python research_architecture/predictive_mathematics/multivariate_engine.py --n 180 --seeds 20 --step 20 --output artifacts/ppm_v2_multivariate.json
+      - name: Upload synthetic benchmark
+        uses: actions/upload-artifact@v4
+        with:
+          name: ppm-v2-multivariate-synthetic
+          path: artifacts/ppm_v2_multivariate.json
+          if-no-files-found: error
