@@ -3,7 +3,7 @@
 Standard-library only. Synthetic results test software mechanics, not theory.
 """
 from dataclasses import dataclass
-from math import sqrt
+from math import sqrt, isfinite
 from random import Random
 
 MODEL_FEATURES = {
@@ -27,11 +27,21 @@ class ForecastRow:
     target_next: float
 
 
-def generate_panel(n=500, seed=20261214, scenario="null"):
+def generate_panel(n=500, seed=20261214, scenario="null", effect_scale=1.0,
+                   measurement_noise_scale=None):
     if n < 4:
         raise ValueError("n must be at least 4")
     if scenario not in {"null", "weak_mean", "dispersion", "nonlinear", "drift", "noisy_measure"}:
         raise ValueError(f"Unknown scenario: {scenario}")
+    effect_scale = float(effect_scale)
+    if not isfinite(effect_scale) or effect_scale < 0:
+        raise ValueError("effect_scale must be finite and non-negative")
+    if measurement_noise_scale is None:
+        noise_scale = 1.0 if scenario == "noisy_measure" else 0.0
+    else:
+        noise_scale = float(measurement_noise_scale)
+    if not isfinite(noise_scale) or noise_scale < 0:
+        raise ValueError("measurement_noise_scale must be finite and non-negative")
     rng = Random(seed)
     rows, y = [], 0.0
     previous_mean, previous_sd = 0.0, 1.0
@@ -45,17 +55,17 @@ def generate_panel(n=500, seed=20261214, scenario="null"):
     for t in range(n):
         x, mean, sd, skew = latent[t]
         observed_mean, observed_sd, observed_skew = mean, sd, skew
-        if scenario == "noisy_measure":
-            observed_mean += rng.gauss(0, 0.8)
-            observed_sd = max(0.05, observed_sd + rng.gauss(0, 0.65))
-            observed_skew += rng.gauss(0, 0.8)
+        if noise_scale > 0:
+            observed_mean += rng.gauss(0, 0.8 * noise_scale)
+            observed_sd = max(0.05, observed_sd + rng.gauss(0, 0.65 * noise_scale))
+            observed_skew += rng.gauss(0, 0.8 * noise_scale)
         effect = 0.0
         if scenario == "weak_mean":
-            effect = 0.42 * mean
+            effect = effect_scale * 0.42 * mean
         elif scenario == "dispersion":
-            effect = 0.95 * (sd - 0.9)
+            effect = effect_scale * 0.95 * (sd - 0.9)
         elif scenario == "nonlinear":
-            effect = 0.95 * ((sd - 0.9) ** 2 - 0.20)
+            effect = effect_scale * 0.95 * ((sd - 0.9) ** 2 - 0.20)
         elif scenario == "drift" and t >= n // 2:
             effect = 0.95 * (sd - 0.9)
         y_next = 0.35 * y + 0.65 * x + effect + rng.gauss(0, 0.45)
@@ -156,6 +166,51 @@ def compare_models(rows, min_train=80, step=1):
     return [evaluate_naive(rows, min_train=min_train, step=step)] + [
         evaluate_model(rows, model, min_train=min_train, step=step) for model in ("M0", "M1", "M2", "M3")
     ]
+
+
+def evaluate_final_holdout(rows, holdout_fraction=0.2):
+    """Fit once on the initial chronological block and score the untouched tail.
+
+    Each test row forecasts target_next from information available at that row's
+    time. No random split, refitting, or test-driven model selection is performed.
+    """
+    if not 0.1 <= holdout_fraction <= 0.5:
+        raise ValueError("holdout_fraction must be between 0.1 and 0.5")
+    if len(rows) < 30:
+        raise ValueError("at least 30 rows are required for a final holdout")
+    cutoff = int(len(rows) * (1.0 - holdout_fraction))
+    train, test = rows[:cutoff], rows[cutoff:]
+    if not train or not test or train[-1].time >= test[0].time:
+        raise ValueError("final holdout must be strictly chronological")
+    models = {}
+    naive_errors = [row.target_next - row.target_current for row in test]
+    models["NAIVE_PERSISTENCE"] = {
+        "n_forecasts": len(test),
+        "mae": sum(abs(error) for error in naive_errors) / len(naive_errors),
+        "rmse": sqrt(sum(error * error for error in naive_errors) / len(naive_errors)),
+    }
+    for model in ("M0", "M1", "M2", "M3"):
+        features = MODEL_FEATURES[model]
+        coefficients = fit_ols(train, features)
+        errors = []
+        for row in test:
+            forecast = predict(row, features, coefficients)
+            errors.append(row.target_next - forecast)
+        models[model] = {
+            "n_forecasts": len(errors),
+            "mae": sum(abs(error) for error in errors) / len(errors),
+            "rmse": sqrt(sum(error * error for error in errors) / len(errors)),
+        }
+    return {
+        "status": "completed",
+        "split": "strict_chronological_final_holdout",
+        "holdout_fraction": holdout_fraction,
+        "cutoff_time": test[0].time,
+        "train_last_time": train[-1].time,
+        "n_train": len(train),
+        "n_test": len(test),
+        "models": models,
+    }
 
 
 def main():
