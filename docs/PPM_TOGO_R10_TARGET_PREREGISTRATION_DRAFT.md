@@ -75,8 +75,15 @@ Q7A–Q7E décrivent des privations passées, alors que Q3/Q4/Q5/Q6 et Q37 sont 
 Le pilote reste bloqué tant que :
 - les noms exacts des PSU, strates et identifiants de zone ne sont pas vérifiés ;
 - les poids et leur documentation ne sont pas inspectés ;
-- le calcul officiel de la cible n'est pas reproduit ;
+- le calcul officiel de la cible a été reproduit sur le CSV reçu (1 192 cas complets), mais doit encore être vérifié contre le fichier SPSS officiel si disponible ;
 - les codes de non-réponse et filtres de chaque item ne sont pas traités ;
 - les règles d'accès, de confidentialité et de citation ne sont pas respectées.
 
 Aucune microdonnée ne doit être ajoutée au dépôt Git.
+
+
+## 9. Addendum après audit du fichier reçu
+
+Le fichier CSV fourni a été audité localement. Le Lived Poverty Index a été reconstruit conformément à la syntaxe du codebook : Q7A–Q7E recodés de 0 à 4, autres modalités en valeurs manquantes, moyenne des cinq items uniquement lorsque les cinq sont renseignés. Le calcul donne 1 192 cas complets sur 1 200. La moyenne pondérée est 1,6875 avec `withinwt_hh` et 1,6739 avec `withinwt_ea`. Les résultats descriptifs complets sont consignés dans `docs/PPM_AFROBAROMETER_TOGO_R10_FILE_AUDIT_2026-12-16.md`.
+
+**Décision de protocole :** la cible LPI est désormais techniquement constructible dans le CSV. Toutefois, l'évaluation prédictive confirmatoire reste bloquée : aucun identifiant PSU/cluster ni strate explicite n'a été identifié. Le champ `RESPNO` ne sera pas utilisé comme PSU et `LOCATION.LEVEL.1` (préfecture) ne sera pas présenté comme un cluster. Il faut obtenir le fichier SPSS ou la documentation technique complémentaire pour une validation respectant le plan d'échantillonnage. En attendant, seules les statistiques descriptives et analyses exploratoires explicitement non confirmatoires sont autorisées.
