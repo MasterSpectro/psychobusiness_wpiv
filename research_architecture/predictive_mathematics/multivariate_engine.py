@@ -188,25 +188,19 @@ def _fit_multitask_group_lasso(rows, features, targets, penalty_ratio):
     lambda_max = max(sqrt(sum(v*v for v in row)) for row in correlations)
     lam = penalty_ratio*lambda_max
     if lambda_max < 1e-12:
-        return xmean, xscale, ymean, yscale, [[0.0]*q for _ in range(p)], lam, 0
+        return xmean, xscale, ymean, yscale, [[0.0]*q for _ in range(p)], lam, 0, True
 
-    # Power iteration estimates the Lipschitz constant ||X'X/n||_2.
-    v = [1.0/sqrt(p)]*p
-    for _ in range(80):
-        xv = [sum(xi[j]*v[j] for j in range(p)) for xi in x]
-        nxt = [sum(x[i][j]*xv[i] for i in range(n))/n for j in range(p)]
-        norm = sqrt(sum(z*z for z in nxt))
-        if norm < 1e-14:
-            break
-        v = [z/norm for z in nxt]
-    xv = [sum(xi[j]*v[j] for j in range(p)) for xi in x]
-    lipschitz = sum(z*z for z in xv)/n
-    step = 1.0/max(lipschitz, 1e-12)
+    # A Frobenius-norm upper bound is conservative but guaranteed to
+    # dominate the spectral Lipschitz constant ||X'X/n||_2. A finite power
+    # iteration can underestimate that constant and invalidate the step size.
+    lipschitz_bound = sum(value*value for row in x for value in row)/n
+    step = 1.0/max(lipschitz_bound, 1e-12)
     beta = [[0.0]*q for _ in range(p)]
     accelerated = [[0.0]*q for _ in range(p)]
     momentum = 1.0
     iterations = 0
-    for iteration in range(1, 301):
+    converged = False
+    for iteration in range(1, 2001):
         residual = [[sum(x[i][j]*accelerated[j][k] for j in range(p))-y[i][k]
                      for k in range(q)] for i in range(n)]
         grad = [[sum(x[i][j]*residual[i][k] for i in range(n))/n
@@ -227,13 +221,14 @@ def _fit_multitask_group_lasso(rows, features, targets, penalty_ratio):
                         for k in range(q)] for j in range(p)]
         beta, momentum = updated, next_momentum
         iterations = iteration
-        if delta/scale < 1e-6:
+        if delta/scale < 1e-8:
+            converged = True
             break
-    return xmean, xscale, ymean, yscale, beta, lam, iterations
+    return xmean, xscale, ymean, yscale, beta, lam, iterations, converged
 
 
 def _predict_multitask(row, features, fitted):
-    xmean, xscale, ymean, yscale, beta, _, _ = fitted
+    xmean, xscale, ymean, yscale, beta, _, _, _ = fitted
     z = [(float(getattr(row, f))-xmean[j])/xscale[j]
          for j, f in enumerate(features)]
     q = len(ymean)
@@ -252,6 +247,8 @@ def _choose_multitask_penalty(rows, features, targets):
     for ratio in MULTITASK_RATIO_GRID:
         try:
             fitted = _fit_multitask_group_lasso(train, features, targets, ratio)
+            if not fitted[-1]:
+                continue
             predictions = [_predict_multitask(row, features, fitted) for row in valid]
             loss = 0.0
             for k, target in enumerate(targets):
@@ -357,6 +354,8 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
                 features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
                 penalty_ratio = _choose_multitask_penalty(train, features, targets)
                 fitted = _fit_multitask_group_lasso(train, features, targets, penalty_ratio)
+                if not fitted[-1]:
+                    raise RuntimeError("multi-task group lasso failed to converge within 2000 iterations")
                 forecasts = _predict_multitask(test, features, fitted)
                 for k, target in enumerate(targets):
                     records[model][target]["actual"].append(float(getattr(test, target)))
