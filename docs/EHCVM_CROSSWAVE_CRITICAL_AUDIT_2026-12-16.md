@@ -23,7 +23,7 @@ Les deux éditions sont des candidates pertinentes pour tester une question limi
 
 ### 3.1 Crosswalk des questionnaires à vérifier, pas seulement des codes
 
-Le module ehcvm_subjective_harmonization.py applique des libellés canoniques aux mêmes codes numériques des deux éditions. Les tests synthétiques vérifient cette logique de code, mais ne démontrent pas que les formulations, consignes, répondants, filtres et modalités sont identiques dans les questionnaires officiels.
+Le module ehcvm_subjective_harmonization.py applique des libellés canoniques aux mêmes codes numériques des deux éditions. Les dictionnaires officiels montrent déjà une différence de libellé sur le répondant : en 2018/19, s20q00 est décrit comme un code ID du répondant ; en 2021/22, s20q00 demande qui est le répondant choisi aléatoirement. La procédure de sélection du répondant peut donc différer et doit être auditée avant de comparer les réponses. Les tests synthétiques ne démontrent pas l'équivalence des formulations, consignes, filtres et modalités.
 
 Action obligatoire : comparer question par question les questionnaires 2018/19 et 2021/22, y compris les instructions enquêteur, période de référence, unité répondante et modalités « ne sait pas » / « non concerné ». Si un seul item diffère matériellement, le retirer du noyau commun ou traiter les éditions séparément. Aucun score ordinal/composite ne doit être produit avant cet audit.
 
@@ -79,3 +79,17 @@ Action obligatoire : établir une note de comparabilité des agrégats de consom
 EHCVM peut fournir un test externe particulièrement pertinent de la relation entre perceptions économiques subjectives et bien-être matériel. Mais la comparabilité des questionnaires, des agrégats, des unités, des grappes et des poids est une condition préalable, pas un détail technique. À ce stade, les travaux réalisés sont au niveau T0/T2 (protocole et contrats logiciels) ; aucune preuve prédictive T5 n'existe.
 
 **Aucune validation de Psychobusiness n'est revendiquée.**
+
+
+## 7. Vérification complémentaire des dictionnaires officiels
+
+La comparaison des dictionnaires a apporté deux précisions :
+- EHCVM2, fichier s20a_me_tgo2021 : 6 462 cas et variables grappe, menage, vague, s20q00 et s20aq01–s20aq06. s20q00 est décrit comme le répondant de la section choisi aléatoirement. Le fichier de pondérations comporte 6 462 cas, grappe, menage et poids ; le libellé de poids est « PS poids de sondage lissé pop_2022 ».
+- EHCVM1, fichier s20_me_tgo2018 : 6 153 cas ; grappe, menage, vague et s20q00, décrit comme « CODE ID du répondant à cette section ». Le questionnaire EHCVM1 contient aussi des questions additionnelles s20q07–s20q11 qui ne figurent pas dans le noyau subjectif commun.
+
+Conséquence : le noyau commun doit être limité aux questions dont la formulation et la procédure de sélection du répondant sont réellement comparables. Le fait que les variables portent les mêmes codes numériques ne suffit pas. L'identifiant vague doit être contrôlé dans les fichiers concernés ; le contrat de jointure doit être justifié au regard des unités et de la couverture des fichiers, pas déduit du nom des colonnes.
+
+Sources de vérification :
+- EHCVM2 dictionnaire section 20A : https://microdata.worldbank.org/catalog/6279/data-dictionary/F38
+- EHCVM2 dictionnaire pondérations : https://microdata.worldbank.org/catalog/6279/data-dictionary/F55?file_name=ehcvm_ponderations_tgo2021
+- EHCVM1 dictionnaire section 20 : https://catalog.ihsn.org/catalog/10304/data-dictionary/F49?file_name=s20_me_tgo2018
