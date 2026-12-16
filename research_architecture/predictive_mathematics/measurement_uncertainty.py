@@ -114,7 +114,8 @@ def propagate_psychometric_uncertainty(
     if len(rows) != len(covariance_by_time):
         raise ValueError("one covariance matrix is required for each time row")
     # Validate all matrices before consuming random draws.
-    factors = [_cholesky_psd(matrix) for matrix in covariance_by_time]
+    for matrix in covariance_by_time:
+        _cholesky_psd(matrix)
     rng = Random(seed)
     rolling = {name: {"mae": [], "rmse": []} for name in ("NAIVE_PERSISTENCE", "M0", "M1", "M2", "M3")}
     holdout = {name: {"mae": [], "rmse": []} for name in rolling}
