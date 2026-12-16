@@ -291,3 +291,8 @@ Le document `docs/PSYCHOBUSINESS_MULTI_DATASET_VALIDATION_MATRIX.md` distingue t
 - Run CI `49918874487` : succès ; **94 tests globaux**, 10 tests EHCVM dédiés et 10 tests Global Findex dédiés réussis ; smoke tests, moteur M0–M3, benchmark Monte-Carlo et artefact réussis.
 
 **Portée :** fixtures synthétiques uniquement. Aucun microfichier Global Findex téléchargé ou analysé.
+
+
+### Registre des affirmations et niveaux de preuve
+
+Le registre `docs/PSYCHOBUSINESS_CLAIM_EVIDENCE_LEDGER_V1.md` classe les affirmations PB-01 à PB-08 selon des niveaux T0–T7 (théorie, mathématiques, logiciel, simulation, descriptif, prédictif, réplication, confirmatoire). Il précise les résultats qui réfuteraient chaque hypothèse et interdit de présenter les tests synthétiques ou la CI comme preuve de validité empirique. Au 16 décembre 2026, aucun niveau T5–T7 n'est encore établi.
