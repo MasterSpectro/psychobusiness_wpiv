@@ -242,3 +242,18 @@ Le validateur temporel contrôle l'ordre strict et l'unicité des timestamps ain
 | Incertitude des performances entre splits groupés | Non estimée par les répétitions de seeds actuelles ; méthode à spécifier |
 
 **Conclusion révisée :** la normalisation des poids est déjà présente dans le code ; la faiblesse n'est pas son absence, mais l'absence d'un test de non-régression dédié avant cette PR. Le risque de provenance des variables retardées est plus important pour la validité empirique et reste non résolu. Le code et les tests ajoutés doivent encore passer les workflows concernés avant d'être considérés comme vérifiés.
+
+
+## 12. Vérification CI après ajout des tests — terminée
+
+Le commit d'audit `5c733b72c87079fc250ebb62ad3ed26c3333d7c0` a déclenché le workflow **Psychobusiness contract tests**, run GitHub Actions `49817251045`. Le job `contract-tests` est terminé avec succès. Les étapes suivantes sont toutes en succès :
+
+- validation des schémas et gates de workflow, incluant la découverte des tests unitaires ;
+- smoke tests des scénarios synthétiques ;
+- exécution du moteur de prévision PPM M0–M3 ;
+- benchmark Monte-Carlo multi-seeds (100 graines, tailles 200 et 350) ;
+- téléversement de l'artefact agrégé Monte-Carlo.
+
+Les deux tests ajoutés dans cette branche font partie du périmètre `research_architecture/predictive_mathematics/**` découvert par la suite de tests du workflow. La CI verte confirme que le workflow de contrats et ses étapes listées ont réussi sur ce commit. Elle ne constitue pas une preuve de validité empirique, ne remplace pas l'inspection des sorties scientifiques et ne résout pas le problème de provenance des variables retardées.
+
+**Statut mis à jour :** les tests de séparabilité ridge et d'invariance uniforme des poids ont été ajoutés et leur suite de tests a été exécutée avec succès dans le workflow ci-dessus. Le contrôle automatisé de provenance des retards reste à développer.
