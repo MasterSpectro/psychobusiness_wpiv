@@ -1,0 +1,120 @@
+# PPM V2 — programme mathématique multivarié et falsification
+
+**Branche :** `research/ppm-v2-multivariate-core`  
+**Statut :** architecture et banc synthétique en développement ; aucune validation empirique.  
+**Séparation :** aucun changement aux analyses confirmatoires WPIV/CES.
+
+## 1. Question centrale
+
+À information disponible à la date d'origine (t), la configuration conjointe des états psychologiques apporte-t-elle une amélioration prédictive reproductible au-delà des informations macroéconomiques et institutionnelles ?
+
+Pour une cible (Y_{t+h}), l'objet est :
+[
+P(Y_{t+h}mid X_t,Psi_t,M_t,mathcal F_t),
+]
+où (X_t) représente les variables économiques/démographiques, (Psi_t) le vecteur psychométrique et (M_t) le contexte institutionnel ; (mathcal F_t) désigne toute l'information effectivement disponible à l'origine. Cette notation ne suppose ni causalité ni existence d'un facteur psychologique général.
+
+## 2. Deux problèmes distincts
+
+**A. Prédicteurs multivariés, cible unique.** Tester si le vecteur (Psi_t=(psi_{1t},ldots,psi_{pt})), conservé dans ses dimensions, améliore la prévision d'une cible donnée.
+
+**B. Cibles multiples, prédicteurs éventuellement simples.** Tester si la prévision simultanée de plusieurs résultats apporte un bénéfice. Ce bénéfice peut venir de la corrélation des innovations ou du partage d'information, et ne doit pas être attribué automatiquement à la psychologie.
+
+**C. Modèle conjoint.** Tester les deux dimensions simultanément après les tests A et B. Rapporter les scores propres à chaque cible avant tout score agrégé.
+
+## 3. Familles de modèles candidates
+
+| Famille | Forme / méthode | Hypothèse testable | Risque principal |
+|---|---|---|---|
+| Références | persistance, moyenne historique, macro M0 | la dynamique passée ou le macro suffit | benchmark trop faible |
+| Linéaire multivarié | OLS, ridge, elastic net, group penalties | information additive et stable | colinéarité, surajustement |
+| Multi-tâches | multi-output ridge, shared representations | plusieurs cibles partagent de l'information | transfert négatif entre cibles |
+| Dimension latente | PCA, PLS, CCA régularisée, facteurs | structure commune de faible rang | fuite, facteur artificiel, instabilité |
+| Distributionnel | moyenne, variance, asymétrie, quantiles, polarisation | moments/distribution contiennent un signal distinct | variance confondue avec bimodalité |
+| Non linéaire | splines/GAM, interactions, arbres/forêts, boosting, noyaux | relation non linéaire reproductible | sélection opportuniste et extrapolation |
+| Dynamique | retards, VAR, VARX, modèles d'état, switching | dépendances temporelles et régimes | séries trop courtes, ruptures rétrospectives |
+| Hiérarchique | effets mixtes, pooling partiel, modèles bayésiens | hétérogénéité entre groupes/pays | hypothèses de distribution et transport |
+| Probabiliste | quantile, distribution prédictive, modèles de survie/événement | risque et incertitude mieux anticipés | calibration insuffisante |
+| Combinaison | moyenne simple, stacking imbriqué | diversification réduit l'erreur de sélection | poids instables, fuite de validation |
+
+Aucune famille ne reçoit de privilège théorique. PCA/PLS/CCA sont des outils de représentation ou d'association, pas des preuves de capacité prédictive. La régression multi-sortie doit être comparée à des modèles par cible séparés.
+
+## 4. Niveaux emboîtés préspécifiés
+
+- **M0** : variables macroéconomiques et institutionnelles disponibles.
+- **M1** : M0 + vecteur psychométrique non agrégé ; chaque dimension conserve son identité.
+- **M2** : M1 + moments/distribution, interactions psychométriques préspécifiées et régularisation.
+- **M3** : M2 + retards, interactions contexte × psychologie et dynamique, seulement si leur horodatage est admissible.
+- **PSYCH_ONLY** : contrôle de la capacité propre du bloc psychologique.
+- **SINGLE_j** : ablation de chaque dimension pour vérifier que le gain conjoint dépasse la meilleure dimension seule.
+- **NAIVE** : persistance de la cible ; ajouter moyenne historique et benchmarks sectoriels lorsque les données le permettent.
+
+## 5. Raisonnement mathématique et critères
+
+Pour (p) prédicteurs et (q) cibles, le modèle linéaire multi-sortie s'écrit :
+[
+Y = mathbf 1alpha^	op + XB + E,quad
+Binmathbb R^{p	imes q}.
+]
+La ridge minimise :
+[
+widehat B_lambda=argmin_B|Y-mathbf 1alpha^	op-XB|_F^2
++lambda|B|_F^2.
+]
+Cette pénalisation stabilise les coefficients sous colinéarité ; elle ne crée pas de partage entre cibles si les pertes sont séparables. Un véritable modèle multi-tâches doit donc être comparé explicitement à (q) modèles séparés, par exemple via pénalisation de rang, groupes de coefficients ou covariance d'erreur.
+
+Le gain incrémental hors échantillon doit être calculé sur des origines identiques :
+[
+Delta L = L_{mathrm{M0}}-L_{mathrm{M1/M2/M3}}.
+]
+Valeur positive = gain du candidat. Pour plusieurs cibles d'unités différentes, publier MAE/RMSE par cible. Le score conjoint descriptif préspécifié est la moyenne des RMSE normalisées par l'écart-type de chaque cible, calculé sur le seul bloc d'entraînement initial. Aucun poids ne sera ajusté après observation du test final.
+
+Pour les probabilités, utiliser Brier/log-loss et calibration ; pour les distributions, CRPS ou scores de quantiles ; pour les événements, discrimination et calibration. MAE/RMSE ne suffisent pas à évaluer une distribution prédictive.
+
+## 6. Familles d'hypothèses à falsifier
+
+1. Nul : aucune information psychologique incrémentale.
+2. Facteur partagé : plusieurs indicateurs reflètent un signal latent commun.
+3. Dimensions indépendantes : plusieurs dimensions apportent des informations distinctes.
+4. Suppression : une dimension devient prédictive conditionnellement à une autre.
+5. Interaction : le signal dépend du contexte macro/institutionnel.
+6. Non-linéarité : effet quadratique, spline, seuil ou saturation.
+7. Dynamique : retards/cross-lags ajoutent de l'information.
+8. Hétérogénéité : coefficients différents selon groupes ou régimes.
+9. Distribution : dispersion, asymétrie, queues ou polarisation ajoutent une information distincte de la moyenne.
+10. Innovations corrélées : les cibles partagent des chocs, sans que cela implique un prédicteur psychologique commun.
+11. Rupture/régime : relations instables dans le temps.
+12. Transport : gains maintenus sur une période, zone ou population indépendante.
+13. Combinaison : agrégation de modèles réduit le risque hors échantillon.
+14. Robustesse à l'erreur de mesure, aux poids, aux valeurs manquantes et à la spécification.
+
+## 7. Contrat de validation
+
+- Définir l'unité, la cible, l'horizon, l'horodatage et l'ensemble d'information disponible avant estimation.
+- Séparer strictement les périodes ; aucune random split pour les prévisions temporelles.
+- Prétraitement, sélection, imputation, normalisation et choix d'hyperparamètres exclusivement dans les fenêtres d'entraînement.
+- Validation imbriquée chronologique ; conserver un holdout final intact.
+- Ajouter validation géographique/groupe si l'objectif est le transport vers de nouveaux territoires.
+- Comparer les mêmes observations et horizons pour tous les modèles ; documenter les exclusions.
+- Publier scores, intervalles d'incertitude, stabilité par origine, calibration, dégradation et échecs.
+- Contrôler multiplicité et sélection parmi de nombreuses hypothèses ; préenregistrer les critères de décision.
+- Une association prédictive n'identifie pas un effet causal.
+
+## 8. Banc logiciel initial
+
+`multivariate_engine.py` met en place ridge standardisée avec sélection du paramètre par validation chronologique interne, scores par cible, score conjoint préspécifié, références macro et persistance, ainsi que des ablations univariées. Le banc génère dix DGP : nul, facteur partagé, dimensions indépendantes, suppression, interaction, non-linéarité, cross-lag, hétérogénéité, innovations corrélées et proxy de polarisation.
+
+**Limite majeure :** la première version compare des régressions ridge multi-sorties dont les pertes par cible sont séparables ; elle ne prétend pas encore démontrer un avantage d'apprentissage multi-tâches. Une extension distincte devra comparer covariance d'erreur, pénalisation de rang et partage de représentation aux modèles par cible indépendants.
+
+## 9. Conditions pour dire « cela marche »
+
+Un modèle n'est retenu que s'il :
+1. bat les références pertinentes sur les mêmes origines ;
+2. améliore la cible définie sur un holdout temporel intact ;
+3. reste calibré si une sortie probabiliste est annoncée ;
+4. ne dépend pas d'une seule graine, région ou spécification ;
+5. résiste à l'erreur de mesure et aux tests négatifs ;
+6. apporte un gain pertinent en unités métier, pas seulement statistique ;
+7. se transporte vers une période/population indépendante.
+
+Une simulation qui retrouve un mécanisme injecté ne satisfait aucun de ces critères empiriques. Les données togolaises ne seront utilisées qu'après audit du questionnaire, du dictionnaire, des dates de collecte, du plan de sondage, des poids et de l'admissibilité temporelle des variables.
