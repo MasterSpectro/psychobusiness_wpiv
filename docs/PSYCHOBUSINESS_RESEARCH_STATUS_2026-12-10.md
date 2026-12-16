@@ -146,3 +146,8 @@ Psychobusiness doit donc être décrit comme un programme de recherche empirique
 Le run 49726995545 a audité 168 185 répondants sur les quatre items objectifs de connaissance financière. Le KR-20 reste faible (0,462), l'item B5050 est le plus difficile (34,51 % correct) et la corrélation entre autoévaluation et score objectif est modeste (ρ=0,204). Le score ne doit pas être présenté comme une échelle unidimensionnelle validée. Rapport : `docs/FINANCIAL_KNOWLEDGE_RUN_49726995545.md`.
 
 Le run 49727001894 sur le bloc C8011 de confiance institutionnelle en vague 80 trouve 18 679 cas complets, 80,91 % de variance sur le premier axe et alpha standardisé 0,941, avec stabilité split-half. Ce résultat soutient une forte cohérence descriptive, mais pas une validité latente ou une invariance. La réexécution de la CFA ordinale est en cours. Rapport : `docs/INSTITUTIONAL_TRUST_BLOCK_WAVE80_RUN_49727001894.md`.
+
+
+### 10.8 CFA ordinale de confiance — réexécution terminée
+
+Le run 49727008359 a terminé la CFA WLSMV sur les cinq items C8011. Le modèle configural présente un RMSEA robuste élevé (≈0,317) malgré CFI/SRMR favorables ; les modèles à seuils contraints ont des indices absolus plus favorables, mais les tests de différence rejettent certaines contraintes entre pays et vagues. L'égalité des charges est mieux soutenue entre vagues qu'entre pays. La conclusion reste conservatrice : invariance complète et facteur latent unique non établis ; conserver les cinq items séparés. Rapport : `docs/ORDINAL_CFA_TRUST_INVARIANCE_RUN_49727008359.md`.
