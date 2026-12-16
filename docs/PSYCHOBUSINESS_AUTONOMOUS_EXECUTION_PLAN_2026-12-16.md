@@ -235,3 +235,8 @@ Le modèle de demande de documentation officielle est disponible dans la branche
 - Run CI `49916599926` : succès ; **84 tests globaux** et **10 tests EHCVM dédiés** réussis ; smoke tests, moteur M0–M3, benchmark Monte-Carlo et artefact réussis.
 
 **Portée :** harmonisation logicielle des modalités documentées ; aucune microdonnée réelle n'a été traitée et aucune équivalence empirique entre les éditions n'est encore démontrée.
+
+
+### Pré-enregistrement de réplication EHCVM1 → EHCVM2
+
+Un brouillon de protocole est disponible dans `docs/EHCVM_CROSSWAVE_ANALYSIS_PREREGISTRATION_DRAFT.md`. Il préspécifie l'apport prédictif incrémental des perceptions, un résultat primaire de bien-être matériel, les modèles socio-économiques de référence, les validations par grappe, le transfert temporel, les métriques et les règles de conclusion. Il distingue le transfert temporel global du transfert sur grappes tenues à l'écart. Le group lasso n'est pas imposé à une question à outcome unique. Le protocole demeure conditionné à l'accès autorisé et à la vérification des poids, strates, déflateurs et identifiants panel.
