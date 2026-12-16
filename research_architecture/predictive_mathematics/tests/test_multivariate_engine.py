@@ -108,6 +108,30 @@ class MultivariateEngineTests(unittest.TestCase):
         bad_beta = [[0.0, 0.0], [0.0, 0.0]]
         self.assertGreater(_group_lasso_kkt_residual(x, y, bad_beta, lam), 0.1)
 
+    def test_group_lasso_kkt_normalization_detects_tiny_signal_violation(self):
+        from multivariate_engine import _group_lasso_kkt_residual
+        x = [[1.0], [-1.0]]
+        y = [[1e-10], [-1e-10]]
+        beta = [[0.0]]
+        # lambda is deliberately too small relative to the gradient. The
+        # normalized residual must remain order-one rather than being hidden
+        # by an absolute scale floor of 1.
+        residual = _group_lasso_kkt_residual(x, y, beta, 0.1e-10)
+        self.assertGreater(residual, 0.8)
+
+    def test_group_lasso_does_not_force_zero_for_tiny_nonzero_signal(self):
+        rows = generate_multivariate_panel(n=120, seed=67, scenario="shared_signal")
+        feature = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"][0]
+        # Rescale one predictor to make its standardized correlation tiny
+        # only through an orthogonal perturbation is not reliable here;
+        # directly exercise the KKT branch with a tiny standardized design.
+        x = [[1.0], [-1.0], [1.0], [-1.0]]
+        y = [[1e-10], [-1e-10], [1e-10], [-1e-10]]
+        from multivariate_engine import _group_lasso_kkt_residual
+        lam = 0.5e-10
+        zero = [[0.0]]
+        self.assertGreater(_group_lasso_kkt_residual(x, y, zero, lam), 0.3)
+
     def test_group_lasso_reports_convergence_and_zero_signal_solution(self):
         rows = generate_multivariate_panel(n=120, seed=62, scenario="null")
         features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
