@@ -103,7 +103,8 @@ class SelectionStabilityTests(unittest.TestCase):
         self.assertGreater(iterations, 0)
         self.assertGreater(lam, 0.0)
         self.assertLessEqual(kkt, 1e-7)
-        self.assertAlmostEqual(beta[0], 1.6, places=6)
+        x_scale = (sum(row.belief_confidence ** 2 for row in rows) / len(rows)) ** 0.5
+        self.assertAlmostEqual(beta[0], 1.6 * x_scale, places=6)
 
     def test_group_and_independent_lasso_both_report_convergence(self):
         result = run_selection_stability(
