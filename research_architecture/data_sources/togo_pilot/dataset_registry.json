@@ -9,16 +9,90 @@
       "title": "Togo Round 10 data (2025)",
       "producer": "Afrobarometer",
       "country": "Togo",
-      "reference_period": "Round 10; exact fieldwork dates to be verified from questionnaire and technical documentation",
-      "units": ["individual"],
-      "formats_advertised": ["CSV", "SAV"],
+      "reference_period": "Fieldwork 2024-11-14 to 2024-11-30; interview date variable DATEINTR; cross-sectional, not a panel.",
+      "units": [
+        "individual"
+      ],
+      "formats_advertised": [
+        "CSV",
+        "SAV"
+      ],
       "metadata_url": "https://www.afrobarometer.org/survey-resource/togo-round-10-data-2024/",
-      "candidate_domains": ["economic perceptions", "lived experiences", "trust", "attitudes"],
+      "candidate_domains": [
+        "economic perceptions",
+        "lived experiences",
+        "trust",
+        "attitudes"
+      ],
       "candidate_outcomes": [],
-      "survey_design_fields_to_verify": ["final_weight", "stratum", "primary_sampling_unit", "region"],
-      "limitations": ["Cross-sectional respondent sample; not an individual panel.", "Exact variable availability and item comparability require questionnaire/codebook review."],
+      "survey_design_fields_to_verify": [
+        "withinwt_ea",
+        "withinwt_hh",
+        "exact_PSU_variable_name",
+        "exact_stratum_variable_name",
+        "enumeration_area_identifier",
+        "region",
+        "urban_rural"
+      ],
+      "limitations": [
+        "Cross-sectional respondent sample; not an individual panel.",
+        "Fieldwork spans 14-30 November 2024 (17 days), not a national time series.",
+        "Q7A-Q7E are retrospective deprivation items; if used to construct the lived-poverty target, exclude all five from predictors.",
+        "Q6 is a stated expectation, not a subsequently realized economic outcome.",
+        "Exact PSU, stratum and enumeration-area variable names must be verified in the raw file before grouped validation.",
+        "Codebook special missing/refusal/don't-know/not-applicable codes must be handled per item."
+      ],
       "access_status": "public_download_subject_to_data_usage_policy",
-      "raw_data_downloaded": false
+      "raw_data_downloaded": false,
+      "fieldwork_dates": [
+        "2024-11-14",
+        "2024-11-30"
+      ],
+      "sample_size": 1200,
+      "population": "Togolese citizens aged 18 years and older",
+      "questionnaire_url": "https://www.afrobarometer.org/survey-resource/togo-round-10-questionnaire-2025/",
+      "codebook_url": "https://www.afrobarometer.org/survey-resource/togo-round-10-codebook-2024/",
+      "candidate_variables": {
+        "timestamp": [
+          "DATEINTR"
+        ],
+        "economic_perceptions": [
+          "Q3",
+          "Q4A",
+          "Q4B",
+          "Q5A",
+          "Q5B",
+          "Q6"
+        ],
+        "lived_poverty_target_components": [
+          "Q7A",
+          "Q7B",
+          "Q7C",
+          "Q7D",
+          "Q7E"
+        ],
+        "institutional_trust": [
+          "Q37A",
+          "Q37B",
+          "Q37C",
+          "Q37D",
+          "Q37E",
+          "Q37F",
+          "Q37G",
+          "Q37H",
+          "Q37I",
+          "Q37J",
+          "Q37K",
+          "Q37L",
+          "Q37M"
+        ],
+        "financial_help_seeking": [
+          "Q8A",
+          "Q8B",
+          "Q8C"
+        ]
+      },
+      "metadata_review_status": "official_questionnaire_and_codebook_reviewed_2026-12-16"
     },
     {
       "dataset_id": "ehcvm_togo_2021_2022_v02",
@@ -27,12 +101,34 @@
       "reference_id": "TGO_2021_EHCVM-2_v02_M",
       "country": "Togo",
       "reference_period": "2021-10 to 2022-07; two seasonal waves",
-      "units": ["household", "individual", "community"],
+      "units": [
+        "household",
+        "individual",
+        "community"
+      ],
       "metadata_url": "https://microdata.worldbank.org/catalog/6279",
-      "candidate_domains": ["saving", "credit", "consumption", "food_security", "employment", "shocks", "subjective_poverty"],
+      "candidate_domains": [
+        "saving",
+        "credit",
+        "consumption",
+        "food_security",
+        "employment",
+        "shocks",
+        "subjective_poverty"
+      ],
       "candidate_outcomes": [],
-      "survey_design_fields_to_verify": ["final_weight", "stratum", "primary_sampling_unit", "wave", "region"],
-      "limitations": ["Two waves cover distinct sample halves; do not treat as a household panel.", "Public-use confidentiality agreement applies.", "Variable and design-field names must be checked in DDI/codebook."],
+      "survey_design_fields_to_verify": [
+        "final_weight",
+        "stratum",
+        "primary_sampling_unit",
+        "wave",
+        "region"
+      ],
+      "limitations": [
+        "Two waves cover distinct sample halves; do not treat as a household panel.",
+        "Public-use confidentiality agreement applies.",
+        "Variable and design-field names must be checked in DDI/codebook."
+      ],
       "access_status": "public_use_microdata_with_confidentiality_agreement",
       "raw_data_downloaded": false
     },
@@ -43,12 +139,29 @@
       "reference_id": "TGO_2024_FINDEX_v02_M",
       "country": "Togo",
       "reference_period": "2024; repeated cross-sectional rounds also include 2011, 2014, 2017, 2021",
-      "units": ["individual", "country_aggregate"],
+      "units": [
+        "individual",
+        "country_aggregate"
+      ],
       "metadata_url": "https://www.worldbank.org/en/publication/globalfindex/download-data",
-      "candidate_domains": ["account_ownership", "formal_saving", "borrowing", "digital_payments", "financial_resilience"],
+      "candidate_domains": [
+        "account_ownership",
+        "formal_saving",
+        "borrowing",
+        "digital_payments",
+        "financial_resilience"
+      ],
       "candidate_outcomes": [],
-      "survey_design_fields_to_verify": ["final_weight", "stratum", "primary_sampling_unit"],
-      "limitations": ["Five waves are not an annual time series.", "Country aggregates are not substitutes for individual microdata.", "Exact psychological items must be checked in the questionnaire."],
+      "survey_design_fields_to_verify": [
+        "final_weight",
+        "stratum",
+        "primary_sampling_unit"
+      ],
+      "limitations": [
+        "Five waves are not an annual time series.",
+        "Country aggregates are not substitutes for individual microdata.",
+        "Exact psychological items must be checked in the questionnaire."
+      ],
       "access_status": "public_data",
       "raw_data_downloaded": false
     }
