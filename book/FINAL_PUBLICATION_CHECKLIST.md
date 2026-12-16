@@ -47,7 +47,7 @@
 - [x] Bibliographie générale unique.
 - [x] Registre des preuves et tableau de bord scientifique.
 - [x] Assemblage automatisé.
-- [x] Audit structurel : 30 chapitres, deux annexes, 17 929 mots, aucun placeholder.
+- [x] Audit structurel : 30 chapitres, deux annexes, 18 147 mots, aucun placeholder.
 - [ ] Version DOCX éditable.
 - [ ] Version PDF de lecture.
 - [ ] Version imprimable et couverture.
