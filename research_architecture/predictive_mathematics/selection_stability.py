@@ -244,6 +244,7 @@ def run_selection_stability(
                     ),
                     "iterations": fitted[-3],
                     "kkt_residual": fitted[-1],
+                    "converged": fitted[-2],
                     "selected_group_count": len(selected),
                 })
 
