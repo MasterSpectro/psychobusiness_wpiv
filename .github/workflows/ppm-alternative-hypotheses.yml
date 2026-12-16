@@ -5,6 +5,11 @@ on:
     paths:
       - "research_architecture/predictive_mathematics/**"
       - ".github/workflows/ppm-alternative-hypotheses.yml"
+  pull_request:
+    branches: ["research/ppm-survey-weights-prototype"]
+    paths:
+      - "research_architecture/predictive_mathematics/**"
+      - ".github/workflows/ppm-alternative-hypotheses.yml"
   workflow_dispatch:
 permissions:
   contents: read
