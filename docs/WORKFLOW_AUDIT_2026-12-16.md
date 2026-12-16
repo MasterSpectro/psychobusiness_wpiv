@@ -17,7 +17,7 @@ Audit des workflows déjà lancés sur le dépôt privé `MasterSpectro/psychobu
 | PPM sensibilité et holdout V1.1 | 49744160050 | `research/ppm-survey-weights-prototype` | suite complète | 16973553992 |
 | PPM reproduction V1.1 | 49744284767 | `research/ppm-survey-weights-prototype` | suite complète | 16973802818 |
 | PPM poids répliqués V1.2 | 49745545137 | `research/ppm-survey-weights-prototype` | `replicate-weight-tests` | tests ciblés |
-| PPM contract CI | 49745552000 | `research/ppm-survey-weights-prototype` | `contract-tests` | artifact Monte Carlo du run |
+| PPM contract CI | 49745552000 | `research/ppm-survey-weights-prototype` | `contract-tests` | — |
 | PPM incertitude psychométrique V1.3 | 49764206278 | `research/ppm-survey-weights-prototype` | tests, régression moteur, benchmark | 16982511640 |
 
 Les artifacts WPIV, reviewer, CCA et temporal indiqués ci-dessus ont une expiration annoncée au 23 décembre 2026 ou au 15 janvier 2027 selon le run. Les artifacts PPM V1.1 expirent en janvier 2027 ; l'artifact PPM V1.3 expire le 16 mars 2027. Il faut télécharger et archiver localement les livrables nécessaires avant leur expiration.
