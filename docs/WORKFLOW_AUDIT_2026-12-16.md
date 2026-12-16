@@ -21,6 +21,8 @@ Audit des workflows déjà lancés sur le dépôt privé `MasterSpectro/psychobu
 | PPM contract CI | 49745552000 | `research/ppm-survey-weights-prototype` | `contract-tests` | — |
 | PPM incertitude psychométrique V1.3 | 49764206278 | `research/ppm-survey-weights-prototype` | tests, régression moteur, benchmark | 16982511640 |
 | PPM covariance temporelle conjointe V1.4 | 49765063130 | `research/ppm-survey-weights-prototype` | tests, régression moteur, benchmark | 16983375465 |
+| PPM hypothèses alternatives V1.5 | 49771210434 | `research/ppm-alternative-hypotheses-v1` | tests V1.5, régression moteur, benchmark 30 graines | 16985950868 |
+| Psychobusiness contract CI (PR V1.5) | 49771210645 | `research/ppm-alternative-hypotheses-v1` | validation schémas, smoke tests, moteur PPM et Monte-Carlo | — |
 
 Les artifacts WPIV, reviewer, CCA et temporal indiqués ci-dessus ont une expiration annoncée au 23 décembre 2026 ou au 15 janvier 2027 selon le run. Les artifacts PPM V1.1 expirent en janvier 2027 ; les artifacts PPM V1.3 et V1.4 expirent le 16 mars 2027. Il faut télécharger et archiver localement les livrables nécessaires avant leur expiration.
 
@@ -33,11 +35,12 @@ Les artifacts WPIV, reviewer, CCA et temporal indiqués ci-dessus ont une expira
 - Leave-one-country-out : artifact `16972461869`, SHA-256 `0fd6d6c73b5c26dd3906693a9f539f4900e3a9a0370318ca3f3beab1fc1ae7e3`.
 - PPM V1.3 : artifact `16982511640`, SHA-256 `ca8eb823fa96a1025e76ac239b0d5b272694863e77a448b82ee8bbe87196d08f`.
 - PPM V1.4 : artifact `16983375465`, SHA-256 `8a06edc022fe13b1bb3fb0d00de0a7f2ce7accc526d8605af860d50f364438df`.
+- PPM V1.5 : artifact `16985950868`, SHA-256 `ee13dfcee9d33082c6c095acceb648556045ff5c814e6ae83618dc9401c863dd`.
 - PPM sensibilité/holdout V1.1 : artifact `16982848205`, SHA-256 `646e685fb8852bb90d79afc4ab60b99f9e918833667394fbf5af6302ca1fe6e7`.
 
 ## PR et gouvernance
 
-La PR #3 (`ci: schedule weekly integrity checks for the full research branch`) demeure ouverte et en brouillon. Elle n'est pas fusionnée. Son état `mergeable=false` au dernier contrôle ne doit pas être interprété comme un échec de ses tests ; aucun merge n'a été effectué.
+La PR #3 (`ci: schedule weekly integrity checks for the full research branch`) demeure ouverte et en brouillon. Elle n'est pas fusionnée. La PR #5 (`PPM V1.5 — alternative hypotheses and falsification benchmark`) est également ouverte et en brouillon, non fusionnée ; elle porte la nouvelle extension de recherche. Son dernier workflow V1.5 et le workflow de contrats ont réussi. Aucun merge automatique n'a été effectué.
 
 Les résultats CCA, bootstrap, temporal holdout, WPIV et NY Fed SCE restent attachés à leurs branches et protocoles respectifs. Leur réussite CI confirme l'exécution des contrôles automatisés, pas une validation universelle, causale ou indépendante de Psychobusiness.
 
