@@ -184,3 +184,10 @@ Le programme ne sera pas déclaré terminé par la seule réussite des workflows
 **Interprétation :** cette source peut tester un sous-domaine — pauvreté subjective et bien-être matériel — mais pas une théorie générale de traits psychologiques. Aucun résultat empirique ou design-based n'est encore calculé.
 
 **Suite :** obtenir la documentation officielle complète du plan de sondage ménage et clarifier les strates ; préparer le dictionnaire analytique et le protocole de validation sans microdonnées ; attendre l'accès autorisé avant toute exécution sur fichiers.
+
+
+### Extension du protocole EHCVM1 → EHCVM2
+
+Le catalogue World Bank confirme que l'édition 2018–2019 contient également un module de pauvreté relative `s20_me_tgo2018` avec les six questions `s20q01–s20q06), correspondant au noyau 2021–2022 `s20aq01–s20aq06). Cela ouvre un protocole de réplication temporelle, sous réserve de l'harmonisation des catégories, du montant en FCFA, des déflateurs et de l'attrition du panel.
+
+La réplication devra séparer les grappes entre apprentissage et test et contrôler les vagues/saisons. L'édition 2021–2022 revisite les mêmes grappes et certains ménages : elle ne sera pas décrite comme un échantillon totalement indépendant. Aucun appariement longitudinal n'est présumé avant vérification des identifiants et du statut panel.
