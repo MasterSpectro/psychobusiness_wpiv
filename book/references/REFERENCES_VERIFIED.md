@@ -53,3 +53,18 @@ Sources consultées :
 - https://pubmed.ncbi.nlm.nih.gov/13245896/
 - https://www.ets.org/research/policy_research_reports/publications/article/1995/buwh.html
 - https://journals.sagepub.com/doi/10.1177/109442810031002
+
+## Chapitre 5 : références contrôlées au niveau des métadonnées
+
+| Référence | Métadonnées contrôlées | Source de contrôle | Statut |
+|---|---|---|---|
+| Groves et al. (2009), *Survey Methodology* | 2e édition, Wiley, juillet 2009, 496 p. | Wiley | Métadonnées vérifiées |
+| Lohr (2021), *Sampling: Design and Analysis* | 3e édition, CRC Press, novembre 2021, 674 p. | Autrice / CRC Press | Métadonnées vérifiées |
+| Lumley (2010), *Complex Surveys* | Wiley, 2010. DOI 10.1002/9780470580066 | Wiley | Métadonnées vérifiées |
+| Valliant, Dever & Kreuter (2018), *Practical Tools for Designing and Weighting Survey Samples* | 2e édition, Springer, 2018. DOI 10.1007/978-3-319-93632-1 | Springer | Métadonnées vérifiées |
+
+Sources consultées :
+- https://www.wiley.com/en-us/survey-methodology-2nd-edition-p-9780470465462
+- https://www.sharonlohr.com/sampling-design-and-analysis-3e
+- https://onlinelibrary.wiley.com/doi/book/10.1002/9780470580066
+- https://link.springer.com/book/10.1007/978-3-319-93632-1
