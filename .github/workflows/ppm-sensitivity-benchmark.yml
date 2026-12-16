@@ -1,0 +1,49 @@
+name: PPM sensitivity grid and final chronological holdout
+on:
+  push:
+    branches: ["research/ppm-survey-weights-prototype"]
+    paths:
+      - "research_architecture/predictive_mathematics/**"
+      - "research_architecture/tests/**"
+      - ".github/workflows/ppm-sensitivity-benchmark.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ppm-sensitivity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout PPM branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pinned schema-test dependency
+        run: python -m pip install jsonschema==4.23.0
+      - name: Run complete PPM unit and contract test suite
+        run: python -m unittest discover -s research_architecture/tests -v
+      - name: Reproduce 100-seed baseline Monte Carlo benchmark
+        run: |
+          mkdir -p outputs
+          python research_architecture/predictive_mathematics/monte_carlo_benchmark.py \
+            --seeds 100 --sizes 200,350 --base-seed 20261214 --step 40 \
+            --output outputs/ppm_monte_carlo_baseline_v3.json
+      - name: Run effect-size and measurement-noise sensitivity grid
+        run: |
+          python research_architecture/predictive_mathematics/sensitivity_benchmark.py \
+            --seeds 50 --sizes 200,350 --base-seed 20261216 --step 10 \
+            --holdout-seeds 50 --holdout-base-seed 20271216 \
+            --holdout-fraction 0.2 \
+            --output outputs/ppm_sensitivity_grid_v1.json \
+            --final-holdout-output outputs/ppm_final_holdout_v1.json
+      - name: Upload aggregate synthetic benchmark reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ppm-sensitivity-and-final-holdout
+          path: outputs/*.json
+          if-no-files-found: warn
+          retention-days: 30
