@@ -57,3 +57,5 @@ The new sensitivity run is a synthetic software stress test. It does not establi
 - `predictive_mathematics/PPM_SENSITIVITY_GRID_V1.md`: pre-specified effect/noise grid, origin density, holdout design and interpretation limits.
 
 - `../docs/PPM_REVALIDATION_2026-12-16.md`: MasterSpectro PPM CI provenance, V1.1 work and pending validation status.
+
+**État V1.1 au 16-12-2026 :** CI run `49744160050` terminé avec succès. Grille 144 cellules / 7 200 panels, holdout final 12 cellules / 600 panels. Artifact agrégé `16973553992` (SHA-256 `e9158aa3c062db91d83ce674356245cd073e36aedabb735ad895a7486ac24c14`). Voir le rapport `docs/PPM_REVALIDATION_2026-12-16.md` pour les résultats et les limites.
