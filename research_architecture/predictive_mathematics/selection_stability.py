@@ -30,18 +30,22 @@ PSYCH_FEATURES = (
 SCENARIO_SUPPORT = {
     "null": {
         "psychological_support": [],
+        "support_type": "null",
         "interpretation": "no psychological outcome effect; psychological features are null predictors",
     },
     "shared_signal": {
-        "psychological_support": list(PSYCH_FEATURES),
+        "psychological_support": None,
+        "support_type": "latent_proxy_set_not_direct_support",
         "interpretation": "three noisy psychological proxies share an unobserved latent signal",
     },
     "independent_dimensions": {
         "psychological_support": list(PSYCH_FEATURES),
+        "support_type": "direct_observed_support",
         "interpretation": "all three psychological dimensions enter at least one outcome equation",
     },
     "suppressor": {
         "psychological_support": list(PSYCH_FEATURES),
+        "support_type": "direct_observed_support",
         "interpretation": "all three psychological dimensions enter outcome equations with mixed signs",
     },
 }
@@ -144,21 +148,27 @@ def run_selection_stability(
                 feature: mean(feature in selected for selected in selected_psych)
                 for feature in PSYCH_FEATURES
             }
-            if psych_support:
+            if SCENARIO_SUPPORT[scenario]["support_type"] == "direct_observed_support":
                 support_recall = mean(
                     len(selected.intersection(psych_support)) / len(psych_support)
                     for selected in selected_psych
                 )
                 false_positive_rate = None
-            else:
+            elif SCENARIO_SUPPORT[scenario]["support_type"] == "null":
                 support_recall = None
                 false_positive_rate = mean(
                     len(selected) / len(PSYCH_FEATURES)
                     for selected in selected_psych
                 )
+            else:
+                # Latent proxies are not direct causal/structural support;
+                # report their selection frequencies, but no recall score.
+                support_recall = None
+                false_positive_rate = None
             cells.append({
                 "scenario": scenario,
                 "scenario_interpretation": SCENARIO_SUPPORT[scenario]["interpretation"],
+                "support_type": SCENARIO_SUPPORT[scenario]["support_type"],
                 "penalty_ratio": ratio,
                 "n": n,
                 "seeds": seeds,
