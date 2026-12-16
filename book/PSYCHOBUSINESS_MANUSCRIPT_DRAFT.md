@@ -42,6 +42,7 @@
 - Chapitre 30 — Vers un programme de recherche cumulatif
 - Annexe A — Matrice de préenregistrement pour une étude Psychobusiness
 - Annexe B — Lexique de prudence
+- Bibliographie générale
 
 ---
 
@@ -367,15 +368,6 @@ Psychobusiness ne sera crédible que si le programme accepte trois issues : conf
 
 Le succès du programme ne se mesurera pas au nombre de coefficients significatifs, mais à sa capacité à produire des connaissances cumulatives, reproductibles, utiles et correctement limitées.
 
-## Références de base à vérifier et compléter dans la bibliographie finale
-
-- Kahneman, D., & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. *Econometrica*, 47(2), 263–291.
-- Manski, C. F. (2004). Measuring Expectations. *Econometrica*, 72(5), 1329–1376.
-- Shannon, C. E. (1948). A Mathematical Theory of Communication. *Bell System Technical Journal*, 27, 379–423, 623–656.
-- Le Roux, B., & Rouanet, H. (2010). *Multiple Correspondence Analysis*. SAGE.
-- Greenacre, M. (2017). *Correspondence Analysis in Practice* (3rd ed.). CRC Press.
-- Les documents et dictionnaires officiels de la BCE relatifs à la Consumer Expectations Survey devront être cités avec leur version et leur date exactes dans les chapitres empiriques.
-
 ---
 
 # Partie II — Construire les concepts et les mesures
@@ -565,16 +557,6 @@ Lorsque les questionnaires changent, les catégories peuvent être regroupées p
 
 L'audit des instruments C1150 et C1152 du programme WPIV illustre cette exigence : une harmonisation statistique doit rester subordonnée à une justification documentaire et à des tests de sensibilité. Une réussite logicielle ne tranche pas, à elle seule, la question de la validité conceptuelle.
 
-## Références de base à vérifier et compléter dans la bibliographie finale
-
-- Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. *Psychometrika*, 16, 297–334.
-- Groves, R. M., Fowler, F. J., Couper, M. P., Lepkowski, J. M., Singer, E., & Tourangeau, R. (2009). *Survey Methodology* (2nd ed.). Wiley.
-- Kish, L. (1965). *Survey Sampling*. Wiley.
-- Messick, S. (1995). Validity of psychological assessment: Validation of inferences from persons' responses and performances as scientific inquiry into score meaning. *American Psychologist*, 50(9), 741–749.
-- Shannon, C. E. (1948). A Mathematical Theory of Communication. *Bell System Technical Journal*, 27, 379–423, 623–656.
-- Vandenberg, R. J., & Lance, C. E. (2000). A review and synthesis of the measurement invariance literature. *Organizational Research Methods*, 3(1), 4–70.
-- Manski, C. F. (2004). Measuring Expectations. *Econometrica*, 72(5), 1329–1376.
-
 ---
 
 # Partie III — Méthodes et infrastructure empirique
@@ -750,19 +732,6 @@ Les probabilités déclarées de trouver ou perdre un emploi ne sont pas des tra
 
 Une revendication forte sur Psychobusiness doit être soutenue par une réplication préenregistrée, sur des données nouvelles, avec une mesure comparable, une référence compétitive et des résultats complets. Les échecs de réplication et les résultats nuls doivent être publiés avec la même transparence que les résultats favorables.
 
-## Références méthodologiques à intégrer à la bibliographie générale
-
-- Angrist, J. D., & Pischke, J.-S. (2009). *Mostly Harmless Econometrics: An Empiricist's Companion*. Princeton University Press.
-- Arellano, M., & Bond, S. (1991). Some Tests of Specification for Panel Data: Monte Carlo Evidence and an Application to Employment Equations. *Review of Economic Studies*, 58(2), 277–297.
-- Arellano, M., & Bover, O. (1995). Another Look at the Instrumental Variable Estimation of Error-Components Models. *Journal of Econometrics*, 68(1), 29–51.
-- Driscoll, J. C., & Kraay, A. C. (1998). Consistent Covariance Matrix Estimation with Spatially Dependent Panel Data. *Review of Economics and Statistics*, 80(4), 549–560.
-- Efron, B., & Tibshirani, R. J. (1993). *An Introduction to the Bootstrap*. Chapman & Hall.
-- Gelman, A., & Hill, J. (2007). *Data Analysis Using Regression and Multilevel/Hierarchical Models*. Cambridge University Press.
-- Hernán, M. A., & Robins, J. M. (2020). *Causal Inference: What If*. Chapman & Hall/CRC.
-- Imbens, G. W., & Rubin, D. B. (2015). *Causal Inference for Statistics, Social, and Biomedical Sciences*. Cambridge University Press.
-- Roberts, D. R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, 40, 913–929.
-- Wooldridge, J. M. (2010). *Econometric Analysis of Cross Section and Panel Data* (2nd ed.). MIT Press.
-
 ---
 
 # Partie IV — Le programme empirique CES
@@ -919,13 +888,13 @@ Les profils de contribution sont très reproductibles entre deux moitiés strati
 
 ### 20.2. Connaissances financières
 
-Les quatre items objectifs donnent un KR-20 de 0,462. La corrélation de Spearman entre auto-évaluation et nombre de bonnes réponses est de 0,204. Ces résultats ne justifient pas de présenter les quatre items comme une échelle unidimensionnelle validée. Il faut conserver séparément les réponses correctes, l'auto-évaluation et les réponses « ne sait pas ».
+Le run 49726995545 a audité 168 185 répondants sur 169 785 lignes initiales. Les taux de bonnes réponses sont 79,38 % (B5020), 73,57 % (B5030), 63,18 % (B5040) et 34,51 % (B5050). Les quatre items objectifs donnent un KR-20 de 0,462 ; l'item-rest correlation de B5050 est la plus faible (0,170). La corrélation de Spearman entre auto-évaluation et nombre de bonnes réponses est de 0,204. Ces résultats ne justifient pas de présenter les quatre items comme une échelle unidimensionnelle validée. Il faut conserver séparément les réponses correctes, l'auto-évaluation et les réponses « ne sait pas ». Le fichier Background ne fournissant pas de poids, ces diagnostics sont non pondérés.
 
 ### 20.3. Anticipations qualitatives et confiance institutionnelle
 
 Les réponses qualitatives mensuelles présentent des profils d'ACM reproductibles sur les vagues 73, 76, 79, 80 et 81. Les cinq premiers axes expliquent environ 30,4 % à 31,2 % de l'inertie. La confiance institutionnelle mesurée sur cinq items de 0 à 10 présente une forte cohérence interne et une structure temporelle reproductible sur les vagues disponibles.
 
-Une forte cohérence interne peut toutefois refléter une redondance d'items. Elle ne remplace pas une CFA ou une IRT ordinale, et elle ne démontre pas l'invariance de mesure entre pays ou vagues.
+Une forte cohérence interne peut toutefois refléter une redondance d'items. La CFA ordinale unidimensionnelle WLSMV a été testée avec identification Wu–Estabrook, mais le modèle présente un RMSEA robuste très élevé malgré des CFI/SRMR favorables. Le facteur réflexif unique n'est donc pas accepté : les cinq items restent des variables observées distinctes, sans score latent ni comparaison des moyennes nationales. Les ancrages externes donnent des corrélations préliminaires modérées avec la confiance généralisée (r ≈ 0,28–0,31) et faibles/négatives avec l'inégalité perçue (r ≈ −0,02 à −0,10).
 
 ### 20.4. Distributions probabilistes et incertitude
 
@@ -945,24 +914,30 @@ Les analyses multivariées montrent que plusieurs blocs de réponses CES présen
 
 À ce stade :
 - plusieurs structures statistiques sont observées et reproductibles ;
+- deux ponts statistiques CCA entre blocs sont documentés et testés hors échantillon ;
 - des associations inter-blocs modestes sont documentées ;
 - l'invariance formelle des mesures n'est pas établie ;
 - une typologie universelle n'est pas validée ;
 - aucun indice global Psychobusiness n'est validé ;
 - la causalité n'est pas démontrée.
 
-## Références officielles et méthodologiques
+### 20.7. CCA : deux ponts statistiques entre blocs
 
-- European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata guide*, 2026, version 10. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
-- European Central Bank. (2026). *Consumer Expectations Survey: Guide to the computation of aggregate statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
-- European Central Bank. (2026). *Consumer Expectations Survey in depth*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/indepth/html/index.en.html
-- European Central Bank. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. Occasional Paper Series No. 287.
-- Georgarakos, D., & Kenny, G. (2022). Household Spending and Fiscal Support During the COVID-19 Pandemic: Insights from a New Consumer Survey. *Journal of Monetary Economics*, 129, 1–14.
-- Federal Reserve Bank of New York. *Survey of Consumer Expectations — Data and methodology*. https://www.newyorkfed.org/microeconomics/sce
-- Federal Reserve Bank of New York. *Survey of Consumer Expectations: Frequently Asked Questions*. https://www.newyorkfed.org/microeconomics/sce/sce-faq
+La MFA équilibrée Background–Monthly ne révèle pas de facteur commun dominant : la corrélation pondérée des scores des deux blocs sur le premier axe est de 0,168, et les axes suivants sont principalement dominés par un seul bloc. Cette absence d'axe global fort n'exclut pas des relations ciblées entre certaines combinaisons de variables.
 
+La CCA régularisée identifie deux associations canoniques positives entre le bloc Background et les caractéristiques probabilistes Monthly. Les nouvelles exécutions MasterSpectro ont terminé les vagues 73, 76 et 81 avec 199 réplications bootstrap stratifiées par pays réussies par vague, sans échec. Pour la pondération WGT, les corrélations de test des deux premières composantes sont de 0,292 et 0,234 en vague 73 (IC bootstrap 95 % : [0,208 ; 0,359] et [0,148 ; 0,282]), 0,238 et 0,148 en vague 76 (IC : [0,192 ; 0,275] et [0,098 ; 0,173]), puis 0,264 et 0,177 en vague 81 (IC : [0,210 ; 0,293] et [0,138 ; 0,203]). Les intervalles sont entièrement positifs dans les trois vagues. Les résultats non pondérés confirment les deux premières composantes. La troisième composante est faible et son intervalle pondéré contient zéro dans les trois vagues ; elle n'est pas retenue.
 
-### 20.7. Pont externe avec la Survey of Consumer Expectations de la Federal Reserve Bank of New York
+Le test leave-one-country-out CCA transporte les deux premières directions dans les onze pays sur les trois vagues. En pondération WGT, les corrélations médianes des pays exclus sont 0,228 et 0,184 en vague 73, 0,231 et 0,178 en vague 76, puis 0,2445 et 0,1791 en vague 81. Les deux composantes sont positives dans les onze pays à chaque vague. Après correction de Holm, la première composante est significative dans 11/11 pays sur les trois vagues ; la deuxième l'est dans 10/11 pays en vagues 73 et 76 et 11/11 en vague 81. La troisième composante est faible et beaucoup moins souvent significative.
+
+Les deux ponts retenus provisoirement sont :
+1. un profil de réponses aux questions de connaissance objective associé à l'incertitude des anticipations probabilistes ;
+2. un profil combinant attitudes sociales, planification et certaines réponses de connaissance associé au contraste entre anticipations de prix/logement et anticipations de revenu.
+
+Ces résultats sont des combinaisons statistiques de variables hétérogènes. Ils ne valident ni une échelle de littératie financière (KR-20 = 0,462), ni des facteurs psychologiques réflexifs, ni une causalité. Le test LOCO CCA utilise les moyennes marginales du pays test pour le centrage ; il transporte des directions d'association intra-pays, mais ne constitue pas une prévision individuelle prospective sans calibration locale.
+
+Les résultats et leurs limites sont documentés dans `docs/INSTITUTIONAL_TRUST_BLOCK_WAVE80_RUN_49727001894.md`, `docs/ORDINAL_CFA_TRUST_INVARIANCE_RUN_49727008359.md`, `docs/FINANCIAL_KNOWLEDGE_RUN_49726995545.md`, `docs/CCA_BOOTSTRAP_LOCO_MASTERSPECTRO_2026-12-16.md`, `docs/psychobusiness_cca_wave81_full_loadings.md` et `docs/CCA_LOCO_WAVE81_RUN_49726853035.md`.
+
+### 20.8. Pont externe avec la Survey of Consumer Expectations de la Federal Reserve Bank of New York
 
 Le run 49724893316 a terminé avec succès un pont empirique partiel entre connaissances financières et incertitude subjective sur l'inflation dans la Survey of Consumer Expectations (SCE) américaine. L'indicateur d'incertitude est l'intervalle interquartile de la distribution d'inflation à un an (Q9_iqr), distinct de l'entropie CES.
 
@@ -971,6 +946,17 @@ Dans l'archive 2020–2024, les corrélations de Spearman pondérées sont néga
 Cette convergence fournit une preuve externe partielle d'une relation entre capacités de traitement de l'information financière et dispersion des anticipations. Elle ne constitue pas une réplication exacte de la CES, ni de WPIV H1/H2. La SCE est américaine, Q9_iqr n'est pas l'entropie CES, les questions de connaissance sont posées aux nouveaux répondants, et les erreurs-types HC3/bootstrap ne reproduisent pas entièrement le plan de sondage. Aucun effet causal n'est identifié.
 
 Le rapport complet et les limites figurent dans `docs/NYFED_SCE_EXTERNAL_BRIDGE_RUN_49724893316.md`. Ce résultat renforce la plausibilité d'un sous-mécanisme de Psychobusiness ; il ne valide ni un construit global ni un indice composite.
+
+
+### 18.6. Sensibilité aux panels dynamiques
+
+Le run 49724872292 a testé l'omission du résultat retardé et plusieurs spécifications différence-GMM Arellano–Bond sur le même échantillon complet M3 (140 352 observations, 13 475 répondants). L'alignement du retard est vérifié sur 113 053 paires consécutives.
+
+Dans le modèle à effets fixes sans C6120_t, le coefficient pondéré de l'entropie devient plus négatif (β = −0,324) mais reste non significatif (p = 0,085). Le modèle non pondéré devient significatif (β = −0,437 ; p = 0,008), ce qui confirme une sensibilité à la pondération. Le désaccord collectif reste non significatif.
+
+Quatre des cinq spécifications GMM échouent au test AR(2) ou au test de Hansen. La seule spécification dont les diagnostics ne rejettent pas ces conditions utilise deux retards du résultat ; elle ne soutient ni l'entropie (p = 0,772), ni le désaccord (p = 0,771). Elle est en outre non pondérée, car l'implémentation GMM ne prend pas en charge WGT.
+
+La sensibilité dynamique ne renverse donc pas la conclusion française : H1 et H2 ne sont pas soutenues dans les estimations pondérées gelées, et aucune causalité n'est identifiée. Le rapport complet est `docs/WPIV_DYNAMIC_PANEL_BIAS_RUN_49724872292.md`.
 
 ---
 
@@ -1406,3 +1392,55 @@ Avant l'ouverture des données confirmatoires, le protocole devrait préciser :
 - **Validation externe :** évaluation dans une source indépendante, selon des critères définis.
 - **Causalité :** effet identifié sous des hypothèses et un design crédibles.
 - **Utilité :** amélioration réelle d'une décision ou d'un résultat, avec bénéfices, coûts et risques évalués.
+
+---
+
+# Bibliographie générale
+
+**Références vérifiées pour le manuscrit Psychobusiness — version de travail, 16 décembre 2026.**
+
+## Théorie économique, attentes et décisions
+
+- Kahneman, D., & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. *Econometrica*, 47(2), 263–291. https://doi.org/10.2307/1914185
+- Manski, C. F. (2004). Measuring Expectations. *Econometrica*, 72(5), 1329–1376. https://doi.org/10.1111/j.1468-0262.2004.00537.x
+- Shannon, C. E. (1948). A Mathematical Theory of Communication. *Bell System Technical Journal*, 27, 379–423, 623–656. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x ; https://doi.org/10.1002/j.1538-7305.1948.tb00917.x
+
+## Mesure, psychométrie et analyse multivariée
+
+- Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. *Psychometrika*, 16, 297–334. https://doi.org/10.1007/BF02310555
+- Greenacre, M. (2017). *Correspondence Analysis in Practice* (3rd ed.). CRC Press.
+- Le Roux, B., & Rouanet, H. (2010). *Multiple Correspondence Analysis*. SAGE.
+- Messick, S. (1995). Validity of psychological assessment: Validation of inferences from persons' responses and performances as scientific inquiry into score meaning. *American Psychologist*, 50(9), 741–749. https://doi.org/10.1037/0003-066X.50.9.741
+- Vandenberg, R. J., & Lance, C. E. (2000). A review and synthesis of the measurement invariance literature. *Organizational Research Methods*, 3(1), 4–70. https://doi.org/10.1177/109442810031002
+
+## Méthodes d'enquête, échantillonnage et pondération
+
+- Groves, R. M., Fowler, F. J., Couper, M. P., Lepkowski, J. M., Singer, E., & Tourangeau, R. (2009). *Survey Methodology* (2nd ed.). Wiley.
+- Kish, L. (1965). *Survey Sampling*. Wiley.
+
+## Économétrie de panel, causalité et validation prédictive
+
+- Angrist, J. D., & Pischke, J.-S. (2009). *Mostly Harmless Econometrics: An Empiricist's Companion*. Princeton University Press.
+- Arellano, M., & Bond, S. (1991). Some Tests of Specification for Panel Data: Monte Carlo Evidence and an Application to Employment Equations. *Review of Economic Studies*, 58(2), 277–297. https://doi.org/10.2307/2297968
+- Arellano, M., & Bover, O. (1995). Another Look at the Instrumental Variable Estimation of Error-Components Models. *Journal of Econometrics*, 68(1), 29–51. https://doi.org/10.1016/0304-4076(94)01642-D
+- Driscoll, J. C., & Kraay, A. C. (1998). Consistent Covariance Matrix Estimation with Spatially Dependent Panel Data. *Review of Economics and Statistics*, 80(4), 549–560. https://doi.org/10.1162/003465398557825
+- Efron, B., & Tibshirani, R. J. (1993). *An Introduction to the Bootstrap*. Chapman & Hall.
+- Gelman, A., & Hill, J. (2007). *Data Analysis Using Regression and Multilevel/Hierarchical Models*. Cambridge University Press.
+- Hernán, M. A., & Robins, J. M. (2020). *Causal Inference: What If*. Chapman & Hall/CRC.
+- Imbens, G. W., & Rubin, D. B. (2015). *Causal Inference for Statistics, Social, and Biomedical Sciences: An Introduction*. Cambridge University Press.
+- Roberts, D. R., Bahn, V., Ciuti, S., Boyce, M. S., Elith, J., Guillera-Arroita, G., Hauenstein, S., Lahoz-Monfort, J. J., Schröder, B., Thuiller, W., Warton, D. I., Wintle, B. A., Hartig, F., & Dormann, C. F. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, 40(8), 913–929. https://doi.org/10.1111/ecog.02881
+- Wooldridge, J. M. (2010). *Econometric Analysis of Cross Section and Panel Data* (2nd ed.). MIT Press.
+
+## Enquêtes et sources empiriques
+
+- European Central Bank. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. Occasional Paper Series No. 287.
+- European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata Guide*, version 10. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
+- European Central Bank. (2026). *Consumer Expectations Survey: Guide to the Computation of Aggregate Statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
+- European Central Bank. *Consumer Expectations Survey — In depth*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/indepth/html/index.en.html
+- Georgarakos, D., & Kenny, G. (2022). Household Spending and Fiscal Support During the COVID-19 Pandemic: Insights from a New Consumer Survey. *Journal of Monetary Economics*, 129, S1–S14. https://doi.org/10.1016/j.jmoneco.2022.02.007
+- Federal Reserve Bank of New York. *Survey of Consumer Expectations — Data and Methodology*. https://www.newyorkfed.org/microeconomics/sce
+- Federal Reserve Bank of New York. *Survey of Consumer Expectations — Frequently Asked Questions*. https://www.newyorkfed.org/microeconomics/sce/sce-faq
+
+## Note bibliographique et éditoriale
+
+Cette liste regroupe les références utilisées dans les six lots. Les citations précises des sources de données doivent conserver la version du fichier, la date d'accès et les conditions d'utilisation applicables. Les références de livres et certains documents institutionnels doivent encore être contrôlés sur les pages de titre avant l'édition finale. Les références liées aux données CES ne confèrent aucun droit supplémentaire d'utilisation des microdonnées.
