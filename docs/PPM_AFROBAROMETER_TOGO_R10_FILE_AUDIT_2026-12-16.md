@@ -163,3 +163,30 @@ L'examen actuel est un audit de dictionnaire/en-tête, pas une lecture complète
 Le fichier SPSS reçu **ne résout pas le blocage PSU/strates** : aucune variable d'identification de grappe ou de strate n'a été trouvée dans son dictionnaire. Le split PSU et l'inférence design-based restent donc non exécutables à partir des deux fichiers fournis. Il faut une documentation de plan d'échantillonnage distincte ou une version enrichie contenant les identifiants de sélection, si Afrobarometer les communique.
 
 Le fichier `.sav` n'a pas été versé dans GitHub. Aucune donnée individuelle n'a été publiée.
+
+
+## 10. Vérification du portail officiel des ressources Afrobarometer
+
+Le lien transmis le 16 décembre 2026 a été examiné. Le filtre Togo affiche 25 ressources au total et place en tête :
+- le jeu de données Togo Round 10 (publié le 27 février 2026) ;
+- le codebook Togo Round 10 (publié le 27 février 2026) ;
+- le questionnaire Togo Round 10 en français (publié le 10 décembre 2025).
+
+Les pages officielles de données proposent explicitement un téléchargement CSV et un téléchargement SAV ; la page du codebook propose le codebook, et la page du questionnaire le document français. Aucune ressource distincte intitulée « Technical Information Report » (TIR), « sample design », « PSU » ou « Enumeration Area list » n'apparaît parmi les ressources Togo R10 visibles sur la page filtrée examinée. Cela ne prouve pas qu'un document interne n'existe pas ; cela signifie seulement qu'il n'est pas exposé comme ressource publique distincte dans cette liste.
+
+Le manuel officiel Round 10 d'Afrobarometer précise que le plan standard utilise huit entretiens par PSU/EA et qu'un échantillon de 1 200 répondants correspond normalement à 150 PSU/EA (1 200 ÷ 8). Le résumé technique Togo R10 confirme pour le Togo : échantillon 1 200, stratification région × urbain/rural, UPE sélectionnées avec probabilité proportionnelle à la taille, et huit ménages par UPE. Il ne publie toutefois pas les identifiants individuels des UPE.
+
+### Conséquence et voie de résolution
+
+Le nombre de 150 PSU/EA est une attente dérivée du protocole standard, pas un identifiant de cluster récupérable dans les microdonnées. Il ne faut donc pas reconstruire artificiellement les grappes en découpant les 1 200 répondants en blocs de huit ou en se servant de l'ordre des lignes.
+
+La prochaine demande technique doit être adressée à Afrobarometer et à son partenaire national au Togo, le Center for Research and Opinion Polls (CROP), en demandant explicitement :
+1. la variable qui identifie l'UPE/PSU/EA dans les fichiers diffusables, ou un identifiant pseudonymisé de grappe ;
+2. la définition exacte des strates utilisées pour Togo R10 (les variables Région × urbain/rural suffisent-elles ou existe-t-il une stratification plus fine ?) ;
+3. le plan de sondage final et les probabilités de sélection / informations nécessaires à une variance design-based ;
+4. la correspondance officielle entre les variables de poids du CSV (`withinwt_ea`, `withinwt_hh`) et celles du SAV (`WITHINWT`, `V373_A`), y compris le poids recommandé pour chaque estimand ;
+5. la confirmation de la possibilité d'utiliser des identifiants de PSU pseudonymisés pour la validation scientifique sans divulguer les lieux précis.
+
+Le partenaire national indiqué dans le résumé technique est CROP ; Afrobarometer publie l'adresse de contact `administration@crop-africa.org`. La demande de documentation doit être formulée avant tout split par grappe ou calcul d'incertitude respectant le plan.
+
+**Statut :** les ressources publiques identifiées confirment le dessin d'échantillonnage, mais ne fournissent pas dans les exports consultés les clés PSU/strates nécessaires. Le blocage reste ouvert.
