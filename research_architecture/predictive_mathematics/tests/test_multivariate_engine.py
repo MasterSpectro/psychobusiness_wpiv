@@ -50,6 +50,24 @@ class MultivariateEngineTests(unittest.TestCase):
         self.assertEqual(result["multi_task_model"],
                          "row_group_lasso_shared_feature_selection_across_outcomes")
 
+
+    def test_ridge_target_models_are_separable_when_scored_jointly(self):
+        rows = generate_multivariate_panel(n=100, seed=31, scenario="independent_dimensions")
+        one = evaluate_multivariate(
+            rows, min_train=30, step=10, targets=("outcome_economic",)
+        )
+        both = evaluate_multivariate(rows, min_train=30, step=10)
+        for model in (
+            "M0_MACRO", "M1_MACRO_PLUS_PSYCH_VECTOR",
+            "M2_JOINT_DISTRIBUTION", "M3_DYNAMIC_INTERACTIONS",
+            "SINGLE_BELIEF_CONFIDENCE", "SINGLE_BELIEF_UNCERTAINTY",
+            "SINGLE_BELIEF_EXPECTATION",
+        ):
+            self.assertEqual(
+                one["models"][model]["outcome_economic"],
+                both["models"][model]["outcome_economic"],
+            )
+
     def test_deterministic_suite_contract(self):
         result = run_dgp_suite(n=90, seeds=1, min_train=30, step=10)
         self.assertEqual(result["n_scenarios"], 10)
