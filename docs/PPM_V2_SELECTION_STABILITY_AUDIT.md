@@ -71,3 +71,18 @@ Dans le DGP `independent_dimensions`, le rappel descriptif du support direct est
 - Une première exécution avait détecté un défaut de test d'échelle (coefficient standardisé comparé à l'échelle brute) ; le test a été corrigé pour comparer la solution fermée dans l'échelle standardisée. Le solveur lasso a également été optimisé par mises à jour de matrice de Gram.
 
 Cette validation porte sur le code et les tests ; elle ne valide pas la théorie Psychobusiness, les construits psychologiques, les relations causales ni les performances en population réelle.
+
+
+## Sensibilité contrôlée du DGP : colinéarité et bruit
+
+Le générateur expose désormais trois paramètres numériques, tous enregistrés dans la configuration et son empreinte SHA-256 :
+
+- `latent_loading_scale` multiplie les chargements des trois indicateurs psychologiques sur le facteur latent commun. Une valeur plus élevée augmente la composante commune des indicateurs ;
+- `psych_noise_scale` multiplie les écarts-types des bruits propres aux indicateurs. Une valeur plus élevée réduit en général leur corrélation induite par le facteur commun ;
+- `outcome_noise_scale` multiplie les innovations des résultats.
+
+Ces paramètres ne sont pas des paramètres estimés sur des données réelles. Ils permettent de construire des stress-tests où le niveau de colinéarité et le bruit de mesure varient de façon contrôlée. Ils ne modifient pas la définition des scénarios de support direct ou nul.
+
+La suite CI ajoute une grille exploratoire de quatre configurations (chargement latent × bruit psychologique : 0,5 ou 1,5), deux scénarios (nul et dimensions indépendantes), un ratio de pénalité (0,10) et deux graines par cellule, soit huit cellules. Les deux sélecteurs doivent converger dans chacune. La suite ne cherche pas à optimiser le modèle ni à sélectionner les paramètres qui produisent les meilleurs résultats ; elle vérifie la robustesse logicielle et documente les changements de comportement.
+
+La taille d'échantillon reste paramétrable via `n` et le CLI, mais la première grille de sensibilité ne croise pas encore plusieurs tailles. L'effet du bruit de résultat est paramétrable mais doit encore être intégré à une grille de sensibilité dédiée.
