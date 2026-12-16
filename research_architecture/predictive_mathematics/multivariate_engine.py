@@ -161,9 +161,28 @@ def _aggregate(target_metrics, train_rows):
     return sum(normalized)/len(normalized)
 
 
+def _validate_panel(rows, targets):
+    if not rows:
+        raise ValueError("panel must not be empty")
+    previous_time = None
+    required = set(MACRO + PSYCH + TARGETS)
+    for row in rows:
+        current_time = getattr(row, "time", None)
+        if current_time is None or not isfinite(float(current_time)):
+            raise ValueError("every row requires a finite timestamp")
+        if previous_time is not None and current_time <= previous_time:
+            raise ValueError("rows must be strictly ordered by unique increasing timestamps")
+        previous_time = current_time
+        for name in required:
+            value = float(getattr(row, name))
+            if not isfinite(value):
+                raise ValueError(f"non-finite or missing value in required field: {name}")
+
+
 def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
     if len(rows) <= min_train or min_train < 20 or step < 1:
         raise ValueError("need > min_train rows; min_train >= 20 and step >= 1")
+    _validate_panel(rows, targets)
     if tuple(targets) not in (("outcome_economic",), ("outcome_financial",), TARGETS):
         raise ValueError("targets must be one supported outcome or both outcomes")
     models = list(BASE_FEATURES)
@@ -189,13 +208,8 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
                 features = BASE_FEATURES[model]
             for target in targets:
                 penalty = _choose_penalty(train, features, target)
-                try:
-                    fitted = _fit_standardized(train, features, target, penalty)
-                    forecast = _predict(test, features, fitted)
-                except ValueError:
-                    # A transparent fallback is recorded as missing, never
-                    # silently scored as a successful multivariate forecast.
-                    continue
+                fitted = _fit_standardized(train, features, target, penalty)
+                forecast = _predict(test, features, fitted)
                 records[model][target]["actual"].append(float(getattr(test, target)))
                 records[model][target]["predicted"].append(forecast)
     output = {}
@@ -207,7 +221,9 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
         output[model] = {}
         for target in targets:
             actual, predicted = by_target[target]["actual"], by_target[target]["predicted"]
-            output[model][target] = _metrics(actual, predicted) if actual else {"n": 0, "status": "not_estimable"}
+            if len(actual) != len(origins) or len(predicted) != len(origins):
+                raise RuntimeError("models must be scored on identical forecast origins")
+            output[model][target] = _metrics(actual, predicted)
         if len(targets) > 1 and all(output[model][t].get("n", 0) for t in targets):
             output[model]["normalized_joint_rmse"] = _aggregate(
                 {t: output[model][t] for t in targets}, rows[:min_train])
