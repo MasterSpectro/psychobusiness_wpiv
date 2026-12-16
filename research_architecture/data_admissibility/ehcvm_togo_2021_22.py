@@ -229,7 +229,7 @@ def validate_ehcvm_tables(
         "data_quality_flags": data_quality_flags,
         "design_based_requirements": {
             "psu_field": "grappe",
-            "weight_field": "poids",
+            "weight_field": selected_weight_field,
             "official_strata_field_supplied": bool(official_strata_field),
             "official_strata_source_supplied": bool(official_strata_source),
             "variance_metadata_source_supplied": bool(variance_metadata_source),
