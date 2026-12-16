@@ -139,3 +139,10 @@ La preuve actuelle est multidimensionnelle et asymétrique :
 - aucune causalité, échelle globale, typologie universelle ou indice Psychobusiness général n'est validé.
 
 Psychobusiness doit donc être décrit comme un programme de recherche empirique interdisciplinaire en structuration, avec des ponts statistiques prometteurs et des hypothèses importantes encore non soutenues.
+
+
+### 10.7 Mesures de connaissance et de confiance — nouvelles exécutions
+
+Le run 49726995545 a audité 168 185 répondants sur les quatre items objectifs de connaissance financière. Le KR-20 reste faible (0,462), l'item B5050 est le plus difficile (34,51 % correct) et la corrélation entre autoévaluation et score objectif est modeste (ρ=0,204). Le score ne doit pas être présenté comme une échelle unidimensionnelle validée. Rapport : `docs/FINANCIAL_KNOWLEDGE_RUN_49726995545.md`.
+
+Le run 49727001894 sur le bloc C8011 de confiance institutionnelle en vague 80 trouve 18 679 cas complets, 80,91 % de variance sur le premier axe et alpha standardisé 0,941, avec stabilité split-half. Ce résultat soutient une forte cohérence descriptive, mais pas une validité latente ou une invariance. La réexécution de la CFA ordinale est en cours. Rapport : `docs/INSTITUTIONAL_TRUST_BLOCK_WAVE80_RUN_49727001894.md`.
