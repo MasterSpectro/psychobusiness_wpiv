@@ -68,6 +68,20 @@ class MultivariateEngineTests(unittest.TestCase):
                 both["models"][model]["outcome_economic"],
             )
 
+
+    def test_group_lasso_kkt_residual_checks_active_and_zero_groups(self):
+        from multivariate_engine import _group_lasso_kkt_residual
+        x = [[1.0, 0.0], [0.0, 1.0]]
+        beta = [[1.0, 0.0], [0.0, 0.0]]
+        lam = 0.5
+        y = [
+            [beta[0][0] + 2.0 * lam, beta[0][1]],
+            [beta[1][0], beta[1][1]],
+        ]
+        self.assertLess(_group_lasso_kkt_residual(x, y, beta, lam), 1e-12)
+        bad_beta = [[0.0, 0.0], [0.0, 0.0]]
+        self.assertGreater(_group_lasso_kkt_residual(x, y, bad_beta, lam), 0.1)
+
     def test_group_lasso_reports_convergence_and_zero_signal_solution(self):
         rows = generate_multivariate_panel(n=120, seed=62, scenario="null")
         features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
