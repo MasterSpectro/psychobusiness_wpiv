@@ -23,3 +23,18 @@ Avant publication, il faudra contrôler les passages effectivement mobilisés, a
 - https://onlinelibrary.wiley.com/doi/10.1111/j.1468-0262.2004.00537.x
 - https://journals.aom.org/doi/10.5465/amr.1995.9508080335
 - https://www.cambridge.org/core/books/psychology-of-survey-response/46DE3D6F7C1399BCDC78D9441C630372
+
+## Chapitre 3 : références contrôlées au niveau des métadonnées
+
+| Référence | Métadonnées contrôlées | Source de contrôle | Statut |
+|---|---|---|---|
+| Hox, Moerbeek & van de Schoot (2017), *Multilevel Analysis* | 3e édition, Routledge, 2017 | Routledge / notice bibliographique | Métadonnées vérifiées |
+| King (1997), *A Solution to the Ecological Inference Problem* | Princeton University Press, 1997 | Princeton University Press | Métadonnées vérifiées |
+| Merlo et al. (2006), *A brief conceptual tutorial of multilevel analysis in social epidemiology* | *Journal of Epidemiology and Community Health*, 60(4), 290–297. DOI 10.1136/jech.2004.029454 | PubMed / PMC | Métadonnées vérifiées |
+| Vandenberg & Lance (2000), *A Review and Synthesis of the Measurement Invariance Literature* | *Organizational Research Methods*, 3(1), 4–70. DOI 10.1177/109442810031002 | SAGE Journals | Métadonnées vérifiées |
+
+Sources consultées :
+- https://www.routledge.com/Multilevel-Analysis-Techniques-and-Applications-Third-Edition/Hox-Moerbeek-Schoot/p/book/9781138121362
+- https://press.princeton.edu/books/paperback/9780691012407/a-solution-to-the-ecological-inference-problem
+- https://pubmed.ncbi.nlm.nih.gov/16537344/
+- https://journals.sagepub.com/doi/10.1177/109442810031002
