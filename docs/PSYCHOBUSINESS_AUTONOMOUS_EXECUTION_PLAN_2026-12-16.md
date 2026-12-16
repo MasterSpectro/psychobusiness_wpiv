@@ -324,3 +324,10 @@ Le workflow `49919809250` a réussi sur le commit de la PR #26. L'artefact `ppm-
 Résultat négatif/nuancé : dans le DGP nul, FPR psychologique group lasso = 0,956 / 0,789 / 0,067 aux pénalités 0,03 / 0,10 / 0,30. Le lasso indépendant obtient 0,956 / 0,789 / 0,144. Le group lasso n'est toutefois pas uniformément supérieur : le lasso est plus stable dans le DGP latent partagé à certaines pénalités et conserve un meilleur rappel dans le DGP suppressor à pénalité forte. Dans le Monte-Carlo prédictif, M2 vs M1 dégrade le RMSE moyen sous DGP nul, moyenne faible et mesure bruitée, mais l'améliore sous dispersion et dérive. L'apport prédictif dépend du DGP.
 
 Rapport détaillé : `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md`. Registre mis à jour : `docs/PSYCHOBUSINESS_CLAIM_EVIDENCE_LEDGER_V1.md`. Ces résultats restent synthétiques (T3), sans validation empirique de Psychobusiness.
+
+
+### Audit critique EHCVM et correction du contrat — 16 décembre 2026
+
+L'audit documentaire `docs/EHCVM_CROSSWAVE_CRITICAL_AUDIT_2026-12-16.md` identifie les préalables non satisfaits : comparabilité sémantique des questionnaires, clés ménage/vague différentes entre éditions, correspondance officielle des grappes, provenance des poids, strates et variance, comparabilité de pcexp/zref/déflateurs et attrition. Les microdonnées n'ont pas été téléchargées ni analysées.
+
+Correction logicielle : le contrat EHCVM2 bloquait désormais l'analyse si les champs poids et hhweight, lorsqu'ils sont tous deux présents, contiennent des valeurs contradictoires. Deux tests couvrent les alias identiques et conflictuels. Cette règle ne prouve pas que les champs sont des alias sémantiquement interchangeables ; la documentation officielle doit le confirmer.
