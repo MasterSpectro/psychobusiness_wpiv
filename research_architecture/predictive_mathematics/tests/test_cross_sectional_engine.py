@@ -55,6 +55,34 @@ class CrossSectionalEngineTests(unittest.TestCase):
             self.assertEqual(run["n_train"]+run["n_test"], len(rows))
             self.assertFalse(set(run["train_groups"]) & set(run["test_groups"]))
 
+
+    def test_uniform_weight_rescaling_preserves_weighted_ridge_results(self):
+        rows = synthetic_survey()
+        scaled = [dict(row, weight=row["weight"] * 10.0) for row in rows]
+        kwargs = dict(
+            feature_blocks={"M0": ("socio",), "M1": ("socio", "belief")},
+            targets=("target",), group_field="psu", stratum_field="stratum",
+            weight_field="weight", seeds=(11, 12),
+        )
+        original = evaluate_grouped_holdout(rows, **kwargs)
+        rescaled = evaluate_grouped_holdout(scaled, **kwargs)
+        self.assertEqual(
+            [run["test_groups"] for run in original["runs"]],
+            [run["test_groups"] for run in rescaled["runs"]],
+        )
+        for left, right in zip(original["runs"], rescaled["runs"]):
+            for model in ("M0", "M1"):
+                self.assertAlmostEqual(
+                    left["models"][model]["target"]["weighted_rmse"],
+                    right["models"][model]["target"]["weighted_rmse"],
+                    places=10,
+                )
+                self.assertAlmostEqual(
+                    left["models"][model]["target"]["ridge_penalty"],
+                    right["models"][model]["target"]["ridge_penalty"],
+                    places=12,
+                )
+
     def test_rejects_invalid_weights_and_nonfinite_values(self):
         rows = synthetic_survey()
         rows[0]["weight"] = 0

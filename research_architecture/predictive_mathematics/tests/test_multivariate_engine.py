@@ -50,6 +50,24 @@ class MultivariateEngineTests(unittest.TestCase):
         self.assertEqual(result["multi_task_model"],
                          "row_group_lasso_shared_feature_selection_across_outcomes")
 
+
+    def test_ridge_target_models_are_separable_when_scored_jointly(self):
+        rows = generate_multivariate_panel(n=100, seed=31, scenario="independent_dimensions")
+        one = evaluate_multivariate(
+            rows, min_train=30, step=10, targets=("outcome_economic",)
+        )
+        both = evaluate_multivariate(rows, min_train=30, step=10)
+        for model in (
+            "M0_MACRO", "M1_MACRO_PLUS_PSYCH_VECTOR",
+            "M2_JOINT_DISTRIBUTION", "M3_DYNAMIC_INTERACTIONS",
+            "SINGLE_BELIEF_CONFIDENCE", "SINGLE_BELIEF_UNCERTAINTY",
+            "SINGLE_BELIEF_EXPECTATION",
+        ):
+            self.assertEqual(
+                one["models"][model]["outcome_economic"],
+                both["models"][model]["outcome_economic"],
+            )
+
     def test_deterministic_suite_contract(self):
         result = run_dgp_suite(n=90, seeds=1, min_train=30, step=10)
         self.assertEqual(result["n_scenarios"], 10)
@@ -66,6 +84,28 @@ class MultivariateEngineTests(unittest.TestCase):
         invalid = [replace(rows[0], belief_uncertainty=float("nan"))] + rows[1:]
         with self.assertRaises(ValueError):
             evaluate_multivariate(invalid, min_train=30)
+
+
+    def test_rejects_unverifiable_or_misaligned_lag_provenance(self):
+        rows = generate_multivariate_panel(n=90, seed=51, scenario="cross_lag")
+        missing_source = [
+            replace(row, lag_source_time=None) if i == 12 else row
+            for i, row in enumerate(rows)
+        ]
+        with self.assertRaises(ValueError):
+            evaluate_multivariate(missing_source, min_train=30, step=10)
+        wrong_source = [
+            replace(row, lag_source_time=rows[i-2].time) if i == 12 else row
+            for i, row in enumerate(rows)
+        ]
+        with self.assertRaises(ValueError):
+            evaluate_multivariate(wrong_source, min_train=30, step=10)
+        wrong_value = [
+            replace(row, lag_confidence=row.lag_confidence + 0.25) if i == 12 else row
+            for i, row in enumerate(rows)
+        ]
+        with self.assertRaises(ValueError):
+            evaluate_multivariate(wrong_value, min_train=30, step=10)
 
     def test_rejects_invalid_panel_and_target(self):
         with self.assertRaises(ValueError):

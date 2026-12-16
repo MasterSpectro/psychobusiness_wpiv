@@ -190,3 +190,13 @@ Pour les enquêtes, les répétitions de splits par PSU ne sont pas des observat
 ## 13. Gouvernance d'exécution indépendante
 
 Le plan opérationnel transversal est versionné dans [`docs/PSYCHOBUSINESS_AUTONOMOUS_EXECUTION_PLAN_2026-12-16.md`](../docs/PSYCHOBUSINESS_AUTONOMOUS_EXECUTION_PLAN_2026-12-16.md). Il définit les chantiers qui continuent indépendamment du pilote Afrobarometer, les portes de validation, les limites de revendication et les critères de clôture. Cette référence ne modifie pas le gel WPIV/CES.
+
+
+## 14. Audit mathématique indépendant de la spécification
+
+L'audit ciblé des équations, de la ridge multi-sorties, du group lasso, des poids, des scores multi-cibles et de la validation groupée est consigné dans [`docs/PPM_V2_MATHEMATICAL_AUDIT_2026-12-16.md`](PPM_V2_MATHEMATICAL_AUDIT_2026-12-16.md). Il distingue les propriétés démontrées algébriquement des tests logiciels encore à exécuter. En particulier, la ridge multi-sorties à pénalité Frobenius est séparable conditionnellement à λ ; le group lasso par lignes partage la sélection des variables, pas la covariance des innovations. Cet audit n'atteste pas que les tests MATH-01 à MATH-10 ont déjà été exécutés.
+
+
+## 15. Provenance obligatoire des variables retardées M3
+
+Le moteur temporel exige désormais `lag_source_time` sur chaque observation après la première. Le champ doit identifier l'observation immédiatement précédente dans le panel fourni ; les variables `lag_confidence`, `lag_uncertainty` et `lag_expectation` sont contrôlées par rapport aux valeurs sources. La première observation, sans retard observable dans le panel, est exclue de l'entraînement de M3. Les panels irréguliers doivent documenter la règle d'admissibilité de l'observation précédente. Le contrôle logiciel ne remplace pas la vérification de provenance des données sources. Voir l'audit [`docs/PPM_V2_MATHEMATICAL_AUDIT_2026-12-16.md`](PPM_V2_MATHEMATICAL_AUDIT_2026-12-16.md).
