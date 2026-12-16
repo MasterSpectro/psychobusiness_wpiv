@@ -60,6 +60,14 @@ Les résultats nuls, négatifs et contradictoires doivent être publiés et cons
 - Contrats EHCVM1/EHCVM2 et Global Findex testés sur fixtures synthétiques.
 - Aucun test logiciel ne constitue une preuve empirique.
 
+
+
+### Monte-Carlo M0–M3
+- 100 graines × 2 tailles (n=200, 350) × 6 DGP ; expanding-window one-step forecast.
+- M2 (ajout dispersion/asymétrie) améliore nettement M1 dans les DGP dispersion et drift, n'apporte pas de gain sous null/weak_mean et dégrade sous noisy_measure.
+- M3 (ajout dynamique/non-linéaire) apporte son principal gain dans le DGP nonlinear.
+- Le rapport complet est `docs/PPM_M0_M3_MONTE_CARLO_RESULTS_2026-12-16.md`. Les gains et fréquences sont descriptifs des DGP, pas des p-values ni une preuve empirique.
+
 ### Simulation de sélection
 - Le petit stress-test (n=90, 3 graines, 12 cellules) a trouvé un taux de faux positifs psychologiques sous DGP nul de 1,00, 0,889 et 0,111 pour les pénalités 0,03, 0,10 et 0,30.
 - Le lasso indépendant donne des résultats proches ; le group lasso n'a pas montré de supériorité et a un rappel plus faible dans le DGP suppressor à pénalité forte.
