@@ -9,8 +9,8 @@
 | Régression OLS M0–M3 | Prototype réalisé | Moteur OLS synthétique ; pas encore une implémentation empirique validée. |
 | Validation temporelle à un pas | Prototype réalisé | Fenêtre croissante ; origines et horizon documentés. |
 | Benchmark naïf | Réalisé | Persistance de la cible comme référence simple. |
-| Tests synthétiques | 8 réussis localement (état rapporté) | Tests logiciels, non preuve scientifique ; ajouter CI et tests de régression sur la branche de travail. |
-| Pondérations d'enquêtes | Prototype initial ajouté | WLS par poids de cas + taille effective de Kish ; pas de variance design-based, strates, grappes, poids répliqués ni correction de non-réponse. |
+| Tests synthétiques | CI initiale run 49595433908 réussie ; suite V1.1 en cours | Contrôles logiciels uniquement ; la nouvelle grille effet/bruit et le holdout final doivent terminer leur CI avant d'être marqués validés. |
+| Pondérations d'enquêtes | Prototype ponctuel V1 | WLS non régularisée par défaut ; ridge seulement sur demande explicite ; taille effective de Kish descriptive. Aucune variance design-based, strates, grappes, poids répliqués ni correction de non-réponse. |
 | Propagation de l'incertitude psychométrique | À développer | Bootstrap respectant le plan d'enquête, réplications de poids ou imputations multiples ; invariance de mesure à examiner. |
 | Intervalles prédictifs et calibration | À développer | Couverture, largeur, scores propres et diagnostics de calibration sur validation chronologique. |
 | ARIMA, ETS et modèles avancés | À développer | Baselines à ajouter après validation des séries, fréquences, saisonnalités et disponibilité temporelle. |
@@ -45,3 +45,20 @@ La normalisation des poids à moyenne un ne change pas les coefficients. La tail
 - Aucun changement aux analyses confirmatoires WPIV/CES.
 - Aucun ajout automatique de données personnelles ou microdonnées au dépôt.
 - Les extensions sont proposées via branche et pull request ; fusion après revue humaine.
+
+
+## V1.1 — effet, bruit et holdout final
+
+- Le moteur accepte désormais un multiplicateur d'effet structurel et un niveau de bruit de mesure séparé, tout en conservant les valeurs par défaut du benchmark V1.
+- `sensitivity_benchmark.py` couvre les scénarios nul, effet moyen, dispersion, non-linéarité, dérive et mesure bruitée ; 50 graines par cellule, tailles 200/350, grille d'effets 0/0,5/1/1,5 et de bruit 0/0,5/1/1,5.
+- Les origines temporelles sont densifiées (pas 10 au lieu de 40).
+- Un holdout chronologique final de 20 % est réservé ; les modèles sont ajustés une fois sur le premier bloc et ne sont pas réestimés sur le test.
+- Le WLS d'enquête est désormais non régularisé par défaut. Une pénalité ridge ne peut être appliquée que si elle est explicitement fournie ; cela évite de présenter silencieusement une estimation ridge comme OLS.
+- Le workflow `.github/workflows/ppm-sensitivity-benchmark.yml` est déclenché sur la branche PPM. CI run `49743890354` et contract CI run `49743897390` étaient en cours lors de cette mise à jour.
+
+## Limites toujours bloquantes
+
+- Le WLS actuel ne fournit toujours pas d'erreurs-types ou d'intervalles valides pour un plan d'enquête complexe.
+- La propagation de l'incertitude psychométrique, les intervalles prédictifs et la calibration restent à développer.
+- Aucun benchmark sur données réelles n'a encore été exécuté.
+- Les DGP synthétiques ne démontrent ni un mécanisme réel, ni une performance empirique, ni la validité générale de Psychobusiness.
