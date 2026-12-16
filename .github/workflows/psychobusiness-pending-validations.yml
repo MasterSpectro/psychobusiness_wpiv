@@ -1,0 +1,65 @@
+name: Psychobusiness pending reviewer validations
+on:
+  push:
+    branches: ["research/**"]
+    paths:
+      - "scripts/run_pending_reviewer_sensitivities.py"
+      - "scripts/run_nyfed_sce_external_bridge_validation.py"
+      - "scripts/run_wpiv.py"
+      - "scripts/run_cross_country.py"
+      - "scripts/audit_cross_country.py"
+      - "requirements.txt"
+      - ".github/workflows/psychobusiness-pending-validations.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pending-reviewer-sensitivities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install scientific dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Run exact pooled leave-France-out and French endpoint sensitivities
+        run: python scripts/run_pending_reviewer_sensitivities.py
+      - name: Upload aggregate-only reviewer sensitivity report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-pending-reviewer-sensitivities
+          path: outputs/pending_reviewer_sensitivities.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  nyfed-sce-external-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install scientific dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Run independent NY Fed SCE bridge validation and score-mean bootstrap
+        run: python scripts/run_nyfed_sce_external_bridge_validation.py
+      - name: Upload aggregate-only SCE report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-nyfed-sce-external-bridge-validation
+          path: outputs/nyfed_sce_external_bridge_validation.json
+          if-no-files-found: warn
+          retention-days: 30
