@@ -38,3 +38,18 @@ Sources consultées :
 - https://press.princeton.edu/books/paperback/9780691012407/a-solution-to-the-ecological-inference-problem
 - https://pubmed.ncbi.nlm.nih.gov/16537344/
 - https://journals.sagepub.com/doi/10.1177/109442810031002
+
+## Chapitre 4 : références contrôlées au niveau des métadonnées
+
+| Référence | Métadonnées contrôlées | Source de contrôle | Statut |
+|---|---|---|---|
+| Bollen & Lennox (1991), *Conventional Wisdom on Measurement* | *Psychological Bulletin*, 110(2), 305–314. DOI 10.1037/0033-2909.110.2.305 | APA / ScienceOpen | Métadonnées vérifiées |
+| Campbell & Fiske (1959), *Convergent and Discriminant Validation* | *Psychological Bulletin*, 56(2), 81–105. DOI 10.1037/h0046016 | PubMed / APA | Métadonnées vérifiées |
+| Cronbach & Meehl (1955), *Construct Validity in Psychological Tests* | *Psychological Bulletin*, 52(4), 281–302. DOI 10.1037/h0040957 | APA / PubMed | Métadonnées vérifiées |
+| Messick (1995), *Validity of Psychological Assessment* | *American Psychologist*, 50(9), 741–749. DOI 10.1037/0003-066X.50.9.741 | APA / ETS | Métadonnées vérifiées |
+
+Sources consultées :
+- https://pubmed.ncbi.nlm.nih.gov/13634291/
+- https://pubmed.ncbi.nlm.nih.gov/13245896/
+- https://www.ets.org/research/policy_research_reports/publications/article/1995/buwh.html
+- https://journals.sagepub.com/doi/10.1177/109442810031002
