@@ -37,7 +37,7 @@ Le module `alternative_hypotheses.py` crée six DGP indépendants :
 - effet de dispersion activé après une rupture temporelle ;
 - persistance d'un état psychologique retardé.
 
-Il compare, sur des origines glissantes identiques : persistance naïve (dernière valeur observée de la cible), M0 macro, H_MEAN, H_DISPERSION, H_THRESHOLD, H_INTERACTION, H_REGIME, H_LAGGED_STATE et H_COMBINED. Les gains sont calculés par rapport à M0 macro ; la persistance reste un benchmark séparé à examiner avant toute conclusion. Le rapport présente MAE/RMSE, médiane et quantiles des gains appariés contre M0, et fréquence descriptive de gain positif par graine.
+Il compare, sur des origines glissantes identiques : persistance naïve (dernière valeur observée de la cible), M0 macro, H_MEAN, H_DISPERSION, H_THRESHOLD, H_INTERACTION, H_REGIME, H_LAGGED_STATE et H_COMBINED. Les gains sont calculés par rapport à M0 macro ; la persistance reste un benchmark séparé à examiner avant toute conclusion. Le rapport présente MAE/RMSE, médiane et quantiles des gains appariés contre M0, fréquence descriptive de gain positif par graine et nombre moyen de prévisions rabattues sur M0 lorsque les paramètres d'un candidat ne sont pas identifiables dans la fenêtre d'entraînement.
 
 Les paramètres de génération sont contrôlés ; l'évaluation utilise le même échantillon temporel pour chaque candidat. Le banc est déterministe à graine fixée et inclut obligatoirement le DGP nul.
 
