@@ -1,0 +1,33 @@
+name: PPM psychometric measurement uncertainty tests
+on:
+  push:
+    branches: ["research/ppm-survey-weights-prototype"]
+    paths:
+      - "research_architecture/predictive_mathematics/**"
+      - ".github/workflows/ppm-measurement-uncertainty.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  measurement-uncertainty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout PPM branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test measurement-error propagation
+        run: python -m unittest discover -s research_architecture/predictive_mathematics/tests -v
+      - name: Regression-test PPM forecast engine
+        run: python -m unittest discover -s research_architecture/tests -p "test_forecast_engine.py" -v
+      - name: Run synthetic uncertainty benchmark
+        run: python research_architecture/predictive_mathematics/measurement_uncertainty_benchmark.py --output artifacts/ppm_measurement_uncertainty_benchmark.json --n 200 --draws 30 --seed 20261216
+      - name: Upload synthetic uncertainty benchmark
+        uses: actions/upload-artifact@v4
+        with:
+          name: ppm-measurement-uncertainty-v1
+          path: artifacts/ppm_measurement_uncertainty_benchmark.json
+          if-no-files-found: error

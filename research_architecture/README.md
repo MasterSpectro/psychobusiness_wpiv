@@ -41,3 +41,47 @@ The bibliographic review distinguishes metadata checks from full-text review. A 
 ## Change-control rule
 
 Changes to the scientific foundation must be versioned and reviewed. Empirical results, exploratory findings and theoretical proposals must remain separately labelled. Existing WPIV/CES analyses are maintained in their own workstreams and are not silently rewritten by this architecture.
+
+
+## PPM V1.1 — sensitivity and holdout
+
+- `predictive_mathematics/sensitivity_benchmark.py`: effect-size × measurement-noise grid, denser rolling origins, naive/M0–M3 incremental gains, and a strict final chronological holdout.
+- `tests/test_sensitivity_benchmark.py`: deterministic smoke tests for the grid and holdout.
+- `tests/test_forecast_engine.py`: tests for effect/noise controls and chronological separation.
+- `tests/test_survey_weighted_ols.py`: tests for unregularized WLS by default and an explicitly requested ridge penalty.
+- `predictive_mathematics/PPM_PROTOCOL_V1.md` §10: protocol for the new sensitivity and final-holdout checks.
+- `.github/workflows/ppm-sensitivity-benchmark.yml`: dedicated CI run; its definition is also registered on `main` so pushes to this PPM branch can trigger it.
+
+The new sensitivity run is a synthetic software stress test. It does not establish predictive validity on real survey data. Survey-weighted inference remains blocked until the full sample design (weights, strata, PSUs/replicate weights and nonresponse adjustments) is available.
+
+- `predictive_mathematics/PPM_SENSITIVITY_GRID_V1.md`: pre-specified effect/noise grid, origin density, holdout design and interpretation limits.
+
+- `../docs/PPM_REVALIDATION_2026-12-16.md`: MasterSpectro PPM CI provenance, V1.1 work and pending validation status.
+
+**État V1.1 au 16-12-2026 :** CI run `49744160050` terminé avec succès. Grille 144 cellules / 7 200 panels, holdout final 12 cellules / 600 panels. Artifact agrégé `16973553992` (SHA-256 `e9158aa3c062db91d83ce674356245cd073e36aedabb735ad895a7486ac24c14`). Voir le rapport `docs/PPM_REVALIDATION_2026-12-16.md` pour les résultats et les limites.
+
+## PPM V1.2 — poids répliqués
+
+- `survey_design/replicate_variance.py` : covariance générique à partir d'estimations répliquées ; les facteurs et le centrage doivent être fournis explicitement par la documentation du plan.
+- `survey_design/tests/test_replicate_variance.py` : tests de formule et d'intégration WLS.
+- `docs/PPM_REPLICATE_WEIGHT_DESIGN_V1.md` : contrat, formule et limites.
+- `.github/workflows/ppm-survey-design.yml` : CI ciblée run `49745545137`, terminée avec succès le 16-12-2026.
+
+Cette interface ne constitue pas encore une inférence valide sur une enquête réelle : aucune métadonnée de plan ni aucun poids répliqué officiel n'est branché.
+
+## PPM V1.3 — propagation de l'incertitude psychométrique
+
+- `predictive_mathematics/measurement_uncertainty.py` : tirages Monte Carlo conditionnels à des matrices de covariance des indicateurs psychométriques.
+- `predictive_mathematics/tests/test_measurement_uncertainty.py` : identité sous covariance nulle, recalcul des variables dérivées, validation PSD, reproductibilité et contrat de sortie.
+- `docs/PPM_MEASUREMENT_UNCERTAINTY_V1.md` : méthode, contrat d'entrée, hypothèses et limites.
+- `.github/workflows/ppm-measurement-uncertainty.yml` : CI ciblée, run `49764206278` terminé avec succès ; artifact synthétique `16982511640` (30 cellules, 900 tirages).
+
+La méthode accepte des matrices 3×3 par vague pour `psych_mean`, `psych_sd` et `psych_skew`. Les matrices peuvent être estimées à partir de poids répliqués officiels. Les erreurs entre vagues sont supposées indépendantes dans ce prototype ; les panels longitudinaux exigent une covariance intertemporelle conservée par réplications alignées. Aucune donnée réelle n'est branchée.
+
+### V1.4 — covariance psychométrique conjointe
+
+Le module accepte désormais une matrice de covariance 3T×3T pour préserver les dépendances intertemporelles entre les indicateurs moyenne, écart-type et asymétrie. Les facteurs de Cholesky sont pré-calculés une fois par exécution. La voie 3×3 par vague reste disponible avec son hypothèse d'indépendance temporelle explicite. Voir `docs/PPM_JOINT_TEMPORAL_MEASUREMENT_UNCERTAINTY_V1.md`.
+
+La CI de l'extension V1.4 a réussi (run `49765063130`) ; artifact synthétique `16983375465` (30 cellules, 900 tirages).
+
+Nouvelle exécution complète V1.1 : run `49764178491` réussi ; artifact `16982848205` (SHA-256 `646e685fb8852bb90d79afc4ab60b99f9e918833667394fbf5af6302ca1fe6e7`).
