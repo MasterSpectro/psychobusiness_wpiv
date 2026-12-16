@@ -30,8 +30,8 @@ Statut global du manifeste : `COMPLETED_WITH_DOCUMENTED_SECONDARY_LIMITS`.
 
 | Test | Estimation | p-value | Conclusion à 5 % |
 |---|---:|---:|---|
-| H1 — coefficient de (U_{it}) | −0,25491 | 0,1536 | Non significatif |
-| H2 — coefficient de (D_{gt}) | +0,00750 | 0,8019 | Non significatif |
+| H1 — coefficient de U_it | −0,25491 | 0,1536 | Non significatif |
+| H2 — coefficient de D_gt | +0,00750 | 0,8019 | Non significatif |
 | Test conjoint H1/H2 | χ²(2) = 2,0958 | 0,3507 | Non significatif |
 
 Ces résultats ne soutiennent pas H1 ni H2 au seuil de 5 %. Ils ne démontrent pas non plus que les effets sont nuls.
@@ -47,16 +47,16 @@ Le test hors période porte sur les vagues 69–80 (12 825 observations de test)
 | M2 | 3,31137 | 7,58127 |
 | M3 | 3,30714 | 7,58077 |
 
-Le gain MAE de M3 par rapport à M0 est minime (+ aucun gain substantiel : environ 0,0034 point de baisse), tandis que le RMSE est légèrement moins bon. Le run 81 ne démontre donc pas un gain prédictif robuste de M3.
+La baisse de MAE de M3 par rapport à M0 n'est que de 0,0034 point, tandis que le RMSE augmente d'environ 0,0075 point. Le run 81 ne démontre donc pas un gain prédictif robuste de M3.
 
 ## Extension internationale — exploratoire
 
 Les modèles internationaux restent distincts du benchmark confirmatoire français.
 
-- Cohorte de six pays : M3, (U_{it}) = −0,36417 (p = 0,000062) ; (D_{gt}) = −0,00399 (p = 0,764).
-- Cohorte de onze pays : M3, (U_{it}) = −0,24043 (p = 0,0183) ; (D_{gt}) = −0,00334 (p = 0,792).
+- Cohorte de six pays : M3, U_it = −0,36417 (p = 0,000062) ; D_gt = −0,00399 (p = 0,764).
+- Cohorte de onze pays : M3, U_it = −0,24043 (p = 0,0183) ; D_gt = −0,00334 (p = 0,792).
 
-Les associations de (U_{it}) ne sont pas des effets causaux. Le désaccord collectif (D_{gt}) n'est pas significatif dans ces deux estimations groupées.
+Les associations de U_it ne sont pas des effets causaux. Le désaccord collectif D_gt n'est pas significatif dans ces deux estimations groupées.
 
 ## Extension trimestrielle
 
