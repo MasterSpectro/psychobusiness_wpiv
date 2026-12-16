@@ -11,6 +11,10 @@ on:
       - "research_architecture/predictive_mathematics/**"
       - ".github/workflows/psychobusiness-contract-tests.yml"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
