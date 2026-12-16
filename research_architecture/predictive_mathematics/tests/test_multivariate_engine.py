@@ -134,6 +134,48 @@ class MultivariateEngineTests(unittest.TestCase):
         self.assertLessEqual(fitted[-1], 1e-6)
         self.assertTrue(all(isinstance(value, float) for row in fitted[4] for value in row))
 
+
+    def test_multigroup_solver_matches_independent_block_coordinate_descent(self):
+        rows = generate_multivariate_panel(n=180, seed=2026, scenario="shared_signal")[:150]
+        features = tuple(BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"][:3])
+        targets = ("outcome_economic", "outcome_financial")
+        fitted = _fit_multitask_group_lasso(rows, features, targets, 0.2)
+        self.assertTrue(fitted[-2], "proximal solver must converge")
+        self.assertLessEqual(fitted[-1], 1e-6)
+
+        n, p, q = len(rows), len(features), len(targets)
+        xraw = [[float(getattr(row, feature)) for feature in features] for row in rows]
+        yraw = [[float(getattr(row, target)) for target in targets] for row in rows]
+        xmeans = [sum(row[j] for row in xraw) / n for j in range(p)]
+        xscales = [
+            (sum((row[j] - xmeans[j]) ** 2 for row in xraw) / n) ** 0.5
+            for j in range(p)
+        ]
+        ymeans = [sum(row[k] for row in yraw) / n for k in range(q)]
+        yscales = [
+            (sum((row[k] - ymeans[k]) ** 2 for row in yraw) / n) ** 0.5
+            for k in range(q)
+        ]
+        x = [[(row[j] - xmeans[j]) / xscales[j] for j in range(p)] for row in xraw]
+        y = [[(row[k] - ymeans[k]) / yscales[k] for k in range(q)] for row in yraw]
+        reference = _independent_group_coordinate_descent(x, y, fitted[5])
+        proximal = fitted[4]
+
+        def objective(beta):
+            loss = sum(
+                (y[i][k] - sum(x[i][j] * beta[j][k] for j in range(p))) ** 2
+                for i in range(n) for k in range(q)
+            ) / (2 * n)
+            penalty = fitted[5] * sum(
+                sum(value * value for value in beta[j]) ** 0.5 for j in range(p)
+            )
+            return loss + penalty
+
+        self.assertLess(abs(objective(proximal) - objective(reference)), 1e-8)
+        for j in range(p):
+            for k in range(q):
+                self.assertAlmostEqual(proximal[j][k], reference[j][k], delta=2e-4)
+
     def test_deterministic_suite_contract(self):
         result = run_dgp_suite(n=90, seeds=1, min_train=30, step=10)
         self.assertEqual(result["n_scenarios"], 10)
