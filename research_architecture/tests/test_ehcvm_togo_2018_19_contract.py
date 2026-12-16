@@ -39,7 +39,19 @@ class EHCVM2018ContractTests(unittest.TestCase):
 
     def test_household_keys_include_wave(self):
         subjective, welfare, cluster_weights = fixture_tables()
-        subjective[1]["vague"] = 1
+        subjective[1]["menage"] = 101
+        welfare[1]["menage"] = 101
+        report = validate_ehcvm_2018_19_tables(
+            subjective_rows=subjective,
+            welfare_rows=welfare,
+            cluster_weight_rows=cluster_weights,
+        )
+        self.assertEqual(report["status"], "exploratory_weighted_analysis_candidate")
+        self.assertEqual(report["common_household_wave_key_count"], 2)
+
+    def test_exact_duplicate_household_wave_key_blocks(self):
+        subjective, welfare, cluster_weights = fixture_tables()
+        subjective.append(dict(subjective[0]))
         report = validate_ehcvm_2018_19_tables(
             subjective_rows=subjective,
             welfare_rows=welfare,
