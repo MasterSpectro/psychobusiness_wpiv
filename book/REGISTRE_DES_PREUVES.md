@@ -137,10 +137,10 @@ Le premier rapport LOCO a révélé que le champ nommé `country_only_baseline` 
 
 ## 14. Travaux encore en cours au moment de cette mise à jour
 
-- Sensibilités reviewer : exclusion de la France dans les cohortes internationales et exclusion des valeurs C1120 −100/+100 dans les modèles français.
-- Sensibilité dynamique : effets fixes sans retard et différence-GMM Arellano–Bond.
-- Pont externe NY Fed SCE : terminé et audité (section 11).
-- Leave-one-country-out avec benchmark démographique : exécution en cours.
+- Sensibilités reviewer : exclusion de la France dans les cohortes internationales et exclusion des valeurs C1120 −100/+100 dans les modèles français ; run 49725222077 encore en cours au dernier contrôle.
+- Pipeline WPIV complet : le run 49599603940 a terminé avec succès ; un rerun après resserrement des déclencheurs/concurrence (49725982356) était encore en cours au dernier contrôle.
+- Les sensibilités dynamiques, le LOCO avec benchmark démographique, le pont NY Fed SCE, les CCA bootstrap/LOCO sur trois vagues, les diagnostics de connaissance et la CFA ordinale sont terminés.
+- Le manuscrit consolidé de 30 chapitres, deux annexes et une bibliographie générale est versionné ; relecture scientifique et éditoriale restantes.
 
 
 ## 15. État éditorial du manuscrit
@@ -151,9 +151,9 @@ Le premier rapport LOCO a révélé que le champ nommé `country_only_baseline` 
 - Lot 4 — programme empirique CES : rédigé, avec résultats WPIV et pont NY Fed.
 - Lot 5 — validation prédictive, réplication et causalité : rédigé en version de travail.
 - Lot 6 — applications, Afrique de l'Ouest, éthique et agenda : rédigé en version de travail.
-- Relecture scientifique globale, vérification bibliographique, homogénéisation terminologique, édition et assemblage final : non achevés.
+- Relecture scientifique globale, vérification finale des références sur les pages de titre, harmonisation terminologique, édition et contrôle des droits : non achevés.
 
-Le manuscrit est donc complet dans sa structure et ses six lots de travail, mais il n'est pas encore un livre final prêt à publier. Les résultats des workflows en cours doivent être intégrés avant la consolidation finale.
+Les six lots sont consolidés dans `book/PSYCHOBUSINESS_MANUSCRIPT_DRAFT.md` (environ 17 900 mots). Il s'agit d'un brouillon complet en structure, pas d'un livre final prêt à publier.
 
 
 ## 16. Leave-one-country-out avec benchmark démographique — terminé
@@ -172,13 +172,13 @@ Le run 49724872292 a réussi. L'alignement des retards est exact sur 113 053 pai
 Quatre des cinq spécifications différence-GMM échouent au diagnostic AR(2) ou Hansen. La seule spécification dont les diagnostics ne rejettent pas ces conditions ne soutient ni U_it (p=0,772) ni D_gt (p=0,771), et n'utilise pas les poids CES. La sensibilité dynamique ne renverse pas la conclusion confirmatoire française et n'identifie aucun effet causal. Rapport : `docs/WPIV_DYNAMIC_PANEL_BIAS_RUN_49724872292.md`.
 
 
-## 18. CCA bootstrap et LOCO CCA — premières réexécutions MasterSpectro
+## 18. CCA bootstrap et LOCO CCA — trois vagues terminées
 
-Les nouvelles exécutions CCA du dépôt MasterSpectro ont terminé les analyses bootstrap des vagues 73 et 81 avec 199 réplications réussies chacune. En vague 81, les corrélations de test pondérées WGT des deux premières composantes sont 0,264 et 0,177, avec IC bootstrap à 95 % [0,210 ; 0,293] et [0,138 ; 0,203]. En vague 73, elles sont 0,292 et 0,234, avec IC [0,208 ; 0,359] et [0,148 ; 0,282]. Les intervalles sont entièrement positifs. La troisième composante reste faible et son intervalle pondéré inclut zéro dans les deux vagues.
+Les nouvelles exécutions CCA du dépôt MasterSpectro ont terminé les analyses bootstrap des vagues 73, 76 et 81 avec 199 réplications réussies par vague. Les deux premières corrélations WGT de test ont des intervalles bootstrap entièrement positifs dans les trois vagues : 0,292/0,234 (vague 73), 0,238/0,148 (vague 76) et 0,264/0,177 (vague 81). La troisième composante est faible et son intervalle pondéré inclut zéro.
 
-Le LOCO CCA de la vague 81 (run 49726853035) donne des corrélations médianes pondérées de 0,2445 et 0,1791 ; elles sont positives dans les 11 pays et significatives après Holm dans les 11 pays au seuil de 5 %. La troisième composante est faible. Les exécutions des vagues 76 et LOCO 73/76 restent en cours au moment de cette mise à jour.
+Le LOCO CCA transporte les deux premières directions dans les onze pays sur les trois vagues. Après correction de Holm, la première composante est significative dans 11/11 pays à chaque vague ; la deuxième dans 10/11 pays en vagues 73 et 76 et 11/11 en vague 81. La troisième composante est faible.
 
-Ces résultats renforcent la preuve de deux ponts statistiques interblocs au sein de la CES. Ils ne valident pas de facteurs psychologiques latents, ne démontrent pas de causalité et ne constituent pas une validation externe indépendante.
+Ces résultats renforcent la preuve de deux ponts statistiques interblocs au sein de la CES. Ils ne valident pas de facteurs psychologiques latents, ne démontrent pas de causalité et ne constituent pas une validation externe indépendante. Rapport : `docs/CCA_BOOTSTRAP_LOCO_MASTERSPECTRO_2026-12-16.md`.
 
 
 ## 19. Diagnostics de connaissance financière — terminés
