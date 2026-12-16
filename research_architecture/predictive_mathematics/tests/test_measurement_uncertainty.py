@@ -9,6 +9,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 from forecast_engine import generate_panel
 from measurement_uncertainty import (
     draw_psychometric_panel,
+    draw_psychometric_panel_joint,
     propagate_psychometric_uncertainty,
 )
 from measurement_uncertainty_benchmark import run_benchmark
@@ -84,6 +85,56 @@ class MeasurementUncertaintyTests(unittest.TestCase):
         for cell in zero_cells:
             summary = cell["result"]["rolling_origin"]["gain_mae_M0_minus_M3"]
             self.assertAlmostEqual(summary["p05"], summary["p95"])
+
+    def test_joint_covariance_preserves_cross_time_correlation(self):
+        rows = self.rows[:2]
+        joint = [[0.0] * 6 for _ in range(6)]
+        joint[0][0] = 1.0
+        joint[3][3] = 1.0
+        joint[0][3] = 0.8
+        joint[3][0] = 0.8
+        draws = [
+            draw_psychometric_panel_joint(rows, joint, rng=Random(seed))
+            for seed in range(200)
+        ]
+        first = [panel[0].psych_mean for panel in draws]
+        second = [panel[1].psych_mean for panel in draws]
+        mean_first = sum(first) / len(first)
+        mean_second = sum(second) / len(second)
+        covariance = sum(
+            (a - mean_first) * (b - mean_second)
+            for a, b in zip(first, second)
+        ) / len(first)
+        variance_first = sum((a - mean_first) ** 2 for a in first) / len(first)
+        variance_second = sum((b - mean_second) ** 2 for b in second) / len(second)
+        correlation = covariance / (variance_first * variance_second) ** 0.5
+        self.assertGreater(correlation, 0.65)
+
+    def test_joint_covariance_propagation_preserves_declared_time_structure(self):
+        rows = generate_panel(n=50, seed=88, scenario="weak_mean")
+        dimension = 3 * len(rows)
+        joint = [[0.0] * dimension for _ in range(dimension)]
+        for i in range(dimension):
+            joint[i][i] = 0.0001
+        result = propagate_psychometric_uncertainty(
+            rows,
+            joint_covariance=joint,
+            n_draws=2,
+            seed=91,
+            min_train=20,
+            step=5,
+        )
+        self.assertEqual(result["method"], "joint_covariance_monte_carlo_measurement_error")
+        self.assertEqual(
+            result["temporal_error_assumption"],
+            "joint_covariance_preserves_cross_time_dependence",
+        )
+
+    def test_requires_exactly_one_covariance_contract(self):
+        with self.assertRaises(ValueError):
+            propagate_psychometric_uncertainty(self.rows, self.zero_cov, joint_covariance=[[0.0]])
+        with self.assertRaises(ValueError):
+            propagate_psychometric_uncertainty(self.rows)
 
     def test_rejects_incomplete_covariance_panel_and_invalid_draw_count(self):
         with self.assertRaises(ValueError):
