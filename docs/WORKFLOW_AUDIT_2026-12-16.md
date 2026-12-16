@@ -16,6 +16,7 @@ Audit des workflows déjà lancés sur le dépôt privé `MasterSpectro/psychobu
 | Leave-one-country-out | 49741401654 | `research/psychobusiness-science-book-v1` | `leave-one-country-out` | 16972461869 |
 | PPM sensibilité et holdout V1.1 | 49744160050 | `research/ppm-survey-weights-prototype` | suite complète | 16973553992 |
 | PPM reproduction V1.1 | 49744284767 | `research/ppm-survey-weights-prototype` | suite complète | 16973802818 |
+| PPM grille/holdout V1.1, reprise complète | 49764178491 | `research/ppm-survey-weights-prototype` | suite, baseline, grille et holdout | 16982848205 |
 | PPM poids répliqués V1.2 | 49745545137 | `research/ppm-survey-weights-prototype` | `replicate-weight-tests` | tests ciblés |
 | PPM contract CI | 49745552000 | `research/ppm-survey-weights-prototype` | `contract-tests` | — |
 | PPM incertitude psychométrique V1.3 | 49764206278 | `research/ppm-survey-weights-prototype` | tests, régression moteur, benchmark | 16982511640 |
@@ -32,6 +33,7 @@ Les artifacts WPIV, reviewer, CCA et temporal indiqués ci-dessus ont une expira
 - Leave-one-country-out : artifact `16972461869`, SHA-256 `0fd6d6c73b5c26dd3906693a9f539f4900e3a9a0370318ca3f3beab1fc1ae7e3`.
 - PPM V1.3 : artifact `16982511640`, SHA-256 `ca8eb823fa96a1025e76ac239b0d5b272694863e77a448b82ee8bbe87196d08f`.
 - PPM V1.4 : artifact `16983375465`, SHA-256 `8a06edc022fe13b1bb3fb0d00de0a7f2ce7accc526d8605af860d50f364438df`.
+- PPM sensibilité/holdout V1.1 : artifact `16982848205`, SHA-256 `646e685fb8852bb90d79afc4ab60b99f9e918833667394fbf5af6302ca1fe6e7`.
 
 ## PR et gouvernance
 
