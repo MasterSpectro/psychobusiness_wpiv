@@ -312,5 +312,50 @@ class MultivariateEngineTests(unittest.TestCase):
             predict_independent_ridge(rows[60], features, {})
 
 
+    def test_repeated_kfold_partitions_are_deterministic_and_complete(self):
+        from nested_cv import make_repeated_kfold_splits
+        first = make_repeated_kfold_splits(53, n_splits=5, n_repeats=3, seed=91)
+        second = make_repeated_kfold_splits(53, n_splits=5, n_repeats=3, seed=91)
+        self.assertEqual(first, second)
+        self.assertEqual(len(first), 15)
+        for repeat in range(3):
+            folds = [item for item in first if item["repeat"] == repeat]
+            tests = [index for item in folds for index in item["test_indices"]]
+            self.assertEqual(sorted(tests), list(range(53)))
+            for item in folds:
+                self.assertFalse(set(item["train_indices"]) & set(item["test_indices"]))
+
+    def test_nested_cv_inner_folds_never_access_outer_test(self):
+        from nested_cv import make_nested_cv_splits
+        nested = make_nested_cv_splits(
+            61, outer_splits=5, outer_repeats=2, inner_splits=4, seed=2026
+        )
+        self.assertEqual(len(nested), 10)
+        for outer in nested:
+            outer_train = set(outer["train_indices"])
+            outer_test = set(outer["test_indices"])
+            self.assertFalse(outer_train & outer_test)
+            self.assertEqual(len(outer["inner_folds"]), 4)
+            validation_seen = []
+            for inner in outer["inner_folds"]:
+                inner_train = set(inner["train_indices"])
+                inner_valid = set(inner["validation_indices"])
+                self.assertFalse(inner_train & inner_valid)
+                self.assertTrue(inner_train <= outer_train)
+                self.assertTrue(inner_valid <= outer_train)
+                self.assertFalse(inner_train & outer_test)
+                self.assertFalse(inner_valid & outer_test)
+                validation_seen.extend(inner_valid)
+            self.assertEqual(sorted(validation_seen), sorted(outer_train))
+
+    def test_nested_cv_rejects_invalid_fold_configuration(self):
+        from nested_cv import make_nested_cv_splits
+        with self.assertRaises(ValueError):
+            make_nested_cv_splits(20, outer_splits=1)
+        with self.assertRaises(ValueError):
+            make_nested_cv_splits(20, inner_splits=1)
+        with self.assertRaises(ValueError):
+            make_nested_cv_splits(20, outer_splits=5, inner_splits=20)
+
 if __name__ == "__main__":
     unittest.main()
