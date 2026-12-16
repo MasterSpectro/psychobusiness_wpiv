@@ -17,7 +17,7 @@ class MultivariateEngineTests(unittest.TestCase):
         a = generate_multivariate_panel(n=90, seed=77, scenario="shared_signal")
         b = generate_multivariate_panel(n=90, seed=77, scenario="shared_signal")
         self.assertEqual(a, b)
-        self.assertEqual(len(BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]), 6)
+        self.assertEqual(len(BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]), 10)\n        self.assertIn("institutional_trust", BASE_FEATURES["M0_MACRO"])\n        self.assertIn("belief_polarization", BASE_FEATURES["M2_JOINT_DISTRIBUTION"])
 
     def test_separates_predictor_and_outcome_dimensions(self):
         rows = generate_multivariate_panel(n=100, seed=4, scenario="independent_dimensions")
