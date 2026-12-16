@@ -116,6 +116,9 @@ A separate development branch, `research/ppm-v2-multivariate-core`, introduces:
 - `predictive_mathematics/tests/test_multivariate_engine.py`: deterministic tests for predictor/outcome dimensional separation, ablations and DGP contracts.
 - `predictive_mathematics/cross_sectional_engine.py`: weighted grouped holdout for single-round surveys; PSU-level splits, stratum-aware assignment, train-only scaling and weighted ridge metrics.
 - `predictive_mathematics/tests/test_cross_sectional_engine.py`: tests for PSU isolation, deterministic splits, weights and multi-outcome scoring.
+- `predictive_mathematics/survey_data_audit.py`: local CSV audit CLI; returns aggregate diagnostics, file hash and missingness/weight/date checks without exporting respondent rows.
+- `predictive_mathematics/tests/test_survey_data_audit.py`: tests for target leakage, cluster/stratum consistency, weights and date diagnostics.
+- `data_sources/togo_pilot/variable_mapping_template.csv`: codebook-confirmed candidate items and explicit fields still awaiting raw-file verification.
 - `../docs/PPM_V2_MULTIVARIATE_PROGRAMME.md`: mathematical model taxonomy, falsification hypotheses and empirical validation contract.
 - `../docs/PPM_AFROBAROMETER_TOGO_R10_AUDIT.md` and `../docs/PPM_TOGO_R10_TARGET_PREREGISTRATION_DRAFT.md`: official Round 10 codebook/questionnaire audit and cross-sectional target design.
 - `.github/workflows/ppm-v2-multivariate.yml`: dedicated synthetic CI benchmark.
