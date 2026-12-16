@@ -354,3 +354,13 @@ Sur un panel synthétique déclaré, quatre prédicteurs et deux cibles, le test
 - vérifie séparément les conditions KKT de la solution de référence, sans appeler le diagnostic KKT de production.
 
 Cette comparaison constitue un contrôle numérique indépendant sur un problème multi-groupes de petite dimension. Elle ne prouve pas l'unicité générale, ne remplace pas une validation sur données réelles et ne démontre aucune supériorité prédictive ou causale.
+
+
+## 21. Couverture effective des tests du solveur dans la CI
+
+L'audit du workflow a révélé que la commande de découverte initiale ciblait uniquement `research_architecture/tests`, alors que les tests du moteur multivarié résident dans `research_architecture/predictive_mathematics/tests`. Leur présence dans le dépôt ne garantissait donc pas leur exécution par le workflow contractuel.
+
+La branche `research/ppm-v2-independent-multigroup-reference` ajoute une étape CI explicite :
+`python -m unittest discover -s research_architecture/predictive_mathematics/tests -v`.
+
+Les anciens runs verts attestent de la réussite des étapes qu'ils exécutaient, mais ne doivent pas être cités comme preuve que la suite spécifique du solveur group lasso a été exécutée. La validation du solveur ne sera revendiquée qu'après réussite du nouveau run couvrant explicitement ce dossier.
