@@ -179,3 +179,10 @@ Les nouvelles exécutions CCA du dépôt MasterSpectro ont terminé les analyses
 Le LOCO CCA de la vague 81 (run 49726853035) donne des corrélations médianes pondérées de 0,2445 et 0,1791 ; elles sont positives dans les 11 pays et significatives après Holm dans les 11 pays au seuil de 5 %. La troisième composante est faible. Les exécutions des vagues 76 et LOCO 73/76 restent en cours au moment de cette mise à jour.
 
 Ces résultats renforcent la preuve de deux ponts statistiques interblocs au sein de la CES. Ils ne valident pas de facteurs psychologiques latents, ne démontrent pas de causalité et ne constituent pas une validation externe indépendante.
+
+
+## 19. Diagnostics de connaissance financière — terminés
+
+Le run 49726995545 a audité 168 185 répondants. Les taux de bonnes réponses vont de 34,51 % (B5050) à 79,38 % (B5020). Le KR-20 des quatre items est 0,462 ; la corrélation de Spearman entre autoévaluation et score objectif est 0,204. Le fichier Background ne fournit pas de poids, donc l'analyse est non pondérée.
+
+**Décision :** ne pas présenter ces quatre items comme une échelle unidimensionnelle validée. Conserver les items, les réponses « ne sait pas » et l'autoévaluation comme indicateurs distincts ou score exploratoire clairement étiqueté. Rapport : `docs/FINANCIAL_KNOWLEDGE_RUN_49726995545.md`.
