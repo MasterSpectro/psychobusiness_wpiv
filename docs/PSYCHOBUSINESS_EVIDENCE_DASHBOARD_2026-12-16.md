@@ -20,7 +20,7 @@ Psychobusiness produit déjà des résultats empiriques reproductibles et certai
 | H2 WPIV est-elle confirmée en France ? | Non soutenue | β(D_gt)=+0,00750 ; p=0,8019 | Aucune preuve incrémentale |
 | Les variables WPIV améliorent-elles la prévision des dépenses ? | Pas démontré | M3 MAE 0,10 % meilleure mais RMSE légèrement pire que M0 | Gain trop faible et non robuste |
 | Le signal U_it se retrouve-t-il dans les modèles internationaux ? | Signal associatif exploratoire | 6 pays p=0,000062 ; 11 pays p=0,0183 | Non causal, résultats pays par pays parfois imprécis |
-| Un facteur général ou un indice Psychobusiness est-il validé ? | Non | MFA sans axe commun dominant ; CFA trust non acceptée ; KR-20 connaissance=0,462 | Conserver les blocs séparés |
+| Un facteur général ou un indice Psychobusiness est-il validé ? | Non | MFA sans axe commun dominant ; CFA trust à diagnostics mixtes, invariance complète non établie ; KR-20 connaissance=0,462 | Conserver les blocs séparés |
 | Psychobusiness identifie-t-il des effets causaux ? | Non | Aucun design causal identifié à ce stade | Expériences/quasi-expériences à préenregistrer |
 
 ## Résultats prédictifs les plus importants
@@ -86,3 +86,12 @@ Le livre comporte six lots, 30 chapitres et deux annexes, avec un manuscrit cons
 - LOCO CCA vague 81 : corrélations médianes 0,2445 et 0,1791 ; 11/11 pays positifs et Holm significatif à 5 %.
 
 Rapports : [CCA full loadings wave 81](psychobusiness_cca_wave81_full_loadings.md) et [CCA LOCO wave 81](CCA_LOCO_WAVE81_RUN_49726853035.md). Les trois vagues 73, 76 et 81 sont maintenant terminées.
+
+
+### Mesure de la confiance et des connaissances
+
+- Confiance C8011, vague 80 : 18 679 cas complets, premier axe descriptif 80,91 %, alpha standardisé 0,941.
+- CFA ordinale WLSMV : modèle configural avec RMSEA robuste élevé ; contraintes de seuils rejetées entre pays/vagues, égalité des charges mieux soutenue temporellement. Invariance complète non établie ; items séparés.
+- Connaissance financière : 168 185 répondants, KR-20=0,462 ; pas d'échelle unidimensionnelle validée.
+
+Rapports : [CFA ordinale](ORDINAL_CFA_TRUST_INVARIANCE_RUN_49727008359.md), [bloc confiance](INSTITUTIONAL_TRUST_BLOCK_WAVE80_RUN_49727001894.md), [connaissance](FINANCIAL_KNOWLEDGE_RUN_49726995545.md).
