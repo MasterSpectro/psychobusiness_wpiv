@@ -93,3 +93,8 @@ Chaque lot comprend : (a) un chapitre rédigé, (b) une vérification des affirm
 - Lot 1 : fondements, définition et logique de preuve — en rédaction.
 - Lots suivants : mesure, méthodes, programme CES, évaluation prédictive, réplication et applications.
 - Aucun résultat futur ne doit être anticipé dans le texte comme s'il était déjà observé.
+
+
+## Conformité aux conditions de la source CES
+
+La documentation officielle de la BCE limite l'usage des microdonnées CES aux fins scientifiques et exclut leur utilisation commerciale. Elle demande de citer la source, d'inclure une mention d'utilisation des données et de transmettre une copie des recherches au projet CES. En conséquence, aucune commercialisation du livre ni d'un produit dérivé ne sera entreprise avant clarification écrite de la BCE sur les droits applicables aux résultats agrégés et à leur publication. Les microdonnées individuelles ne seront jamais reproduites dans le manuscrit.
