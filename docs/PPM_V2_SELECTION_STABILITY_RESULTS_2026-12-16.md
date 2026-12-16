@@ -91,3 +91,40 @@ Ces cellules ne comportent que deux graines : elles servent à repérer des sens
 7. Conserver les cas où le group lasso est moins performant.
 
 **Conclusion :** le moteur converge et se comporte de manière déterministe dans ce petit stress-test, mais la sélection est sensible à la pénalité et ne démontre aucune supériorité du group lasso. Un benchmark plus large est nécessaire avant toute affirmation sur la stabilité.
+
+
+## 6. Benchmark étendu — 30 graines, n=250
+
+**Run CI :** 49919809250  
+**Artefact :** 17055227956 (`ppm-simulation-results`)  
+**SHA-256 de configuration :** `48c0b6a3e070b5a03bfabd67e91a01c01d343a83aace99555c7c69ac3d464e91`
+
+Le benchmark comprend 4 DGP × 3 pénalités × 30 graines = 12 cellules et 360 configurations graine-DGP. Le group lasso et le lasso indépendant sont évalués sur les mêmes configurations. Tous les ajustements convergent ; le plus grand résidu KKT moyen de cellule du group lasso est (1,88\times10^{-7}), inférieur au seuil (10^{-6}). Le plus grand nombre moyen d'itérations est 287,4. Le lasso indépendant converge également dans toutes les cellules, avec un résidu KKT moyen maximal de (1,51\times10^{-10}).
+
+| DGP | Pénalité | FPR group | FPR lasso indépendant | Rappel group | Rappel lasso | Jaccard group | Jaccard lasso |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Nul | 0,03 | 0,956 | 0,956 | — | — | 0,967 | 0,967 |
+| Nul | 0,10 | 0,789 | 0,789 | — | — | 0,864 | 0,870 |
+| Nul | 0,30 | 0,067 | 0,144 | — | — | 0,720 | 0,706 |
+| Signal latent partagé | 0,03 | non défini | non défini | non défini | non défini | 1,000 | 1,000 |
+| Signal latent partagé | 0,10 | non défini | non défini | non défini | non défini | 0,917 | 0,974 |
+| Signal latent partagé | 0,30 | non défini | non défini | non défini | non défini | 0,635 | 0,683 |
+| Dimensions indépendantes | 0,03 | — | — | 1,000 | 1,000 | 1,000 | 0,993 |
+| Dimensions indépendantes | 0,10 | — | — | 1,000 | 1,000 | 0,950 | 0,963 |
+| Dimensions indépendantes | 0,30 | — | — | 1,000 | 1,000 | 0,815 | 0,804 |
+| Suppressor | 0,03 | — | — | 1,000 | 1,000 | 1,000 | 1,000 |
+| Suppressor | 0,10 | — | — | 1,000 | 1,000 | 0,864 | 0,907 |
+| Suppressor | 0,30 | — | — | 0,967 | 1,000 | 0,849 | 0,844 |
+
+### Lecture
+
+- Sous DGP nul, les pénalités faibles et moyennes sélectionnent encore trop souvent les variables psychologiques : FPR de 0,956 et 0,789. Le compromis ne devient satisfaisant qu'à la pénalité forte dans cette configuration (FPR 0,067 pour le group lasso).
+- À pénalité forte, le group lasso réduit davantage les faux positifs que le lasso indépendant (0,067 contre 0,144), mais perd un peu de rappel dans le DGP suppressor (0,967 contre 1,000).
+- Dans le DGP à dimensions indépendantes, les deux méthodes retrouvent le support direct dans les 30 graines ; le Jaccard reste inférieur à 1 lorsque la pénalité augmente.
+- Dans le DGP à signal latent partagé, les variables sont des proxys et non des effets directs ; aucun rappel de support direct n'est défini. La sélection des proxys ne doit pas être interprétée causalement.
+- Le group lasso n'est donc pas uniformément supérieur. Son avantage apparent à forte pénalité sous DGP nul s'accompagne d'un compromis de rappel sous DGP suppressor et d'une stabilité plus faible dans le scénario latent partagé.
+
+### Conclusion mise à jour
+
+Le benchmark plus large confirme le diagnostic initial : la sélection est fortement dépendante de la pénalité. Il apporte un signal intéressant en faveur du group lasso pour réduire les faux positifs sous DGP nul à pénalité forte, mais ne montre pas de dominance générale sur le lasso indépendant. Les résultats restent entièrement synthétiques et ne valident pas les variables psychologiques dans des données réelles.
+
