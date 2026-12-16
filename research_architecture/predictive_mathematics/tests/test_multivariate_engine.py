@@ -40,6 +40,16 @@ class MultivariateEngineTests(unittest.TestCase):
         self.assertIn("M1_MACRO_PLUS_PSYCH_VECTOR", result["models"])
         self.assertIn("normalized_joint_rmse", result["models"]["M1_MACRO_PLUS_PSYCH_VECTOR"])
 
+    def test_shared_selection_multitask_group_lasso_is_scored(self):
+        rows = generate_multivariate_panel(n=100, seed=19, scenario="independent_dimensions")
+        result = evaluate_multivariate(rows, min_train=30, step=10)
+        model = result["models"]["M1_MULTI_TASK_GROUP_LASSO"]
+        self.assertIn("outcome_economic", model)
+        self.assertIn("outcome_financial", model)
+        self.assertIn("normalized_joint_rmse", model)
+        self.assertEqual(result["multi_task_model"],
+                         "row_group_lasso_shared_feature_selection_across_outcomes")
+
     def test_deterministic_suite_contract(self):
         result = run_dgp_suite(n=90, seeds=1, min_train=30, step=10)
         self.assertEqual(result["n_scenarios"], 10)
