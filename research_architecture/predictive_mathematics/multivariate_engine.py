@@ -166,7 +166,7 @@ def _group_lasso_kkt_residual(x, y, beta, lam):
     For each predictor row j, a nonzero group obeys
     grad_j + lam * beta_j / ||beta_j|| = 0; a zero group obeys
     ||grad_j|| <= lam. The maximum group violation is normalized by the
-    largest of one, lambda, and the group gradient norms.
+    largest of 1e-300, lambda, and the group gradient norms.
     """
     n = len(x)
     if n == 0 or len(y) != n:
@@ -188,13 +188,13 @@ def _group_lasso_kkt_residual(x, y, beta, lam):
         for j in range(p)
     ]
     violations = []
-    scale = max([1.0, abs(lam)] + [
+    scale = max([1e-300, abs(lam)] + [
         sqrt(sum(value * value for value in row)) for row in gradients
     ])
     for j in range(p):
         beta_norm = sqrt(sum(value * value for value in beta[j]))
         grad_norm = sqrt(sum(value * value for value in gradients[j]))
-        if beta_norm > 1e-12:
+        if beta_norm > 0.0:
             violation = sqrt(sum(
                 (gradients[j][k] + lam * beta[j][k] / beta_norm) ** 2
                 for k in range(q)
@@ -233,7 +233,7 @@ def _fit_multitask_group_lasso(rows, features, targets, penalty_ratio):
                      for k in range(q)] for j in range(p)]
     lambda_max = max(sqrt(sum(v*v for v in row)) for row in correlations)
     lam = penalty_ratio*lambda_max
-    if lambda_max < 1e-12:
+    if lambda_max == 0.0:
         zero_beta = [[0.0]*q for _ in range(p)]
         kkt = _group_lasso_kkt_residual(x, y, zero_beta, lam)
         return xmean, xscale, ymean, yscale, zero_beta, lam, 0, True, kkt

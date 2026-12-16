@@ -324,3 +324,20 @@ En posant \(c=X^\top Y/n\), la solution fermée est
 b^*=\left(1-\frac{\lambda}{\lVert c\rVert_2}\right)_+c.
 \]
 Un test compare désormais le coefficient calculé par le solveur proximal à cette solution fermée sur des données synthétiques standardisées, pour deux sorties. Il contrôle aussi la pénalité sélectionnée, le statut de convergence et le résidu KKT. C'est une référence analytique exacte pour ce cas restreint ; elle ne remplace pas une comparaison à un solveur de référence sur des problèmes multi-groupes généraux.
+
+
+## 19. Correction du contrôle KKT aux échelles de signal très faibles
+
+Une revue adversariale du cas limite a montré que deux seuils absolus pouvaient masquer une violation relative : la normalisation du résidu KKT utilisait un plancher égal à 1, et le solveur renvoyait directement la solution nulle lorsque la corrélation maximale était inférieure à 10⁻¹². Dans ce dernier cas, pour un ratio de pénalité inférieur à 1, le gradient à zéro peut dépasser lambda ; déclarer automatiquement le modèle convergé n'était donc pas justifié.
+
+La correction dans `research/ppm-v2-kkt-small-signal-fix` :
+- normalise désormais le résidu par le maximum de 10⁻³⁰⁰, lambda et les normes de gradients, afin que les violations relatives ne soient pas masquées par une échelle absolue égale à 1 ;
+- ne traite comme cas exactement nul que `lambda_max == 0.0` ; tout signal non nul passe par le solveur et ses contrôles KKT ;
+- ajoute des tests adversariaux sur des gradients de l'ordre de 10⁻¹⁰ et 10⁻²⁰ ; le plancher numérique de normalisation est abaissé à 10⁻³⁰⁰ pour ne pas masquer les violations à très petite échelle.
+
+Cette modification renforce le diagnostic numérique ; elle ne transforme pas le résidu flottant en preuve formelle. La CI doit encore confirmer l'absence de régression sur l'ensemble des scénarios.
+
+
+### 19.1 Classification des groupes actifs de très faible norme
+
+Un second cas limite concernait le seuil absolu de 10⁻¹² utilisé pour distinguer les groupes actifs des groupes nuls dans le contrôle KKT. Un coefficient non nul mais très petit pouvait être classé comme nul ; le test de sous-gradient d'un groupe nul ne vérifie alors plus la direction du sous-gradient exigée pour un groupe actif. La correction classe comme actif tout groupe dont la norme calculée est strictement positive (les groupes exactement nuls issus du seuillage proximal restent nuls). Un test construit un groupe actif de norme 10⁻¹⁴ dont la direction viole la stationnarité et vérifie que le résidu la détecte.
