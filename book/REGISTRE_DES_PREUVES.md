@@ -170,3 +170,12 @@ Le premier benchmark mal nommé « country-only » a été corrigé avant ce run
 Le run 49724872292 a réussi. L'alignement des retards est exact sur 113 053 paires consécutives. L'effet fixe sans C6120_t donne β(U_it)=−0,324, p=0,085 sous pondération ; la version non pondérée donne p=0,008, indiquant une sensibilité aux poids. D_gt reste non significatif.
 
 Quatre des cinq spécifications différence-GMM échouent au diagnostic AR(2) ou Hansen. La seule spécification dont les diagnostics ne rejettent pas ces conditions ne soutient ni U_it (p=0,772) ni D_gt (p=0,771), et n'utilise pas les poids CES. La sensibilité dynamique ne renverse pas la conclusion confirmatoire française et n'identifie aucun effet causal. Rapport : `docs/WPIV_DYNAMIC_PANEL_BIAS_RUN_49724872292.md`.
+
+
+## 18. CCA bootstrap et LOCO CCA — premières réexécutions MasterSpectro
+
+Les nouvelles exécutions CCA du dépôt MasterSpectro ont terminé les analyses bootstrap des vagues 73 et 81 avec 199 réplications réussies chacune. En vague 81, les corrélations de test pondérées WGT des deux premières composantes sont 0,264 et 0,177, avec IC bootstrap à 95 % [0,210 ; 0,293] et [0,138 ; 0,203]. En vague 73, elles sont 0,292 et 0,234, avec IC [0,208 ; 0,359] et [0,148 ; 0,282]. Les intervalles sont entièrement positifs. La troisième composante reste faible et son intervalle pondéré inclut zéro dans les deux vagues.
+
+Le LOCO CCA de la vague 81 (run 49726853035) donne des corrélations médianes pondérées de 0,2445 et 0,1791 ; elles sont positives dans les 11 pays et significatives après Holm dans les 11 pays au seuil de 5 %. La troisième composante est faible. Les exécutions des vagues 76 et LOCO 73/76 restent en cours au moment de cette mise à jour.
+
+Ces résultats renforcent la preuve de deux ponts statistiques interblocs au sein de la CES. Ils ne valident pas de facteurs psychologiques latents, ne démontrent pas de causalité et ne constituent pas une validation externe indépendante.
