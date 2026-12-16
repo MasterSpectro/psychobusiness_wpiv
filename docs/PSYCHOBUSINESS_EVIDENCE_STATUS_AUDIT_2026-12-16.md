@@ -1,0 +1,118 @@
+# Audit transversal des preuves et de la maturité scientifique — 16 décembre 2026
+
+**Branche :** `research/psychobusiness-evidence-audit-v1`  
+**Périmètre :** registre des preuves, manuscrit consolidé, cadrage scientifique, programme PPM V2 et exécutions GitHub Actions consultées.  
+**Statut :** audit documentaire et de traçabilité ; ne constitue ni une revue scientifique indépendante, ni une réplication des analyses.
+
+## 1. Conclusion de l'audit
+
+Le dépôt contient un programme de recherche déjà substantiel : résultats WPIV/CES documentés, tests logiciels et simulations reproductibles, manuscrit structuré en six parties, hypothèses réfutables et limites explicites. Plusieurs résultats empiriques internes à la CES sont prometteurs, notamment des ponts statistiques interblocs et des gains prédictifs pour certaines issues.
+
+Cependant, les éléments actuellement vérifiés ne permettent pas de conclure que Psychobusiness est une discipline autonome validée, qu'un construit latent global existe, que les relations sont causales, ni que les gains se transportent à des données indépendantes. La conclusion scientifique défendable reste : **programme interdisciplinaire de recherche en construction, avec résultats empiriques partiels et hétérogènes**.
+
+Aucun critère de clôture global n'est déclaré satisfait dans cet audit.
+
+## 2. Contrôles effectués
+
+### 2.1 Traçabilité des workflows
+
+Les runs suivants ont été relus via leurs résumés de jobs et d'étapes :
+
+| Run | Workflow | Résultat vérifié | Portée réelle |
+|---|---|---|---|
+| 49808018522 | PPM V2 multivariate falsification | Succès ; tests unitaires, holdout transversal pondéré, audit CSV local et suite DGP exécutés | Comportement logiciel sous scénarios déclarés |
+| 49808018311 | Psychobusiness contract tests | Succès ; schémas, gates, scénarios synthétiques, moteur M0–M3 et Monte-Carlo exécutés | Contrats et reproductibilité technique |
+| 49791228387 | PPM alternative hypotheses and falsification | Succès ; tests, régression et benchmark multi-seeds exécutés | Falsification synthétique des candidats |
+| 49791228487 | Psychobusiness contract tests | Succès ; mêmes contrôles contractuels exécutés | Contrats et tests logiciels |
+
+Ces exécutions ne démontrent pas la validité empirique des hypothèses. Elles ne remplacent ni un test sur données réelles indépendantes, ni une revue méthodologique externe.
+
+### 2.2 Manuscrit
+
+L'artefact `book/BOOK_AUDIT_REPORT.json` rapporte un audit structurel réussi : six parties, 30 chapitres, deux annexes, 18 147 mots, bibliographie présente et zéro placeholder éditorial. Le manuscrit consolidé est donc structurellement assemblé.
+
+L'audit structurel ne vérifie pas automatiquement :
+- la fidélité de chaque chiffre aux rapports sources ;
+- la justesse de chaque interprétation statistique ;
+- l'exhaustivité et la précision des références ;
+- les droits de publication et de commercialisation des résultats dérivés de microdonnées ;
+- la qualité de la relecture scientifique et éditoriale.
+
+Le manuscrit reste un brouillon de recherche, non un ouvrage prêt à publier.
+
+## 3. État des preuves par niveau
+
+| Niveau | Éléments documentés | Statut prudent |
+|---|---|---|
+| Fondements conceptuels | Définition opérationnelle, frontières avec les disciplines voisines, hypothèses réfutables | En construction ; originalité non établie par revue systématique exhaustive |
+| Formalisation mathématique | Entropie normalisée, dispersion pondérée, gain prédictif, formulations de modèles | Définitions et objectifs formalisés ; les propositions ne constituent pas toutes des théorèmes démontrés |
+| Logiciel | Tests unitaires, contrats, audits de données, pipelines reproductibles | Plusieurs suites CI vérifiées avec succès |
+| Simulation | DGP nuls et alternatifs, multi-seeds, comparateurs et tests synthétiques | Falsification logicielle utile ; aucune preuve de validité réelle |
+| Mesure psychométrique | Diagnostics de connaissance financière et CFA ordinale de confiance consignés dans le registre | Limites explicites : KR-20 faible pour les quatre items de connaissance ; invariance complète et facteur réflexif unique non établis pour la confiance |
+| Résultats WPIV confirmatoires France | H1 et H2 non soutenues dans la spécification pondérée gelée ; test conjoint non significatif | Résultats nuls à conserver ; ne pas les requalifier |
+| Résultats WPIV internationaux | Association négative rapportée pour l'incertitude individuelle dans deux cohortes ; dispersion collective non significative | Associations exploratoires, non causales, à répliquer |
+| Prédiction WPIV | Holdout temporel sans amélioration matérielle de M3 sur M0 | Valeur prédictive incrémentale non démontrée dans ce test |
+| CES multivariée | Deux ponts canoniques interblocs reproduits sur trois vagues ; résultats LOCO positifs sur certaines issues | Structures associatives internes à la CES ; pas de facteur latent global ni de réplication indépendante |
+| CES prédictive | Gains de certaines variables Background sur Monthly et LOCO favorables pour quatre issues sur six, négatifs sur deux | Prometteur mais interne à la même enquête ; incertitude des différences à compléter |
+| NY Fed SCE | Pont partiel entre connaissances objectives et dispersion des anticipations d'inflation | Validation externe partielle d'un sous-mécanisme, pas une réplication exacte de WPIV/CES ni une preuve causale |
+| Afrobarometer Togo R10 | Questionnaire, codebook et fichiers audités ; absence d'identifiants PSU/strates authentifiés dans les fichiers examinés | Pilote exploratoire ; inférence design-based bloquée |
+| Causalité | Pas de stratégie causale générale validée | Non démontrée |
+| Réplication indépendante | Source externe partielle NY Fed ; pas encore de réplication indépendante complète de l'architecture et des hypothèses centrales | Porte G5 non franchie |
+| Revue externe | Aucune évaluation indépendante formelle documentée dans les artefacts examinés | À réaliser |
+
+## 4. Incohérences éditoriales à réconcilier
+
+Le fichier `book/REGISTRE_DES_PREUVES.md` contient des états historiques successifs qui ne sont pas tous marqués comme remplacés :
+
+1. La section 10 indique que les lots 5 et 6 sont en attente, alors que la section 15 indique que les six lots sont rédigés en version de travail et consolidés.
+2. La section 5 décrit encore les lots 1 et 2 comme en cours, alors que les mises à jour ultérieures indiquent les six lots rédigés.
+3. La section 10 indique un manuscrit d'environ 17 900 mots, alors que l'artefact structurel actuel donne 18 147 mots.
+4. Le registre historique mélange des statuts « en cours au dernier contrôle » avec des mises à jour postérieures qui terminent plusieurs analyses.
+
+**Correction éditoriale recommandée :** conserver l'historique, mais ajouter un tableau de statut courant daté en tête du registre et annoter explicitement les sections anciennes comme historiques/supersédées. Ne pas effacer les états antérieurs qui expliquent la chronologie.
+
+## 5. Portes de validation — décision au 16 décembre 2026
+
+| Porte | Décision d'audit | Motif |
+|---|---|---|
+| G0 — Gouvernance | Partiellement satisfaite, contrôle continu | Branches et PR séparées ; revue et fusion restent humaines |
+| G1 — Fondements | Partielle | Cadrage comparatif et hypothèses présents ; revue de littérature exhaustive et expertise externe manquantes |
+| G2 — Mathématiques | Partielle | Notations et définitions présentes ; preuves, contre-exemples et conditions d'identification à systématiser |
+| G3 — Logiciel | Avancée | Plusieurs suites CI vérifiées ; audit de bout en bout de tous les workflows et environnements encore nécessaire |
+| G4 — Simulations | Avancée | Benchmarks multi-seeds et DGP présents ; validité des DGP et couverture des cas adversariaux à évaluer indépendamment |
+| G5 — Empirique indépendant | Non satisfaite | NY Fed SCE constitue un pont partiel ; réplication indépendante des hypothèses centrales et validation réelle prospective non achevées |
+| G6 — Afrobarometer design-based | Bloquée | Métadonnées officielles de PSU, strates et variance absentes des fichiers examinés |
+| G7 — Synthèse et revue externe | Non satisfaite | Manuscrit non relu par un comité indépendant ; droits, bibliographie et édition non clos |
+
+## 6. Priorités de travail qui ne nécessitent pas d'intervention immédiate
+
+1. Mettre à jour le registre des preuves avec un tableau de bord courant, sans supprimer l'historique.
+2. Auditer mathématiquement chaque proposition formelle : hypothèses, domaine de validité, démonstration ou contre-exemple, et interprétation interdite.
+3. Compléter les intervalles d'incertitude des gains prédictifs CES et les comparaisons avec références simples, sans réutiliser le holdout pour sélectionner les modèles.
+4. Préparer un protocole indépendant préenregistré sur une source réelle admissible, distincte des échantillons ayant servi au développement.
+5. Maintenir le pilote Afrobarometer en descriptif/exploratoire jusqu'à réception des identifiants et métadonnées officiels.
+6. Réconcilier les statuts éditoriaux et vérifier les références une par une.
+7. Obtenir les validations humaines nécessaires : revue par économètre, psychométricien, spécialiste des enquêtes et chercheur en psychologie économique.
+
+## 7. Règle de communication scientifique
+
+Toute communication publique doit distinguer :
+- **résultat logiciel** : le code fonctionne sur les tests annoncés ;
+- **résultat simulé** : le modèle récupère ou échoue à récupérer un mécanisme générateur déclaré ;
+- **résultat empirique exploratoire** : association observée dans un échantillon réel ;
+- **résultat confirmatoire** : test d'une hypothèse préspécifiée dans le dispositif prévu ;
+- **validation externe** : reproduction sur une source indépendante comparable ;
+- **causalité** : effet identifié par un design et des hypothèses défendables.
+
+Aucun de ces niveaux ne doit être présenté comme équivalent à un autre.
+
+## 8. Références internes auditées
+
+- `book/REGISTRE_DES_PREUVES.md` — registre des preuves et mises à jour historiques.
+- `book/BOOK_AUDIT_REPORT.json` — contrôle structurel du manuscrit.
+- `book/FINAL_PUBLICATION_CHECKLIST.md` — critères scientifiques, bibliographiques, droits et édition.
+- `docs/PSYCHOBUSINESS_AUTONOMOUS_EXECUTION_PLAN_2026-12-16.md` — invariants et portes G0–G7.
+- `docs/PSYCHOBUSINESS_POSITIONING_AND_TESTABLE_CORE_V1.md` — définition, frontières et hypothèses.
+- `docs/PPM_V2_MULTIVARIATE_PROGRAMME.md` — architecture mathématique et limites du PPM V2.
+
+**Décision finale de cet audit :** poursuivre les travaux ; ne pas déclarer Psychobusiness scientifiquement achevé, validé comme discipline autonome, prêt à publication ou causalement démontré.
