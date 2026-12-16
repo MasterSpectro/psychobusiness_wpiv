@@ -108,9 +108,12 @@ def _solve(matrix, vector):
     return [a[i][-1] for i in range(n)]
 
 
-def fit_ols(rows, feature_names):
+def fit_ols(rows, feature_names, ridge_penalty=0.0):
     if len(rows) <= len(feature_names) + 2:
         raise ValueError("Insufficient training observations for requested model")
+    ridge_penalty = float(ridge_penalty)
+    if not isfinite(ridge_penalty) or ridge_penalty < 0:
+        raise ValueError("ridge_penalty must be finite and non-negative")
     p = len(feature_names) + 1
     xtx = [[0.0] * p for _ in range(p)]
     xty = [0.0] * p
@@ -120,9 +123,10 @@ def fit_ols(rows, feature_names):
             xty[i] += values[i] * row.target_next
             for j in range(p):
                 xtx[i][j] += values[i] * values[j]
-    # Tiny ridge on slopes only stabilizes nearly collinear synthetic features.
-    for i in range(1, p):
-        xtx[i][i] += 1e-8
+    # Ordinary least squares is the default. Regularization is opt-in and explicit.
+    if ridge_penalty > 0:
+        for i in range(1, p):
+            xtx[i][i] += ridge_penalty
     return _solve(xtx, xty)
 
 
