@@ -36,3 +36,4 @@ jobs:
           path: outputs/psychobusiness_loco_cca_wave${{ matrix.wave }}.json
           if-no-files-found: error
           retention-days: 7
+# Re-run for MasterSpectro destination verification, 2026-12-16.
