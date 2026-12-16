@@ -74,3 +74,29 @@ Aucun gate ne peut être déclaré franchi sur la seule base d'une CI verte.
 ## 6. Règle de rédaction
 
 Toute phrase du livre qui affirme « les résultats démontrent », « Psychobusiness prédit » ou « Psychobusiness explique » doit être reliée à un résultat identifié dans ce registre et à son niveau de preuve. À défaut, employer une formulation de proposition, d'hypothèse ou de piste de recherche.
+
+
+## 7. Mise à jour après audit du run WPIV 49599603940 — 16 décembre 2026
+
+Le run complet est terminé avec succès et son artefact agrégé a été téléchargé, inspecté et résumé dans `docs/WPIV_RUN_49599603940_RESULTS_AUDIT.md`.
+
+- Échantillon français : 231 240 lignes auditées ; 0 doublon répondant-vague ; 218 540 distributions probabilistes valides et 12 700 invalides ; 140 352 observations complètes pour M0–M3.
+- H1 France : β(U_it) = −0,2549 ; SE = 0,1786 ; p = 0,1536. Hypothèse non soutenue.
+- H2 France : β(D_gt) = +0,00750 ; SE = 0,0299 ; p = 0,8019. Hypothèse non soutenue.
+- Test conjoint France : χ²(2) = 2,096 ; p = 0,3507.
+- Holdout temporel : MAE M0 = 3,3105 contre M3 = 3,3071 ; RMSE M0 = 7,5733 contre M3 = 7,5808. Pas de gain prédictif matériel démontré.
+- Cohorte six pays : association groupée U_it β = −0,3642 ; p = 0,000062 ; D_gt p = 0,7639.
+- Cohorte onze pays : association groupée U_it β = −0,2404 ; p = 0,0183 ; D_gt p = 0,7920.
+- Sensibilité stricte du support effectif dans l'échantillon M3 exact : le signal U_it reste négatif dans les deux cohortes (six pays p = 0,000078 ; onze pays p = 0,0354), tandis que D_gt reste non significatif.
+- Hétérogénéité des coefficients U_it : tests Q p = 0,498 (six pays) et p = 0,276 (onze pays). Ne pas interpréter ces non-rejets comme preuve d'équivalence entre pays.
+
+**Conclusion mise à jour :** un signal associatif international concernant l'incertitude individuelle mérite réplication indépendante. Il coexiste avec un résultat confirmatoire français nul et une absence d'amélioration prédictive matérielle au holdout actuel. Le programme n'a pas encore démontré de causalité, de transportabilité indépendante, de construit latent général ou d'indice global validé.
+
+## 8. État du livre
+
+- Lot 1 — fondements, définition et logique de preuve : présent.
+- Lot 2 — concepts et mesures : présent.
+- Lot 3 — méthodes longitudinales, panel, multivarié, prévision et réplication : présent.
+- Registre des preuves : mis à jour avec le run WPIV complet.
+- Lots 4 à 6 et annexes : à rédiger ; bibliographie finale à vérifier référence par référence.
+- Aucun lot n'est fusionné dans un manuscrit définitif tant que la revue scientifique et éditoriale de l'ensemble n'est pas terminée.
