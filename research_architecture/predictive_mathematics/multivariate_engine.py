@@ -165,11 +165,12 @@ def _validate_panel(rows, targets):
     if not rows:
         raise ValueError("panel must not be empty")
     previous_time = None
-    required = set(MACRO + PSYCH + TARGETS)
+    required = set(name for block in BASE_FEATURES.values() for name in block) | set(TARGETS)
     for row in rows:
-        current_time = getattr(row, "time", None)
-        if current_time is None or not isfinite(float(current_time)):
+        raw_time = getattr(row, "time", None)
+        if raw_time is None or not isfinite(float(raw_time)):
             raise ValueError("every row requires a finite timestamp")
+        current_time = float(raw_time)
         if previous_time is not None and current_time <= previous_time:
             raise ValueError("rows must be strictly ordered by unique increasing timestamps")
         previous_time = current_time
