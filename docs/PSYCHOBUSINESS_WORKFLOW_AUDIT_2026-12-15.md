@@ -127,3 +127,55 @@ Le run 49597392595 échouait dans la découverte des tests parce que `pytest` n'
 La CI WPIV est verte, mais H1 et H2 françaises ne sont pas soutenues dans la spécification gelée ; le test prédictif ne montre pas de gain matériel de M3 ; les associations négatives de l'entropie dans les cohortes internationales sont exploratoires et demandent réplication. Le workflow hebdomadaire de code a aussi une exécution verte sur le contenu actuel de `main), mais il ne couvre que le socle qui se trouve sur cette branche. Sa planification hebdomadaire ne devient active qu'après fusion de la PR #3 dans la branche par défaut.
 
 Les PR #1 à #4 restent ouvertes et en brouillon au dernier contrôle. Aucune n'a été fusionnée.
+
+
+---
+
+## 9. Mise à jour opérationnelle et scientifique — 16 décembre 2026
+
+### 9.1. Pipelines et contrôles logiciels
+
+- Macro measurement CI : run 49599018437 terminé avec succès.
+- WPIV reproducible pipeline : run 49599603940 terminé avec succès après installation explicite de pytest ; audit CES, construction des variables, descriptifs, diagnostics économiques, comparabilité et estimations ont été exécutés. Rapport : `docs/WPIV_RUN_49599603940_RESULTS_AUDIT.md`.
+- Le workflow WPIV a été modifié pour réduire les déclenchements trop larges et annuler les exécutions concurrentes du même ref. Un rerun 49725982356 était encore en cours à la dernière vérification.
+- Weekly research code integrity : run 49604680108 terminé avec succès sur la branche automation. PR #3 reste draft ; le déclenchement hebdomadaire ne sera actif qu'après fusion dans `main`.
+
+### 9.2. Validations empiriques terminées
+
+| Domaine | Run | Résultat opérationnel | Interprétation |
+|---|---:|---|---|
+| WPIV confirmatoire français | 49599603940 | Success | H1/H2 non soutenues dans la spécification pondérée gelée |
+| Sensibilité dynamique WPIV | 49724872292 | Success | Pas de renversement ; GMM majoritairement en échec AR(2)/Hansen |
+| Background–Monthly temporel 73→81 | 49724879009 | Success | Gain prédictif pour plusieurs issues, hétérogène |
+| Background–Monthly LOCO démographique | 49725489963 | Success | Gain sur 4 issues/6 au-delà de la démographie |
+| NY Fed SCE bridge | 49724893316 | Success | Validation externe partielle connaissance–incertitude, non causale |
+| CCA bootstrap 73/76/81 | 49726847573 | Success | 199 réplications par vague ; deux premières composantes avec IC WGT positifs |
+| CCA LOCO 73/76/81 | 49726853035 | Success | Deux directions positives dans 11 pays sur les trois vagues |
+| CCA full loadings wave81 | 49726847606 | Success | Rapport agrégé généré |
+| Connaissance financière CES | 49726995545 | Success | KR-20 = 0,462 ; pas d'échelle unidimensionnelle validée |
+| Bloc confiance wave80 | 49727001894 | Success | Alpha descriptif = 0,941 ; cohérence forte |
+| CFA ordinale confiance | 49727008359 | Success | Diagnostics mixtes ; invariance complète non établie |
+
+### 9.3. Sensibilité reviewer en cours
+
+Le run 49725222077 exécute encore les deux analyses préspécifiées :
+- exclusion de la France dans les cohortes internationales ;
+- exclusion des valeurs extrêmes C1120 −100/+100 dans le modèle français.
+
+Aucun résultat ne doit être anticipé avant l'artefact final et l'audit du rapport.
+
+### 9.4. Livre scientifique
+
+- Six lots rédigés, 30 chapitres et deux annexes.
+- Bibliographie générale dédupliquée.
+- Manuscrit consolidé : `book/PSYCHOBUSINESS_MANUSCRIPT_DRAFT.md`, environ 17 900 mots.
+- Assemblage automatisé vérifié par le run 49728022549.
+- PR #4 ouverte en draft, non fusionnée. Relecture scientifique, vérification bibliographique finale, édition et contrôle des droits de publication restent à faire.
+
+### 9.5. État des PR et gouvernance
+
+Les PR #1 (prototype PPM), #2 (audit/remédiation macro), #3 (workflow d'intégrité hebdomadaire) et #4 (manuscrit) restent ouvertes et non fusionnées. Aucune fusion n'a été effectuée. Les résultats synthétiques, les tests logiciels et les pipelines verts ne sont jamais présentés comme preuve de causalité ou validation universelle.
+
+### 9.6. Conclusion d'audit
+
+Le dépôt MasterSpectro contient désormais un registre des preuves, des rapports de validation reproductibles, des workflows de contrôle et un manuscrit consolidé. Les résultats les plus favorables concernent les relations interblocs CCA et la valeur prédictive de certaines variables Background–Monthly. Les hypothèses confirmatoires françaises WPIV restent non soutenues, la validité des construits globaux n'est pas établie et aucune causalité n'est identifiée. Psychobusiness doit être présenté comme un programme de recherche empirique interdisciplinaire en structuration.
