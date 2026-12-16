@@ -1,0 +1,109 @@
+# Audit du fichier microdonnées — Afrobarometer Togo R10
+
+**Date de l'audit local :** 16 décembre 2026  
+**Fichier examiné :** `TOG_R10.Data_11Dec24.wtd_.final_.release_updated.13Feb25-1 (2).csv`  
+**Statut :** contrôle technique local effectué ; aucun enregistrement individuel reproduit dans ce rapport ni transmis à GitHub.
+
+## 1. Intégrité et structure
+
+| Contrôle | Résultat |
+|---|---:|
+| Format | CSV |
+| Taille | 7 716 280 octets |
+| Lignes répondants | 1 200 |
+| Colonnes | 373 |
+| Identifiants RESPNo distincts | 1 200 |
+| Doublons RESPNo | 0 |
+| Champs avec valeurs nulles CSV | 0 / 373 |
+| Dates d'entretien valides | 1 200 / 1 200 |
+| Période observée | 14–30 novembre 2024 |
+| Empreinte SHA-256 | `16cf224978035a6efeb47c068e77e39dcb30135374c3164534f107467e91fd15` |
+
+**Attention sur les valeurs manquantes :** zéro cellule CSV vide ne signifie pas zéro non-réponse. Les modalités « Ne sait pas », « Refuse de répondre » et « Ne sait pas / n'en a jamais entendu parler » sont présentes comme chaînes textuelles et doivent être traitées comme codes de non-réponse selon chaque question.
+
+## 2. Variables de plan et limite majeure
+
+Champs présents :
+- `RESPNO` : identifiant répondant unique ;
+- `REGION` : 6 modalités ;
+- `URBRUR` : urbain/rural ;
+- `LOCATION.LEVEL.1` : 37 modalités ;
+- `DATEINTR` : date d'entretien ;
+- `withinwt_ea` et `withinwt_hh` : deux poids présents.
+
+**Aucun champ explicitement identifiable comme PSU, cluster, grappe ou strate n'a été trouvé parmi les 373 colonnes.** `RESPNO` est un identifiant individuel, pas un PSU. `LOCATION.LEVEL.1` est une localisation administrative à 37 modalités, pas un substitut démontré des PSU. Les variables commençant par `EA_` décrivent des caractéristiques de l'aire d'énumération (services, équipements, sécurité, routes) et ne constituent pas, à elles seules, un identifiant de grappe.
+
+Conséquence : le split par PSU prévu dans le pré-enregistrement n'est pas exécutable avec ce CSV seul. Il est interdit de fabriquer un identifiant PSU à partir de `RESPNO`, de la préfecture ou des caractéristiques EA. La variance design-based ne peut pas non plus être reconstruite avec certitude sans PSU et strates.
+
+## 3. Distribution géographique observée
+
+| Région | n |
+|---|---:|
+| Lomé Commune | 360 |
+| Plateaux | 232 |
+| Maritime | 200 |
+| Savane | 144 |
+| Kara | 144 |
+| Centrale | 120 |
+| **Total** | **1 200** |
+
+| Milieu | n |
+|---|---:|
+| Rural | 640 |
+| Urbain | 560 |
+
+Ces effectifs sont des comptes bruts, non des estimations nationales pondérées.
+
+## 4. Poids disponibles
+
+| Poids | n | Moyenne | Écart-type | Min. | Médiane | Max. |
+|---|---:|---:|---:|---:|---:|---:|
+| `withinwt_ea` | 1 200 | 1,000 | 0,148 | 0,648 | 0,983 | 1,594 |
+| `withinwt_hh` | 1 200 | 1,000 | 0,546 | 0,163 | 0,905 | 4,877 |
+
+Les deux poids sont complets et normalisés à une moyenne de 1 dans ce fichier. Leur présence ne résout pas l'absence des identifiants PSU/strates. Le choix du poids principal doit rester lié à l'estimand et au protocole Afrobarometer ; une analyse de sensibilité entre les deux est prévue.
+
+## 5. Variables analytiques vérifiées
+
+### Q6 — anticipation économique nationale
+
+Les sept modalités observées sont :
+- Meilleures : 479
+- Pires : 269
+- Identiques : 183
+- Ne sait pas : 117
+- Bien pires : 83
+- Bien meilleures : 68
+- Refuse de répondre : 1
+
+Q6 porte sur les conditions économiques du pays attendues dans les 12 mois à venir. C'est une anticipation déclarée par le répondant, pas une mesure objective de l'économie future. Elle peut être une cible transversale de perception ou un prédicteur dans une analyse d'un autre résultat, mais elle ne permet pas à elle seule de valider une prévision économique réalisée à t+h.
+
+### Q7A–Q7E — privations vécues
+
+Les cinq items sont présents sous forme de libellés textuels :
+- Q7A : nourriture ;
+- Q7B : eau potable ;
+- Q7C : soins médicaux ;
+- Q7D : combustible de cuisson ;
+- Q7E : revenu en espèces.
+
+Les modalités de fréquence observées sont « Jamais », « Juste 1 ou 2 fois », « Quelques fois », « Plusieurs fois » et « Toujours ». Des non-réponses « Ne sait pas » apparaissent dans Q7C (3), Q7D (1) et Q7E (4). Il faut appliquer les règles officielles de recodage et de données manquantes avant de calculer le Lived Poverty Index. Le score n'a pas été calculé dans cet audit.
+
+### Q37A–Q37M — confiance institutionnelle
+
+Les 13 items sont présents avec des modalités textuelles ordonnées : « Pas du tout confiance », « Juste un peu confiance », « Partiellement confiance », « Beaucoup confiance », plus certaines non-réponses. Ils doivent rester distincts au départ ; aucune échelle latente globale ne doit être imposée sans analyse psychométrique et validation.
+
+## 6. Décisions méthodologiques immédiates
+
+1. **Ne pas lancer le split PSU** : le champ PSU n'est pas présent/identifié dans le CSV livré.
+2. **Ne pas prétendre à une validation temporelle** : `DATEINTR` couvre une seule vague transversale sur 17 jours ; les dates d'entretien ne sont pas des vagues de panel.
+3. **Ne pas utiliser des libellés comme codes numériques sans table de correspondance validée.** Le fichier est catégoriel textuel pour les items examinés, contrairement aux hypothèses de codage numérique du template initial.
+4. **Ne pas calculer le LPI à partir d'un codage improvisé.** Reproduire exactement le codebook officiel, y compris les non-réponses et les seuils.
+5. **Conserver la séparation des blocs** : Q7A–Q7E ne peuvent pas être prédicteurs si le LPI construit à partir de ces items est la cible.
+6. **Ne jamais verser le CSV ni les lignes répondants dans le dépôt Git.** Seuls les métadonnées agrégées et scripts sans données individuelles peuvent être versionnés.
+
+## 7. Blocage précis à lever
+
+Il faut obtenir d'Afrobarometer la version officielle SPSS (.sav) ou un fichier technique complémentaire contenant les identifiants PSU/cluster et strates correspondant à cette version, ainsi que la syntaxe officielle du LPI si elle n'est pas intégralement disponible dans le codebook. Il faudra ensuite vérifier que les identifiants correspondent bien aux 1 200 lignes et à la version CSV dont l'empreinte est consignée ci-dessus.
+
+**Décision :** fichier authentifié comme structurellement exploitable pour audit descriptif et analyses transversales prudentes ; validation prédictive groupée par PSU et inférence respectant le plan d'échantillonnage restent bloquées. Aucune conclusion empirique sur la capacité prédictive de Psychobusiness n'est encore possible.
