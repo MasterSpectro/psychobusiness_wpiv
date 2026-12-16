@@ -301,3 +301,17 @@ Le registre `docs/PSYCHOBUSINESS_CLAIM_EVIDENCE_LEDGER_V1.md` classe les affirma
 ### Résultats préliminaires de stabilité de sélection
 
 Le run CI `49918874487` a produit 12 cellules synthétiques (4 DGP × 3 pénalités, 3 graines, n=90). Le rapport `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md` conserve les résultats négatifs : sous DGP nul, le taux de faux positifs psychologiques est 1,00 à pénalité 0,03, 0,889 à 0,10 et 0,111 à 0,30. Le lasso indépendant donne des résultats proches ; le group lasso n'a pas démontré de supériorité. Ce test de trois graines est trop petit pour une conclusion robuste ; un benchmark plus large est requis.
+
+
+## Journal d'exécution — 16 décembre 2026, benchmark PPM V2 élargi
+
+**Branche :** `research/ppm-v2-selection-stability-benchmark-v1` ; **PR #26** ouverte en brouillon, non fusionnée.
+
+- CI run `49919809250` : succès complet.
+- 94 tests globaux, 10 tests EHCVM et 10 tests Global Findex dédiés, smoke tests et moteur PPM M0–M3 réussis.
+- Stress-test group lasso : 4 DGP × 3 pénalités × 30 graines, n=250, 360 configurations ; convergence 100 %, résidu KKT moyen maximal par cellule 1,88×10⁻⁷.
+- Sous DGP nul, FPR group lasso 0,956 / 0,789 / 0,067 pour pénalités 0,03 / 0,10 / 0,30 ; le lasso indépendant atteint 0,956 / 0,789 / 0,144. Sous DGP suppressor à pénalité 0,30, le rappel group lasso est 0,967 contre 1,00 pour le lasso indépendant. Aucune dominance universelle.
+- Benchmark M0–M3 : 100 graines, n=200 et 350, six DGP, prévision expanding-window à un pas. M2 améliore nettement M1 dans les DGP dispersion/drift, mais pas sous null/weak_mean et dégrade sous noisy_measure ; M3 apporte surtout un gain sous DGP nonlinear.
+- Artefact GitHub Actions `ppm-simulation-results`, ID `17055227956`, contenant `ppm_v2_selection_stability.json` et `monte_carlo_results_v2.json`.
+
+**Portée :** les résultats valident le comportement logiciel sur des DGP synthétiques connus ; ils ne valident ni le construit Psychobusiness, ni la prédiction sur données réelles, ni la causalité.
