@@ -100,3 +100,17 @@ Le run complet est terminé avec succès et son artefact agrégé a été télé
 - Registre des preuves : mis à jour avec le run WPIV complet.
 - Lots 4 à 6 et annexes : à rédiger ; bibliographie finale à vérifier référence par référence.
 - Aucun lot n'est fusionné dans un manuscrit définitif tant que la revue scientifique et éditoriale de l'ensemble n'est pas terminée.
+
+
+## 9. Source and publication-rights gate
+
+The CES microdata guide and ECB disclaimer must be checked before any public or commercial release of a CES-derived work. The official documentation states that the microdata are for scientific purposes and excludes commercial use, requires source attribution and an acknowledgement, and asks researchers to share their research with the CES team. The book therefore includes a publication-rights checkpoint: obtain written clarification from the ECB before commercializing the manuscript or a product based on CES microdata. No assumption is made that derived tables or aggregate analyses are automatically exempt.
+
+## 10. Book lots
+
+- Lot 1 — foundations: drafted.
+- Lot 2 — concepts and measurement: drafted.
+- Lot 3 — methods and empirical infrastructure: drafted.
+- Lot 4 — CES empirical programme and results: drafted with current run 49599603940 and official ECB source references.
+- Lot 5 — predictive validation, external replication and causal research design: pending further workflows and protocol work.
+- Lot 6 — applications, West Africa, ethics and future research: pending.
