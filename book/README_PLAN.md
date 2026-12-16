@@ -115,3 +115,6 @@ Les références des lots sont regroupées dans `book/BIBLIOGRAPHIE_GENERALE.md`
 ## État de consolidation
 
 Le manuscrit consolidé `book/PSYCHOBUSINESS_MANUSCRIPT_DRAFT.md` contient 30 chapitres, deux annexes et une bibliographie générale unique (environ 17 900 mots). Il est généré par le script d'assemblage et versionné dans cette branche. Il s'agit d'une version de travail complète en structure, pas encore d'une édition prête à publier.
+
+
+La checklist de sortie éditoriale et scientifique est disponible dans `book/FINAL_PUBLICATION_CHECKLIST.md`. Elle sépare les tâches déjà réalisées des validations obligatoires avant publication commerciale.
