@@ -101,3 +101,21 @@ Le programme ne sera pas déclaré terminé par la seule réussite des workflows
 - manuscrit final cohérent avec les preuves effectivement obtenues.
 
 **Décision :** poursuivre immédiatement les chantiers G1 à G5 sans attendre G6. La porte G6 reste séparée et se rouvrira lorsque les métadonnées officielles manquantes seront obtenues.
+
+
+## Journal d'exécution — 16 décembre 2026, lot PPM V2 group lasso
+
+**État vérifié sur la branche** `research/ppm-v2-grouplasso-convergence-v1` :
+
+- PR #10 maintenue ouverte, en brouillon et non fusionnée ; aucune écriture sur `main`.
+- Solveur group lasso : borne supérieure de Lipschitz par norme de Frobenius, convergence explicite, contrôle KKT normalisé et rejet des ajustements non convergés.
+- Correction d'intégration : les contrôles de sélection et d'évaluation utilisent le booléen `converged`, sans confondre ce champ avec le résidu KKT.
+- Références numériques : solution fermée du cas à un groupe et descente cyclique par blocs indépendante sur un cas multi-groupes synthétique.
+- Tests de limites : solution nulle, colinéarité, dimension prédictive supérieure à n, conditions KKT et provenance des retards.
+- La suite multivariée a été intégrée au workflow contractuel global.
+
+**Validation CI :** run GitHub Actions `49907545647`, terminé avec succès. Les journaux confirment 52 tests exécutés, dont la comparaison multi-groupes indépendante ; les smoke tests, le moteur PPM M0–M3, le benchmark Monte-Carlo multi-seeds et le téléversement d'artefact ont également réussi.
+
+**Portée exacte :** preuve de fonctionnement des contrôles et scénarios synthétiques définis. Aucune validation empirique externe, généralisation à la population, identification causale ou revue indépendante n'en découle.
+
+**Suite prioritaire :** mesurer la stabilité de sélection des groupes selon les graines, niveaux de colinéarité, rapports signal/bruit et pénalités ; documenter les taux de faux positifs/négatifs et les échecs. Ensuite, préparer les réplications sur données réelles admissibles avec protocole hors échantillon préspécifié.

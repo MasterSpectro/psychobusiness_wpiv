@@ -159,6 +159,52 @@ def _choose_penalty(rows, features, target, min_inner=12):
 MULTITASK_RATIO_GRID = (0.01, 0.03, 0.1, 0.3, 1.0)
 
 
+
+def _group_lasso_kkt_residual(x, y, beta, lam):
+    """Return a scale-normalized KKT residual for the group-lasso objective.
+
+    For each predictor row j, a nonzero group obeys
+    grad_j + lam * beta_j / ||beta_j|| = 0; a zero group obeys
+    ||grad_j|| <= lam. The maximum group violation is normalized by the
+    largest of one, lambda, and the group gradient norms.
+    """
+    n = len(x)
+    if n == 0 or len(y) != n:
+        raise ValueError("KKT check requires non-empty, aligned X and Y")
+    p = len(beta)
+    q = len(y[0])
+    if any(len(row) != p for row in x) or any(len(row) != q for row in y):
+        raise ValueError("KKT check received inconsistent matrix dimensions")
+    if any(len(row) != q for row in beta):
+        raise ValueError("KKT coefficient matrix has inconsistent target dimensions")
+    residual = [
+        [sum(x[i][j] * beta[j][k] for j in range(p)) - y[i][k]
+         for k in range(q)]
+        for i in range(n)
+    ]
+    gradients = [
+        [sum(x[i][j] * residual[i][k] for i in range(n)) / n
+         for k in range(q)]
+        for j in range(p)
+    ]
+    violations = []
+    scale = max([1.0, abs(lam)] + [
+        sqrt(sum(value * value for value in row)) for row in gradients
+    ])
+    for j in range(p):
+        beta_norm = sqrt(sum(value * value for value in beta[j]))
+        grad_norm = sqrt(sum(value * value for value in gradients[j]))
+        if beta_norm > 1e-12:
+            violation = sqrt(sum(
+                (gradients[j][k] + lam * beta[j][k] / beta_norm) ** 2
+                for k in range(q)
+            ))
+        else:
+            violation = max(0.0, grad_norm - lam)
+        violations.append(violation)
+    return max(violations, default=0.0) / scale
+
+
 def _fit_multitask_group_lasso(rows, features, targets, penalty_ratio):
     """Row-sparse multi-task regression via proximal gradient.
 
@@ -188,25 +234,22 @@ def _fit_multitask_group_lasso(rows, features, targets, penalty_ratio):
     lambda_max = max(sqrt(sum(v*v for v in row)) for row in correlations)
     lam = penalty_ratio*lambda_max
     if lambda_max < 1e-12:
-        return xmean, xscale, ymean, yscale, [[0.0]*q for _ in range(p)], lam, 0
+        zero_beta = [[0.0]*q for _ in range(p)]
+        kkt = _group_lasso_kkt_residual(x, y, zero_beta, lam)
+        return xmean, xscale, ymean, yscale, zero_beta, lam, 0, True, kkt
 
-    # Power iteration estimates the Lipschitz constant ||X'X/n||_2.
-    v = [1.0/sqrt(p)]*p
-    for _ in range(80):
-        xv = [sum(xi[j]*v[j] for j in range(p)) for xi in x]
-        nxt = [sum(x[i][j]*xv[i] for i in range(n))/n for j in range(p)]
-        norm = sqrt(sum(z*z for z in nxt))
-        if norm < 1e-14:
-            break
-        v = [z/norm for z in nxt]
-    xv = [sum(xi[j]*v[j] for j in range(p)) for xi in x]
-    lipschitz = sum(z*z for z in xv)/n
-    step = 1.0/max(lipschitz, 1e-12)
+    # A Frobenius-norm upper bound is conservative but guaranteed to
+    # dominate the spectral Lipschitz constant ||X'X/n||_2. A finite power
+    # iteration can underestimate that constant and invalidate the step size.
+    lipschitz_bound = sum(value*value for row in x for value in row)/n
+    step = 1.0/max(lipschitz_bound, 1e-12)
     beta = [[0.0]*q for _ in range(p)]
     accelerated = [[0.0]*q for _ in range(p)]
     momentum = 1.0
     iterations = 0
-    for iteration in range(1, 301):
+    converged = False
+    kkt_residual = float("inf")
+    for iteration in range(1, 2001):
         residual = [[sum(x[i][j]*accelerated[j][k] for j in range(p))-y[i][k]
                      for k in range(q)] for i in range(n)]
         grad = [[sum(x[i][j]*residual[i][k] for i in range(n))/n
@@ -227,13 +270,16 @@ def _fit_multitask_group_lasso(rows, features, targets, penalty_ratio):
                         for k in range(q)] for j in range(p)]
         beta, momentum = updated, next_momentum
         iterations = iteration
-        if delta/scale < 1e-6:
-            break
-    return xmean, xscale, ymean, yscale, beta, lam, iterations
+        if delta/scale < 1e-8:
+            kkt_residual = _group_lasso_kkt_residual(x, y, beta, lam)
+            if kkt_residual <= 1e-6:
+                converged = True
+                break
+    return xmean, xscale, ymean, yscale, beta, lam, iterations, converged, kkt_residual
 
 
 def _predict_multitask(row, features, fitted):
-    xmean, xscale, ymean, yscale, beta, _, _ = fitted
+    xmean, xscale, ymean, yscale, beta, _, _, _, _ = fitted
     z = [(float(getattr(row, f))-xmean[j])/xscale[j]
          for j, f in enumerate(features)]
     q = len(ymean)
@@ -252,6 +298,8 @@ def _choose_multitask_penalty(rows, features, targets):
     for ratio in MULTITASK_RATIO_GRID:
         try:
             fitted = _fit_multitask_group_lasso(train, features, targets, ratio)
+            if not fitted[-2]:
+                continue
             predictions = [_predict_multitask(row, features, fitted) for row in valid]
             loss = 0.0
             for k, target in enumerate(targets):
@@ -357,6 +405,8 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
                 features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
                 penalty_ratio = _choose_multitask_penalty(train, features, targets)
                 fitted = _fit_multitask_group_lasso(train, features, targets, penalty_ratio)
+                if not fitted[-2]:
+                    raise RuntimeError("multi-task group lasso failed to converge within 2000 iterations")
                 forecasts = _predict_multitask(test, features, fitted)
                 for k, target in enumerate(targets):
                     records[model][target]["actual"].append(float(getattr(test, target)))

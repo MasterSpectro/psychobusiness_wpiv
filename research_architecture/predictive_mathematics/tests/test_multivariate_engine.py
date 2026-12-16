@@ -1,5 +1,6 @@
 import sys
 import unittest
+from math import sin, cos, pi
 from dataclasses import replace
 from pathlib import Path
 
@@ -8,8 +9,42 @@ sys.path.insert(0, str(HERE.parents[1]))
 
 from multivariate_engine import (
     BASE_FEATURES, evaluate_multivariate, generate_multivariate_panel,
-    run_dgp_suite,
+    run_dgp_suite, _fit_multitask_group_lasso, _predict_multitask,
 )
+
+
+def _independent_group_coordinate_descent(x, y, lam, *, max_sweeps=20000, tol=1e-12):
+    """Independent cyclic block-coordinate reference for tiny test problems."""
+    n, p, q = len(x), len(x[0]), len(y[0])
+    beta = [[0.0] * q for _ in range(p)]
+    for _ in range(max_sweeps):
+        largest_change = 0.0
+        for j in range(p):
+            residual_without_j = [
+                [
+                    y[i][k] - sum(
+                        x[i][h] * beta[h][k] for h in range(p) if h != j
+                    )
+                    for k in range(q)
+                ]
+                for i in range(n)
+            ]
+            correlation = [
+                sum(x[i][j] * residual_without_j[i][k] for i in range(n)) / n
+                for k in range(q)
+            ]
+            norm = sum(value * value for value in correlation) ** 0.5
+            curvature = sum(x[i][j] ** 2 for i in range(n)) / n
+            shrink = max(0.0, 1.0 - lam / norm) if norm > 0 else 0.0
+            updated = [shrink * value / curvature for value in correlation]
+            largest_change = max(
+                largest_change,
+                max(abs(updated[k] - beta[j][k]) for k in range(q)),
+            )
+            beta[j] = updated
+        if largest_change < tol:
+            return beta
+    raise AssertionError("independent coordinate-descent reference did not converge")
 
 
 class MultivariateEngineTests(unittest.TestCase):
@@ -67,6 +102,137 @@ class MultivariateEngineTests(unittest.TestCase):
                 one["models"][model]["outcome_economic"],
                 both["models"][model]["outcome_economic"],
             )
+
+
+
+    def test_group_lasso_matches_one_group_closed_form_reference(self):
+        rows = generate_multivariate_panel(n=100, seed=64, scenario="shared_signal")[:80]
+        feature = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"][0]
+        targets = ("outcome_economic", "outcome_financial")
+        fitted = _fit_multitask_group_lasso(rows, (feature,), targets, 0.3)
+
+        x_raw = [float(getattr(row, feature)) for row in rows]
+        x_mean = sum(x_raw) / len(x_raw)
+        x_sd = (sum((value-x_mean)**2 for value in x_raw) / len(x_raw)) ** 0.5
+        z = [(value-x_mean)/x_sd for value in x_raw]
+        correlations = []
+        for target in targets:
+            y_raw = [float(getattr(row, target)) for row in rows]
+            y_mean = sum(y_raw) / len(y_raw)
+            y_sd = (sum((value-y_mean)**2 for value in y_raw) / len(y_raw)) ** 0.5
+            y_z = [(value-y_mean)/y_sd for value in y_raw]
+            correlations.append(sum(a*b for a, b in zip(z, y_z))/len(rows))
+        correlation_norm = sum(value*value for value in correlations) ** 0.5
+        expected = [(1.0-0.3)*value for value in correlations]
+        self.assertTrue(fitted[-2], "solver must satisfy its convergence checks")
+        self.assertLessEqual(fitted[-1], 1e-6)
+        for actual, reference in zip(fitted[4][0], expected):
+            self.assertAlmostEqual(actual, reference, places=6)
+        self.assertAlmostEqual(fitted[5], 0.3*correlation_norm, places=10)
+
+    def test_group_lasso_kkt_residual_checks_active_and_zero_groups(self):
+        from multivariate_engine import _group_lasso_kkt_residual
+        x = [[1.0, 0.0], [0.0, 1.0]]
+        beta = [[1.0, 0.0], [0.0, 0.0]]
+        lam = 0.5
+        y = [
+            [beta[0][0] + 2.0 * lam, beta[0][1]],
+            [beta[1][0], beta[1][1]],
+        ]
+        self.assertLess(_group_lasso_kkt_residual(x, y, beta, lam), 1e-12)
+        bad_beta = [[0.0, 0.0], [0.0, 0.0]]
+        self.assertGreater(_group_lasso_kkt_residual(x, y, bad_beta, lam), 0.1)
+
+    def test_group_lasso_reports_convergence_and_zero_signal_solution(self):
+        rows = generate_multivariate_panel(n=120, seed=62, scenario="null")
+        features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
+        fitted = _fit_multitask_group_lasso(
+            rows[:90], features, ("outcome_economic", "outcome_financial"), 1.0
+        )
+        self.assertTrue(fitted[-2], "solver must report convergence")
+        self.assertLessEqual(fitted[-3], 2000)
+        self.assertLessEqual(fitted[-1], 1e-6)
+        predictions = _predict_multitask(rows[90], features, fitted)
+        self.assertEqual(len(predictions), 2)
+        self.assertTrue(all(abs(value) < 1e-8 for row in fitted[4] for value in row))
+
+    def test_group_lasso_handles_collinear_features_and_p_greater_than_n(self):
+        rows = generate_multivariate_panel(n=90, seed=63, scenario="shared_signal")
+        features = tuple(BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]) + tuple(
+            BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
+        )
+        fitted = _fit_multitask_group_lasso(
+            rows[:13], features, ("outcome_economic", "outcome_financial"), 0.3
+        )
+        self.assertTrue(fitted[-2], "solver must report convergence under collinearity and p>n")
+        self.assertLessEqual(fitted[-3], 2000)
+        self.assertLessEqual(fitted[-1], 1e-6)
+        self.assertTrue(all(isinstance(value, float) for row in fitted[4] for value in row))
+
+
+    def test_multigroup_solver_matches_independent_block_coordinate_descent(self):
+        rows = generate_multivariate_panel(n=156, seed=2026, scenario="shared_signal")
+        features = tuple(BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"][:3])
+        targets = ("outcome_economic", "outcome_financial")
+        # Orthogonal periodic design isolates optimizer agreement from
+        # pathological collinearity while retaining a genuine multi-group case.
+        rows = [
+            replace(
+                row,
+                macro_growth=sin(2 * pi * i / 13),
+                macro_inflation=cos(2 * pi * i / 13),
+                macro_employment=sin(4 * pi * i / 13),
+                outcome_economic=(
+                    0.8 * sin(2 * pi * i / 13)
+                    - 0.3 * cos(2 * pi * i / 13)
+                    + 0.1 * sin(4 * pi * i / 13)
+                    + 0.05 * sin(6 * pi * i / 13)
+                ),
+                outcome_financial=(
+                    -0.2 * sin(2 * pi * i / 13)
+                    + 0.7 * cos(2 * pi * i / 13)
+                    + 0.4 * sin(4 * pi * i / 13)
+                    + 0.05 * cos(6 * pi * i / 13)
+                ),
+            )
+            for i, row in enumerate(rows)
+        ]
+        fitted = _fit_multitask_group_lasso(rows, features, targets, 0.2)
+        self.assertTrue(fitted[-2], "proximal solver must converge")
+        self.assertLessEqual(fitted[-1], 1e-6)
+
+        n, p, q = len(rows), len(features), len(targets)
+        xraw = [[float(getattr(row, feature)) for feature in features] for row in rows]
+        yraw = [[float(getattr(row, target)) for target in targets] for row in rows]
+        xmeans = [sum(row[j] for row in xraw) / n for j in range(p)]
+        xscales = [
+            (sum((row[j] - xmeans[j]) ** 2 for row in xraw) / n) ** 0.5
+            for j in range(p)
+        ]
+        ymeans = [sum(row[k] for row in yraw) / n for k in range(q)]
+        yscales = [
+            (sum((row[k] - ymeans[k]) ** 2 for row in yraw) / n) ** 0.5
+            for k in range(q)
+        ]
+        x = [[(row[j] - xmeans[j]) / xscales[j] for j in range(p)] for row in xraw]
+        y = [[(row[k] - ymeans[k]) / yscales[k] for k in range(q)] for row in yraw]
+        reference = _independent_group_coordinate_descent(x, y, fitted[5])
+        proximal = fitted[4]
+
+        def objective(beta):
+            loss = sum(
+                (y[i][k] - sum(x[i][j] * beta[j][k] for j in range(p))) ** 2
+                for i in range(n) for k in range(q)
+            ) / (2 * n)
+            penalty = fitted[5] * sum(
+                sum(value * value for value in beta[j]) ** 0.5 for j in range(p)
+            )
+            return loss + penalty
+
+        self.assertLess(abs(objective(proximal) - objective(reference)), 1e-8)
+        for j in range(p):
+            for k in range(q):
+                self.assertAlmostEqual(proximal[j][k], reference[j][k], delta=2e-4)
 
     def test_deterministic_suite_contract(self):
         result = run_dgp_suite(n=90, seeds=1, min_train=30, step=10)
