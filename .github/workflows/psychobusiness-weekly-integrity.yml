@@ -1,4 +1,5 @@
 name: Psychobusiness weekly research integrity
+# Validation refresh: 2026-12-16
 
 on:
   schedule:
