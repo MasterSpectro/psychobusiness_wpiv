@@ -229,7 +229,7 @@ Deux tests ciblés ont été ajoutés aux suites existantes :
 
 Le validateur temporel contrôle l'ordre strict et l'unicité des timestamps ainsi que la finitude des champs, mais il ne vérifie pas que `lag_confidence`, `lag_uncertainty` et `lag_expectation` correspondent effectivement aux observations antérieures admissibles. Le DGP synthétique construit correctement ces retards, mais un panel fourni par un utilisateur pourrait contenir des retards mal alignés ou une fuite d'information sans être détecté par le contrôle actuel.
 
-**Action requise avant usage empirique :** documenter la provenance et l'horodatage de chaque variable retardée ; ajouter un champ de date source ou un audit de correspondance explicite entre la ligne courante et sa ligne source. Ne pas supposer qu'un simple tri des timestamps suffit à authentifier les retards, en particulier en présence de vagues manquantes ou d'intervalles irréguliers.
+**Action réalisée dans cette branche :** le moteur requiert désormais `lag_source_time` pour chaque ligne après la première et vérifie que les trois variables retardées correspondent exactement, à tolérance numérique près, aux valeurs de la ligne source immédiatement précédente. La première ligne sans source de retard est exclue de l'entraînement M3. Cette règle est conservatrice : les panels irréguliers doivent définir explicitement ce qu'est l'observation précédente admissible ; le moteur vérifie ensuite cette correspondance.
 
 ### 11.4 État révisé des tests
 
@@ -237,7 +237,7 @@ Le validateur temporel contrôle l'ordre strict et l'unicité des timestamps ain
 |---|---|
 | Séparabilité de l'ajustement ridge par cible | Test ajouté ; exécution CI en attente |
 | Invariance à l'échelle uniforme des poids | Test ajouté ; exécution CI en attente |
-| Cohérence des retards et absence de fuite temporelle | Risque identifié ; audit automatisé à développer |
+| Cohérence des retards et absence de fuite temporelle | Contrôle de provenance implémenté ; exécution CI en attente |
 | Convergence et optimalité numérique du group lasso | Tests de qualité/convergence supplémentaires à développer |
 | Incertitude des performances entre splits groupés | Non estimée par les répétitions de seeds actuelles ; méthode à spécifier |
 
@@ -256,4 +256,13 @@ Le commit d'audit `5c733b72c87079fc250ebb62ad3ed26c3333d7c0` a déclenché le wo
 
 Les deux tests ajoutés dans cette branche font partie du périmètre `research_architecture/predictive_mathematics/**` découvert par la suite de tests du workflow. La CI verte confirme que le workflow de contrats et ses étapes listées ont réussi sur ce commit. Elle ne constitue pas une preuve de validité empirique, ne remplace pas l'inspection des sorties scientifiques et ne résout pas le problème de provenance des variables retardées.
 
-**Statut mis à jour :** les tests de séparabilité ridge et d'invariance uniforme des poids ont été ajoutés et leur suite de tests a été exécutée avec succès dans le workflow ci-dessus. Le contrôle automatisé de provenance des retards reste à développer.
+**Statut mis à jour :** les tests de séparabilité ridge et d'invariance uniforme des poids ont été ajoutés et leur suite de tests a été exécutée avec succès dans le workflow ci-dessus. Le contrôle de provenance des retards est maintenant implémenté ; sa suite CI est en cours.
+
+
+## 13. Contrôle de provenance des retards M3 — implémenté
+
+Après inspection, un risque concret a été corrigé dans `multivariate_engine.py` : auparavant, les champs retardés de M3 étaient vérifiés comme finis, mais leur source n'était pas authentifiée. Le moteur exige maintenant un `lag_source_time` pour chaque ligne après la première, vérifie que la source est la ligne observée immédiatement précédente et compare les trois champs retardés aux valeurs psychologiques de cette source. La première ligne, dont le retard n'est pas observable dans le panel fourni, est exclue de l'entraînement M3.
+
+Un test négatif vérifie le rejet d'une source manquante, d'une mauvaise date source et d'une valeur retardée altérée. Ce changement est conçu pour prévenir une classe de fuite/mauvais alignement ; il ne prouve pas que les données réelles ont elles-mêmes une provenance correcte. Les producteurs de panels doivent fournir les timestamps source exacts et une convention explicite pour les intervalles irréguliers.
+
+**Statut au moment de rédaction :** code et test ajoutés ; run CI déclenché sur le commit `f32d63170411d83c08ab34ad9ee7eb514331874d`, résultat à auditer avant de déclarer le contrôle validé.
