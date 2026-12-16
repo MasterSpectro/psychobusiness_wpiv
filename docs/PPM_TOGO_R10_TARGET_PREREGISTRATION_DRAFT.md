@@ -34,7 +34,7 @@ Q4B et Q5B (conditions de vie personnelles actuelles et leur évolution) sont ex
 - Population visée : citoyens togolais adultes couverts par le plan Afrobarometer R10.
 - Estimand principal : erreur prédictive moyenne pondérée sur des grappes (PSU) laissées de côté.
 - Unité de séparation : PSU/zone de dénombrement, jamais le répondant seul si plusieurs personnes d'une même grappe peuvent être réparties entre entraînement et test.
-- Stratification du split : région × milieu urbain/rural, sous réserve de confirmation du champ exact.
+- Dimensions de stratification confirmées par le codebook : région et milieu urbain/rural. Le champ opérationnel de strate et la clé PSU restent absents des exports ; ne pas construire un stratum ID à partir de REGION × URBRUR sans confirmation du nombre et de la définition exacts des strates.
 - Poids : le codebook confirme que withinwt_ea tient compte de la population de l'EA, tandis que withinwt_hh tient compte de la population de l'EA et de la taille du ménage. Pour un estimand individuel, withinwt_hh est le candidat principal ; withinwt_ea sera une sensibilité. Vérifier l'équivalence CSV/SAV.
 - Répétitions : 50 partitions groupées à graines fixées, avec sélection d'hyperparamètres uniquement au sein des grappes d'entraînement.
 - Échantillon commun : tous les modèles sont comparés sur exactement les mêmes répondants admissibles ; aucun modèle ne bénéficie d'un échantillon plus facile.
@@ -86,7 +86,7 @@ Aucune microdonnée ne doit être ajoutée au dépôt Git.
 
 Le fichier CSV fourni a été audité localement. Le Lived Poverty Index a été reconstruit conformément à la syntaxe du codebook : Q7A–Q7E recodés de 0 à 4, autres modalités en valeurs manquantes, moyenne des cinq items uniquement lorsque les cinq sont renseignés. Le calcul donne 1 192 cas complets sur 1 200. La moyenne pondérée est 1,6875 avec `withinwt_hh` et 1,6739 avec `withinwt_ea`. Les résultats descriptifs complets sont consignés dans `docs/PPM_AFROBAROMETER_TOGO_R10_FILE_AUDIT_2026-12-16.md`.
 
-**Décision de protocole :** la cible LPI est désormais techniquement constructible dans le CSV. Toutefois, l'évaluation prédictive confirmatoire reste bloquée : aucun identifiant PSU/cluster ni strate explicite n'a été identifié. Le champ `RESPNO` ne sera pas utilisé comme PSU et `LOCATION.LEVEL.1` (préfecture) ne sera pas présenté comme un cluster. Il faut obtenir le fichier SPSS ou la documentation technique complémentaire pour une validation respectant le plan d'échantillonnage. En attendant, seules les statistiques descriptives et analyses exploratoires explicitement non confirmatoires sont autorisées.
+**Décision de protocole :** la cible LPI est désormais techniquement constructible dans le CSV. Toutefois, l'évaluation prédictive confirmatoire reste bloquée : aucun identifiant PSU/cluster ni strate explicite n'a été identifié. Le champ `RESPNO` ne sera pas utilisé comme PSU et `LOCATION.LEVEL.1` (préfecture) ne sera pas présenté comme un cluster. Il faut obtenir une version de diffusion comportant un identifiant PSU/EA pseudonymisé, un champ de strate opérationnel et la méthode de variance ou les poids de réplication pour une validation respectant le plan d'échantillonnage. En attendant, seules les statistiques descriptives et analyses exploratoires explicitement non confirmatoires sont autorisées.
 
 
 ## 10. Contrôle du fichier SPSS reçu — PSU toujours absent
