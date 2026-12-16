@@ -130,3 +130,5 @@ Le module pré-calcule les facteurs de Cholesky et les réutilise pour les tirag
 - Artifact `16983375465`, SHA-256 `8a06edc022fe13b1bb3fb0d00de0a7f2ce7accc526d8605af860d50f364438df`, expiration le 16 mars 2027.
 
 Cette extension est un développement logiciel. La covariance conjointe doit être estimée à partir de réplications officielles alignées et des facteurs documentés du plan ; aucun plan réel n'est encore connecté.
+
+Une nouvelle exécution de bout en bout V1.1 a également terminé avec succès : run `49764178491`. Son artifact `ppm-sensitivity-and-final-holdout` (ID `16982848205`) contient les sorties agrégées du benchmark, de la grille effet/bruit et du holdout final. SHA-256 : `646e685fb8852bb90d79afc4ab60b99f9e918833667394fbf5af6302ca1fe6e7`. Expiration : 15 janvier 2027.
