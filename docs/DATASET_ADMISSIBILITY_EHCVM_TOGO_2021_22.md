@@ -122,6 +122,8 @@ Aucun accord ne sera accepté au nom de l'utilisateur. Aucun microfichier ne ser
 ## 6. Sources documentaires examinées
 
 - World Bank Microdata, catalogue EHCVM Togo 2021–2022 : https://microdata.worldbank.org/catalog/6279
+- World Bank Microdata, catalogue EHCVM Togo 2018–2019 : https://microdata.worldbank.org/catalog/4298
+- Dictionnaire section 20, pauvreté relative 2018–2019 : https://microdata.worldbank.org/catalog/4298/data-dictionary/F49
 - Dictionnaire section 20A, pauvreté subjective : https://microdata.worldbank.org/catalog/6279/data-dictionary/F38?file_name=s20a_me_tgo2021
 - Dictionnaire du fichier de pondérations : https://microdata.worldbank.org/catalog/6279/data-dictionary/F55?file_name=ehcvm_ponderations_tgo2021
 - Dictionnaire des indicateurs de bien-être : https://microdata.worldbank.org/catalog/6279/data-dictionary/F57?file_name=ehcvm_welfare_tgo2021
