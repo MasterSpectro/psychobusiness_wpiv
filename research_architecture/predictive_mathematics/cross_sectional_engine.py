@@ -66,8 +66,8 @@ def grouped_stratified_split(rows, *, group_field, stratum_field,
     test = [r for r in rows if r[group_field] in test_groups]
     return {
         "train": train, "test": test,
-        "train_groups": sorted(train_groups, key=str),
-        "test_groups": sorted(test_groups, key=str),
+        "n_train_groups": len(train_groups),
+        "n_test_groups": len(test_groups),
         "singleton_strata_train_only": train_only_singleton_strata,
     }
 
@@ -228,8 +228,8 @@ def evaluate_grouped_holdout(rows, *, feature_blocks, targets,
         runs.append({
             "seed": seed,
             "n_train": len(train), "n_test": len(test),
-            "train_groups": split["train_groups"],
-            "test_groups": split["test_groups"],
+            "n_train_groups": split["n_train_groups"],
+            "n_test_groups": split["n_test_groups"],
             "singleton_strata_train_only": split["singleton_strata_train_only"],
             "models": by_model,
         })
