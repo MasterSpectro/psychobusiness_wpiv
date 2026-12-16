@@ -94,3 +94,48 @@ Le workflow [48601282449](https://github.com/Spectro-Etonam01/psychobusiness_wpi
 - Le guide officiel CES 2026, version 10 (23 octobre 2026), remplace la version 9 dans l'inventaire documentaire. Les libellés actifs B4010–B5050 sont vérifiés.
 - Les sensibilités NY Fed SCE avec contrôle Q9_cent50 et résultat alternatif log(Q9_var) sont terminées (workflow 48601282449) et intégrées au manuscrit.
 - Le code et les rapports agrégés restent dans un dépôt privé ; une archive publique reproductible doit être créée avant soumission.
+
+
+---
+
+## 10. Mise à jour des preuves et exécutions MasterSpectro — 16 décembre 2026
+
+Cette section actualise le statut du 10 décembre sans modifier rétroactivement les décisions précédentes.
+
+### 10.1 WPIV confirmatoire français
+
+Le pipeline complet du run 49599603940 est terminé avec succès. Les modèles pondérés gelés ne soutiennent ni H1 (U_it : β = −0,2549 ; p = 0,1536) ni H2 (D_gt : β = +0,00750 ; p = 0,8019). Le test conjoint donne p = 0,3507. Le holdout WPIV M0–M3 ne montre pas de gain prédictif matériel (MAE M0 3,3105 ; M3 3,3071, soit environ 0,10 % d'amélioration, mais RMSE légèrement plus élevée pour M3). Le rapport complet est `docs/WPIV_RUN_49599603940_RESULTS_AUDIT.md`.
+
+La sensibilité dynamique du run 49724872292 ne renverse pas cette conclusion. Le FE sans résultat retardé donne H1 p = 0,085 pondéré et p = 0,008 non pondéré ; quatre des cinq spécifications GMM échouent aux diagnostics AR(2)/Hansen. La seule spécification GMM aux diagnostics non rejetés ne soutient ni U_it ni D_gt. Voir `docs/WPIV_DYNAMIC_PANEL_BIAS_RUN_49724872292.md`.
+
+### 10.2 Résultats internationaux WPIV
+
+Les modèles groupés du pipeline 49599603940 donnent une association négative de U_it dans les cohortes six pays (β = −0,3642 ; p = 0,000062) et onze pays (β = −0,2404 ; p = 0,0183). D_gt reste non significatif dans les deux cohortes. Les résultats restent exploratoires et non causaux ; la France confirmatoire demeure non soutenue.
+
+### 10.3 Valeur prédictive Background–Monthly
+
+Le holdout temporel 73→81 (run 49724879009) montre que les caractéristiques Background améliorent le R² pondéré sur six issues Monthly par rapport au modèle pays seul. Parmi 10 895 nouveaux répondants de la vague 81, les gains sont les plus élevés pour l'anticipation et l'incertitude des prix, et l'incertitude des revenus ; le gain est quasi nul pour l'anticipation de revenus MAM. Voir `docs/BACKGROUND_MONTHLY_TEMPORAL_HOLDOUT_RUN_49724879009.md`.
+
+Le LOCO renforcé (run 49725489963) compare démographie seule à démographie + variables Psychobusiness en laissant chaque pays hors de l'entraînement. Le modèle enrichi améliore le R² sur quatre issues sur six, avec des gains de +0,0284 (prix MAM), +0,0215 (prix ERPS), +0,0170 (logement ERPS) et +0,0166 (revenus ERPS). Les deux anticipations MAM logement/revenu ne sont pas améliorées. Voir `docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md`.
+
+Ces deux tests soutiennent une valeur prédictive partielle des variables Background, mais ne valident pas directement U_it/D_gt et ne constituent pas une validation externe indépendante.
+
+### 10.4 Validation externe partielle NY Fed SCE
+
+Le run 49724893316 trouve des associations négatives entre les scores de numératie/littératie financière et l'IQR de la distribution d'inflation à un an dans les fichiers SCE 2020–2024 et 2025–2026. Il s'agit d'une validation externe partielle du lien connaissance–incertitude subjective, avec une mesure différente de l'entropie CES, sans identification causale. Voir `docs/NYFED_SCE_EXTERNAL_BRIDGE_RUN_49724893316.md`.
+
+### 10.5 Multivarié : architecture retenue
+
+Le statut antérieur reste valide : deux ponts CCA interblocs sont conservés provisoirement ; la MFA n'établit pas de facteur général dominant ; la CFA ordinale de confiance institutionnelle n'autorise pas un score latent unidimensionnel ; KR-20 des quatre items de connaissance reste faible (0,462). Les nouvelles exécutions CCA bootstrap et LOCO CCA sur l'installation MasterSpectro sont en cours afin de confirmer la reproductibilité sous le nouveau dépôt.
+
+### 10.6 Conclusion révisée
+
+La preuve actuelle est multidimensionnelle et asymétrique :
+- des associations interblocs et des gains prédictifs temporels/géographiques sont observés pour certaines issues Background–Monthly ;
+- un pont externe partiel connaissance–incertitude est observé dans la NY Fed SCE ;
+- le signal international WPIV de U_it mérite réplication ;
+- les hypothèses françaises WPIV H1/H2 ne sont pas soutenues ;
+- le holdout WPIV M0–M3 ne montre pas de gain prédictif matériel ;
+- aucune causalité, échelle globale, typologie universelle ou indice Psychobusiness général n'est validé.
+
+Psychobusiness doit donc être décrit comme un programme de recherche empirique interdisciplinaire en structuration, avec des ponts statistiques prometteurs et des hypothèses importantes encore non soutenues.
