@@ -258,3 +258,18 @@ Ces deux tests soutiennent la valeur prédictive de certaines caractéristiques 
 ## 10. Sensibilité aux panels dynamiques
 
 Le run 49724872292 vérifie les retards et estime des modèles sans résultat retardé ainsi que plusieurs spécifications différence-GMM. Le modèle pondéré sans C6120_t donne β(U_it)=−0,324, p=0,085 ; la version non pondérée donne p=0,008, confirmant une sensibilité aux poids. Quatre spécifications GMM sur cinq échouent au diagnostic AR(2) et/ou Hansen. La seule spécification avec diagnostics non rejetés ne soutient ni U_it (p=0,772) ni D_gt (p=0,771). Cette analyse ne modifie pas la spécification confirmatoire et ne fournit aucune preuve causale. Voir `docs/WPIV_DYNAMIC_PANEL_BIAS_RUN_49724872292.md`.
+
+
+## 11. CCA : deux ponts statistiques reproduits sur trois vagues
+
+Les réexécutions MasterSpectro des vagues 73, 76 et 81 ont réussi 199 réplications bootstrap par vague. Les deux premières corrélations canoniques pondérées WGT de test sont respectivement 0,292/0,234, 0,238/0,148 et 0,264/0,177 ; leurs intervalles bootstrap à 95 % sont entièrement positifs. La troisième composante est faible et son intervalle pondéré inclut zéro.
+
+Le LOCO CCA transporte les deux premières directions dans les onze pays sur les trois vagues. La première composante est significative après Holm dans 11/11 pays pour chaque vague ; la deuxième dans 10/11 pays en vagues 73 et 76, et 11/11 en vague 81. Ces résultats soutiennent deux ponts statistiques interblocs, non des facteurs latents ou une causalité. Rapport : `docs/CCA_BOOTSTRAP_LOCO_MASTERSPECTRO_2026-12-16.md`.
+
+## 12. Connaissance financière : cohérence interne faible
+
+Le run 49726995545 a audité 168 185 répondants. Le KR-20 des quatre items objectifs est 0,462 et la corrélation entre autoévaluation et score objectif est ρ=0,204. Le score ne doit pas être présenté comme une échelle unidimensionnelle validée ; les items et les réponses « ne sait pas » doivent rester distingués. Rapport : `docs/FINANCIAL_KNOWLEDGE_RUN_49726995545.md`.
+
+## 13. Confiance institutionnelle : cohérence descriptive élevée, invariance non établie
+
+Le bloc C8011 de la vague 80 présente 18 679 cas complets, 80,91 % de variance sur le premier axe et alpha standardisé 0,941. La CFA ordinale WLSMV a des diagnostics mixtes : RMSEA robuste élevé pour le modèle configural, indices absolus plus favorables après contraintes, mais tests de différence qui rejettent certaines contraintes de seuils entre pays et vagues. L'égalité des charges est mieux soutenue temporellement que par pays. Il n'est pas justifié de construire un score latent unique ou de comparer des moyennes latentes. Rapports : `docs/INSTITUTIONAL_TRUST_BLOCK_WAVE80_RUN_49727001894.md` et `docs/ORDINAL_CFA_TRUST_INVARIANCE_RUN_49727008359.md`.
