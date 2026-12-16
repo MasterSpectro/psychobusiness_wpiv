@@ -170,3 +170,6 @@ if __name__ == "__main__":
     main()
 
 # 2026-12-10: validate item-level scoring and KR-20 before proposing a financial-literacy scale.
+
+
+# Reproducibility note: keep the five institutional trust items separate unless the ordinal measurement gate passes.
