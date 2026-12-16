@@ -18,7 +18,7 @@ Le chercheur doit donc préciser ce qui est théoriquement visé, ce qui est eff
 
 ## 4.2. Validité : une argumentation, pas un label
 
-La validité ne se résume pas à une statistique unique. Elle repose sur un ensemble d'éléments qui soutiennent l'interprétation des scores pour un usage et une population définis.
+La validité ne se résume pas à une statistique unique. La notion de validité de construit a précisément été développée pour relier les interprétations d'un test à un réseau théorique d'hypothèses et d'observations (Cronbach & Meehl, 1955). Elle repose sur un ensemble d'éléments qui soutiennent l'interprétation des scores pour un usage et une population définis.
 
 Une argumentation de validité peut examiner :
 - **le contenu :** les items couvrent-ils le domaine conceptuel pertinent ?
@@ -27,7 +27,7 @@ Une argumentation de validité peut examiner :
 - **les relations avec d'autres variables :** les scores présentent-ils des associations cohérentes avec des mesures proches ou distinctes ?
 - **les conséquences et l'usage :** l'interprétation et les décisions fondées sur le score sont-elles justifiées et équitables ?
 
-La validité est relative à une interprétation. Un score peut être utile pour comparer des groupes dans un contexte donné sans être adapté au diagnostic individuel. Un instrument validé dans une population adulte francophone ne devient pas automatiquement valide dans une population jeune, multilingue ou institutionnellement différente.
+La validité est relative à une interprétation. Une approche unifiée insiste également sur le sens des scores, leur usage et les conséquences des décisions qui en découlent (Messick, 1995). Un score peut être utile pour comparer des groupes dans un contexte donné sans être adapté au diagnostic individuel. Un instrument validé dans une population adulte francophone ne devient pas automatiquement valide dans une population jeune, multilingue ou institutionnellement différente.
 
 La cohérence interne, l'ajustement d'un modèle factoriel ou une corrélation attendue ne suffisent donc pas, isolément, à établir la validité d'un construit.
 
@@ -41,7 +41,7 @@ où `eta` représente le construit latent, `lambda_j` la charge de l'indicateur 
 
 Cette logique peut être pertinente si plusieurs items sont des manifestations d'une même dimension. Elle implique des hypothèses sur la covariance des items, leur contenu et les sources d'erreur.
 
-Dans un modèle formatif, les indicateurs contribuent à définir ou composer l'indice. Ils ne sont pas nécessairement interchangeables ni fortement corrélés. Par exemple, une mesure composite de ressources financières pourrait combiner revenu, patrimoine et accès au crédit, sans supposer que ces dimensions sont des manifestations équivalentes d'un facteur latent unique.
+Dans un modèle formatif, les indicateurs contribuent à définir ou composer l'indice. Les modèles d'équations structurelles montrent pourquoi les règles intuitives de cohérence interne ou de corrélation entre items ne peuvent pas être appliquées sans spécifier la relation entre indicateurs, construits et erreurs (Bollen & Lennox, 1991). Ils ne sont pas nécessairement interchangeables ni fortement corrélés. Par exemple, une mesure composite de ressources financières pourrait combiner revenu, patrimoine et accès au crédit, sans supposer que ces dimensions sont des manifestations équivalentes d'un facteur latent unique.
 
 La distinction change la méthode. Dans un modèle réflexif, l'analyse porte notamment sur la structure commune et les erreurs spécifiques. Dans un modèle formatif, il faut justifier le choix des composantes, leur pondération et le domaine couvert. Une faible corrélation entre composantes formatives n'est pas automatiquement un défaut ; une forte corrélation entre items réflexifs ne prouve pas que le construit est bien défini.
 
@@ -78,7 +78,7 @@ La validité convergente examine si des mesures censées représenter un même d
 
 Ces deux questions sont complémentaires. Si deux instruments proches ne présentent aucune relation, le chercheur doit examiner la qualité des mesures, les populations et les contextes. Si deux construits différents sont presque indiscernables dans les données, il faut se demander si les items mesurent réellement deux concepts ou s'ils reflètent une dimension commune, un effet de méthode ou une formulation similaire.
 
-Les matrices multitrait-multiméthode peuvent contribuer à cette analyse en séparant les relations entre traits et les effets liés aux méthodes de mesure. Les corrélations entre scores ne suffisent pas toujours à établir la convergence ou la distinction des construits.
+Les matrices multitrait-multiméthode, proposées par Campbell et Fiske (1959), peuvent contribuer à cette analyse en séparant les relations entre traits et les effets liés aux méthodes de mesure. Les corrélations entre scores ne suffisent pas toujours à établir la convergence ou la distinction des construits.
 
 ## 4.7. Invariance : comparer les groupes sans supposer l'équivalence
 
@@ -137,10 +137,12 @@ Un construit n'est pas un item, un score n'est pas une réalité psychologique d
 
 Pour Psychobusiness, cette exigence est structurante. Elle protège le programme contre les agrégations arbitraires, rend visibles les limites des instruments et permet de faire progresser les hypothèses à partir de mesures contrôlables. La crédibilité ne dépendra pas d'un indice spectaculaire, mais de la qualité et de la comparabilité de chaque mesure.
 
-## Références de travail à vérifier
+## Références bibliographiques — métadonnées vérifiées
 
-- Bollen, K. A., & Lennox, R. (1991). Conventional wisdom on measurement: A structural equation perspective.
-- Campbell, D. T., & Fiske, D. W. (1959). Convergent and discriminant validation by the multitrait-multimethod matrix.
-- Cronbach, L. J., & Meehl, P. E. (1955). Construct validity in psychological tests.
-- Messick, S. (1995). Validity of psychological assessment: Validation of inferences from persons' responses and performances as scientific inquiry into score meaning.
-- Vandenberg, R. J., & Lance, C. E. (2000). A review and synthesis of the measurement invariance literature.
+- Bollen, K. A., & Lennox, R. (1991). Conventional wisdom on measurement: A structural equation perspective. *Psychological Bulletin, 110*(2), 305–314. https://doi.org/10.1037/0033-2909.110.2.305
+- Campbell, D. T., & Fiske, D. W. (1959). Convergent and discriminant validation by the multitrait-multimethod matrix. *Psychological Bulletin, 56*(2), 81–105. https://doi.org/10.1037/h0046016
+- Cronbach, L. J., & Meehl, P. E. (1955). Construct validity in psychological tests. *Psychological Bulletin, 52*(4), 281–302. https://doi.org/10.1037/h0040957
+- Messick, S. (1995). Validity of psychological assessment: Validation of inferences from persons' responses and performances as scientific inquiry into score meaning. *American Psychologist, 50*(9), 741–749. https://doi.org/10.1037/0003-066X.50.9.741
+- Vandenberg, R. J., & Lance, C. E. (2000). A review and synthesis of the measurement invariance literature: Suggestions, practices, and recommendations for organizational research. *Organizational Research Methods, 3*(1), 4–70. https://doi.org/10.1177/109442810031002
+
+Les métadonnées bibliographiques ont été contrôlées sur des pages éditeurs, bases bibliographiques ou notices de revues. Les textes intégraux n'ont pas tous été examinés ; la vérification des métadonnées ne vaut pas revue systématique.
