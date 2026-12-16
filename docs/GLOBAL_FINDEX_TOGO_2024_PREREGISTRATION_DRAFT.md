@@ -22,7 +22,7 @@ Covariables de référence :
 Outcomes candidats :
 - `account` et `dig_account` : indicateurs d'accès financier ;
 - `saved` et `borrowed` : indicateurs dérivés d'épargne et d'emprunt ;
-- `fin24b) peut aussi être un résultat secondaire de résilience, mais ne sera pas utilisé comme prédicteur de lui-même.
+- `fin24b` peut aussi être un résultat secondaire de résilience, mais ne sera pas utilisé comme prédicteur de lui-même.
 
 Les indicateurs dérivés saved/borrowed et account/dig_account codent 0 comme « non / ne sait pas / refus » selon le dictionnaire. La modalité 0 sera interprétée comme **absence de réponse affirmative**, pas comme un « non » pur. Les variables brutes ayant des filtres et des non-réponses, leur analyse secondaire devra respecter les règles de saut.
 
