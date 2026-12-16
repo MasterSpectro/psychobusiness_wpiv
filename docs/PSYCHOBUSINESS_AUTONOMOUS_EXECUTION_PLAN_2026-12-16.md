@@ -184,3 +184,18 @@ Le programme ne sera pas déclaré terminé par la seule réussite des workflows
 **Interprétation :** cette source peut tester un sous-domaine — pauvreté subjective et bien-être matériel — mais pas une théorie générale de traits psychologiques. Aucun résultat empirique ou design-based n'est encore calculé.
 
 **Suite :** obtenir la documentation officielle complète du plan de sondage ménage et clarifier les strates ; préparer le dictionnaire analytique et le protocole de validation sans microdonnées ; attendre l'accès autorisé avant toute exécution sur fichiers.
+
+
+## Journal d'exécution — 16 décembre 2026, contrat d'admissibilité EHCVM
+
+**Branche :** `research/ehcvm-togo-schema-contract-v1` ; **PR #19** ouverte en brouillon, non fusionnée, empilée sur la PR #18.
+
+- Ajout d'un validateur sans lecture/écriture de fichiers microdonnées : schéma, clés `(grappe, menage)`, doublons, jointures, catégories subjectives, montants, outcomes et poids.
+- Le contrat accepte `poids` ou `hhweight`, selon le nom réellement présent, et rapporte le champ retenu.
+- Toute jointure incomplète, clé dupliquée, poids invalide/manquant ou colonne requise absente bloque l'analyse.
+- Le design-based reste bloqué sans champ de strate ménage vérifié et sources documentaires de variance ; région × milieu n'est jamais reconstruit automatiquement.
+- Les rapports ne contiennent que des diagnostics agrégés, aucun identifiant ménage.
+- Fixtures synthétiques seulement ; aucun microfichier réel téléchargé ou analysé.
+- Run CI `49914996752` : succès ; **68 tests** exécutés, smoke tests, moteur M0–M3, benchmark Monte-Carlo et artefact téléversé avec succès.
+
+**Suite :** authentifier le document officiel de plan de sondage et rapprocher les noms de poids de la version téléchargée ; préparer le crosswalk EHCVM1/EHCVM2 et les tests de données avant tout accès microdonnées.
