@@ -87,3 +87,12 @@ Aucune microdonnée ne doit être ajoutée au dépôt Git.
 Le fichier CSV fourni a été audité localement. Le Lived Poverty Index a été reconstruit conformément à la syntaxe du codebook : Q7A–Q7E recodés de 0 à 4, autres modalités en valeurs manquantes, moyenne des cinq items uniquement lorsque les cinq sont renseignés. Le calcul donne 1 192 cas complets sur 1 200. La moyenne pondérée est 1,6875 avec `withinwt_hh` et 1,6739 avec `withinwt_ea`. Les résultats descriptifs complets sont consignés dans `docs/PPM_AFROBAROMETER_TOGO_R10_FILE_AUDIT_2026-12-16.md`.
 
 **Décision de protocole :** la cible LPI est désormais techniquement constructible dans le CSV. Toutefois, l'évaluation prédictive confirmatoire reste bloquée : aucun identifiant PSU/cluster ni strate explicite n'a été identifié. Le champ `RESPNO` ne sera pas utilisé comme PSU et `LOCATION.LEVEL.1` (préfecture) ne sera pas présenté comme un cluster. Il faut obtenir le fichier SPSS ou la documentation technique complémentaire pour une validation respectant le plan d'échantillonnage. En attendant, seules les statistiques descriptives et analyses exploratoires explicitement non confirmatoires sont autorisées.
+
+
+## 10. Contrôle du fichier SPSS reçu — PSU toujours absent
+
+Le fichier SPSS reçu a été contrôlé au niveau de son dictionnaire et de son en-tête : 1 200 cas annoncés, 376 variables, SPSS 30, date de fichier du 14 février 2025. Les variables `REGION`, `URBRUR` et `LOCATION` (préfecture) sont présentes, ainsi que `WITHINWT` et `V373_A`, tous deux décrits comme facteurs de pondération nationale. L'en-tête indique toutefois un index de pondération actif égal à zéro. Les deux variables ne sont donc pas à considérer automatiquement comme poids appliqués dans le fichier.
+
+Aucun identifiant PSU/cluster ni variable de strate explicite n'a été identifié dans le dictionnaire SPSS. Le fichier comporte 376 variables contre 373 colonnes dans le CSV ; les variables de poids ne portent pas les mêmes noms. L'identité exacte des versions et l'équivalence numérique des poids ne sont pas établies par ce seul contrôle de métadonnées.
+
+**Décision maintenue :** pas de split PSU, pas d'estimation design-based et pas de validation prédictive confirmatoire avant obtention d'un identifiant de grappe/strate documenté par Afrobarometer. Ne jamais remplacer ces champs par `RESPNO`, `LOCATION` ou les variables descriptives EA.
