@@ -1,10 +1,12 @@
 """Monte Carlo propagation of uncertainty in observed psychometric indicators.
 
-The routine perturbs (psych_mean, psych_sd, psych_skew) using user-supplied
-per-time covariance matrices, then recomputes lag/change/squared features.
-Errors are independent across time conditional on those matrices. This is an
-approximation for sensitivity analysis, not a replacement for design-based
-replicate weights or a fitted latent-variable measurement model.
+Two covariance contracts are supported:
+1. one 3x3 covariance matrix per time point, assuming independent errors over time;
+2. one joint (3T)x(3T) covariance matrix, preserving within-wave and cross-wave
+   dependence, e.g. estimated from aligned survey replicate weights.
+
+These are conditional uncertainty analyses, not substitutes for a validated
+latent-variable model or documented complex-survey inference.
 """
 from dataclasses import replace
 from math import isfinite, sqrt
@@ -16,19 +18,22 @@ PSYCHOMETRIC_FIELDS = ("psych_mean", "psych_sd", "psych_skew")
 
 
 def _cholesky_psd(matrix, *, tolerance=1e-10):
-    if len(matrix) != 3 or any(len(row) != 3 for row in matrix):
-        raise ValueError("each psychometric covariance matrix must be 3x3")
+    size = len(matrix)
+    if size < 1 or any(len(row) != size for row in matrix):
+        raise ValueError("covariance matrix must be non-empty and square")
     values = [[float(value) for value in row] for row in matrix]
-    for i in range(3):
-        for j in range(3):
+    for i in range(size):
+        for j in range(size):
             if not isfinite(values[i][j]):
                 raise ValueError("covariance entries must be finite")
             if abs(values[i][j] - values[j][i]) > tolerance:
                 raise ValueError("covariance matrix must be symmetric")
-    lower = [[0.0] * 3 for _ in range(3)]
-    for i in range(3):
+    lower = [[0.0] * size for _ in range(size)]
+    for i in range(size):
         for j in range(i + 1):
-            residual = values[i][j] - sum(lower[i][k] * lower[j][k] for k in range(j))
+            residual = values[i][j] - sum(
+                lower[i][k] * lower[j][k] for k in range(j)
+            )
             if i == j:
                 if residual < -tolerance:
                     raise ValueError("covariance matrix must be positive semidefinite")
@@ -61,22 +66,12 @@ def _summary(values):
     }
 
 
-def draw_psychometric_panel(rows, covariance_by_time, *, rng):
-    """Draw a panel of observed psychometric indicators and rebuild derived features."""
-    if len(rows) != len(covariance_by_time):
-        raise ValueError("one covariance matrix is required for each time row")
+def _rebuild_rows(rows, sampled_vectors):
     drawn = []
     previous_mean, previous_sd = 0.0, 1.0
-    for row, covariance in zip(rows, covariance_by_time):
-        lower = _cholesky_psd(covariance)
-        z = [rng.gauss(0.0, 1.0) for _ in range(3)]
-        means = [float(getattr(row, field)) for field in PSYCHOMETRIC_FIELDS]
-        sampled = [
-            means[i] + sum(lower[i][j] * z[j] for j in range(i + 1))
-            for i in range(3)
-        ]
-        sampled[1] = max(0.05, sampled[1])
+    for row, sampled in zip(rows, sampled_vectors):
         mean, sd, skew = sampled
+        sd = max(0.05, sd)
         drawn.append(replace(
             row,
             psych_mean=mean,
@@ -90,42 +85,74 @@ def draw_psychometric_panel(rows, covariance_by_time, *, rng):
     return drawn
 
 
-def propagate_psychometric_uncertainty(
-    rows,
-    covariance_by_time,
-    *,
-    n_draws=200,
-    seed=20261216,
-    min_train=80,
-    step=1,
-    holdout_fraction=0.2,
-):
-    """Propagate indicator uncertainty through M0-M3 rolling and final holdout scores.
+def draw_psychometric_panel(rows, covariance_by_time, *, rng):
+    """Draw indicators with 3x3 within-time covariance and independent times."""
+    if len(rows) != len(covariance_by_time):
+        raise ValueError("one covariance matrix is required for each time row")
+    sampled_vectors = []
+    for row, covariance in zip(rows, covariance_by_time):
+        if len(covariance) != 3:
+            raise ValueError("each time-specific covariance matrix must be 3x3")
+        lower = _cholesky_psd(covariance)
+        z = [rng.gauss(0.0, 1.0) for _ in range(3)]
+        means = [float(getattr(row, field)) for field in PSYCHOMETRIC_FIELDS]
+        sampled_vectors.append([
+            means[i] + sum(lower[i][j] * z[j] for j in range(i + 1))
+            for i in range(3)
+        ])
+    return _rebuild_rows(rows, sampled_vectors)
 
-    Positive gain M0_minus_M3 means M3 has lower MAE than M0. Reported quantiles
-    describe Monte Carlo uncertainty conditional on the supplied covariance
-    matrices and independence-across-time assumption; they are not confidence
-    intervals for a population parameter.
-    """
+
+def draw_psychometric_panel_joint(rows, joint_covariance, *, rng):
+    """Draw indicators from a joint 3T covariance, preserving cross-time errors."""
+    dimension = 3 * len(rows)
+    if len(joint_covariance) != dimension:
+        raise ValueError("joint covariance dimension must equal 3 times number of rows")
+    lower = _cholesky_psd(joint_covariance)
+    means = [
+        float(getattr(row, field))
+        for row in rows
+        for field in PSYCHOMETRIC_FIELDS
+    ]
+    z = [rng.gauss(0.0, 1.0) for _ in range(dimension)]
+    sampled = [
+        means[i] + sum(lower[i][j] * z[j] for j in range(i + 1))
+        for i in range(dimension)
+    ]
+    sampled_vectors = [
+        sampled[index:index + 3]
+        for index in range(0, dimension, 3)
+    ]
+    return _rebuild_rows(rows, sampled_vectors)
+
+
+def _propagate(
+    rows,
+    draw_panel,
+    *,
+    n_draws,
+    seed,
+    min_train,
+    step,
+    holdout_fraction,
+    method,
+    temporal_assumption,
+):
     if not isinstance(n_draws, int) or n_draws < 2:
         raise ValueError("n_draws must be an integer of at least 2")
     if not isinstance(seed, int):
         raise ValueError("seed must be an integer")
-    if len(rows) != len(covariance_by_time):
-        raise ValueError("one covariance matrix is required for each time row")
-    # Validate all matrices before consuming random draws.
-    for matrix in covariance_by_time:
-        _cholesky_psd(matrix)
     rng = Random(seed)
-    rolling = {name: {"mae": [], "rmse": []} for name in ("NAIVE_PERSISTENCE", "M0", "M1", "M2", "M3")}
-    holdout = {name: {"mae": [], "rmse": []} for name in rolling}
+    model_names = ("NAIVE_PERSISTENCE", "M0", "M1", "M2", "M3")
+    rolling = {name: {"mae": [], "rmse": []} for name in model_names}
+    holdout = {name: {"mae": [], "rmse": []} for name in model_names}
     rolling_gain, holdout_gain = [], []
 
     for _ in range(n_draws):
-        sampled_rows = draw_psychometric_panel(rows, covariance_by_time, rng=rng)
+        sampled_rows = draw_panel(rng)
         rolling_results = compare_models(sampled_rows, min_train=min_train, step=step)
         by_name = {result["model"]: result for result in rolling_results}
-        for name in rolling:
+        for name in model_names:
             rolling[name]["mae"].append(by_name[name]["mae"])
             rolling[name]["rmse"].append(by_name[name]["rmse"])
         rolling_gain.append(by_name["M0"]["mae"] - by_name["M3"]["mae"])
@@ -138,11 +165,11 @@ def propagate_psychometric_uncertainty(
 
     return {
         "status": "completed",
-        "method": "conditional_monte_carlo_measurement_error",
+        "method": method,
         "n_draws": n_draws,
         "seed": seed,
         "uncertainty_scope": "psych_mean_psych_sd_psych_skew",
-        "temporal_error_assumption": "independent_across_time",
+        "temporal_error_assumption": temporal_assumption,
         "psych_sd_boundary": "clamped_to_0.05",
         "rolling_origin": {
             "min_train": min_train,
@@ -168,3 +195,59 @@ def propagate_psychometric_uncertainty(
             "they are not design-based confidence intervals or empirical validation."
         ),
     }
+
+
+def propagate_psychometric_uncertainty(
+    rows,
+    covariance_by_time=None,
+    *,
+    joint_covariance=None,
+    n_draws=200,
+    seed=20261216,
+    min_train=80,
+    step=1,
+    holdout_fraction=0.2,
+):
+    """Propagate psychometric uncertainty through rolling and final-holdout scores.
+
+    Supply exactly one covariance contract: covariance_by_time (one 3x3 matrix
+    per time point, independent across time) or joint_covariance (one 3T x 3T
+    matrix, preserving cross-time dependence).
+    Positive gain M0_minus_M3 means M3 has lower MAE than M0.
+    """
+    if (covariance_by_time is None) == (joint_covariance is None):
+        raise ValueError("supply exactly one of covariance_by_time or joint_covariance")
+    if covariance_by_time is not None:
+        if len(rows) != len(covariance_by_time):
+            raise ValueError("one covariance matrix is required for each time row")
+        for matrix in covariance_by_time:
+            if len(matrix) != 3:
+                raise ValueError("each time-specific covariance matrix must be 3x3")
+            _cholesky_psd(matrix)
+        return _propagate(
+            rows,
+            lambda rng: draw_psychometric_panel(rows, covariance_by_time, rng=rng),
+            n_draws=n_draws,
+            seed=seed,
+            min_train=min_train,
+            step=step,
+            holdout_fraction=holdout_fraction,
+            method="conditional_monte_carlo_measurement_error",
+            temporal_assumption="independent_across_time",
+        )
+
+    dimension = 3 * len(rows)
+    if len(joint_covariance) != dimension:
+        raise ValueError("joint covariance dimension must equal 3 times number of rows")
+    _cholesky_psd(joint_covariance)
+    return _propagate(
+        rows,
+        lambda rng: draw_psychometric_panel_joint(rows, joint_covariance, rng=rng),
+        n_draws=n_draws,
+        seed=seed,
+        min_train=min_train,
+        step=step,
+        holdout_fraction=holdout_fraction,
+        method="joint_covariance_monte_carlo_measurement_error",
+        temporal_assumption="joint_covariance_preserves_cross_time_dependence",
+    )
