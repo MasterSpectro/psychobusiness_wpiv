@@ -8,7 +8,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 
 from multivariate_engine import (
     BASE_FEATURES, evaluate_multivariate, generate_multivariate_panel,
-    run_dgp_suite,
+    run_dgp_suite, _fit_multitask_group_lasso, _predict_multitask,
 )
 
 
@@ -67,6 +67,30 @@ class MultivariateEngineTests(unittest.TestCase):
                 one["models"][model]["outcome_economic"],
                 both["models"][model]["outcome_economic"],
             )
+
+    def test_group_lasso_reports_convergence_and_zero_signal_solution(self):
+        rows = generate_multivariate_panel(n=120, seed=62, scenario="null")
+        features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
+        fitted = _fit_multitask_group_lasso(
+            rows[:90], features, ("outcome_economic", "outcome_financial"), 1.0
+        )
+        self.assertTrue(fitted[-1], "solver must report convergence")
+        self.assertLessEqual(fitted[-2], 2000)
+        predictions = _predict_multitask(rows[90], features, fitted)
+        self.assertEqual(len(predictions), 2)
+        self.assertTrue(all(abs(value) < 1e-8 for row in fitted[4] for value in row))
+
+    def test_group_lasso_handles_collinear_features_and_p_greater_than_n(self):
+        rows = generate_multivariate_panel(n=90, seed=63, scenario="shared_signal")
+        features = tuple(BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]) + tuple(
+            BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
+        )
+        fitted = _fit_multitask_group_lasso(
+            rows[:24], features, ("outcome_economic", "outcome_financial"), 0.3
+        )
+        self.assertTrue(fitted[-1], "solver must report convergence under collinearity and p>n")
+        self.assertLessEqual(fitted[-2], 2000)
+        self.assertTrue(all(isinstance(value, float) for row in fitted[4] for value in row))
 
     def test_deterministic_suite_contract(self):
         result = run_dgp_suite(n=90, seeds=1, min_train=30, step=10)
