@@ -63,12 +63,13 @@ class SurveyDataAuditTests(unittest.TestCase):
             {"id":"a1","psu":"p1","stratum":"urban","weight":"1","date":"45234","x":"2","y":"1"}
         ]
         path = self._file(rows)
-        with self.assertRaises(ValueError):
-            audit_survey_csv(
-                path, dataset_id="test", target_fields=("y",), predictor_fields=("x",),
-                group_field="psu", stratum_field="stratum", weight_field="weight",
-                timestamp_field="date",
-            )
+        result = audit_survey_csv(
+            path, dataset_id="test", target_fields=("y",), predictor_fields=("x",),
+            group_field="psu", stratum_field="stratum", weight_field="weight",
+            timestamp_field="date",
+        )
+        self.assertEqual(result["invalid_timestamps"], 1)
+        self.assertEqual(result["complete_case_rows_for_declared_model"], 0)
 
 
 if __name__ == "__main__":
