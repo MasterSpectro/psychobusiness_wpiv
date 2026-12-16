@@ -1,3 +1,5 @@
+> **Statut de branche — référence historique.** Cette branche conserve la première architecture d'audit et ses règles de blocage initiales. Pour les analyses WPIV actuellement actives, utiliser `automation/wpiv-reproducible-pipeline`, où le protocole v0.2, l'harmonisation C1150/C1152 et les contrôles associés sont documentés et testés. Ne pas interpréter les statuts historiques de cette branche comme l'état courant du pipeline.
+
 # Automatisation des travaux WP IV
 
 Cette arborescence transforme le protocole WP IV en pipeline reproductible. Elle distingue :
