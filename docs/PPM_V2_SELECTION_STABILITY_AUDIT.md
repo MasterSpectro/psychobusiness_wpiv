@@ -38,3 +38,12 @@ La grille de pénalités est fixe et n'est pas choisie après observation des r�
 Cette première version ne couvre pas encore une gamme continue de niveaux de colinéarité, de rapports signal/bruit, de tailles d'échantillon ou de valeurs manquantes. Elle ne calcule pas d'intervalles de confiance et ne traite pas les graines comme des unités indépendantes pour une inférence statistique. Les prochaines extensions devront préspécifier des plans factoriels, inclure des DGP de transfert négatif et comparer la stabilité à des références concurrentes (ridge, lasso par cible et group lasso).
 
 **Statut de preuve :** expérience synthétique de stabilité de sélection, pas validation empirique du programme Psychobusiness.
+
+
+## Comparateur indépendant : lasso par cible
+
+Une version complémentaire ajuste un lasso séparé pour chaque résultat par descente coordonnée, avec centrage-réduction calculé sur l'échantillon de chaque graine. Le support rapporté est l'union des variables sélectionnées dans au moins une équation de résultat. Le lasso vérifie sa convergence au moyen de ses conditions KKT propres ; il ne réutilise pas les coefficients du group lasso.
+
+Les deux méthodes utilisent le même ratio préspécifié de pénalité, mais **les pénalités absolues ne sont pas équivalentes** : le group lasso utilise un \\(\ell_2\\) sur les coefficients d'une ligne et une pénalité maximale calculée conjointement sur les résultats ; le lasso indépendant utilise un \\(\ell_1\\) par résultat avec un \\(\lambda_{max}\\) propre à chaque résultat. Le ratio commun permet une comparaison de protocole, pas une égalité des fonctions objectif ou une calibration optimale commune.
+
+Les résultats doivent être comparés sur les mêmes DGP, graines, prédicteurs et seuils numériques. La sélection par union du lasso indépendant peut augmenter la taille du support lorsqu'un prédicteur n'est utile qu'à une seule cible. Le comparateur n'est pas un benchmark externe ni une validation empirique. Ridge est un modèle dense et ne possède pas de support sélectionné naturel ; il pourra être comparé sur la prédiction hors échantillon, pas sur un faux indicateur de sélection binaire.
