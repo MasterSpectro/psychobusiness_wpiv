@@ -97,9 +97,9 @@ def main():
             collected[y]["weights"].extend(wte.tolist())
     pooled={}
     for y,z in collected.items():
-        pooled[y]={"country_only_baseline":metrics(z["actual"],z["baseline"],z["weights"]),
-                   "background_model":metrics(z["actual"],z["model"],z["weights"])}
-        pooled[y]["pooled_weighted_r2_gain_vs_training_mean"]=pooled[y]["background_model"]["weighted_r2"]-pooled[y]["country_only_baseline"]["weighted_r2"]
+        pooled[y]={"training_weighted_mean_baseline":metrics(z["actual"],z["baseline"],z["weights"]),
+                   "background_attributes_model":metrics(z["actual"],z["model"],z["weights"])}
+        pooled[y]["pooled_weighted_r2_gain_vs_training_mean"]=pooled[y]["background_attributes_model"]["weighted_r2"]-pooled[y]["training_weighted_mean_baseline"]["weighted_r2"]
     report={"status":"leave_one_country_out_wave81","wave":81,"n_complete":int(len(d)),
       "baseline_definition":"Weighted mean outcome in the ten-country training sample; not a country-only baseline.",
       "predictors":"Background attributes only; the held-out country is excluded from predictors.",
