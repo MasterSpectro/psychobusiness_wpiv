@@ -46,7 +46,7 @@ def audit_survey_csv(path, *, dataset_id, target_fields, predictor_fields,
     group_strata = {}
     weights, dates = [], []
     seen_ids, duplicate_ids = set(), 0
-    n_rows = complete_case = invalid_weights = 0
+    n_rows = complete_case = invalid_weights = invalid_timestamps = 0
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
         headers = reader.fieldnames or []
@@ -83,6 +83,7 @@ def audit_survey_csv(path, *, dataset_id, target_fields, predictor_fields,
             try:
                 dates.append(_parse_date(row.get(timestamp_field, "")))
             except ValueError:
+                invalid_timestamps += 1
                 complete = False
             if id_field:
                 ident = (row.get(id_field) or "").strip()
@@ -106,7 +107,7 @@ def audit_survey_csv(path, *, dataset_id, target_fields, predictor_fields,
         "n_strata": len(set(group_strata.values())),
         "complete_case_rows_for_declared_model": complete_case,
         "duplicate_ids": duplicate_ids if id_field else None,
-        "invalid_or_nonpositive_weights": invalid_weights,
+        "invalid_or_nonpositive_weights": invalid_weights,\n        "invalid_timestamps": invalid_timestamps,
         "weight_min": min(weights) if weights else None,
         "weight_median": median_weight,
         "weight_max": max(weights) if weights else None,
