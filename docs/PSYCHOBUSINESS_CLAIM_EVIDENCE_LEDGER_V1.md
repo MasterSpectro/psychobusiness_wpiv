@@ -63,7 +63,7 @@ Les résultats nuls, négatifs et contradictoires doivent être publiés et cons
 ### Simulation de sélection
 - Le petit stress-test (n=90, 3 graines, 12 cellules) a trouvé un taux de faux positifs psychologiques sous DGP nul de 1,00, 0,889 et 0,111 pour les pénalités 0,03, 0,10 et 0,30.
 - Le lasso indépendant donne des résultats proches ; le group lasso n'a pas montré de supériorité et a un rappel plus faible dans le DGP suppressor à pénalité forte.
-- Ces résultats synthétiques signalent un compromis pénalité/faux positifs/rappel, pas une validation de population. Un benchmark plus large est en cours (PR #26).
+- Ces résultats synthétiques signalent un compromis pénalité/faux positifs/rappel, pas une validation de population. Un benchmark plus large est en cours (PR #26). Une grille de sensibilité à deux graines (n=90) trouve encore un FPR group lasso de 0,833 sous DGP nul aux quatre combinaisons de chargement latent/bruit testées ; le lasso indépendant est parfois inférieur (0,667). Sous effets directs, le rappel reste 1,00 pour les deux méthodes, mais le Jaccard group lasso varie de 0,70 à 0,90 et est parfois plus faible que le lasso indépendant.
 
 ### Données
 - Afrobarometer R10 : LPI reproduit selon le codebook sur 1 192 répondants complets ; résultats descriptifs seulement. Le plan est partiellement documenté, mais PSU/strates opérationnels manquent dans les exports.
