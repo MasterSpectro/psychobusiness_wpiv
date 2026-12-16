@@ -75,11 +75,11 @@ Ces dimensions ne sont pas nécessairement interchangeables. Un répondant peut 
 
 Il faut également distinguer confiance et satisfaction. La satisfaction porte souvent sur l'évaluation d'une expérience ou d'un résultat ; la confiance porte sur les attentes envers la conduite future d'un acteur. Une mauvaise expérience peut diminuer la satisfaction sans éliminer toute confiance, et inversement.
 
-Une mesure de confiance doit nommer clairement son objet. La confiance dans le gouvernement, dans la banque centrale, dans les banques commerciales et dans les proches ne constitue pas automatiquement un seul construit. Une échelle générale ne doit être retenue que si sa structure est soutenue par les données et si son interprétation est comparable entre groupes.
+Les modèles intégratifs de la confiance organisationnelle distinguent notamment la capacité, la bienveillance et l'intégrité perçues, tout en soulignant le rôle de la vulnérabilité et du risque (Mayer, Davis & Schoorman, 1995). Cette grille ne doit pas être transposée mécaniquement à toutes les institutions ou à toutes les enquêtes. Une mesure de confiance doit nommer clairement son objet. La confiance dans le gouvernement, dans la banque centrale, dans les banques commerciales et dans les proches ne constitue pas automatiquement un seul construit. Une échelle générale ne doit être retenue que si sa structure est soutenue par les données et si son interprétation est comparable entre groupes.
 
 ## 2.7. Anticipation : une croyance tournée vers un résultat futur
 
-Une anticipation est une croyance portant sur un résultat futur, à un horizon défini. Elle doit préciser au minimum :
+Une anticipation est une croyance portant sur un résultat futur, à un horizon défini. La littérature économique sur la mesure des attentes souligne l'intérêt de recueillir directement les croyances probabilistes plutôt que de les déduire uniquement des choix observés (Manski, 2004). Elle doit préciser au minimum :
 - la variable attendue ;
 - la population ou l'unité concernée ;
 - l'horizon temporel ;
@@ -121,7 +121,7 @@ Une intention est une déclaration concernant une action envisagée. Elle peut �
 
 Un comportement est une action ou un résultat observé : dépense, épargne, emprunt, investissement, recherche d'emploi ou changement de consommation. Il peut être mesuré par déclaration, journal de dépenses, transaction administrative ou autre source. Chaque source possède ses erreurs, ses lacunes et ses conditions d'accès.
 
-La chaîne « connaissance → perception → attitude → intention → comportement » peut servir de schéma heuristique, mais elle n'est ni une loi générale ni un ordre causal garanti. Des contraintes matérielles peuvent interrompre la relation entre intention et comportement ; une expérience passée peut modifier simultanément croyances et attitudes ; un comportement peut à son tour modifier les connaissances et les perceptions. La direction des relations doit être établie par un protocole adapté.
+La chaîne « connaissance → perception → attitude → intention → comportement » peut servir de schéma heuristique, mais elle n'est ni une loi générale ni un ordre causal garanti. Les modèles d'attitude et d'intention, notamment la théorie du comportement planifié, formalisent certaines de ces relations sans les transformer en séquence universelle (Fishbein & Ajzen, 1975 ; Ajzen, 1991). Des contraintes matérielles peuvent interrompre la relation entre intention et comportement ; une expérience passée peut modifier simultanément croyances et attitudes ; un comportement peut à son tour modifier les connaissances et les perceptions. La direction des relations doit être établie par un protocole adapté.
 
 ## 2.10. Tableau de séparation opérationnelle
 
@@ -140,7 +140,7 @@ La chaîne « connaissance → perception → attitude → intention → comport
 
 ## 2.11. Conséquences pour la construction des enquêtes
 
-La formulation d'une question doit être cohérente avec le concept ciblé. Une question de connaissance doit avoir un barème explicite. Une question de perception doit indiquer son référentiel. Une question d'anticipation doit définir l'horizon et l'événement. Une question d'incertitude doit permettre d'observer plus qu'une simple direction attendue. Une question de confiance doit nommer l'objet et, si nécessaire, la dimension évaluée.
+La formulation d'une question doit être cohérente avec le concept ciblé. La compréhension, le rappel, le jugement et la sélection d'une catégorie de réponse sont autant d'étapes susceptibles de produire une erreur de réponse ; le format du questionnaire fait donc partie du processus de mesure (Tourangeau, Rips & Rasinski, 2000). Une question de connaissance doit avoir un barème explicite. Une question de perception doit indiquer son référentiel. Une question d'anticipation doit définir l'horizon et l'événement. Une question d'incertitude doit permettre d'observer plus qu'une simple direction attendue. Une question de confiance doit nommer l'objet et, si nécessaire, la dimension évaluée.
 
 Il faut également examiner les effets du format de réponse. Les échelles ordinales, les probabilités, les plages numériques et les réponses ouvertes n'ont pas les mêmes propriétés. Les catégories « ne sait pas », « refuse de répondre » et « sans objet » doivent être distinguées lorsque cela est pertinent. Le codage d'une non-réponse en valeur moyenne ou en réponse neutre peut fabriquer une information qui n'a jamais été exprimée.
 
@@ -162,11 +162,12 @@ Psychobusiness ne progressera pas en donnant un nom unique à des phénomènes d
 
 Ces distinctions ne sont pas de simples précautions terminologiques. Elles déterminent le questionnaire, la construction des variables, le choix des modèles, l'interprétation des coefficients et les limites des conclusions. Une mesure valide commence par une question qui sait exactement ce qu'elle cherche à mesurer.
 
-## Références de travail à vérifier
+## Références bibliographiques — métadonnées vérifiées
 
-- Ajzen, I. (1991). The theory of planned behavior. *Organizational Behavior and Human Decision Processes*.
-- Fishbein, M., & Ajzen, I. (1975). *Belief, Attitude, Intention, and Behavior: An Introduction to Theory and Research*.
-- Manski, C. F. (2004). Measuring expectations. *Econometrica*.
-- Mayer, R. C., Davis, J. H., & Schoorman, F. D. (1995). An integrative model of organizational trust. *Academy of Management Review*.
-- Morgan, M. G., & Henrion, M. (1990). *Uncertainty: A Guide to Dealing with Uncertainty in Quantitative Risk and Policy Analysis*.
-- Tourangeau, R., Rips, L. J., & Rasinski, K. (2000). *The Psychology of Survey Response*.
+- Ajzen, I. (1991). The theory of planned behavior. *Organizational Behavior and Human Decision Processes, 50*(2), 179–211. https://doi.org/10.1016/0749-5978(91)90020-T
+- Fishbein, M., & Ajzen, I. (1975). *Belief, Attitude, Intention, and Behavior: An Introduction to Theory and Research*. Reading, MA: Addison-Wesley.
+- Manski, C. F. (2004). Measuring expectations. *Econometrica, 72*(5), 1329–1376. https://doi.org/10.1111/j.1468-0262.2004.00537.x
+- Mayer, R. C., Davis, J. H., & Schoorman, F. D. (1995). An integrative model of organizational trust. *Academy of Management Review, 20*(3), 709–734. https://doi.org/10.5465/amr.1995.9508080335
+- Tourangeau, R., Rips, L. J., & Rasinski, K. (2000). *The Psychology of Survey Response*. Cambridge: Cambridge University Press. https://doi.org/10.1017/CBO9780511819322
+
+Les métadonnées bibliographiques (titre, auteurs, année, revue/éditeur, volume/pages et DOI lorsqu'il existe) ont été contrôlées sur les pages éditeur ou les catalogues bibliographiques. Les textes intégraux n'ont pas tous été consultés ; les références ne sont donc pas présentées comme une revue exhaustive de chaque argument des ouvrages.
