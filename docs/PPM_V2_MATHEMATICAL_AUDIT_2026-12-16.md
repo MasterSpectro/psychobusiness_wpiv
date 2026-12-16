@@ -273,3 +273,30 @@ Un test négatif vérifie le rejet d'une source manquante, d'une mauvaise date s
 Le commit `f32d63170411d83c08ab34ad9ee7eb514331874d` a déclenché le run GitHub Actions `49817965256` (**Psychobusiness contract tests**). Le job `contract-tests` est terminé avec succès. La découverte/exécution des tests unitaires, les smoke tests, le moteur M0–M3, le benchmark Monte-Carlo multi-seeds et le téléversement de l'artefact ont tous réussi.
 
 Le nouveau test `test_rejects_unverifiable_or_misaligned_lag_provenance` est inclus dans la suite unitaire et le workflow est vert. La conclusion autorisée est que le contrôle de provenance implémenté passe les scénarios de test définis ; elle ne garantit pas que les métadonnées source d'un panel réel sont exactes ou complètes. Les producteurs de données doivent encore fournir des dates sources vérifiables.
+
+
+## 15. Audit numérique du group lasso — convergence explicite
+
+L'inspection du solveur proximal a révélé deux limites de contrôle numérique : (i) la constante de Lipschitz était estimée par une itération de puissance finie, susceptible de sous-estimer la valeur propre maximale ; (ii) après 300 itérations, le solveur retournait les coefficients sans indiquer si le critère d'arrêt avait été atteint. Un résultat retourné n'était donc pas nécessairement un résultat convergé.
+
+**Correction proposée dans la branche `research/ppm-v2-grouplasso-convergence-v1` :**
+- remplacer l'estimation spectrale finie par une borne supérieure conservatrice fondée sur la norme de Frobenius de X, qui majore la constante de Lipschitz de X'X/n ;
+- augmenter le plafond à 2 000 itérations et rendre le statut de convergence explicite dans le résultat du solveur ;
+- exclure les ajustements non convergés de la sélection interne de pénalité ;
+- faire échouer explicitement l'évaluation si l'ajustement final group lasso n'atteint pas le critère d'arrêt ;
+- ajouter des tests synthétiques pour le cas de signal nul à pénalité maximale, et pour les prédicteurs colinéaires avec p supérieur au nombre d'observations.
+
+Le critère implémenté est un changement relatif des coefficients inférieur à 10⁻⁸. Il s'agit d'un critère d'arrêt numérique, pas encore d'une preuve générale d'optimalité ni d'une borne certifiée sur l'écart à l'objectif optimal. L'audit doit encore ajouter un contrôle KKT / gradient proximal indépendant et comparer les solutions à un solveur de référence sur des cas de petite dimension.
+
+## 16. Incertitude des splits groupés — interprétation et limite
+
+Le moteur transversal répète des partitions par graines, mais ces partitions se recouvrent et les scores sont dépendants. La médiane, le minimum et le maximum entre graines sont des résumés descriptifs de sensibilité au partitionnement ; ils ne sont ni des erreurs-types, ni des intervalles de confiance, ni des estimations de variance de sondage.
+
+En conséquence :
+- les graines ne doivent pas être traitées comme des unités indépendantes ;
+- le nombre de répétitions ne doit pas être utilisé comme taille d'échantillon pour un test t ou une erreur-type naïve ;
+- la performance doit être décrite comme une distribution de scores conditionnelle au protocole de partitionnement choisi ;
+- une incertitude de population exige des poids de réplication ou une méthode de variance documentée respectant le plan de sondage, en plus de la validation groupée ;
+- une incertitude de généralisation vers de nouvelles grappes peut nécessiter une procédure externe de rééchantillonnage des grappes, préspécifiée et séparée de la sélection des hyperparamètres.
+
+Aucune procédure d'intervalle de confiance n'est ajoutée à ce stade : sans authentification des identifiants PSU/strates et sans estimand d'incertitude préspécifié, produire un intervalle serait prématuré.
