@@ -193,3 +193,14 @@ Les analyses multivariées montrent que plusieurs blocs de réponses CES présen
 - Georgarakos, D., & Kenny, G. (2022). Household Spending and Fiscal Support During the COVID-19 Pandemic: Insights from a New Consumer Survey. *Journal of Monetary Economics*, 129, 1–14.
 - Federal Reserve Bank of New York. *Survey of Consumer Expectations — Data and methodology*. https://www.newyorkfed.org/microeconomics/sce
 - Federal Reserve Bank of New York. *Survey of Consumer Expectations: Frequently Asked Questions*. https://www.newyorkfed.org/microeconomics/sce/sce-faq
+
+
+### 20.7. Pont externe avec la Survey of Consumer Expectations de la Federal Reserve Bank of New York
+
+Le run 49724893316 a terminé avec succès un pont empirique partiel entre connaissances financières et incertitude subjective sur l'inflation dans la Survey of Consumer Expectations (SCE) américaine. L'indicateur d'incertitude est l'intervalle interquartile de la distribution d'inflation à un an (Q9_iqr), distinct de l'entropie CES.
+
+Dans l'archive 2020–2024, les corrélations de Spearman pondérées sont négatives : −0,377 pour la numératie, −0,307 pour la littératie financière et −0,406 pour le score exploratoire à sept items. Les intervalles bootstrap à 95 % excluent zéro. Les régressions pondérées ajustées sur la médiane de l'anticipation et les catégories démographiques donnent également des coefficients négatifs. Le fichier récent 2025–2026 reproduit les mêmes signes sur un échantillon plus petit.
+
+Cette convergence fournit une preuve externe partielle d'une relation entre capacités de traitement de l'information financière et dispersion des anticipations. Elle ne constitue pas une réplication exacte de la CES, ni de WPIV H1/H2. La SCE est américaine, Q9_iqr n'est pas l'entropie CES, les questions de connaissance sont posées aux nouveaux répondants, et les erreurs-types HC3/bootstrap ne reproduisent pas entièrement le plan de sondage. Aucun effet causal n'est identifié.
+
+Le rapport complet et les limites figurent dans `docs/NYFED_SCE_EXTERNAL_BRIDGE_RUN_49724893316.md`. Ce résultat renforce la plausibilité d'un sous-mécanisme de Psychobusiness ; il ne valide ni un construit global ni un indice composite.
