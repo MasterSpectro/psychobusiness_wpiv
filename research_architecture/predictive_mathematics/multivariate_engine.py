@@ -166,7 +166,7 @@ def _group_lasso_kkt_residual(x, y, beta, lam):
     For each predictor row j, a nonzero group obeys
     grad_j + lam * beta_j / ||beta_j|| = 0; a zero group obeys
     ||grad_j|| <= lam. The maximum group violation is normalized by the
-    largest of one, lambda, and the group gradient norms.
+    largest of 1e-300, lambda, and the group gradient norms.
     """
     n = len(x)
     if n == 0 or len(y) != n:
