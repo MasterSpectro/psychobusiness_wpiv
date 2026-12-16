@@ -163,3 +163,10 @@ Le run 49725489963 a terminé avec succès sur 19 272 observations complètes de
 Le premier benchmark mal nommé « country-only » a été corrigé avant ce run : il s'agissait d'une moyenne pondérée globale d'entraînement. Le test renforcé utilise maintenant une comparaison démographie seule contre démographie + variables Psychobusiness. Le rapport audité est `docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md`.
 
 **Interprétation :** preuve prometteuse de valeur prédictive transportable à l'intérieur de la CES pour certaines issues, au-delà de caractéristiques démographiques. Ce n'est ni une validation indépendante, ni une preuve causale, ni une validation de WPIV U_it/D_gt. Les différences de performance n'ont pas encore d'intervalles d'incertitude.
+
+
+## 17. Sensibilité dynamique WPIV — terminée
+
+Le run 49724872292 a réussi. L'alignement des retards est exact sur 113 053 paires consécutives. L'effet fixe sans C6120_t donne β(U_it)=−0,324, p=0,085 sous pondération ; la version non pondérée donne p=0,008, indiquant une sensibilité aux poids. D_gt reste non significatif.
+
+Quatre des cinq spécifications différence-GMM échouent au diagnostic AR(2) ou Hansen. La seule spécification dont les diagnostics ne rejettent pas ces conditions ne soutient ni U_it (p=0,772) ni D_gt (p=0,771), et n'utilise pas les poids CES. La sensibilité dynamique ne renverse pas la conclusion confirmatoire française et n'identifie aucun effet causal. Rapport : `docs/WPIV_DYNAMIC_PANEL_BIAS_RUN_49724872292.md`.
