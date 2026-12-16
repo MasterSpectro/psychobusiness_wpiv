@@ -33,6 +33,7 @@ class EHCVMContractTests(unittest.TestCase):
         )
         self.assertEqual(report["status"], "exploratory_weighted_analysis_candidate")
         self.assertEqual(report["common_household_key_count"], 2)
+        self.assertEqual(report["design_based_requirements"]["weight_field"], "poids")
         self.assertEqual(report["design_based_status"], "not_requested")
         self.assertFalse(report["privacy"]["microdata_written"])
         self.assertFalse(report["privacy"]["household_identifiers_in_report"])
@@ -52,6 +53,7 @@ class EHCVMContractTests(unittest.TestCase):
             report["design_based_requirements"]["weight_field_used_for_contract"],
             "hhweight",
         )
+        self.assertEqual(report["design_based_requirements"]["weight_field"], "hhweight")
 
     def test_weight_field_is_required_even_if_other_tables_are_valid(self):
         subjective, welfare, weights = fixture_tables()
