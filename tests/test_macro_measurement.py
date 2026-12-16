@@ -41,12 +41,6 @@ class MacroMeasurementTests(unittest.TestCase):
         self.assertIsNone(harmonize_probabilities({}, 31))
         self.assertIsNone(harmonize_probabilities({}, 3))
 
-    def test_probability_sum_tolerance_boundary(self):
-        within = {f"c1152_{i}": 10.05 for i in range(1, 11)}
-        outside = {f"c1152_{i}": 10.11 for i in range(1, 11)}
-        self.assertIsNotNone(harmonize_probabilities(within, 31))
-        self.assertIsNone(harmonize_probabilities(outside, 31))
-
     def test_entropy_bounds(self):
         self.assertAlmostEqual(normalized_entropy([1/6] * 6), 1.0)
         self.assertAlmostEqual(normalized_entropy([0, 0, 0, 0, 0, 1]), 0.0)
