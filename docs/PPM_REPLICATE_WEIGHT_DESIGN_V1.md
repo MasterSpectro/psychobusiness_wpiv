@@ -6,14 +6,14 @@ Le prototype de pondération par cas ne suffit pas pour l'inférence fondée sur
 
 ## Formule
 
-Pour un estimateur complet \\(\hat\beta\\), des estimations répliquées \\(\hat\beta_r\\), un facteur global \\(c\\) et des facteurs individuels \\(r_r\\), la covariance est calculée sous la forme :
+Pour un estimateur complet \(\hat\beta\), des estimations répliquées \(\hat\beta_r\), un facteur global \(c\) et des facteurs individuels \(r_r\), la covariance est calculée sous la forme :
 
-\\[
+\[
 \widehat{V}(\hat\beta)=c\sum_{r=1}^{R} r_r
 (\hat\beta_r-\beta_c)(\hat\beta_r-\beta_c)^T.
-\\]
+\]
 
-Le centre \\(\beta_c\\) est explicitement choisi entre l'estimation complète et la moyenne des estimations répliquées. Ce choix, le facteur global, les facteurs de réplication et le nom du schéma doivent provenir de la documentation de l'enquête.
+Le centre \(\beta_c\) est explicitement choisi entre l'estimation complète et la moyenne des estimations répliquées. Ce choix, le facteur global, les facteurs de réplication et le nom du schéma doivent provenir de la documentation de l'enquête.
 
 ## Implémentation
 
