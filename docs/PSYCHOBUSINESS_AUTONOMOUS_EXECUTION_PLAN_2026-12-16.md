@@ -324,3 +324,17 @@ Le workflow `49919809250` a réussi sur le commit de la PR #26. L'artefact `ppm-
 Résultat négatif/nuancé : dans le DGP nul, FPR psychologique group lasso = 0,956 / 0,789 / 0,067 aux pénalités 0,03 / 0,10 / 0,30. Le lasso indépendant obtient 0,956 / 0,789 / 0,144. Le group lasso n'est toutefois pas uniformément supérieur : le lasso est plus stable dans le DGP latent partagé à certaines pénalités et conserve un meilleur rappel dans le DGP suppressor à pénalité forte. Dans le Monte-Carlo prédictif, M2 vs M1 dégrade le RMSE moyen sous DGP nul, moyenne faible et mesure bruitée, mais l'améliore sous dispersion et dérive. L'apport prédictif dépend du DGP.
 
 Rapport détaillé : `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md`. Registre mis à jour : `docs/PSYCHOBUSINESS_CLAIM_EVIDENCE_LEDGER_V1.md`. Ces résultats restent synthétiques (T3), sans validation empirique de Psychobusiness.
+
+
+## Journal d'exécution — 16 décembre 2026, protocole de comparaison équitable PPM V2
+
+**Branche :** `research/ppm-v2-fair-comparison-protocol-v1` ; **PR #27** ouverte en brouillon, empilée sur la PR #26, non fusionnée.
+
+- Pré-enregistrement de `docs/PPM_V2_FAIR_ESTIMATOR_COMPARISON_PREREGISTRATION.md`.
+- Formalisation de deux estimands distincts : performance prédictive hors échantillon et récupération du support synthétique.
+- Comparaison prédictive proposée : validation imbriquée, plis externes et internes communs, réglage propre à chaque estimateur sur une même perte, références modèle nul et ridge.
+- Comparaison de sélection proposée séparément à sparsité comparable ; aucun rappel direct n'est calculé pour les proxys latents.
+- Ajout de contrôles contre la fuite de prétraitement/réglage, d'un plan de stress-tests et d'une politique de publication des échecs.
+- La PR est documentaire : aucun code de benchmark n'a encore été modifié et aucun résultat supplémentaire n'est revendiqué. Aucun workflow CI n'a été déclenché pour ce seul fichier Markdown.
+
+**Suite :** implémenter l'interface commune et ridge dans une PR de code distincte, puis tester les plis imbriqués et l'absence de fuite avant le benchmark complet. Maintenir les PR en brouillon jusqu'à revue ; ne pas fusionner automatiquement.
