@@ -1,0 +1,76 @@
+# Résultats préliminaires — stabilité de sélection PPM V2
+
+**Date :** 16 décembre 2026  
+**Source :** run CI 49918874487, test factoriel de la suite PPM V2.  
+**Statut :** diagnostic synthétique exploratoire ; pas de validation empirique.
+
+## 1. Configuration
+
+- (n=90) observations synthétiques par graine ;
+- 3 graines par cellule ;
+- 4 DGP : nul, signal latent partagé, dimensions indépendantes, suppressor ;
+- 3 rapports de pénalisation : 0,03 ; 0,10 ; 0,30 ;
+- 12 cellules au total ;
+- 10 groupes de variables, dont 3 dimensions psychologiques ;
+- group lasso multi-tâches comparé à un lasso indépendant par cible ;
+- convergence de tous les ajustements dans les 12 cellules.
+
+Les graines ne sont pas des observations indépendantes pour une inférence. Les fréquences et Jaccard sont descriptifs des DGP synthétiques uniquement.
+
+## 2. Résumé du group lasso
+
+| DGP | Ratio pénalité | Jaccard moyen | Groupes sélectionnés | Faux positifs psychologiques | Rappel support direct |
+|---|---:|---:|---:|---:|---:|
+| Nul | 0,03 | 1,000 | 10,00 | 1,000 | — |
+| Nul | 0,10 | 0,933 | 9,67 | 0,889 | — |
+| Nul | 0,30 | 0,440 | 5,00 | 0,111 | — |
+| Signal latent partagé | 0,03 | 1,000 | 10,00 | non défini | non défini |
+| Signal latent partagé | 0,10 | 0,800 | 9,00 | non défini | non défini |
+| Signal latent partagé | 0,30 | 0,500 | 6,00 | non défini | non défini |
+| Dimensions indépendantes | 0,03 | 1,000 | 10,00 | — | 1,000 |
+| Dimensions indépendantes | 0,10 | 0,867 | 9,33 | — | 1,000 |
+| Dimensions indépendantes | 0,30 | 0,833 | 6,67 | — | 1,000 |
+| Suppressor | 0,03 | 1,000 | 10,00 | — | 1,000 |
+| Suppressor | 0,10 | 0,933 | 9,67 | — | 1,000 |
+| Suppressor | 0,30 | 0,476 | 5,67 | — | 0,889 |
+
+Le scénario « signal latent partagé » est un ensemble de proxys d'un facteur latent ; il n'a pas de support direct observé. Il est donc incorrect d'y calculer un rappel de support direct ou un taux de faux positifs.
+
+## 3. Comparaison au lasso indépendant
+
+Le lasso indépendant présente des résultats très proches :
+- sous DGP nul, son taux de faux positifs psychologiques est identique : 1,000 ; 0,889 ; 0,111 pour les trois pénalités ;
+- dans le scénario à dimensions indépendantes, le rappel est de 1,000 aux trois pénalités ;
+- dans le scénario suppressor, le rappel reste de 1,000 à la pénalité 0,30, contre 0,889 pour le group lasso ;
+- le Jaccard du lasso indépendant est supérieur à celui du group lasso à pénalité forte dans le DGP nul (0,565 contre 0,440) et le DGP suppressor (0,709 contre 0,476).
+
+Ce petit plan ne met donc pas en évidence une supériorité du group lasso. Le partage de sélection entre cibles ne garantit pas une meilleure stabilité.
+
+## 4. Interprétation
+
+### Résultat négatif principal
+
+À pénalité faible, le group lasso sélectionne pratiquement toutes les variables, y compris les trois dimensions psychologiques dans le DGP nul. Le Jaccard de 1,00 dans cette cellule signifie que les mêmes variables non pertinentes sont sélectionnées de façon répétée ; ce n'est pas une preuve de validité.
+
+À pénalité forte, le taux de faux positifs diminue dans le DGP nul, mais la stabilité Jaccard se dégrade et le rappel du scénario suppressor baisse. Le choix de pénalité crée donc un compromis entre sélection trop large et omission de dimensions actives.
+
+### Ce qui n'est pas démontré
+
+- aucune importance réelle des dimensions psychologiques ;
+- aucune validité d'un construit Psychobusiness ;
+- aucune supériorité du group lasso sur le lasso indépendant ;
+- aucune performance prédictive hors échantillon ;
+- aucune généralisation à une population réelle ;
+- aucune causalité.
+
+## 5. Suite préspécifiée
+
+1. Augmenter à au moins 30–50 graines par cellule et à des tailles d'échantillon plus grandes.
+2. Faire varier séparément le bruit psychologique, le bruit d'outcome et la force du signal latent.
+3. Introduire des niveaux de colinéarité contrôlés et des variables redondantes.
+4. Mesurer le taux de faux positifs global, le rappel par dimension, le Jaccard et la convergence KKT.
+5. Comparer à ridge, lasso indépendant et, si possible, une référence block-coordinate indépendante.
+6. Choisir la pénalité uniquement dans un schéma de validation interne préspécifié, jamais après observation du test.
+7. Conserver les cas où le group lasso est moins performant.
+
+**Conclusion :** le moteur converge et se comporte de manière déterministe dans ce petit stress-test, mais la sélection est sensible à la pénalité et ne démontre aucune supériorité du group lasso. Un benchmark plus large est nécessaire avant toute affirmation sur la stabilité.
