@@ -281,5 +281,36 @@ class MultivariateEngineTests(unittest.TestCase):
             evaluate_multivariate(rows, min_train=30, targets=("invented_target",))
 
 
+
+    def test_independent_ridge_adapter_matches_targetwise_reference(self):
+        from multivariate_engine import (
+            fit_independent_ridge, predict_independent_ridge,
+            _fit_standardized, _predict,
+        )
+        rows = generate_multivariate_panel(n=100, seed=811, scenario="independent_dimensions")
+        train, test = rows[:80], rows[80]
+        features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
+        targets = ("outcome_economic", "outcome_financial")
+        fitted = fit_independent_ridge(train, features, targets, 0.7)
+        predicted = predict_independent_ridge(test, features, fitted)
+        self.assertEqual(set(fitted), set(targets))
+        self.assertEqual(set(predicted), set(targets))
+        for target in targets:
+            reference = _fit_standardized(train, features, target, 0.7)
+            self.assertEqual(fitted[target], reference)
+            self.assertAlmostEqual(predicted[target], _predict(test, features, reference), places=12)
+
+    def test_independent_ridge_adapter_rejects_invalid_inputs(self):
+        from multivariate_engine import fit_independent_ridge, predict_independent_ridge
+        rows = generate_multivariate_panel(n=90, seed=812, scenario="null")
+        features = BASE_FEATURES["M0_MACRO"]
+        with self.assertRaises(ValueError):
+            fit_independent_ridge(rows[:60], features, (), 1.0)
+        with self.assertRaises(ValueError):
+            fit_independent_ridge(rows[:60], features, ("outcome_economic",), -1.0)
+        with self.assertRaises(ValueError):
+            predict_independent_ridge(rows[60], features, {})
+
+
 if __name__ == "__main__":
     unittest.main()
