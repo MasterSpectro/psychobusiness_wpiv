@@ -1,0 +1,97 @@
+import sys
+import unittest
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve()
+sys.path.insert(0, str(HERE.parents[1]))
+
+from selection_stability import run_selection_stability
+
+
+class SelectionStabilityTests(unittest.TestCase):
+    def test_small_null_audit_is_deterministic_and_bounded(self):
+        kwargs = {
+            "n": 90,
+            "seeds": 2,
+            "base_seed": 31415,
+            "scenarios": ("null",),
+            "penalty_ratios": (0.3,),
+        }
+        first = run_selection_stability(**kwargs)
+        second = run_selection_stability(**kwargs)
+        self.assertEqual(first, second)
+        self.assertEqual(first["status"], "synthetic_selection_stability_stress_test")
+        self.assertEqual(first["n_cells"], 1)
+        cell = first["cells"][0]
+        self.assertEqual(cell["convergence_rate"], 1.0)
+        self.assertIsNone(cell["psychological_support_recall"])
+        self.assertGreaterEqual(cell["psychological_false_positive_rate"], 0.0)
+        self.assertLessEqual(cell["psychological_false_positive_rate"], 1.0)
+        self.assertGreaterEqual(cell["mean_pairwise_jaccard"], 0.0)
+        self.assertLessEqual(cell["mean_pairwise_jaccard"], 1.0)
+        self.assertEqual(len(first["configuration_sha256"]), 64)
+
+    def test_latent_proxies_are_not_scored_as_direct_support(self):
+        result = run_selection_stability(
+            n=90,
+            seeds=2,
+            base_seed=2718,
+            scenarios=("shared_signal", "independent_dimensions"),
+            penalty_ratios=(0.3,),
+        )
+        latent, direct = result["cells"]
+        self.assertEqual(latent["support_type"], "latent_proxy_set_not_direct_support")
+        self.assertIsNone(latent["psychological_support_recall"])
+        self.assertIsNone(latent["psychological_false_positive_rate"])
+        self.assertEqual(direct["support_type"], "direct_observed_support")
+        self.assertIsNotNone(direct["psychological_support_recall"])
+        self.assertIsNone(direct["psychological_false_positive_rate"])
+
+    def test_factorial_grid_covers_declared_scenarios_and_penalties(self):
+        result = run_selection_stability(
+            n=90,
+            seeds=3,
+            base_seed=161803,
+            scenarios=("null", "shared_signal", "independent_dimensions", "suppressor"),
+            penalty_ratios=(0.03, 0.1, 0.3),
+        )
+        self.assertEqual(result["n_cells"], 12)
+        self.assertEqual(
+            {cell["scenario"] for cell in result["cells"]},
+            {"null", "shared_signal", "independent_dimensions", "suppressor"},
+        )
+        self.assertEqual(
+            {cell["penalty_ratio"] for cell in result["cells"]},
+            {0.03, 0.1, 0.3},
+        )
+        self.assertTrue(all(cell["convergence_rate"] == 1.0 for cell in result["cells"]))
+        self.assertTrue(all(len(cell["seed_records"]) == 3 for cell in result["cells"]))
+        print("PPM_SELECTION_STABILITY_SUMMARY=" + json.dumps([
+            {
+                "scenario": cell["scenario"],
+                "penalty_ratio": cell["penalty_ratio"],
+                "mean_pairwise_jaccard": cell["mean_pairwise_jaccard"],
+                "psychological_selection_frequency": cell["psychological_selection_frequency"],
+                "psychological_support_recall": cell["psychological_support_recall"],
+                "psychological_false_positive_rate": cell["psychological_false_positive_rate"],
+                "mean_selected_group_count": cell["mean_selected_group_count"],
+            }
+            for cell in result["cells"]
+        ], sort_keys=True))
+
+    def test_rejects_invalid_stability_design(self):
+        with self.assertRaises(ValueError):
+            run_selection_stability(n=79, seeds=2)
+        with self.assertRaises(ValueError):
+            run_selection_stability(n=90, seeds=1)
+        with self.assertRaises(ValueError):
+            run_selection_stability(n=90, seeds=2, scenarios=("unknown",))
+        with self.assertRaises(ValueError):
+            run_selection_stability(n=90, seeds=2, penalty_ratios=(0.0,))
+        with self.assertRaises(ValueError):
+            run_selection_stability(n=90, seeds=2, selection_threshold=float("nan"))
+
+
+if __name__ == "__main__":
+    unittest.main()

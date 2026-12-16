@@ -119,3 +119,18 @@ Le programme ne sera pas déclaré terminé par la seule réussite des workflows
 **Portée exacte :** preuve de fonctionnement des contrôles et scénarios synthétiques définis. Aucune validation empirique externe, généralisation à la population, identification causale ou revue indépendante n'en découle.
 
 **Suite prioritaire :** mesurer la stabilité de sélection des groupes selon les graines, niveaux de colinéarité, rapports signal/bruit et pénalités ; documenter les taux de faux positifs/négatifs et les échecs. Ensuite, préparer les réplications sur données réelles admissibles avec protocole hors échantillon préspécifié.
+
+
+## Journal d'exécution — 16 décembre 2026, lot stabilité de sélection
+
+**Branche :** `research/ppm-v2-selection-stability-v1` ; **PR #15** ouverte en brouillon, non fusionnée, empilée sur la PR #10.
+
+- Ajout de `selection_stability.py` : quatre DGP (nul, proxys latents, dimensions indépendantes, suppressor), grille fixe de trois pénalités, graines déterministes, normes de groupes, fréquence de sélection, Jaccard, rappel uniquement pour les supports directs connus et faux positifs dans le DGP nul.
+- Ajout de l'empreinte SHA-256 de la configuration et de sorties agrégées sans microdonnées.
+- Clarification méthodologique : les proxys du DGP à facteur latent ne sont pas traités comme des effets directs ni évalués par un rappel de support causal.
+- Test factoriel automatisé : 12 cellules (4 scénarios × 3 pénalités), 3 graines par cellule.
+- Run CI `49908889489` : succès ; 56 tests réussis, benchmark Monte-Carlo et artefact du workflow global réussis.
+
+**Portée :** la suite vérifie la stabilité descriptive du sélecteur dans les DGP synthétiques et les contrôles du logiciel. Elle ne prouve pas la stabilité dans une population réelle, la validité de mesure, la prédiction hors échantillon ou la causalité.
+
+**Suite :** examiner les distributions de sélection et leurs échecs par cellule, augmenter la gamme de colinéarité et de signal/bruit, comparer à ridge et lasso par cible, puis passer à une réplication indépendante sur données réelles admissibles.
