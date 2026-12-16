@@ -338,3 +338,16 @@ Rapport détaillé : `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md`. Re
 - La PR est documentaire : aucun code de benchmark n'a encore été modifié et aucun résultat supplémentaire n'est revendiqué. Aucun workflow CI n'a été déclenché pour ce seul fichier Markdown.
 
 **Suite :** implémenter l'interface commune et ridge dans une PR de code distincte, puis tester les plis imbriqués et l'absence de fuite avant le benchmark complet. Maintenir les PR en brouillon jusqu'à revue ; ne pas fusionner automatiquement.
+
+
+## Journal d'exécution — 16 décembre 2026, adaptateur ridge indépendant
+
+**Branche :** `research/ppm-v2-independent-ridge-api-v1`, empilée sur le protocole de comparaison équitable PR #27.
+
+- Ajout de `fit_independent_ridge(rows, features, targets, penalty)` : ajuste un modèle ridge distinct par cible, en réutilisant le centrage/réduction appris exclusivement sur les lignes d'entraînement et le solveur ridge existant.
+- Ajout de `predict_independent_ridge(row, features, fitted_models)` pour fournir une interface de prédiction cible-par-cible.
+- Tests ajoutés : équivalence exacte avec le solveur ridge cible-par-cible existant, cohérence des prédictions et rejet d'entrées invalides.
+- Commits de code/tests : `252f836c56aa68fb6b353e32ee9d90e0284c73f0` et `7110ee0aa4d66cdd4a82b7447f0e26d4fef583ee`.
+- **Limite :** l'adaptateur ne réalise pas encore de réglage imbriqué, ne définit pas `alpha_max` ni une grille commune, et ne constitue pas une comparaison empirique ou un benchmark complet. Les tests doivent être exécutés par CI avant toute acceptation.
+
+**Suite :** exécuter les tests PPM ciblés et le workflow CI ; implémenter ensuite le générateur déterministe de plis communs et les contrôles d'absence de fuite.
