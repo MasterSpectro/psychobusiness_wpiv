@@ -56,6 +56,122 @@ def _jaccard(left: set[str], right: set[str]) -> float:
     return len(left & right) / len(union) if union else 1.0
 
 
+
+def _soft_threshold(value: float, threshold: float) -> float:
+    if value > threshold:
+        return value - threshold
+    if value < -threshold:
+        return value + threshold
+    return 0.0
+
+
+def _fit_single_task_lasso(rows, features, target, penalty_ratio, max_iter=5000):
+    """Independent coordinate-descent lasso for one standardized outcome.
+
+    Objective: (1/(2n))*||y-Xb||^2 + lambda*||b||_1.
+    Each outcome gets its own lambda_max and coefficient vector. This is an
+    algorithmically separate comparator, not a causal or inferential model.
+    """
+    n, p = len(rows), len(features)
+    if n < 12 or p == 0:
+        raise ValueError("insufficient rows/features for single-task lasso")
+    xraw = [[float(getattr(row, name)) for name in features] for row in rows]
+    yraw = [float(getattr(row, target)) for row in rows]
+    means = [sum(row[j] for row in xraw) / n for j in range(p)]
+    scales = []
+    for j in range(p):
+        variance = sum((row[j] - means[j]) ** 2 for row in xraw) / n
+        scales.append(sqrt(variance) if variance > 1e-16 else 1.0)
+    x = [[(row[j] - means[j]) / scales[j] for j in range(p)] for row in xraw]
+    ymean = sum(yraw) / n
+    y = [value - ymean for value in yraw]
+    norms = [sum(row[j] * row[j] for row in x) / n for j in range(p)]
+    correlations = [
+        sum(x[i][j] * y[i] for i in range(n)) / n for j in range(p)
+    ]
+    lambda_max = max((abs(value) for value in correlations), default=0.0)
+    lam = penalty_ratio * lambda_max
+    beta = [0.0] * p
+    if lambda_max < 1e-12:
+        return beta, lam, 0, True, 0.0
+
+    residual = list(y)
+    converged = False
+    kkt_residual = float("inf")
+    iterations = 0
+    for iteration in range(1, max_iter + 1):
+        max_delta = 0.0
+        for j in range(p):
+            if norms[j] <= 1e-16:
+                continue
+            old = beta[j]
+            rho = sum(x[i][j] * (residual[i] + x[i][j] * old)
+                      for i in range(n)) / n
+            new = _soft_threshold(rho, lam) / norms[j]
+            delta = new - old
+            if delta:
+                for i in range(n):
+                    residual[i] -= x[i][j] * delta
+                beta[j] = new
+                max_delta = max(max_delta, abs(delta))
+        gradient = [
+            -sum(x[i][j] * residual[i] for i in range(n)) / n
+            for j in range(p)
+        ]
+        violations = []
+        for j in range(p):
+            if abs(beta[j]) > 1e-10:
+                violations.append(abs(gradient[j] + lam * (1 if beta[j] > 0 else -1)))
+            else:
+                violations.append(max(0.0, abs(gradient[j]) - lam))
+        scale = max([1.0, abs(lam)] + [abs(value) for value in gradient])
+        kkt_residual = max(violations, default=0.0) / scale
+        if max_delta < 1e-9 and kkt_residual <= 1e-7:
+            converged = True
+            break
+    return beta, lam, iterations, converged, kkt_residual
+
+
+def _selection_summary(records, psych_features, support_type, psych_support):
+    selected_sets = [set(record["selected_groups"]) for record in records]
+    jaccards = [
+        _jaccard(left, right)
+        for left, right in combinations(selected_sets, 2)
+    ]
+    selected_psych = [
+        set(record["selected_psychological_groups"]) for record in records
+    ]
+    frequency = {
+        feature: mean(feature in selected for selected in selected_psych)
+        for feature in psych_features
+    }
+    if support_type == "direct_observed_support":
+        recall = mean(
+            len(selected.intersection(psych_support)) / len(psych_support)
+            for selected in selected_psych
+        )
+        false_positive_rate = None
+    elif support_type == "null":
+        recall = None
+        false_positive_rate = mean(
+            len(selected) / len(psych_features) for selected in selected_psych
+        )
+    else:
+        recall = None
+        false_positive_rate = None
+    return {
+        "convergence_rate": mean(float(record["converged"]) for record in records),
+        "mean_iterations": mean(record["iterations"] for record in records),
+        "mean_kkt_residual": mean(record["kkt_residual"] for record in records),
+        "mean_selected_group_count": mean(record["selected_group_count"] for record in records),
+        "mean_pairwise_jaccard": mean(jaccards) if jaccards else None,
+        "psychological_selection_frequency": frequency,
+        "psychological_support_recall": recall,
+        "psychological_false_positive_rate": false_positive_rate,
+        "seed_records": records,
+    }
+
+
 def run_selection_stability(
     *,
     n: int = 120,
@@ -97,6 +213,7 @@ def run_selection_stability(
     for scenario_index, scenario in enumerate(scenarios):
         for ratio in penalty_ratios:
             records = []
+            lasso_records = []
             for seed_index in range(seeds):
                 seed = base_seed + scenario_index * 100000 + seed_index
                 rows = generate_multivariate_panel(
@@ -130,41 +247,36 @@ def run_selection_stability(
                     "selected_group_count": len(selected),
                 })
 
-            all_selected = [
-                set(record["selected_groups"]) for record in records
-            ]
-            jaccards = [
-                _jaccard(left, right)
-                for left, right in combinations(all_selected, 2)
-            ]
-            psych_support = set(
-                (SCENARIO_SUPPORT[scenario]["psychological_support"] or [])
+                lasso_target_fits = [
+                    _fit_single_task_lasso(rows, features, target, ratio)
+                    for target in targets
+                ]
+                lasso_selected = {
+                    features[j]
+                    for j in range(len(features))
+                    if any(abs(target_fit[0][j]) > selection_threshold
+                           for target_fit in lasso_target_fits)
+                }
+                lasso_records.append({
+                    "seed": seed,
+                    "selected_groups": sorted(lasso_selected),
+                    "selected_psychological_groups": sorted(
+                        lasso_selected.intersection(PSYCH_FEATURES)
+                    ),
+                    "iterations": max(fit[2] for fit in lasso_target_fits),
+                    "kkt_residual": max(fit[4] for fit in lasso_target_fits),
+                    "converged": all(fit[3] for fit in lasso_target_fits),
+                    "selected_group_count": len(lasso_selected),
+                })
+
+            support = SCENARIO_SUPPORT[scenario]
+            psych_support = set(support["psychological_support"] or [])
+            group_summary = _selection_summary(
+                records, PSYCH_FEATURES, support["support_type"], psych_support
             )
-            selected_psych = [
-                set(record["selected_psychological_groups"])
-                for record in records
-            ]
-            psych_frequency = {
-                feature: mean(feature in selected for selected in selected_psych)
-                for feature in PSYCH_FEATURES
-            }
-            if SCENARIO_SUPPORT[scenario]["support_type"] == "direct_observed_support":
-                support_recall = mean(
-                    len(selected.intersection(psych_support)) / len(psych_support)
-                    for selected in selected_psych
-                )
-                false_positive_rate = None
-            elif SCENARIO_SUPPORT[scenario]["support_type"] == "null":
-                support_recall = None
-                false_positive_rate = mean(
-                    len(selected) / len(PSYCH_FEATURES)
-                    for selected in selected_psych
-                )
-            else:
-                # Latent proxies are not direct causal/structural support;
-                # report their selection frequencies, but no recall score.
-                support_recall = None
-                false_positive_rate = None
+            lasso_summary = _selection_summary(
+                lasso_records, PSYCH_FEATURES, support["support_type"], psych_support
+            )
             cells.append({
                 "scenario": scenario,
                 "scenario_interpretation": SCENARIO_SUPPORT[scenario]["interpretation"],
@@ -173,15 +285,15 @@ def run_selection_stability(
                 "n": n,
                 "seeds": seeds,
                 "convergence_rate": 1.0,
-                "mean_iterations": mean(r["iterations"] for r in records),
-                "mean_kkt_residual": mean(r["kkt_residual"] for r in records),
-                "mean_selected_group_count": mean(
-                    r["selected_group_count"] for r in records
-                ),
-                "mean_pairwise_jaccard": mean(jaccards) if jaccards else None,
-                "psychological_selection_frequency": psych_frequency,
-                "psychological_support_recall": support_recall,
-                "psychological_false_positive_rate": false_positive_rate,
+                "group_lasso": group_summary,
+                "independent_lasso": lasso_summary,
+                "mean_iterations": group_summary["mean_iterations"],
+                "mean_kkt_residual": group_summary["mean_kkt_residual"],
+                "mean_selected_group_count": group_summary["mean_selected_group_count"],
+                "mean_pairwise_jaccard": group_summary["mean_pairwise_jaccard"],
+                "psychological_selection_frequency": group_summary["psychological_selection_frequency"],
+                "psychological_support_recall": group_summary["psychological_support_recall"],
+                "psychological_false_positive_rate": group_summary["psychological_false_positive_rate"],
                 "seed_records": records,
             })
 
