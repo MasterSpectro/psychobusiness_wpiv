@@ -65,6 +65,17 @@ class EHCVMContractTests(unittest.TestCase):
         self.assertEqual(report["status"], "blocked_schema_or_join_failure")
         self.assertIn("one_of:poids|hhweight", report["missing_required_columns"]["weights"])
 
+    def test_cluster_level_weight_file_cannot_replace_household_weights(self):
+        subjective, welfare, weights = fixture_tables()
+        cluster_weights = [{"grappe": 1, "hhweight": 120.0}]
+        report = validate_ehcvm_tables(
+            subjective_rows=subjective,
+            welfare_rows=welfare,
+            weight_rows=cluster_weights,
+        )
+        self.assertEqual(report["status"], "blocked_schema_or_join_failure")
+        self.assertIn("menage", report["missing_required_columns"]["weights"])
+
     def test_invalid_subjective_category_requires_data_quality_review(self):
         subjective, welfare, weights = fixture_tables()
         subjective[0]["s20aq02"] = 99
