@@ -118,3 +118,11 @@ Tests ajoutés dans `research_architecture/predictive_mathematics/tests/test_mea
 Le benchmark synthétique a exécuté 30 cellules (six DGP × cinq multiplicateurs de variance) et 900 tirages Monte Carlo. L'artifact `ppm-measurement-uncertainty-v1` est disponible sous l'ID `16982511640`, avec le SHA-256 `ca8eb823fa96a1025e76ac239b0d5b272694863e77a448b82ee8bbe87196d08f`. Il expire le 16 mars 2027.
 
 Cette réussite valide l'exécution reproductible du pipeline sur des données synthétiques, pas la qualité de matrices de covariance empiriques. Aucun jeu de données réel n'est branché et aucune performance empirique n'est revendiquée.
+
+## V1.4 — covariance psychométrique conjointe (implémentée, CI à confirmer)
+
+La V1.3 supposait l'indépendance des erreurs de mesure entre vagues. V1.4 ajoute une covariance conjointe de dimension 3T×3T pour préserver les dépendances intertemporelles, notamment lorsque les mêmes répondants sont suivis ou que les réplications du plan sont alignées entre vagues.
+
+Le module pré-calcule les facteurs de Cholesky et les réutilise pour les tirages. Les tests ajoutés contrôlent la préservation d'une corrélation intertemporelle connue, le contrat de dimension, le chemin de propagation sur holdout et l'exclusivité des contrats de covariance. Le protocole est documenté dans `docs/PPM_JOINT_TEMPORAL_MEASUREMENT_UNCERTAINTY_V1.md`.
+
+Cette extension est un développement logiciel. La covariance conjointe doit être estimée à partir de réplications officielles alignées et des facteurs documentés du plan ; aucun plan réel n'est encore connecté.
