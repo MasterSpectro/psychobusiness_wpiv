@@ -115,3 +115,7 @@ def main():
     out.parent.mkdir(exist_ok=True);out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps({"status":report["status"],"n":len(d),"countries":len(countries),"outcomes":len(OUTCOMES),"output":str(out.relative_to(ROOT))}))
 if __name__=="__main__":main()
+
+
+# Reproducibility note: this analysis is exploratory unless its protocol and
+# external validation criteria have been independently registered and reviewed.
