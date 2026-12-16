@@ -158,7 +158,7 @@ Les quatre items objectifs donnent un KR-20 de 0,462. La corrélation de Spearma
 
 Les réponses qualitatives mensuelles présentent des profils d'ACM reproductibles sur les vagues 73, 76, 79, 80 et 81. Les cinq premiers axes expliquent environ 30,4 % à 31,2 % de l'inertie. La confiance institutionnelle mesurée sur cinq items de 0 à 10 présente une forte cohérence interne et une structure temporelle reproductible sur les vagues disponibles.
 
-Une forte cohérence interne peut toutefois refléter une redondance d'items. Elle ne remplace pas une CFA ou une IRT ordinale, et elle ne démontre pas l'invariance de mesure entre pays ou vagues.
+Une forte cohérence interne peut toutefois refléter une redondance d'items. La CFA ordinale unidimensionnelle WLSMV a été testée avec identification Wu–Estabrook, mais le modèle présente un RMSEA robuste très élevé malgré des CFI/SRMR favorables. Le facteur réflexif unique n'est donc pas accepté : les cinq items restent des variables observées distinctes, sans score latent ni comparaison des moyennes nationales. Les ancrages externes donnent des corrélations préliminaires modérées avec la confiance généralisée (r ≈ 0,28–0,31) et faibles/négatives avec l'inégalité perçue (r ≈ −0,02 à −0,10).
 
 ### 20.4. Distributions probabilistes et incertitude
 
@@ -178,24 +178,30 @@ Les analyses multivariées montrent que plusieurs blocs de réponses CES présen
 
 À ce stade :
 - plusieurs structures statistiques sont observées et reproductibles ;
+- deux ponts statistiques CCA entre blocs sont documentés et testés hors échantillon ;
 - des associations inter-blocs modestes sont documentées ;
 - l'invariance formelle des mesures n'est pas établie ;
 - une typologie universelle n'est pas validée ;
 - aucun indice global Psychobusiness n'est validé ;
 - la causalité n'est pas démontrée.
 
-## Références officielles et méthodologiques
+### 20.7. CCA : deux ponts statistiques entre blocs
 
-- European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata guide*, 2026, version 10. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
-- European Central Bank. (2026). *Consumer Expectations Survey: Guide to the computation of aggregate statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
-- European Central Bank. (2026). *Consumer Expectations Survey in depth*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/indepth/html/index.en.html
-- European Central Bank. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. Occasional Paper Series No. 287.
-- Georgarakos, D., & Kenny, G. (2022). Household Spending and Fiscal Support During the COVID-19 Pandemic: Insights from a New Consumer Survey. *Journal of Monetary Economics*, 129, 1–14.
-- Federal Reserve Bank of New York. *Survey of Consumer Expectations — Data and methodology*. https://www.newyorkfed.org/microeconomics/sce
-- Federal Reserve Bank of New York. *Survey of Consumer Expectations: Frequently Asked Questions*. https://www.newyorkfed.org/microeconomics/sce/sce-faq
+La MFA équilibrée Background–Monthly ne révèle pas de facteur commun dominant : la corrélation pondérée des scores des deux blocs sur le premier axe est de 0,168, et les axes suivants sont principalement dominés par un seul bloc. Cette absence d'axe global fort n'exclut pas des relations ciblées entre certaines combinaisons de variables.
 
+La CCA régularisée identifie deux associations canoniques positives entre le bloc Background et les caractéristiques probabilistes Monthly. Les analyses documentées sur les vagues 73, 76 et 81 montrent que les deux premières composantes se reproduisent dans les partitions hors échantillon. Le bootstrap stratifié par pays (199 réplications par vague et régime de pondération) donne des intervalles à 95 % entièrement positifs pour les deux premières corrélations dans les six configurations pondérées/non pondérées. La troisième composante est faible et son intervalle pondéré contient zéro ; elle n'est pas retenue.
 
-### 20.7. Pont externe avec la Survey of Consumer Expectations de la Federal Reserve Bank of New York
+Le test leave-one-country-out de la CCA transporte les deux premières directions dans les onze pays sur les trois vagues. Les corrélations médianes des pays exclus sont respectivement 0,228 et 0,184 en vague 73, 0,231 et 0,178 en vague 76, puis 0,244 et 0,179 en vague 81. Les deux composantes sont positives dans les onze pays à chaque vague ; après correction de Holm, les résultats sont significatifs dans dix ou onze pays selon la composante et la vague.
+
+Les deux ponts retenus provisoirement sont :
+1. un profil de réponses aux questions de connaissance objective associé à l'incertitude des anticipations probabilistes ;
+2. un profil combinant attitudes sociales, planification et certaines réponses de connaissance associé au contraste entre anticipations de prix/logement et anticipations de revenu.
+
+Ces résultats sont des combinaisons statistiques de variables hétérogènes. Ils ne valident ni une échelle de littératie financière (KR-20 = 0,462), ni des facteurs psychologiques réflexifs, ni une causalité. Le test LOCO CCA utilise les moyennes marginales du pays test pour le centrage ; il transporte des directions d'association intra-pays, mais ne constitue pas une prévision individuelle prospective sans calibration locale.
+
+Les résultats et leurs limites sont documentés dans `docs/psychobusiness_cca_bootstrap_validation.md`, `docs/psychobusiness_loco_cca_temporal.md` et `docs/PSYCHOBUSINESS_RESEARCH_STATUS_2026-12-10.md`. Les nouvelles exécutions sur le compte MasterSpectro sont en cours de vérification ; toute divergence de version sera résolue avant la version éditoriale finale.
+
+### 20.8. Pont externe avec la Survey of Consumer Expectations de la Federal Reserve Bank of New York
 
 Le run 49724893316 a terminé avec succès un pont empirique partiel entre connaissances financières et incertitude subjective sur l'inflation dans la Survey of Consumer Expectations (SCE) américaine. L'indicateur d'incertitude est l'intervalle interquartile de la distribution d'inflation à un an (Q9_iqr), distinct de l'entropie CES.
 
@@ -215,3 +221,13 @@ Dans le modèle à effets fixes sans C6120_t, le coefficient pondéré de l'entr
 Quatre des cinq spécifications GMM échouent au test AR(2) ou au test de Hansen. La seule spécification dont les diagnostics ne rejettent pas ces conditions utilise deux retards du résultat ; elle ne soutient ni l'entropie (p = 0,772), ni le désaccord (p = 0,771). Elle est en outre non pondérée, car l'implémentation GMM ne prend pas en charge WGT.
 
 La sensibilité dynamique ne renverse donc pas la conclusion française : H1 et H2 ne sont pas soutenues dans les estimations pondérées gelées, et aucune causalité n'est identifiée. Le rapport complet est `docs/WPIV_DYNAMIC_PANEL_BIAS_RUN_49724872292.md`.
+
+## Références officielles et méthodologiques
+
+- European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata guide*, 2026, version 10. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
+- European Central Bank. (2026). *Consumer Expectations Survey: Guide to the computation of aggregate statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
+- European Central Bank. (2026). *Consumer Expectations Survey in depth*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/indepth/html/index.en.html
+- European Central Bank. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. Occasional Paper Series No. 287.
+- Georgarakos, D., & Kenny, G. (2022). Household Spending and Fiscal Support During the COVID-19 Pandemic: Insights from a New Consumer Survey. *Journal of Monetary Economics*, 129, 1–14.
+- Federal Reserve Bank of New York. *Survey of Consumer Expectations — Data and methodology*. https://www.newyorkfed.org/microeconomics/sce
+- Federal Reserve Bank of New York. *Survey of Consumer Expectations: Frequently Asked Questions*. https://www.newyorkfed.org/microeconomics/sce/sce-faq
