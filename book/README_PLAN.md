@@ -98,3 +98,10 @@ Chaque lot comprend : (a) un chapitre rédigé, (b) une vérification des affirm
 ## Conformité aux conditions de la source CES
 
 La documentation officielle de la BCE limite l'usage des microdonnées CES aux fins scientifiques et exclut leur utilisation commerciale. Elle demande de citer la source, d'inclure une mention d'utilisation des données et de transmettre une copie des recherches au projet CES. En conséquence, aucune commercialisation du livre ni d'un produit dérivé ne sera entreprise avant clarification écrite de la BCE sur les droits applicables aux résultats agrégés et à leur publication. Les microdonnées individuelles ne seront jamais reproduites dans le manuscrit.
+
+
+## Consolidation automatique
+
+Le script `scripts/assemble_psychobusiness_book.py` assemble les six lots dans `book/PSYCHOBUSINESS_MANUSCRIPT_DRAFT.md`. Le workflow `.github/workflows/psychobusiness-book-assembly.yml` vérifie l'assemblage à chaque mise à jour d'un lot et publie un artefact consolidé. Une première consolidation de 30 chapitres et deux annexes est maintenant versionnée dans la branche du manuscrit.
+
+Le fichier consolidé reste un brouillon. La version finale exigera une relecture intégrale, une bibliographie unique vérifiée, une harmonisation du style, le contrôle des droits de publication des données CES et l'intégration des résultats de validation encore en cours.
