@@ -134,6 +134,37 @@ class MultivariateEngineTests(unittest.TestCase):
         residual = _group_lasso_kkt_residual(x, y, beta, 0.1e-20)
         self.assertGreater(residual, 0.8)
 
+    def test_group_lasso_solves_nonzero_signal_below_old_cutoff(self):
+        rows = generate_multivariate_panel(n=100, seed=68, scenario="shared_signal")
+        feature = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"][0]
+        orthogonalizer = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"][1]
+        x = [float(getattr(row, feature)) for row in rows]
+        z = [float(getattr(row, orthogonalizer)) for row in rows]
+        x_mean = sum(x) / len(x)
+        z_mean = sum(z) / len(z)
+        xc = [value - x_mean for value in x]
+        zc = [value - z_mean for value in z]
+        projection = sum(a*b for a, b in zip(xc, zc)) / sum(a*a for a in xc)
+        orthogonal = [zc[i] - projection*xc[i] for i in range(len(rows))]
+        epsilon = 1e-13
+        engineered = [
+            replace(
+                row,
+                outcome_economic=orthogonal[i] + epsilon*xc[i],
+                outcome_financial=-0.7*orthogonal[i] + epsilon*xc[i],
+            )
+            for i, row in enumerate(rows)
+        ]
+        fitted = _fit_multitask_group_lasso(
+            engineered, (feature,),
+            ("outcome_economic", "outcome_financial"), 0.3
+        )
+        self.assertGreater(fitted[5], 0.0)
+        self.assertLess(fitted[5] / 0.3, 1e-12)
+        self.assertTrue(fitted[-2], "tiny but nonzero signal must be solved, not forced to zero")
+        self.assertLessEqual(fitted[-1], 1e-6)
+        self.assertTrue(any(abs(value) > 0.0 for value in fitted[4][0]))
+
     def test_group_lasso_reports_convergence_and_zero_signal_solution(self):
         rows = generate_multivariate_panel(n=120, seed=62, scenario="null")
         features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
