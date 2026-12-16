@@ -13,6 +13,40 @@ from multivariate_engine import (
 )
 
 
+def _independent_group_coordinate_descent(x, y, lam, *, max_sweeps=20000, tol=1e-12):
+    """Independent cyclic block-coordinate reference for tiny test problems."""
+    n, p, q = len(x), len(x[0]), len(y[0])
+    beta = [[0.0] * q for _ in range(p)]
+    for _ in range(max_sweeps):
+        largest_change = 0.0
+        for j in range(p):
+            residual_without_j = [
+                [
+                    y[i][k] - sum(
+                        x[i][h] * beta[h][k] for h in range(p) if h != j
+                    )
+                    for k in range(q)
+                ]
+                for i in range(n)
+            ]
+            correlation = [
+                sum(x[i][j] * residual_without_j[i][k] for i in range(n)) / n
+                for k in range(q)
+            ]
+            norm = sum(value * value for value in correlation) ** 0.5
+            curvature = sum(x[i][j] ** 2 for i in range(n)) / n
+            shrink = max(0.0, 1.0 - lam / norm) if norm > 0 else 0.0
+            updated = [shrink * value / curvature for value in correlation]
+            largest_change = max(
+                largest_change,
+                max(abs(updated[k] - beta[j][k]) for k in range(q)),
+            )
+            beta[j] = updated
+        if largest_change < tol:
+            return beta
+    raise AssertionError("independent coordinate-descent reference did not converge")
+
+
 class MultivariateEngineTests(unittest.TestCase):
     def test_declared_dgp_suite_and_reproducibility(self):
         a = generate_multivariate_panel(n=90, seed=77, scenario="shared_signal")
