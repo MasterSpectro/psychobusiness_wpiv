@@ -237,3 +237,6 @@ cat(jsonlite::toJSON(list(status=report$status,output=out,
  country_status=country_result$status,temporal_status=temporal_result$status,
  country_groups=length(unique(w80$country)),temporal_groups=length(unique(temporal$assigned_wave))),
  auto_unbox=TRUE))
+
+
+# Reproducibility note: keep the five institutional trust items separate unless the ordinal measurement gate passes.
