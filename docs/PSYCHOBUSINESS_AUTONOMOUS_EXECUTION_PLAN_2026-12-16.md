@@ -282,10 +282,10 @@ Le document `docs/PSYCHOBUSINESS_MULTI_DATASET_VALIDATION_MATRIX.md` distingue t
 
 **Branche :** `research/global-findex-togo-contract-validation-v2` ; **PR #25** ouverte en brouillon, non fusionnée, empilée sur la PR #24.
 
-- Validateur de schéma Global Findex : poids final `wgt), mesures `fin24a`, `fin24b`, `fin45`, indicateurs `saved`, `borrowed`, `account), `dig_account) et covariables sociodémographiques.
+- Validateur de schéma Global Findex : poids final `wgt`, mesures `fin24a`, `fin24b`, `fin45`, indicateurs `saved`, `borrowed`, `account`, `dig_account` et covariables sociodémographiques.
 - Codes démographiques corrigés après consultation des dictionnaires : female, emp_in et urbanicity utilisent 1/2, pas 0/1.
 - Codes « Ne sait pas » et « Refus » séparés des réponses ordinales ; les indicateurs dérivés 0 = No/DK/Ref sont explicitement interprétés comme absence de réponse affirmative.
-- Le poids `wgt) est validé comme strictement positif sans hypothèse de moyenne 1 ; un test couvre les bornes documentées du fichier.
+- Le poids `wgt` est validé comme strictement positif sans hypothèse de moyenne 1 ; un test couvre les bornes documentées du fichier.
 - `wpid_random` est interdit comme substitut de PSU ; le design-based reste bloqué sans PSU, strate et source de variance.
 - Pré-enregistrement de travail pour la prédiction de l'inclusion financière ajouté ; aucune causalité revendiquée.
 - Run CI `49918874487` : succès ; **94 tests globaux**, 10 tests EHCVM dédiés et 10 tests Global Findex dédiés réussis ; smoke tests, moteur M0–M3, benchmark Monte-Carlo et artefact réussis.
