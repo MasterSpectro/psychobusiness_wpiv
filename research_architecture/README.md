@@ -65,6 +65,6 @@ The new sensitivity run is a synthetic software stress test. It does not establi
 - `survey_design/replicate_variance.py` : covariance générique à partir d'estimations répliquées ; les facteurs et le centrage doivent être fournis explicitement par la documentation du plan.
 - `survey_design/tests/test_replicate_variance.py` : tests de formule et d'intégration WLS.
 - `docs/PPM_REPLICATE_WEIGHT_DESIGN_V1.md` : contrat, formule et limites.
-- `.github/workflows/ppm-survey-design.yml` : CI ciblée, run en cours au 16-12-2026.
+- `.github/workflows/ppm-survey-design.yml` : CI ciblée run `49745545137`, terminée avec succès le 16-12-2026.
 
 Cette interface ne constitue pas encore une inférence valide sur une enquête réelle : aucune métadonnée de plan ni aucun poids répliqué officiel n'est branché.
