@@ -198,3 +198,10 @@ Les runs CCA bootstrap et LOCO CCA ont maintenant terminé les vagues 73, 76 et 
 - la troisième composante est faible et n'est pas retenue.
 
 Cette preuve soutient deux ponts statistiques interblocs reproductibles au sein de la CES, pas des facteurs psychologiques latents ni une causalité. Le LOCO utilise le centrage dans le pays test et n'est pas une prévision individuelle prospective sans calibration. Rapport consolidé : `docs/CCA_BOOTSTRAP_LOCO_MASTERSPECTRO_2026-12-16.md`.
+
+
+## 21. Bloc de confiance institutionnelle — vague 80
+
+Le run 49727001894 a terminé avec succès sur 18 679 cas complets et onze pays. L'ACP sur corrélations de Spearman pondérées donne 80,91 % de variance expliquée par le premier axe et un alpha standardisé de 0,941. Les deux moitiés stratifiées sont proches (alpha 0,943 et 0,939).
+
+**Interprétation :** forte cohérence descriptive du bloc dans cette vague. Ce n'est pas une preuve d'unidimensionnalité latente, de validité ou d'invariance. La CFA ordinale dédiée est en cours de réexécution ; jusqu'à son audit, ne pas produire de score latent ni comparer des moyennes nationales. Rapport : `docs/INSTITUTIONAL_TRUST_BLOCK_WAVE80_RUN_49727001894.md`.
