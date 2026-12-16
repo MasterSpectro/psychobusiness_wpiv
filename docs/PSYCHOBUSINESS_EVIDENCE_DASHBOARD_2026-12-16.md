@@ -12,7 +12,7 @@ Psychobusiness produit déjà des résultats empiriques reproductibles et certai
 |---|---|---|---|
 | Les données et calculs CES sont-ils auditables ? | Soutenu pour les pipelines exécutés | WPIV run 49599603940 terminé ; tests, audit, estimation et rapports agrégés | Un pipeline reproductible ne valide pas une théorie |
 | Les mesures descriptives ont-elles une structure reproductible ? | Soutenu dans plusieurs blocs | MCA/ACM, ERPS et profils de réponse reproduits sur plusieurs vagues | Structure statistique ≠ construit latent |
-| Existe-t-il des relations entre blocs ? | Soutenu pour deux ponts statistiques ciblés | CCA bootstrap MasterSpectro : 199/199 réplications réussies en vagues 73 et 81 ; LOCO CCA vague 81 positif dans 11/11 pays et Holm significatif 11/11 | Pas de facteur psychologique général ; vagues 76 et LOCO 73/76 encore en cours |
+| Existe-t-il des relations entre blocs ? | Soutenu pour deux ponts statistiques ciblés | CCA bootstrap MasterSpectro : 199/199 réplications réussies en vagues 73, 76 et 81 ; LOCO CCA : deux directions positives dans 11/11 pays sur les trois vagues | Pas de facteur psychologique général ; la troisième composante est faible |
 | Les variables Background prédisent-elles certaines anticipations futures ? | Signal positif | Holdout vague 73→81 : gains de R² sur 6 issues, mais hétérogènes | Même enquête ; benchmarks macro plus forts à ajouter |
 | Les variables Psychobusiness transportent-elles leur information vers un pays non entraîné ? | Signal positif partiel | LOCO wave 81 : gain au-delà de la démographie sur 4 issues sur 6 | Même vague/source ; différences sans IC |
 | Existe-t-il une validation externe indépendante ? | Partielle | NY Fed SCE : connaissances financières négativement associées à l'IQR d'incertitude inflationniste sur deux périodes | Mesures et population différentes ; pas de causalité |
@@ -85,4 +85,4 @@ Le livre comporte six lots, 30 chapitres et deux annexes, avec un manuscrit cons
 - 199 réplications réussies par vague ; la troisième composante reste faible et son intervalle pondéré inclut zéro.
 - LOCO CCA vague 81 : corrélations médianes 0,2445 et 0,1791 ; 11/11 pays positifs et Holm significatif à 5 %.
 
-Rapports : [CCA full loadings wave 81](psychobusiness_cca_wave81_full_loadings.md) et [CCA LOCO wave 81](CCA_LOCO_WAVE81_RUN_49726853035.md). Les exécutions des vagues 76 et LOCO 73/76 sont en cours.
+Rapports : [CCA full loadings wave 81](psychobusiness_cca_wave81_full_loadings.md) et [CCA LOCO wave 81](CCA_LOCO_WAVE81_RUN_49726853035.md). Les trois vagues 73, 76 et 81 sont maintenant terminées.
