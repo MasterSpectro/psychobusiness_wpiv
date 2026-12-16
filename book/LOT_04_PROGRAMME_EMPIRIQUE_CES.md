@@ -152,7 +152,7 @@ Les profils de contribution sont très reproductibles entre deux moitiés strati
 
 ### 20.2. Connaissances financières
 
-Les quatre items objectifs donnent un KR-20 de 0,462. La corrélation de Spearman entre auto-évaluation et nombre de bonnes réponses est de 0,204. Ces résultats ne justifient pas de présenter les quatre items comme une échelle unidimensionnelle validée. Il faut conserver séparément les réponses correctes, l'auto-évaluation et les réponses « ne sait pas ».
+Le run 49726995545 a audité 168 185 répondants sur 169 785 lignes initiales. Les taux de bonnes réponses sont 79,38 % (B5020), 73,57 % (B5030), 63,18 % (B5040) et 34,51 % (B5050). Les quatre items objectifs donnent un KR-20 de 0,462 ; l'item-rest correlation de B5050 est la plus faible (0,170). La corrélation de Spearman entre auto-évaluation et nombre de bonnes réponses est de 0,204. Ces résultats ne justifient pas de présenter les quatre items comme une échelle unidimensionnelle validée. Il faut conserver séparément les réponses correctes, l'auto-évaluation et les réponses « ne sait pas ». Le fichier Background ne fournissant pas de poids, ces diagnostics sont non pondérés.
 
 ### 20.3. Anticipations qualitatives et confiance institutionnelle
 
@@ -199,7 +199,7 @@ Les deux ponts retenus provisoirement sont :
 
 Ces résultats sont des combinaisons statistiques de variables hétérogènes. Ils ne valident ni une échelle de littératie financière (KR-20 = 0,462), ni des facteurs psychologiques réflexifs, ni une causalité. Le test LOCO CCA utilise les moyennes marginales du pays test pour le centrage ; il transporte des directions d'association intra-pays, mais ne constitue pas une prévision individuelle prospective sans calibration locale.
 
-Les résultats et leurs limites sont documentés dans `docs/psychobusiness_cca_wave81_full_loadings.md`, `docs/CCA_LOCO_WAVE81_RUN_49726853035.md` et les artefacts des runs CCA bootstrap MasterSpectro. Toute divergence entre les anciens rapports et les nouvelles exécutions sera résolue avant la version éditoriale finale.
+Les résultats et leurs limites sont documentés dans `docs/FINANCIAL_KNOWLEDGE_RUN_49726995545.md`, `docs/psychobusiness_cca_wave81_full_loadings.md`, `docs/CCA_LOCO_WAVE81_RUN_49726853035.md` et les artefacts des runs CCA bootstrap MasterSpectro. Toute divergence entre les anciens rapports et les nouvelles exécutions sera résolue avant la version éditoriale finale.
 
 ### 20.8. Pont externe avec la Survey of Consumer Expectations de la Federal Reserve Bank of New York
 
