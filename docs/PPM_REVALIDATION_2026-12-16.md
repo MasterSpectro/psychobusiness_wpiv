@@ -104,3 +104,5 @@ Cette interface ne produit pas encore de degrés de liberté, de valeurs critiqu
 Les prochaines étapes sont l'intégration de métadonnées de plan réelles, la propagation de l'incertitude psychométrique, les intervalles prédictifs, la calibration et la validation sur données réelles.
 
 La PR de travail reste non fusionnée ; aucun merge n'a été effectué.
+
+La CI de contrats de la PR, run `49745552000`, a également terminé avec succès après l'ajout de V1.2.
