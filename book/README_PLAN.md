@@ -27,9 +27,9 @@ Une étape franchie ne vaut pas validation des étapes suivantes.
 ### Partie I — Fonder le champ
 1. Pourquoi étudier ensemble psychologie et économie ?
 2. Définir précisément Psychobusiness : objet, concepts et frontières.
-3. Les niveaux d'analyse : individu, ménage, groupe, institution et économie.
-4. De l'intuition à l'hypothèse falsifiable.
-5. Ce qui compte comme preuve — et ce qui n'en est pas.
+3. De l'intuition à l'hypothèse falsifiable.
+4. Ce que les premières recherches CES permettent de dire.
+5. Ce qui compte comme preuve scientifique — et ce qui n'en est pas.
 
 ### Partie II — Construire les concepts et les mesures
 6. Perceptions, croyances et anticipations économiques.
