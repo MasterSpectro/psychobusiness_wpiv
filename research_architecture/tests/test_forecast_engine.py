@@ -1,9 +1,10 @@
 import sys
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "predictive_mathematics"))
-from forecast_engine import generate_panel, rolling_origin_splits, compare_models, evaluate_final_holdout
+from forecast_engine import generate_panel, rolling_origin_splits, compare_models, evaluate_final_holdout, fit_ols
 
 class ForecastEngineTests(unittest.TestCase):
     def test_rolling_origin_is_strictly_forward(self):
@@ -91,6 +92,28 @@ class ForecastEngineTests(unittest.TestCase):
             with self.subTest(fraction=fraction):
                 with self.assertRaises(ValueError):
                     evaluate_final_holdout(rows, holdout_fraction=fraction)
+
+    def test_ols_is_unregularized_by_default(self):
+        rows = [
+            SimpleNamespace(x=float(x), target_next=1.0 + 2.0 * x)
+            for x in range(8)
+        ]
+        coefficients = fit_ols(rows, ("x",))
+        self.assertAlmostEqual(coefficients[0], 1.0, places=10)
+        self.assertAlmostEqual(coefficients[1], 2.0, places=10)
+
+    def test_ols_ridge_is_explicit_and_validated(self):
+        rows = [
+            SimpleNamespace(x=float(x), target_next=1.0 + 2.0 * x)
+            for x in range(8)
+        ]
+        plain = fit_ols(rows, ("x",))
+        regularized = fit_ols(rows, ("x",), ridge_penalty=10.0)
+        self.assertLess(regularized[1], plain[1])
+        for penalty in (-1.0, float("nan"), float("inf")):
+            with self.subTest(penalty=penalty):
+                with self.assertRaises(ValueError):
+                    fit_ols(rows, ("x",), ridge_penalty=penalty)
 
 if __name__ == "__main__":
     unittest.main()
