@@ -121,6 +121,48 @@ class SelectionStabilityTests(unittest.TestCase):
             cell["independent_lasso"]["psychological_false_positive_rate"], 1.0
         )
 
+    def test_noise_and_collinearity_sensitivity_grid(self):
+        settings = ((0.5, 0.5), (0.5, 1.5), (1.5, 0.5), (1.5, 1.5))
+        reports = []
+        for loading, noise in settings:
+            reports.append(run_selection_stability(
+                n=90,
+                seeds=2,
+                base_seed=424242,
+                scenarios=("null", "independent_dimensions"),
+                penalty_ratios=(0.1,),
+                latent_loading_scale=loading,
+                psych_noise_scale=noise,
+            ))
+        cells = [cell for report in reports for cell in report["cells"]]
+        self.assertEqual(len(cells), 8)
+        self.assertEqual(len({report["configuration_sha256"] for report in reports}), 4)
+        self.assertTrue(all(cell["convergence_rate"] == 1.0 for cell in cells))
+        self.assertTrue(all(
+            cell["independent_lasso"]["convergence_rate"] == 1.0
+            for cell in cells
+        ))
+        print("PPM_DGP_SENSITIVITY_SUMMARY=" + json.dumps([
+            {
+                "scenario": cell["scenario"],
+                "latent_loading_scale": cell["latent_loading_scale"],
+                "psych_noise_scale": cell["psych_noise_scale"],
+                "group_lasso": {
+                    "jaccard": cell["group_lasso"]["mean_pairwise_jaccard"],
+                    "psych_selection": cell["group_lasso"]["psychological_selection_frequency"],
+                    "recall": cell["group_lasso"]["psychological_support_recall"],
+                    "false_positive_rate": cell["group_lasso"]["psychological_false_positive_rate"],
+                },
+                "independent_lasso": {
+                    "jaccard": cell["independent_lasso"]["mean_pairwise_jaccard"],
+                    "psych_selection": cell["independent_lasso"]["psychological_selection_frequency"],
+                    "recall": cell["independent_lasso"]["psychological_support_recall"],
+                    "false_positive_rate": cell["independent_lasso"]["psychological_false_positive_rate"],
+                },
+            }
+            for cell in cells
+        ], sort_keys=True))
+
     def test_rejects_invalid_stability_design(self):
         with self.assertRaises(ValueError):
             run_selection_stability(n=79, seeds=2)
@@ -132,6 +174,10 @@ class SelectionStabilityTests(unittest.TestCase):
             run_selection_stability(n=90, seeds=2, penalty_ratios=(0.0,))
         with self.assertRaises(ValueError):
             run_selection_stability(n=90, seeds=2, selection_threshold=float("nan"))
+        with self.assertRaises(ValueError):
+            run_selection_stability(n=90, seeds=2, psych_noise_scale=0.0)
+        with self.assertRaises(ValueError):
+            run_selection_stability(n=90, seeds=2, latent_loading_scale=float("nan"))
 
 
 if __name__ == "__main__":
