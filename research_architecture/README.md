@@ -98,3 +98,12 @@ Le banc V1.5 n'est qu'un falsificateur logiciel synthétique. Il ne démontre au
 
   
 **V1.5 validation finale (16-12-2026) :** PR draft #5, run de tests/benchmark `49771210434` et workflow contrats `49771210645` terminés avec succès. Artifact `16985950868`, SHA-256 `ee13dfcee9d33082c6c095acceb648556045ff5c814e6ae83618dc9401c863dd`. Résultats et limites dans `docs/PPM_ALTERNATIVE_HYPOTHESES_V1.md`. Cette validation porte uniquement sur le comportement du logiciel sous DGP synthétiques déclarés ; elle ne valide pas empiriquement la Psychobusiness.
+
+  
+## Pilote empirique Togo — préparation des données
+
+- `../docs/PPM_TOGO_EMPIRICAL_PILOT_DESIGN_V1.md`: protocole de transition vers des données réelles, limites temporelles des enquêtes et plan de validation.
+- `data_sources/togo_pilot/dataset_registry.json`: registre des trois sources candidates (Afrobarometer Togo R10, EHCVM Togo 2021/22, Global Findex 2025 Togo). Le statut précise que les métadonnées ont été examinées mais que les microdonnées ne sont pas encore téléchargées.
+- `data_sources/togo_pilot/variable_mapping_template.csv`: gabarit de dictionnaire de variables et de plan d'enquête.
+
+Aucune microdonnée n'est stockée dans GitHub. L'analyse réelle ne commencera qu'après validation du questionnaire, des codes, des dates, des poids, des strates et des grappes.
