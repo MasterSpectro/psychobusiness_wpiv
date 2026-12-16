@@ -21,7 +21,7 @@ Pour chaque scénario, chaque ratio de pénalité et chaque graine, le programme
 3. vérifie le statut de convergence et le résidu KKT ;
 4. définit un groupe sélectionné par une norme de ligne supérieure au seuil numérique préspécifié ;
 5. calcule la fréquence de sélection par variable psychologique, la taille moyenne des ensembles et le Jaccard moyen entre paires de graines ;
-6. rapporte le rappel psychologique dans les DGP avec support connu, ou le taux de faux positifs psychologiques dans le DGP nul.
+6. rapporte le rappel uniquement dans les DGP où les variables psychologiques observées sont des effets directs connus ; dans le DGP nul, il rapporte le taux de faux positifs ; dans le DGP à facteur latent partagé, les variables sont traitées comme des proxys et aucune métrique de rappel de support direct n'est calculée.
 
 La grille de pénalités est fixe et n'est pas choisie après observation des résultats. La configuration complète est sérialisée et son empreinte SHA-256 est incluse dans le rapport. Les résultats agrégés et les listes de groupes sélectionnés sont conservés ; aucune microdonnée réelle n'est utilisée.
 
@@ -29,7 +29,7 @@ La grille de pénalités est fixe et n'est pas choisie après observation des r�
 
 - Le Jaccard mesure le recouvrement entre ensembles de variables sélectionnées dans les simulations considérées ; il ne mesure pas une incertitude de population.
 - Les fréquences de sélection dépendent du DGP, du niveau de bruit, de la colinéarité, de la taille d'échantillon, de la pénalité et du seuil numérique.
-- Le scénario `shared_signal` représente des proxys corrélés à un facteur latent, pas une preuve que les variables observées sont des causes.
+- Le scénario `shared_signal` représente des proxys corrélés à un facteur latent : leurs fréquences de sélection sont décrites, mais elles ne sont pas transformées en rappel de support direct ni en preuve que les variables observées sont des causes.
 - Les métriques de rappel et de faux positifs sont relatives au support explicitement codé dans le DGP ; elles ne définissent pas le support d'un phénomène social réel.
 - Une sélection stable ne prouve ni la validité d'un construit psychométrique, ni la validité externe, ni la causalité.
 
