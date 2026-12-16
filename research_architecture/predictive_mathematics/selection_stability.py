@@ -178,6 +178,9 @@ def run_selection_stability(
     scenarios: tuple[str, ...] = SCENARIOS,
     penalty_ratios: tuple[float, ...] = DEFAULT_PENALTY_RATIOS,
     selection_threshold: float = 1e-8,
+    latent_loading_scale: float = 1.0,
+    psych_noise_scale: float = 1.0,
+    outcome_noise_scale: float = 1.0,
 ) -> dict:
     """Run a fixed-grid, repeated-seed feature-selection stability audit."""
     if n < 80 or seeds < 2:
@@ -190,6 +193,11 @@ def run_selection_stability(
         raise ValueError("penalty ratios must lie in (0, 1]")
     if not isfinite(selection_threshold) or selection_threshold <= 0:
         raise ValueError("selection threshold must be finite and positive")
+    dgp_scales = (latent_loading_scale, psych_noise_scale, outcome_noise_scale)
+    if any(not isfinite(float(value)) or float(value) < 0 for value in dgp_scales):
+        raise ValueError("DGP sensitivity scales must be finite and non-negative")
+    if psych_noise_scale == 0 or outcome_noise_scale == 0:
+        raise ValueError("psychological and outcome noise scales must be positive")
 
     features = tuple(BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"])
     targets = tuple(TARGETS)
@@ -200,6 +208,9 @@ def run_selection_stability(
         "scenarios": list(scenarios),
         "penalty_ratios": list(penalty_ratios),
         "selection_threshold": selection_threshold,
+        "latent_loading_scale": latent_loading_scale,
+        "psych_noise_scale": psych_noise_scale,
+        "outcome_noise_scale": outcome_noise_scale,
         "features": list(features),
         "targets": list(targets),
         "estimators": [
@@ -224,7 +235,10 @@ def run_selection_stability(
             for seed_index in range(seeds):
                 seed = base_seed + scenario_index * 100000 + seed_index
                 rows = generate_multivariate_panel(
-                    n=n, seed=seed, scenario=scenario
+                    n=n, seed=seed, scenario=scenario,
+                    latent_loading_scale=latent_loading_scale,
+                    psych_noise_scale=psych_noise_scale,
+                    outcome_noise_scale=outcome_noise_scale,
                 )
                 fitted = _fit_multitask_group_lasso(
                     rows, features, targets, ratio
@@ -292,6 +306,9 @@ def run_selection_stability(
                 "penalty_ratio": ratio,
                 "n": n,
                 "seeds": seeds,
+                "latent_loading_scale": latent_loading_scale,
+                "psych_noise_scale": psych_noise_scale,
+                "outcome_noise_scale": outcome_noise_scale,
                 "convergence_rate": 1.0,
                 "group_lasso": group_summary,
                 "independent_lasso": lasso_summary,
