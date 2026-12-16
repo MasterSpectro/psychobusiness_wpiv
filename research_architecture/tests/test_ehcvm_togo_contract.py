@@ -71,6 +71,17 @@ class EHCVMContractTests(unittest.TestCase):
         self.assertEqual(report["status"], "blocked_schema_or_join_failure")
         self.assertIn("duplicate_or_missing_household_keys", report["structural_blockers"])
 
+    def test_unmatched_household_keys_block_join(self):
+        subjective, welfare, weights = fixture_tables()
+        welfare.pop()
+        report = validate_ehcvm_tables(
+            subjective_rows=subjective,
+            welfare_rows=welfare,
+            weight_rows=weights,
+        )
+        self.assertEqual(report["status"], "blocked_schema_or_join_failure")
+        self.assertIn("unmatched_household_keys", report["structural_blockers"])
+
     def test_design_based_inference_blocked_without_documented_strata(self):
         subjective, welfare, weights = fixture_tables()
         report = validate_ehcvm_tables(
