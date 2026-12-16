@@ -141,3 +141,16 @@ Le premier rapport LOCO a révélé que le champ nommé `country_only_baseline` 
 - Sensibilité dynamique : effets fixes sans retard et différence-GMM Arellano–Bond.
 - Pont externe NY Fed SCE : terminé et audité (section 11).
 - Leave-one-country-out avec benchmark démographique : exécution en cours.
+
+
+## 15. État éditorial du manuscrit
+
+- Lot 1 — fondements : rédigé.
+- Lot 2 — concepts et mesures : rédigé.
+- Lot 3 — méthodes et infrastructure empirique : rédigé.
+- Lot 4 — programme empirique CES : rédigé, avec résultats WPIV et pont NY Fed.
+- Lot 5 — validation prédictive, réplication et causalité : rédigé en version de travail.
+- Lot 6 — applications, Afrique de l'Ouest, éthique et agenda : rédigé en version de travail.
+- Relecture scientifique globale, vérification bibliographique, homogénéisation terminologique, édition et assemblage final : non achevés.
+
+Le manuscrit est donc complet dans sa structure et ses six lots de travail, mais il n'est pas encore un livre final prêt à publier. Les résultats des workflows en cours doivent être intégrés avant la consolidation finale.
