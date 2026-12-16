@@ -167,7 +167,7 @@
         "individual",
         "country_aggregate"
       ],
-      "metadata_url": "https://www.worldbank.org/en/publication/globalfindex/download-data",
+      "metadata_url": "https://microdata.worldbank.org/catalog/7986",
       "candidate_domains": [
         "account_ownership",
         "formal_saving",
@@ -175,19 +175,58 @@
         "digital_payments",
         "financial_resilience"
       ],
-      "candidate_outcomes": [],
+      "candidate_outcomes": [
+        "saved",
+        "borrowed",
+        "account",
+        "dig_account"
+      ],
       "survey_design_fields_to_verify": [
-        "final_weight",
-        "stratum",
-        "primary_sampling_unit"
+        "wgt (final weight documented)",
+        "PSU/EA identifier (not present in public 199-variable dictionary)",
+        "stratum identifier (not present in public 199-variable dictionary)",
+        "country-specific variance method (not detailed in public microdata file)"
       ],
       "limitations": [
-        "Five waves are not an annual time series.",
-        "Country aggregates are not substitutes for individual microdata.",
-        "Exact psychological items must be checked in the questionnaire."
+        "Five Global Findex rounds are repeated cross-sections, not an annual individual panel.",
+        "Public microdata contains 1,000 respondents and 199 variables; no PSU/EA or stratum identifier is listed in the public dictionary.",
+        "Final weight wgt is documented, but the absence of PSU/stratum IDs and detailed variance information blocks design-based standard errors and PSU-grouped validation.",
+        "Country-specific report excludes PSUs with fewer than 100 people, approximately 7% of the population.",
+        "The published design effect (2.10) and margin of error (4.5 points) are summary indicators, not substitutes for full design metadata.",
+        "fin45 is a single greatest-worry item, not a validated psychological scale.",
+        "fin24a and fin24b are subjective resilience measures, not observed realized shocks or objective financial outcomes.",
+        "The derived saved and borrowed indicators combine No/DK/Ref in their zero category; raw items have skip patterns.",
+        "Do not interpret codebook case counts as population estimates."
       ],
-      "access_status": "public_data",
-      "raw_data_downloaded": false
+      "access_status": "public_microdata_access_available_subject_to_catalogue_terms",
+      "raw_data_downloaded": false,
+      "doi": "https://doi.org/10.48529/qqrt-tv52",
+      "data_file_name": "Findex_Microdata_2025_updateTogo",
+      "sample_size": 1000,
+      "candidate_predictors": [
+        "fin45 (greatest financial worry)",
+        "fin24a (difficulty raising emergency funds within 30 days)",
+        "fin24b (duration of household expense coverage after income loss)"
+      ],
+      "sampling_design": {
+        "target_population": "noninstitutionalized adults age 15+",
+        "collection_dates_togo": "2024-09-21 to 2024-10-15",
+        "mode": "face_to_face",
+        "languages": [
+          "Ewe",
+          "French"
+        ],
+        "final_weight": "wgt",
+        "weighting_method": "base selection weight plus post-stratification weight",
+        "design_effect": 2.1,
+        "margin_of_error_percentage_points": 4.5,
+        "excluded_psus": "PSUs with fewer than 100 people; approximately 7% of population",
+        "psu_id_in_public_dictionary": false,
+        "stratum_id_in_public_dictionary": false
+      },
+      "user_supplied_files_audited": false,
+      "metadata_review_status": "official_catalogue_dictionary_and_methodology_table_reviewed_2026-12-16",
+      "design_based_inference_status": "blocked_missing_public_PSU_and_stratum_identifiers"
     }
   ]
 }
