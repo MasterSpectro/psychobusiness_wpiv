@@ -12,6 +12,13 @@ Le jeu permettrait d'évaluer un objet empirique précis : **dans quelle mesure 
 
 Ce test ne validerait pas à lui seul l'ensemble du programme Psychobusiness, ni des construits psychologiques généraux absents du questionnaire.
 
+## 1.1. Édition précédente : possibilité de réplication temporelle
+
+Le catalogue World Bank documente également l'EHCVM Togo 2018–2019 (référence `TGO_2018_EHCVM_v03_M`, DOI `10.48529/wqex-1082`). Son fichier `s20_me_tgo2018` contient 6 153 observations et les six mesures subjectives de pauvreté/niveau de vie :
+`s20q01` à `s20q06`. Les libellés publics montrent une correspondance directe avec les variables 2021–2022 `s20aq01` à `s20aq06) : perception du pays pauvre, niveau de vie compte tenu du revenu, comparaison aux voisins, comparaison à la capitale, rang subjectif et montant minimum pour une vie décente.
+
+Les deux éditions partagent donc un noyau de questions qui rend possible une **réplication temporelle**. Toutefois, il ne faut pas qualifier les deux échantillons d'indépendants au sens strict : l'édition 2021–2022 revisite les mêmes grappes et cherche à réinterroger les ménages de 2018–2019 lorsqu'ils sont retrouvés, avec complément des ménages manquants. Le statut de panel doit être établi à partir des identifiants `grappe`, `menage`, `panel` et `vague` dans les fichiers autorisés.
+
 ## 2. Fichiers et variables documentés
 
 Les dictionnaires publics recensent les fichiers ci-dessous. Les noms sont ceux du catalogue ; ils devront être vérifiés dans les fichiers autorisés avant toute analyse.
@@ -64,6 +71,18 @@ Le catalogue central UEMOA indique 11 strates pour l'EHCVM2 Togo (6462 ménages,
 - Catalogue central UEMOA : https://phmecv.uemoa.int/nada/index.php/catalog/
 - Fiche EHCVM2 Togo : https://phmecv.uemoa.int/nada/index.php/catalog/66
 - Copie documentaire à authentifier : https://fr.scribd.com/document/829694838/qsdf
+
+### Réplication temporelle EHCVM1 → EHCVM2
+
+Un plan de réplication possible, à pré-enregistrer après accès :
+1. harmoniser le noyau de questions `s20q01–s20q06` (2018–2019) avec `s20aq01–s20aq06` (2021–2022) ;
+2. documenter les catégories, non-réponses, changements de formulation et éventuelles différences de répondant ;
+3. harmoniser `pcexp`, `dtot`, `zref`, les déflateurs, les unités monétaires et la période de prix ;
+4. entraîner les modèles de référence et augmentés sur l'édition 2018–2019, puis tester sur l'édition 2021–2022 ;
+5. faire les séparations au niveau des grappes pour empêcher le partage d'une même unité primaire entre apprentissage et test ;
+6. distinguer les effets de période, de vague/saison et de changement de composition du panel.
+
+Cette validation est une réplication temporelle au sein d'un même programme d'enquête national, pas une validation externe totalement indépendante. Toute comparaison longitudinale au niveau ménage exige un appariement vérifié des identifiants et une analyse de l'attrition/du renouvellement de l'échantillon.
 
 ## 4. Protocole empirique proposé — à pré-enregistrer après accès
 
