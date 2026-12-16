@@ -331,8 +331,8 @@ Un test compare désormais le coefficient calculé par le solveur proximal à ce
 Une revue adversariale du cas limite a montré que deux seuils absolus pouvaient masquer une violation relative : la normalisation du résidu KKT utilisait un plancher égal à 1, et le solveur renvoyait directement la solution nulle lorsque la corrélation maximale était inférieure à 10⁻¹². Dans ce dernier cas, pour un ratio de pénalité inférieur à 1, le gradient à zéro peut dépasser lambda ; déclarer automatiquement le modèle convergé n'était donc pas justifié.
 
 La correction dans `research/ppm-v2-kkt-small-signal-fix` :
-- normalise désormais le résidu par le maximum de 10⁻¹², lambda et les normes de gradients, afin que les violations relatives ne soient pas masquées par une échelle absolue égale à 1 ;
+- normalise désormais le résidu par le maximum de 10⁻³⁰⁰, lambda et les normes de gradients, afin que les violations relatives ne soient pas masquées par une échelle absolue égale à 1 ;
 - ne traite comme cas exactement nul que `lambda_max == 0.0` ; tout signal non nul passe par le solveur et ses contrôles KKT ;
-- ajoute des tests adversariaux sur des gradients de l'ordre de 10⁻¹⁰.
+- ajoute des tests adversariaux sur des gradients de l'ordre de 10⁻¹⁰ et 10⁻²⁰ ; le plancher numérique de normalisation est abaissé à 10⁻³⁰⁰ pour ne pas masquer les violations à très petite échelle.
 
 Cette modification renforce le diagnostic numérique ; elle ne transforme pas le résidu flottant en preuve formelle. La CI doit encore confirmer l'absence de régression sur l'ensemble des scénarios.
