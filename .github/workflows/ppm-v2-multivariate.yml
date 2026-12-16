@@ -27,7 +27,8 @@ jobs:
       - name: Run PPM V2 unit tests
         run: python -m unittest research_architecture.predictive_mathematics.tests.test_multivariate_engine -v
       - name: Run weighted cross-sectional holdout tests
-        run: python -m unittest research_architecture.predictive_mathematics.tests.test_cross_sectional_engine -v\n      - name: Run PPM V2 DGP falsification suite
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_cross_sectional_engine -v
+      - name: Run PPM V2 DGP falsification suite
         run: python research_architecture/predictive_mathematics/multivariate_engine.py --n 180 --seeds 10 --step 10 --output artifacts/ppm_v2_multivariate.json
       - name: Upload synthetic benchmark
         uses: actions/upload-artifact@v4
