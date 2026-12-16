@@ -204,3 +204,14 @@ Dans l'archive 2020–2024, les corrélations de Spearman pondérées sont néga
 Cette convergence fournit une preuve externe partielle d'une relation entre capacités de traitement de l'information financière et dispersion des anticipations. Elle ne constitue pas une réplication exacte de la CES, ni de WPIV H1/H2. La SCE est américaine, Q9_iqr n'est pas l'entropie CES, les questions de connaissance sont posées aux nouveaux répondants, et les erreurs-types HC3/bootstrap ne reproduisent pas entièrement le plan de sondage. Aucun effet causal n'est identifié.
 
 Le rapport complet et les limites figurent dans `docs/NYFED_SCE_EXTERNAL_BRIDGE_RUN_49724893316.md`. Ce résultat renforce la plausibilité d'un sous-mécanisme de Psychobusiness ; il ne valide ni un construit global ni un indice composite.
+
+
+### 18.6. Sensibilité aux panels dynamiques
+
+Le run 49724872292 a testé l'omission du résultat retardé et plusieurs spécifications différence-GMM Arellano–Bond sur le même échantillon complet M3 (140 352 observations, 13 475 répondants). L'alignement du retard est vérifié sur 113 053 paires consécutives.
+
+Dans le modèle à effets fixes sans C6120_t, le coefficient pondéré de l'entropie devient plus négatif (β = −0,324) mais reste non significatif (p = 0,085). Le modèle non pondéré devient significatif (β = −0,437 ; p = 0,008), ce qui confirme une sensibilité à la pondération. Le désaccord collectif reste non significatif.
+
+Quatre des cinq spécifications GMM échouent au test AR(2) ou au test de Hansen. La seule spécification dont les diagnostics ne rejettent pas ces conditions utilise deux retards du résultat ; elle ne soutient ni l'entropie (p = 0,772), ni le désaccord (p = 0,771). Elle est en outre non pondérée, car l'implémentation GMM ne prend pas en charge WGT.
+
+La sensibilité dynamique ne renverse donc pas la conclusion française : H1 et H2 ne sont pas soutenues dans les estimations pondérées gelées, et aucune causalité n'est identifiée. Le rapport complet est `docs/WPIV_DYNAMIC_PANEL_BIAS_RUN_49724872292.md`.
