@@ -85,15 +85,9 @@ def _rebuild_rows(rows, sampled_vectors):
     return drawn
 
 
-def draw_psychometric_panel(rows, covariance_by_time, *, rng):
-    """Draw indicators with 3x3 within-time covariance and independent times."""
-    if len(rows) != len(covariance_by_time):
-        raise ValueError("one covariance matrix is required for each time row")
+def _draw_time_independent(rows, lower_matrices, rng):
     sampled_vectors = []
-    for row, covariance in zip(rows, covariance_by_time):
-        if len(covariance) != 3:
-            raise ValueError("each time-specific covariance matrix must be 3x3")
-        lower = _cholesky_psd(covariance)
+    for row, lower in zip(rows, lower_matrices):
         z = [rng.gauss(0.0, 1.0) for _ in range(3)]
         means = [float(getattr(row, field)) for field in PSYCHOMETRIC_FIELDS]
         sampled_vectors.append([
@@ -103,12 +97,20 @@ def draw_psychometric_panel(rows, covariance_by_time, *, rng):
     return _rebuild_rows(rows, sampled_vectors)
 
 
-def draw_psychometric_panel_joint(rows, joint_covariance, *, rng):
-    """Draw indicators from a joint 3T covariance, preserving cross-time errors."""
+def draw_psychometric_panel(rows, covariance_by_time, *, rng):
+    """Draw indicators with 3x3 within-time covariance and independent times."""
+    if len(rows) != len(covariance_by_time):
+        raise ValueError("one covariance matrix is required for each time row")
+    lower_matrices = []
+    for covariance in covariance_by_time:
+        if len(covariance) != 3:
+            raise ValueError("each time-specific covariance matrix must be 3x3")
+        lower_matrices.append(_cholesky_psd(covariance))
+    return _draw_time_independent(rows, lower_matrices, rng)
+
+
+def _draw_joint_from_lower(rows, lower, rng):
     dimension = 3 * len(rows)
-    if len(joint_covariance) != dimension:
-        raise ValueError("joint covariance dimension must equal 3 times number of rows")
-    lower = _cholesky_psd(joint_covariance)
     means = [
         float(getattr(row, field))
         for row in rows
@@ -124,6 +126,15 @@ def draw_psychometric_panel_joint(rows, joint_covariance, *, rng):
         for index in range(0, dimension, 3)
     ]
     return _rebuild_rows(rows, sampled_vectors)
+
+
+def draw_psychometric_panel_joint(rows, joint_covariance, *, rng):
+    """Draw indicators from a joint 3T covariance, preserving cross-time errors."""
+    dimension = 3 * len(rows)
+    if len(joint_covariance) != dimension:
+        raise ValueError("joint covariance dimension must equal 3 times number of rows")
+    lower = _cholesky_psd(joint_covariance)
+    return _draw_joint_from_lower(rows, lower, rng)
 
 
 def _propagate(
@@ -220,13 +231,14 @@ def propagate_psychometric_uncertainty(
     if covariance_by_time is not None:
         if len(rows) != len(covariance_by_time):
             raise ValueError("one covariance matrix is required for each time row")
+        lower_matrices = []
         for matrix in covariance_by_time:
             if len(matrix) != 3:
                 raise ValueError("each time-specific covariance matrix must be 3x3")
-            _cholesky_psd(matrix)
+            lower_matrices.append(_cholesky_psd(matrix))
         return _propagate(
             rows,
-            lambda rng: draw_psychometric_panel(rows, covariance_by_time, rng=rng),
+            lambda rng: _draw_time_independent(rows, lower_matrices, rng),
             n_draws=n_draws,
             seed=seed,
             min_train=min_train,
@@ -239,10 +251,10 @@ def propagate_psychometric_uncertainty(
     dimension = 3 * len(rows)
     if len(joint_covariance) != dimension:
         raise ValueError("joint covariance dimension must equal 3 times number of rows")
-    _cholesky_psd(joint_covariance)
+    lower = _cholesky_psd(joint_covariance)
     return _propagate(
         rows,
-        lambda rng: draw_psychometric_panel_joint(rows, joint_covariance, rng=rng),
+        lambda rng: _draw_joint_from_lower(rows, lower, rng),
         n_draws=n_draws,
         seed=seed,
         min_train=min_train,
