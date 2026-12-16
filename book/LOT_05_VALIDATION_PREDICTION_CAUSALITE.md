@@ -79,7 +79,9 @@ Une validation leave-one-country-out entraîne le modèle sur dix pays et prédi
 
 Le protocole doit comparer un modèle démographique à un modèle ajoutant les variables Psychobusiness. Une comparaison au seul niveau moyen des dix pays d'entraînement est une référence naïve et ne suffit pas pour démontrer une valeur ajoutée. Les performances par pays doivent être rapportées, avec les tailles d'échantillon et l'incertitude.
 
-Le script du dépôt a été renforcé pour comparer explicitement trois modèles : moyenne pondérée d'entraînement, démographie seule, puis démographie + prédicteurs Psychobusiness. Les résultats de cette version doivent être audités avant toute conclusion.
+Le run 49725489963 a exécuté cette comparaison sur 19 272 cas complets de la vague 81, en laissant chaque pays entièrement hors de l'entraînement. Le modèle démographie + variables Psychobusiness améliore le (R^2) pondéré par rapport au modèle démographique seul pour quatre issues sur six : anticipation des prix (+0,0284), incertitude prix (+0,0215), incertitude immobilière (+0,0170) et incertitude revenus (+0,0166). Il ne l'améliore pas pour l'anticipation immobilière (−0,0021) ni l'anticipation de revenus (−0,0003). Les métriques MAE suivent une tendance comparable. Le rapport complet est `docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md`.
+
+Ce résultat constitue une preuve de transport géographique interne au dispositif CES pour certaines issues, au-delà des caractéristiques démographiques. Il n'est pas une validation indépendante, les différences de performance n'ont pas encore d'intervalles d'incertitude, et les MAM restent des approximations. Il ne valide pas directement les mesures WPIV (U_{it}) et (D_{gt}).
 
 ## Chapitre 23 — Réplications indépendantes et validation externe
 
