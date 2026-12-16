@@ -114,8 +114,9 @@ class MultivariateEngineTests(unittest.TestCase):
         fitted = _fit_multitask_group_lasso(
             rows[:90], features, ("outcome_economic", "outcome_financial"), 1.0
         )
-        self.assertTrue(fitted[-1], "solver must report convergence")
-        self.assertLessEqual(fitted[-2], 2000)
+        self.assertTrue(fitted[-2], "solver must report convergence")
+        self.assertLessEqual(fitted[-3], 2000)
+        self.assertLessEqual(fitted[-1], 1e-6)
         predictions = _predict_multitask(rows[90], features, fitted)
         self.assertEqual(len(predictions), 2)
         self.assertTrue(all(abs(value) < 1e-8 for row in fitted[4] for value in row))
@@ -128,8 +129,9 @@ class MultivariateEngineTests(unittest.TestCase):
         fitted = _fit_multitask_group_lasso(
             rows[:13], features, ("outcome_economic", "outcome_financial"), 0.3
         )
-        self.assertTrue(fitted[-1], "solver must report convergence under collinearity and p>n")
-        self.assertLessEqual(fitted[-2], 2000)
+        self.assertTrue(fitted[-2], "solver must report convergence under collinearity and p>n")
+        self.assertLessEqual(fitted[-3], 2000)
+        self.assertLessEqual(fitted[-1], 1e-6)
         self.assertTrue(all(isinstance(value, float) for row in fitted[4] for value in row))
 
     def test_deterministic_suite_contract(self):
