@@ -1,0 +1,40 @@
+name: Psychobusiness six-lot book assembly
+
+on:
+  push:
+    branches: ["research/psychobusiness-science-book-v1"]
+    paths:
+      - "book/LOT_*.md"
+      - "scripts/assemble_psychobusiness_book.py"
+      - ".github/workflows/psychobusiness-book-assembly.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: psychobusiness-book-assembly-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  assemble-manuscript:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout manuscript branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Assemble all six lots
+        run: python scripts/assemble_psychobusiness_book.py
+
+      - name: Upload consolidated Markdown draft
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-six-lot-manuscript-draft
+          path: book/PSYCHOBUSINESS_MANUSCRIPT_DRAFT.md
+          if-no-files-found: error
+          retention-days: 30
