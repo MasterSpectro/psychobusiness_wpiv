@@ -1,4 +1,4 @@
-# Registre bibliographique vérifié — Psychobusiness
+# Registre bibliographique vérifié — Psychobusiness (chapitres 2 et 3)
 
 ## Chapitre 2 : références contrôlées au niveau des métadonnées
 
