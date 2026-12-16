@@ -24,7 +24,8 @@ class MultivariateEngineTests(unittest.TestCase):
         both = evaluate_multivariate(rows, min_train=30, step=5)
         self.assertEqual(one["outcome_dimension"], "one_or_multiple_outcomes_scored_separately")
         self.assertIn("outcome_economic", one["models"]["M1_MACRO_PLUS_PSYCH_VECTOR"])
-        self.assertNotIn("outcome_financial", one["models"]["M1_MACRO_PLUS_PSYCH_VECTOR"])\n        self.assertNotIn("normalized_joint_rmse", one["models"]["M1_MACRO_PLUS_PSYCH_VECTOR"])
+        self.assertNotIn("outcome_financial", one["models"]["M1_MACRO_PLUS_PSYCH_VECTOR"])
+        self.assertNotIn("normalized_joint_rmse", one["models"]["M1_MACRO_PLUS_PSYCH_VECTOR"])
         self.assertIn("outcome_financial", both["models"]["M1_MACRO_PLUS_PSYCH_VECTOR"])
         self.assertEqual(both["predictor_dimension"], "multivariate_vector_and_single_feature_ablations")
 
