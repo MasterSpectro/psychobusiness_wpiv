@@ -85,3 +85,13 @@ Le module accepte désormais une matrice de covariance 3T×3T pour préserver le
 La CI de l'extension V1.4 a réussi (run `49765063130`) ; artifact synthétique `16983375465` (30 cellules, 900 tirages).
 
 Nouvelle exécution complète V1.1 : run `49764178491` réussi ; artifact `16982848205` (SHA-256 `646e685fb8852bb90d79afc4ab60b99f9e918833667394fbf5af6302ca1fe6e7`).
+
+
+## PPM V1.5 — hypotheses alternatives et falsification
+
+- `predictive_mathematics/alternative_hypotheses.py`: DGP séparés pour nul, effet moyen, seuil asymétrique, interaction contexte-psychologie, rupture de régime et état psychologique retardé.
+- `predictive_mathematics/tests/test_alternative_hypotheses.py`: reproductibilité, échantillons de prévision communs, contrats de modèles et contrôle nul.
+- `../docs/PPM_ALTERNATIVE_HYPOTHESES_V1.md`: hypothèses concurrentes, critères d'abandon, protocole de comparaison et références méthodologiques.
+- `.github/workflows/ppm-alternative-hypotheses.yml`: CI dédiée avec tests et benchmark multi-graines.
+  
+Le banc V1.5 n'est qu'un falsificateur logiciel synthétique. Il ne démontre aucun mécanisme psychologique réel. La prochaine étape est de comparer ces candidats sur un jeu réel horodaté, avec plan d'enquête documenté et validation temporelle/géographique indépendante. Aucun modèle ne doit être retenu si son avantage disparaît face à la persistance ou à M0.
