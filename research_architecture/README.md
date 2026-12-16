@@ -41,3 +41,15 @@ The bibliographic review distinguishes metadata checks from full-text review. A 
 ## Change-control rule
 
 Changes to the scientific foundation must be versioned and reviewed. Empirical results, exploratory findings and theoretical proposals must remain separately labelled. Existing WPIV/CES analyses are maintained in their own workstreams and are not silently rewritten by this architecture.
+
+
+## PPM V1.1 — sensitivity and holdout
+
+- `predictive_mathematics/sensitivity_benchmark.py`: effect-size × measurement-noise grid, denser rolling origins, naive/M0–M3 incremental gains, and a strict final chronological holdout.
+- `tests/test_sensitivity_benchmark.py`: deterministic smoke tests for the grid and holdout.
+- `tests/test_forecast_engine.py`: tests for effect/noise controls and chronological separation.
+- `tests/test_survey_weighted_ols.py`: tests for unregularized WLS by default and an explicitly requested ridge penalty.
+- `predictive_mathematics/PPM_PROTOCOL_V1.md` §10: protocol for the new sensitivity and final-holdout checks.
+- `.github/workflows/ppm-sensitivity-benchmark.yml`: dedicated CI run; its definition is also registered on `main` so pushes to this PPM branch can trigger it.
+
+The new sensitivity run is a synthetic software stress test. It does not establish predictive validity on real survey data. Survey-weighted inference remains blocked until the full sample design (weights, strata, PSUs/replicate weights and nonresponse adjustments) is available.
