@@ -31,6 +31,22 @@ class SelectionStabilityTests(unittest.TestCase):
         self.assertLessEqual(cell["mean_pairwise_jaccard"], 1.0)
         self.assertEqual(len(first["configuration_sha256"]), 64)
 
+    def test_latent_proxies_are_not_scored_as_direct_support(self):
+        result = run_selection_stability(
+            n=90,
+            seeds=2,
+            base_seed=2718,
+            scenarios=("shared_signal", "independent_dimensions"),
+            penalty_ratios=(0.3,),
+        )
+        latent, direct = result["cells"]
+        self.assertEqual(latent["support_type"], "latent_proxy_set_not_direct_support")
+        self.assertIsNone(latent["psychological_support_recall"])
+        self.assertIsNone(latent["psychological_false_positive_rate"])
+        self.assertEqual(direct["support_type"], "direct_observed_support")
+        self.assertIsNotNone(direct["psychological_support_recall"])
+        self.assertIsNone(direct["psychological_false_positive_rate"])
+
     def test_rejects_invalid_stability_design(self):
         with self.assertRaises(ValueError):
             run_selection_stability(n=79, seeds=2)
