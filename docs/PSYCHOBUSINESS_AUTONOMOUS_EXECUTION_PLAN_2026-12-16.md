@@ -331,3 +331,8 @@ Rapport détaillé : `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md`. Re
 L'audit documentaire `docs/EHCVM_CROSSWAVE_CRITICAL_AUDIT_2026-12-16.md` identifie les préalables non satisfaits : comparabilité sémantique des questionnaires, clés ménage/vague différentes entre éditions, correspondance officielle des grappes, provenance des poids, strates et variance, comparabilité de pcexp/zref/déflateurs et attrition. Les microdonnées n'ont pas été téléchargées ni analysées.
 
 Correction logicielle : le contrat EHCVM2 bloquait désormais l'analyse si les champs poids et hhweight, lorsqu'ils sont tous deux présents, contiennent des valeurs contradictoires. Deux tests couvrent les alias identiques et conflictuels. Cette règle ne prouve pas que les champs sont des alias sémantiquement interchangeables ; la documentation officielle doit le confirmer.
+
+
+### Précision documentaire EHCVM et contrat strict du poids
+
+La consultation des dictionnaires officiels montre que s20q00 n'a pas la même description : « code ID du répondant » en EHCVM1, répondant « choisi de façon aléatoire » en EHCVM2. Cette différence potentielle de sélection des répondants est désormais consignée dans l'audit EHCVM. EHCVM2 identifie précisément le poids officiel `poids` comme « PS poids de sondage lissé pop_2022 » ; le contrat exige ce champ et n'accepte plus hhweight seul comme alias. Les microdonnées restent non téléchargées et non analysées.
