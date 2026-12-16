@@ -1,4 +1,4 @@
-"""Schema and design-admissibility checks for EHCVM Togo 2021-22.
+"""Schema and design-admissibility checks for household-level EHCVM Togo 2021-22.
 
 This module validates caller-supplied in-memory records only. It never reads,
 downloads, writes, or exports microdata. Reports contain aggregate diagnostics
