@@ -18,6 +18,9 @@ Le catalogue World Bank documente également l'EHCVM Togo 2018–2019 (référen
 `s20q01` à `s20q06`. Les libellés publics montrent une correspondance directe avec les variables 2021–2022 `s20aq01` à `s20aq06) : perception du pays pauvre, niveau de vie compte tenu du revenu, comparaison aux voisins, comparaison à la capitale, rang subjectif et montant minimum pour une vie décente.
 
 Les deux éditions partagent donc un noyau de questions qui rend possible une **réplication temporelle**. Toutefois, il ne faut pas qualifier les deux échantillons d'indépendants au sens strict : l'édition 2021–2022 revisite les mêmes grappes et cherche à réinterroger les ménages de 2018–2019 lorsqu'ils sont retrouvés, avec complément des ménages manquants. Le statut de panel doit être établi à partir des identifiants `grappe`, `menage`, `panel` et `vague` dans les fichiers autorisés.
+ 
+**Alerte de comparabilité sur `s20q06/s20aq06` :** le dictionnaire 2018–2019 affiche une étendue de 50 à 1 000 000 000 FCFA, tandis que le dictionnaire 2021–2022 affiche 2 500 à 6 000 000 FCFA. Ces plages documentaires ne prouvent pas à elles seules une erreur, mais signalent un risque majeur d'unités, de valeurs extrêmes ou de règles de saisie/nettoyage différentes. Ne jamais comparer directement les montants bruts sans vérifier les questionnaires, unités, prix de référence, déflateurs et distributions des microdonnées autorisées. La règle de traitement des valeurs extrêmes doit être fixée avant analyse.
+
 
 ## 2. Fichiers et variables documentés
 
