@@ -336,3 +336,8 @@ La correction dans `research/ppm-v2-kkt-small-signal-fix` :
 - ajoute des tests adversariaux sur des gradients de l'ordre de 10⁻¹⁰ et 10⁻²⁰ ; le plancher numérique de normalisation est abaissé à 10⁻³⁰⁰ pour ne pas masquer les violations à très petite échelle.
 
 Cette modification renforce le diagnostic numérique ; elle ne transforme pas le résidu flottant en preuve formelle. La CI doit encore confirmer l'absence de régression sur l'ensemble des scénarios.
+
+
+### 19.1 Classification des groupes actifs de très faible norme
+
+Un second cas limite concernait le seuil absolu de 10⁻¹² utilisé pour distinguer les groupes actifs des groupes nuls dans le contrôle KKT. Un coefficient non nul mais très petit pouvait être classé comme nul ; le test de sous-gradient d'un groupe nul ne vérifie alors plus la direction du sous-gradient exigée pour un groupe actif. La correction classe comme actif tout groupe dont la norme calculée est strictement positive (les groupes exactement nuls issus du seuillage proximal restent nuls). Un test construit un groupe actif de norme 10⁻¹⁴ dont la direction viole la stationnarité et vérifie que le résidu la détecte.
