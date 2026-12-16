@@ -91,6 +91,16 @@ Le résultat utile est méthodologique : le benchmark détecte les effets qu'il 
 
 Le prototype WLS applique des poids de cas et rapporte la taille effective de Kish. Il ne prend pas encore en charge l'inférence fondée sur un plan complexe : strates, unités primaires, poids répliqués, corrections de population finie et non-réponse. Aucune erreur-type ou aucun intervalle de confiance d'enquête réelle ne doit être publié à partir de ce prototype.
 
-La prochaine extension PPM sera une interface explicite pour les poids répliqués et leurs facteurs de variance, sans inventer de schéma BRR, jackknife ou bootstrap à la place des métadonnées propres à une enquête. La propagation de l'incertitude psychométrique, les intervalles prédictifs, la calibration et la validation sur données réelles restent à développer.
+## V1.2 — interface de variance par poids répliqués
+
+L'interface est maintenant implémentée dans `research_architecture/survey_design/replicate_variance.py`. Elle calcule une covariance générique à partir des estimations répliquées, mais exige que le plan fournisse explicitement le facteur global, les facteurs par réplication, la convention de centrage et le nom du schéma. Elle ne devine pas les facteurs BRR, Fay-BRR, jackknife ou bootstrap.
+
+- Workflow ciblé : run `49745545137`, terminé avec succès.
+- Tests de la formule de covariance, des deux conventions de centrage, de la validation des métadonnées et de l'intégration WLS : succès.
+- Test de régression du WLS par poids de cas : succès.
+
+Cette interface ne produit pas encore de degrés de liberté, de valeurs critiques, de p-values ou d'intervalles de confiance. Elle n'a pas été branchée à des poids répliqués officiels ; elle valide uniquement le contrat logiciel.
+
+Les prochaines étapes sont l'intégration de métadonnées de plan réelles, la propagation de l'incertitude psychométrique, les intervalles prédictifs, la calibration et la validation sur données réelles.
 
 La PR de travail reste non fusionnée ; aucun merge n'a été effectué.
