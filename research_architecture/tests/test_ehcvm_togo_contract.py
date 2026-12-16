@@ -78,6 +78,31 @@ class EHCVMContractTests(unittest.TestCase):
         self.assertEqual(report["status"], "blocked_schema_or_join_failure")
         self.assertIn("menage", report["missing_required_columns"]["weights"])
 
+    def test_conflicting_weight_aliases_block_analysis(self):
+        subjective, welfare, weights = fixture_tables()
+        for row in weights:
+            row["hhweight"] = row["poids"] * 10
+        report = validate_ehcvm_tables(
+            subjective_rows=subjective,
+            welfare_rows=welfare,
+            weight_rows=weights,
+        )
+        self.assertEqual(report["status"], "blocked_schema_or_join_failure")
+        self.assertIn("conflicting_weight_alias_values", report["structural_blockers"])
+        self.assertEqual(report["weight_alias_conflict_count"], 2)
+
+    def test_identical_weight_aliases_are_accepted(self):
+        subjective, welfare, weights = fixture_tables()
+        for row in weights:
+            row["hhweight"] = row["poids"]
+        report = validate_ehcvm_tables(
+            subjective_rows=subjective,
+            welfare_rows=welfare,
+            weight_rows=weights,
+        )
+        self.assertEqual(report["status"], "exploratory_weighted_analysis_candidate")
+        self.assertEqual(report["weight_alias_conflict_count"], 0)
+
     def test_invalid_subjective_category_requires_data_quality_review(self):
         subjective, welfare, weights = fixture_tables()
         subjective[0]["s20aq02"] = 99
