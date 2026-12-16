@@ -203,7 +203,7 @@ def _fit_multitask_group_lasso(rows, features, targets, penalty_ratio):
     accelerated = [[0.0]*q for _ in range(p)]
     momentum = 1.0
     iterations = 0
-    for iteration in range(1, 801):
+    for iteration in range(1, 301):
         residual = [[sum(x[i][j]*accelerated[j][k] for j in range(p))-y[i][k]
                      for k in range(q)] for i in range(n)]
         grad = [[sum(x[i][j]*residual[i][k] for i in range(n))/n
@@ -224,7 +224,7 @@ def _fit_multitask_group_lasso(rows, features, targets, penalty_ratio):
                         for k in range(q)] for j in range(p)]
         beta, momentum = updated, next_momentum
         iterations = iteration
-        if delta/scale < 1e-7:
+        if delta/scale < 1e-6:
             break
     return xmean, xscale, ymean, yscale, beta, lam, iterations
 
