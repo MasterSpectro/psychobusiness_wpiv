@@ -202,6 +202,15 @@ def run_selection_stability(
         "selection_threshold": selection_threshold,
         "features": list(features),
         "targets": list(targets),
+        "estimators": [
+            "multi_task_group_lasso_row_l2",
+            "independent_single_task_lasso_coordinate_descent",
+        ],
+        "group_lasso_penalty_rule": "ratio_times_joint_row_l2_lambda_max",
+        "independent_lasso_penalty_rule": "ratio_times_target_specific_l1_lambda_max",
+        "selection_rule": "coefficient_magnitude_above_selection_threshold",
+        "group_lasso_kkt_tolerance": 1e-6,
+        "independent_lasso_kkt_tolerance": 1e-7,
     }
     config_hash = sha256(
         json.dumps(config, sort_keys=True, separators=(",", ":")).encode("utf-8")
