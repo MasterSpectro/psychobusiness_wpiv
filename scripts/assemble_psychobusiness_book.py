@@ -32,14 +32,24 @@ def main() -> None:
 
     parts = []
     toc = []
+    bibliography_path = BOOK / "BIBLIOGRAPHIE_GENERALE.md"
+    if not bibliography_path.is_file():
+        raise FileNotFoundError("Missing consolidated bibliography: book/BIBLIOGRAPHIE_GENERALE.md")
     for name in LOTS:
         text = (BOOK / name).read_text(encoding="utf-8").strip()
+        # The final assembler replaces per-lot reference lists with one deduplicated bibliography.
+        reference_start = text.find("\n## Références")
+        if reference_start >= 0:
+            text = text[:reference_start].rstrip()
         if not text:
             raise ValueError(f"Manuscript lot is empty: {name}")
         parts.append(text)
         for line in text.splitlines():
             if line.startswith("## Chapitre ") or line.startswith("## Annexe "):
                 toc.append(line[3:])
+
+    bibliography = bibliography_path.read_text(encoding="utf-8").strip()
+    toc.append("Bibliographie générale")
 
     front_matter = """# Psychobusiness
 
@@ -66,7 +76,7 @@ Ce document consolide les six lots de rédaction. Il demeure un manuscrit de tra
 """
     output = (ROOT / args.output).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(front_matter + "\n\n---\n\n".join(parts) + "\n", encoding="utf-8")
+    output.write_text(front_matter + "\n\n---\n\n".join(parts) + "\n\n---\n\n" + bibliography + "\n", encoding="utf-8")
     print(f"Assembled {len(LOTS)} lots and {len(toc)} headings into {output.relative_to(ROOT)}")
 
 
