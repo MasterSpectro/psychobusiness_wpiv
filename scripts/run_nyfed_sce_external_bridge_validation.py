@@ -151,3 +151,7 @@ def main():
  print(json.dumps({"status":"nyfed_sce_external_partial_bridge_validation",
    "datasets":[{"source":x["source"],"n":x.get("unique_new_respondents_complete_qnum"),"error":x.get("error")} for x in results]}))
 if __name__=="__main__":main()
+
+
+# Reproducibility note: this analysis is exploratory unless its protocol and
+# external validation criteria have been independently registered and reviewed.
