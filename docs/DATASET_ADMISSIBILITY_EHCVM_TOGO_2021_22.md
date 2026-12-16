@@ -48,13 +48,22 @@ Les métadonnées du catalogue indiquent :
 - réutilisation des grappes de l'enquête 2018/19 et répartition de l'échantillon en deux groupes de vague ;
 - identifiant de grappe `grappe` et poids `poids` documentés dans le fichier de pondérations.
 
-**Strates : non validées à ce stade.** Les champs région (`s00q01`) et milieu (`s00q04`) existent, mais ils ne doivent pas être combinés automatiquement pour reconstruire une variable de strate. Le champ `s00q06` décrit comme numéro de strate apparaît dans le dictionnaire du fichier de conversion des unités/prix de marché ; cela ne prouve pas qu'il s'agit de la strate du plan de sondage des ménages. Il faut obtenir et vérifier la documentation officielle du plan de sondage ménage et les éventuelles variables de variance/poids de réplication.
+**Nombre de strates : 11 (métadonnée UEMOA confirmée) ; champ de strate ménage : non identifié dans le dictionnaire public du fichier de pondérations.** Le catalogue central UEMOA indique explicitement 11 strates pour l'EHCVM2 Togo. Une copie du document d'information de base de l'EHCVM2 décrit le plan comme stratifié à deux degrés et indique que la strate est la combinaison région/milieu ; elle décrit aussi les 540 grappes, les 12 ménages par grappe et la revisite des mêmes grappes en 2021/22. Cependant, la variable de strate ménage n'apparaît pas dans le dictionnaire World Bank v02 du fichier `ehcvm_ponderations_tgo2021`, qui liste `grappe`, `menage`, `poids`, région, préfecture, milieu et panel. Le champ `s00q06` « numéro de strate » apparaît dans le dictionnaire du fichier NSU/prix ; il ne doit pas être réutilisé comme strate ménage.
+
+Le nombre de strates et la définition documentaire sont donc connus, mais **la variable opérationnelle à appliquer aux observations ménage doit encore être rapprochée de la version exacte du document officiel et des microdonnées autorisées**. Ne pas reconstruire la strate tant que cette correspondance n'est pas confirmée. La documentation de base décrit le poids comme `hhweight`, alors que le dictionnaire World Bank v02 nomme la variable de pondération `poids` ; le choix et l'équivalence des champs doivent également être vérifiés sur la version téléchargée.
 
 En conséquence :
 - aucun écart-type, intervalle de confiance ou test de significativité de type sondage complexe ne sera publié tant que les strates et les détails de variance n'auront pas été confirmés ;
 - `grappe` et `poids` ne suffisent pas, seuls, à déclarer une inférence design-based complète ;
 - les vagues, identifiants panel, unités d'observation et règles de suivi des ménages doivent être vérifiés avant toute analyse longitudinale ;
 - aucun identifiant de ménage ou de répondant ne sera publié dans le dépôt.
+
+### Sources complémentaires sur le plan de sondage
+
+Le catalogue central UEMOA indique 11 strates pour l'EHCVM2 Togo (6462 ménages, 28815 individus). La copie consultée du document d'information de base de l'EHCVM2 (septembre 2023) décrit la strate comme la combinaison région/milieu et le plan de panel par grappes. Cette copie est hébergée par Scribd et doit être remplacée ou authentifiée par une copie institutionnelle INSEED/UEMOA avant de l'utiliser comme preuve opérationnelle. Références :
+- Catalogue central UEMOA : https://phmecv.uemoa.int/nada/index.php/catalog/
+- Fiche EHCVM2 Togo : https://phmecv.uemoa.int/nada/index.php/catalog/66
+- Copie documentaire à authentifier : https://fr.scribd.com/document/829694838/qsdf
 
 ## 4. Protocole empirique proposé — à pré-enregistrer après accès
 
