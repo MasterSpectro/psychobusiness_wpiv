@@ -85,6 +85,28 @@ class MultivariateEngineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate_multivariate(invalid, min_train=30)
 
+
+    def test_rejects_unverifiable_or_misaligned_lag_provenance(self):
+        rows = generate_multivariate_panel(n=90, seed=51, scenario="cross_lag")
+        missing_source = [
+            replace(row, lag_source_time=None) if i == 12 else row
+            for i, row in enumerate(rows)
+        ]
+        with self.assertRaises(ValueError):
+            evaluate_multivariate(missing_source, min_train=30, step=10)
+        wrong_source = [
+            replace(row, lag_source_time=rows[i-2].time) if i == 12 else row
+            for i, row in enumerate(rows)
+        ]
+        with self.assertRaises(ValueError):
+            evaluate_multivariate(wrong_source, min_train=30, step=10)
+        wrong_value = [
+            replace(row, lag_confidence=row.lag_confidence + 0.25) if i == 12 else row
+            for i, row in enumerate(rows)
+        ]
+        with self.assertRaises(ValueError):
+            evaluate_multivariate(wrong_value, min_train=30, step=10)
+
     def test_rejects_invalid_panel_and_target(self):
         with self.assertRaises(ValueError):
             generate_multivariate_panel(n=20, scenario="null")
