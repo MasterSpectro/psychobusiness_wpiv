@@ -74,3 +74,7 @@ def main():
  print(json.dumps({"status":report["status"],"nobs":len(x),"respondents":int(x.a0010.nunique()),
   "waves":int(x.wave.nunique()),"output":str(out.relative_to(ROOT))},indent=2))
 if __name__=="__main__":main()
+
+
+# Reproducibility note: this analysis is exploratory unless its protocol and
+# external validation criteria have been independently registered and reviewed.
