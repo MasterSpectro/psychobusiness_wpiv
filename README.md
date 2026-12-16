@@ -144,3 +144,35 @@ Le pipeline ESS11 peut être lancé manuellement via GitHub Actions. Après conn
 - [Manuscrit WPIV](manuscript/WPIV_manuscript_working_draft.md) — article confirmatoire français avec extensions internationales exploratoires.
 - [Manuscrit Psychobusiness multivarié](manuscript/PSYCHOBUSINESS_CES_MULTIVARIATE.md) — architecture empirique modulaire, deux ponts interblocs et validation externe partielle NY Fed SCE.
 - [Audit de préparation à la publication des deux articles](docs/PUBLICATION_READINESS_TWO_ARTICLES.md) — critères de fermeture scientifique, reproductibilité, données et soumission. Les manuscrits restent des versions de travail tant que les portes indiquées ne sont pas toutes franchies.
+
+
+---
+
+## Scientific status — 16 December 2026
+
+Psychobusiness is being developed as a **modular, falsifiable empirical research programme**, not as a validated universal psychological scale or a causal theory.
+
+### Evidence currently supported
+
+- **Two cross-block CCA bridges:** country-stratified bootstrap (199 replicates per wave) supports two canonical associations across CES waves 73, 76 and 81. Leave-one-country-out CCA keeps both directions positive in all 11 countries across the three waves.
+- **Partial predictive value of Background variables:** temporal holdout and leave-one-country-out tests show that some Background characteristics improve prediction of selected Monthly expectation outcomes beyond simple baselines.
+- **Partial external bridge:** NY Fed Survey of Consumer Expectations data show a relationship between financial knowledge/numeracy and subjective inflation uncertainty, using measures different from the CES WPIV variables.
+
+### Results that remain unsupported
+
+- French confirmatory WPIV H1 and H2 are not supported in the frozen weighted specification.
+- The WPIV M0–M3 temporal holdout shows no material predictive gain.
+- Dynamic-panel sensitivity does not reverse the French null result.
+- The financial-knowledge four-item score has low internal consistency (KR-20 = 0.462).
+- Institutional-trust CFA/invariance diagnostics are mixed; a universal latent trust score is not established.
+- No causal effect, universal latent Psychobusiness construct, global index or universal typology is validated.
+
+### Current research documents
+
+- [Evidence dashboard](docs/PSYCHOBUSINESS_EVIDENCE_DASHBOARD_2026-12-16.md)
+- [Empirical synthesis](docs/PSYCHOBUSINESS_EMPIRICAL_SYNTHESIS.md)
+- [Research status and validation history](docs/PSYCHOBUSINESS_RESEARCH_STATUS_2026-12-10.md)
+- [Book plan and manuscript](book/README_PLAN.md)
+- [Consolidated scientific manuscript](https://github.com/MasterSpectro/psychobusiness_wpiv/blob/research/psychobusiness-science-book-v1/book/PSYCHOBUSINESS_MANUSCRIPT_DRAFT.md)
+
+**Interpretation rule:** reproducible code, statistically significant associations and predictive gains are distinct forms of evidence. None alone establishes causality or validates the entire Psychobusiness framework.
