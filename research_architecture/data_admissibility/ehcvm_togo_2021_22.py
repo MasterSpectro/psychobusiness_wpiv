@@ -149,6 +149,10 @@ def validate_ehcvm_tables(
         structural_blockers.append("duplicate_or_missing_household_keys")
     if not matched:
         structural_blockers.append("no_common_household_keys")
+    if any(unmatched_by_table.values()):
+        structural_blockers.append("unmatched_household_keys")
+    if missing_values["weights"].get("poids", 0):
+        structural_blockers.append("missing_weight_values")
     if any(
         count
         for table in invalid_values.values()
