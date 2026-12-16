@@ -8,7 +8,7 @@ Lorsqu'une personne est interrogée sur l'inflation future, elle peut donner une
 
 Une prévision ponctuelle, telle que « 4 % », renseigne sur une valeur centrale déclarée. Elle ne permet pas de savoir si le répondant considère 3,5 % et 4,5 % comme presque aussi plausibles, ou s'il juge possibles des résultats allant de 0 % à 12 %. Deux répondants ayant la même prévision ponctuelle peuvent donc présenter des distributions subjectives très différentes.
 
-Les anticipations probabilistes permettent d'observer une partie de cette distribution. Elles offrent une manière directe d'étudier les croyances sur les résultats futurs, plutôt que de les inférer uniquement à partir des choix réalisés (Manski, 2004). Leur qualité dépend toutefois de la compréhension du questionnaire et de la capacité du répondant à exprimer des probabilités.
+Les anticipations probabilistes permettent d'observer une partie de cette distribution. Elles offrent une manière directe d'étudier les croyances sur les résultats futurs, plutôt que de les inférer uniquement à partir des choix réalisés (Manski, 2004 ; Dominitz & Manski, 1997). Leur qualité dépend toutefois de la compréhension du questionnaire et de la capacité du répondant à exprimer des probabilités.
 
 ## 6.2. Définir l'événement et l'horizon
 
@@ -74,7 +74,7 @@ Pour une distribution discrète de probabilités p_k, l'entropie de Shannon est 
 
 Elle est maximale lorsque la probabilité est répartie uniformément entre les catégories et minimale lorsqu'une seule catégorie reçoit toute la masse.
 
-L'entropie dépend du nombre et de la définition des catégories. Modifier les intervalles peut modifier sa valeur, même si les croyances sous-jacentes sont proches. Comparer des entropies entre questionnaires ou pays exige donc une partition harmonisée ou une transformation justifiée.
+L'entropie dépend du nombre et de la définition des catégories, conformément à la formulation informationnelle de Shannon (1948). Modifier les intervalles peut modifier sa valeur, même si les croyances sous-jacentes sont proches. Comparer des entropies entre questionnaires ou pays exige donc une partition harmonisée ou une transformation justifiée.
 
 L'entropie n'est pas la variance. Une distribution peut présenter une variance élevée avec une forme très concentrée sur quelques valeurs éloignées, ou une entropie élevée avec une répartition plus uniforme dans un ensemble de catégories. Les deux mesures répondent à des questions différentes.
 
@@ -101,7 +101,7 @@ Une distribution subjective peut être évaluée lorsque le résultat futur devi
 
 Si des événements auxquels les répondants attribuent 70 % de probabilité se produisent environ 70 % du temps dans un ensemble suffisamment large de prévisions comparables, cela constitue un indice de calibration. Une seule prévision ne suffit pas à évaluer cette propriété.
 
-Les scores propres, tels que le score de Brier pour des événements binaires ou le score logarithmique pour des distributions probabilistes, permettent d'évaluer la qualité des prévisions tout en pénalisant les probabilités excessivement confiantes et incorrectes. Le choix du score dépend du format de la réponse et de la cible.
+Les scores propres, tels que le score de Brier pour des événements binaires ou le score logarithmique pour des distributions probabilistes, permettent d'évaluer la qualité des prévisions (Gneiting & Raftery, 2007) tout en pénalisant les probabilités excessivement confiantes et incorrectes. Le choix du score dépend du format de la réponse et de la cible.
 
 La calibration et la précision sont distinctes. Une prévision peut être bien calibrée mais peu informative si elle attribue toujours des probabilités proches de la fréquence moyenne. Une prévision peut être très informative dans certaines périodes et mal calibrée dans d'autres. Les deux aspects doivent être étudiés.
 
@@ -145,10 +145,11 @@ Les anticipations probabilistes donnent accès à une partie de la distribution 
 
 Psychobusiness doit utiliser ces mesures avec prudence : incertitude individuelle, désaccord collectif, entropie et variance ne sont pas des synonymes. Leur distinction rend les hypothèses plus précises et les modèles plus interprétables.
 
-## Références de travail à vérifier
+## Références bibliographiques — métadonnées vérifiées
 
-- Manski, C. F. (2004). Measuring expectations. *Econometrica*.
-- Dominitz, J., & Manski, C. F. (1997). Using expectations data to study subjective income expectations.
-- Giustinelli, P. (2016). Group decision making with subjective beliefs and characterized by conditional preferences.
-- Gneiting, T., & Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation.
-- Shannon, C. E. (1948). A mathematical theory of communication.
+- Dominitz, J., & Manski, C. F. (1997). Using expectations data to study subjective income expectations. *Journal of the American Statistical Association, 92*(439), 855–867. https://doi.org/10.1080/01621459.1997.10474041
+- Gneiting, T., & Raftery, A. E. (2007). Strictly proper scoring rules, prediction, and estimation. *Journal of the American Statistical Association, 102*(477), 359–378. https://doi.org/10.1198/016214506000001437
+- Manski, C. F. (2004). Measuring expectations. *Econometrica, 72*(5), 1329–1376. https://doi.org/10.1111/j.1468-0262.2004.00537.x
+- Shannon, C. E. (1948). A mathematical theory of communication. *The Bell System Technical Journal, 27*(3), 379–423. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
+
+Les métadonnées bibliographiques ont été contrôlées sur les pages éditeurs ou notices reconnues. Les textes intégraux n'ont pas tous été examinés ; les références ne valent pas revue systématique.
