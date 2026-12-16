@@ -117,6 +117,9 @@ def validate_global_findex_togo_records(
     ]
     if invalid_age or missing_age:
         quality_flags.append(f"age_quality:invalid={invalid_age}:missing={missing_age}")
+    for field, count in missing_values.items():
+        if count:
+            quality_flags.append(f"missing_responses:{field}:{count}")
 
     design_fields_present = bool(
         psu_field
