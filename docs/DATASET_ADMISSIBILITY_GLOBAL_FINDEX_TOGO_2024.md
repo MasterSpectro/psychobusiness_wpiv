@@ -68,6 +68,8 @@ Conséquences :
 
 Les effectifs et pourcentages affichés par le dictionnaire sont des nombres de cas du fichier, pas des estimations représentatives de la population.
 
+Les codes des covariables documentées sont : female (1 femme, 2 homme), emp_in (1 dans la population active, 2 hors population active), urbanicity (1 rural, 2 urbain), inc_q (quintiles 1–5). Ces variables ne sont donc pas toutes codées 0/1. Les indicateurs account_fin et dig_account sont codés 0/1, avec 0 regroupant No/DK/Ref dans le dictionnaire.
+
 ## 6. Protocole empirique candidat
 
 Question : les préoccupations financières (`fin45`) et la résilience subjective (`fin24a`, `fin24b`) apportent-elles une information prédictive supplémentaire sur les comportements d'épargne et d'emprunt, au-delà des caractéristiques socio-économiques ?
