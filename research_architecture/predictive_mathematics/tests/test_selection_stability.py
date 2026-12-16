@@ -40,6 +40,8 @@ class SelectionStabilityTests(unittest.TestCase):
             run_selection_stability(n=90, seeds=2, scenarios=("unknown",))
         with self.assertRaises(ValueError):
             run_selection_stability(n=90, seeds=2, penalty_ratios=(0.0,))
+        with self.assertRaises(ValueError):
+            run_selection_stability(n=90, seeds=2, selection_threshold=float("nan"))
 
 
 if __name__ == "__main__":
