@@ -4,7 +4,11 @@ on:
     branches: [main, "automation/**", "research/psychobusiness-multivariate-validation"]
     paths:
       - "config/**"
-      - "scripts/**"
+      - "scripts/run_wpiv.py"
+      - "scripts/economic_identification_diagnostics.py"
+      - "scripts/audit_cross_country.py"
+      - "scripts/run_cross_country.py"
+      - "scripts/__init__.py"
       - "wpiv/**"
       - "tests/**"
       - "requirements.txt"
@@ -12,6 +16,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+
+concurrency:
+  group: wpiv-pipeline-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   audit-and-describe:
     runs-on: ubuntu-latest
