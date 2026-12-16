@@ -48,6 +48,8 @@ class AlternativeHypothesisTests(unittest.TestCase):
         self.assertIn("frequency_mae_gain_positive_vs_M0",
                       null[0]["models"]["H_COMBINED"])
         self.assertIn("NAIVE_PERSISTENCE", null[0]["models"])
+        self.assertIn("mean_fallback_forecasts_to_M0",
+                      null[0]["models"]["H_REGIME"])
 
     def test_rejects_invalid_inputs(self):
         with self.assertRaises(ValueError):
