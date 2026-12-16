@@ -21,7 +21,7 @@ Audit des workflows déjà lancés sur le dépôt privé `MasterSpectro/psychobu
 | PPM incertitude psychométrique V1.3 | 49764206278 | `research/ppm-survey-weights-prototype` | tests, régression moteur, benchmark | 16982511640 |
 | PPM covariance temporelle conjointe V1.4 | 49765063130 | `research/ppm-survey-weights-prototype` | tests, régression moteur, benchmark | 16983375465 |
 
-Les artifacts WPIV, reviewer, CCA et temporal indiqués ci-dessus ont une expiration annoncée au 23 décembre 2026 ou au 15 janvier 2027 selon le run. Les artifacts PPM V1.1 expirent en janvier 2027 ; l'artifact PPM V1.3 expire le 16 mars 2027. Il faut télécharger et archiver localement les livrables nécessaires avant leur expiration.
+Les artifacts WPIV, reviewer, CCA et temporal indiqués ci-dessus ont une expiration annoncée au 23 décembre 2026 ou au 15 janvier 2027 selon le run. Les artifacts PPM V1.1 expirent en janvier 2027 ; les artifacts PPM V1.3 et V1.4 expirent le 16 mars 2027. Il faut télécharger et archiver localement les livrables nécessaires avant leur expiration.
 
 ## Détails de provenance sélectionnés
 
