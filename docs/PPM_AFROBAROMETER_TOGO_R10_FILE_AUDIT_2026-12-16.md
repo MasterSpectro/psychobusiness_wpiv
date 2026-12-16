@@ -107,3 +107,27 @@ Les 13 items sont présents avec des modalités textuelles ordonnées : « Pas d
 Il faut obtenir d'Afrobarometer la version officielle SPSS (.sav) ou un fichier technique complémentaire contenant les identifiants PSU/cluster et strates correspondant à cette version, ainsi que la syntaxe officielle du LPI si elle n'est pas intégralement disponible dans le codebook. Il faudra ensuite vérifier que les identifiants correspondent bien aux 1 200 lignes et à la version CSV dont l'empreinte est consignée ci-dessus.
 
 **Décision :** fichier authentifié comme structurellement exploitable pour audit descriptif et analyses transversales prudentes ; validation prédictive groupée par PSU et inférence respectant le plan d'échantillonnage restent bloquées. Aucune conclusion empirique sur la capacité prédictive de Psychobusiness n'est encore possible.
+
+
+## 8. Reproduction du Lived Poverty Index (LPI) — contrôle descriptif
+
+Le codebook officiel recode Q7A–Q7E en conservant les valeurs 0 à 4 et transforme toute autre modalité en valeur manquante système. Il calcule ensuite la moyenne arithmétique des cinq items, divisée par 5. La version catégorielle utilise les intervalles officiels : 0 ; 0,2–1,0 ; 1,2–2,0 ; 2,2–4,0. La syntaxe du codebook est reproduite en traitant les libellés textuels du CSV comme suit : « Jamais » = 0 ; « Juste 1 ou 2 fois » = 1 ; « Quelques fois » = 2 ; « Plusieurs fois » = 3 ; « Toujours » = 4 ; toutes les autres modalités sont manquantes. Le score est calculé uniquement si les cinq items sont renseignés, conformément à la formule arithmétique officielle (pas de moyenne partielle).
+
+Résultat sur ce CSV :
+- 1 192 répondants complets sur 1 200 ; 8 exclus du calcul du LPI pour non-réponse sur au moins un item.
+- Moyenne LPI non pondérée : 1,6755 ; écart-type : 0,8246 ; médiane : 1,6.
+- Catégories non pondérées : aucune pauvreté vécue 20 ; faible 284 ; modérée 545 ; élevée 343.
+- Moyenne pondérée `withinwt_hh` : 1,6875 ; moyenne pondérée `withinwt_ea` : 1,6739.
+
+Répartition catégorielle pondérée parmi les 1 192 cas complets :
+
+| Catégorie LPI | `withinwt_hh` | `withinwt_ea` |
+|---|---:|---:|
+| Aucune pauvreté vécue | 1,80 % | 1,66 % |
+| Faible pauvreté vécue | 23,11 % | 23,95 % |
+| Pauvreté vécue modérée | 44,81 % | 45,63 % |
+| Pauvreté vécue élevée | 30,27 % | 28,75 % |
+
+Ces statistiques sont descriptives et calculées à partir du fichier fourni. Les pourcentages pondérés ne sont pas accompagnés d'intervalles de confiance respectant le plan de sondage, car les identifiants PSU/strates ne sont pas présents dans le CSV. Elles ne constituent pas un test prédictif ni une preuve de validité du modèle Psychobusiness.
+
+**Contrôle important :** la reproduction du score LPI est maintenant effectuée. Le blocage principal du protocole empirique reste l'absence des identifiants PSU/strates, nécessaire à la validation groupée prévue et à l'incertitude fondée sur le plan d'échantillonnage.
