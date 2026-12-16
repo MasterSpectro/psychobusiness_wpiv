@@ -106,3 +106,11 @@ Les prochaines étapes sont l'intégration de métadonnées de plan réelles, la
 La PR de travail reste non fusionnée ; aucun merge n'a été effectué.
 
 La CI de contrats de la PR, run `49745552000`, a également terminé avec succès après l'ajout de V1.2.
+
+## V1.3 — propagation de l'incertitude psychométrique (prototype ajouté)
+
+Le module `research_architecture/predictive_mathematics/measurement_uncertainty.py` propage des matrices de covariance 3×3 par vague pour `psych_mean`, `psych_sd` et `psych_skew` dans les scores M0–M3. Il recalcule les variables dérivées à chaque tirage et rapporte les distributions Monte Carlo des MAE/RMSE et du gain MAE M0 − M3, pour les origines glissantes et le holdout final.
+
+Le protocole est documenté dans `docs/PPM_MEASUREMENT_UNCERTAINTY_V1.md`. Les matrices peuvent être obtenues à partir des poids répliqués officiels et des facteurs propres au plan. Le prototype suppose toutefois l'indépendance des erreurs entre vagues ; pour un panel longitudinal ou des échantillons chevauchants, il faudra préserver la covariance intertemporelle via des réplications alignées. La normale multivariée, l'incertitude des seules mesures psychométriques et la borne minimale de l'écart-type sont des hypothèses explicites.
+
+Tests ajoutés dans `research_architecture/predictive_mathematics/tests/test_measurement_uncertainty.py`. La CI dédiée est définie dans `.github/workflows/ppm-measurement-uncertainty.yml`. À la date de rédaction, le workflow n'a pas encore été confirmé comme terminé ; aucun résultat de validation CI n'est revendiqué ici. Aucun jeu de données réel n'est branché et aucune performance empirique n'est revendiquée.
