@@ -298,7 +298,7 @@ def _choose_multitask_penalty(rows, features, targets):
     for ratio in MULTITASK_RATIO_GRID:
         try:
             fitted = _fit_multitask_group_lasso(train, features, targets, ratio)
-            if not fitted[-1]:
+            if not fitted[-2]:
                 continue
             predictions = [_predict_multitask(row, features, fitted) for row in valid]
             loss = 0.0
@@ -405,7 +405,7 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
                 features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
                 penalty_ratio = _choose_multitask_penalty(train, features, targets)
                 fitted = _fit_multitask_group_lasso(train, features, targets, penalty_ratio)
-                if not fitted[-1]:
+                if not fitted[-2]:
                     raise RuntimeError("multi-task group lasso failed to converge within 2000 iterations")
                 forecasts = _predict_multitask(test, features, fitted)
                 for k, target in enumerate(targets):
