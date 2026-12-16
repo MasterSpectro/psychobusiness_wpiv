@@ -26,3 +26,9 @@ Ce dossier accueille le livre de synthèse du programme de recherche Psychobusin
 Le programme dispose déjà de manuscrits empiriques CES, de validations multivariées, d'analyses WPIV distinctes et d'une validation externe partielle NY Fed SCE. Le livre doit intégrer ces résultats avec leur statut réel, sans confondre les axes de recherche.
 
 Les analyses confirmatoires WPIV françaises disponibles ne soutiennent pas H1 ni H2 au seuil de 5 %. Les validations multivariées soutiennent des associations modestes et reproductibles, mais pas une échelle générale. Le chapitre empirique devra conserver ces distinctions.
+
+## Avancement éditorial — 16 décembre 2026
+
+- Chapitre 1 : premier brouillon rédigé ; références et renvois empiriques à auditer.
+- Chapitre 2 : premier brouillon rédigé dans `chapters/02_croyances_connaissances_perceptions_anticipations.md`. Il distingue connaissance, croyance, perception, attitude, confiance, anticipation, incertitude subjective, préférence, intention et comportement.
+- Les deux chapitres restent des versions de travail. Ils ne doivent pas être compilés dans le manuscrit complet avant audit bibliographique, cohérence terminologique et vérification des affirmations empiriques.
