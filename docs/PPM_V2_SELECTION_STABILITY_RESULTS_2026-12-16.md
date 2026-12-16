@@ -46,6 +46,23 @@ Le lasso indépendant présente des résultats très proches :
 
 Ce petit plan ne met donc pas en évidence une supériorité du group lasso. Le partage de sélection entre cibles ne garantit pas une meilleure stabilité.
 
+## 3.1. Sensibilité au chargement latent et au bruit psychologique
+
+Un second stress-test de sensibilité, dans le même run CI, utilise n=90 et deux graines par cellule, avec ratio de pénalité 0,10, quatre combinaisons de chargement latent (0,5 ou 1,5) et de bruit psychologique (0,5 ou 1,5), sous DGP nul et dimensions indépendantes.
+
+| DGP | Chargement latent | Bruit psychologique | FPR group lasso | FPR lasso indépendant | Jaccard group / lasso | Rappel direct |
+|---|---:|---:|---:|---:|---:|---:|
+| Nul | 0,5 | 0,5 | 0,833 | 0,833 | 0,90 / 0,90 | — |
+| Nul | 0,5 | 1,5 | 0,833 | 0,833 | 0,90 / 0,90 | — |
+| Nul | 1,5 | 0,5 | 0,833 | 0,667 | 0,90 / 1,00 | — |
+| Nul | 1,5 | 1,5 | 0,833 | 0,833 | 0,90 / 0,90 | — |
+| Dimensions indépendantes | 0,5 | 0,5 | — | — | 0,90 / 0,90 | 1,00 / 1,00 |
+| Dimensions indépendantes | 0,5 | 1,5 | — | — | 0,70 / 0,90 | 1,00 / 1,00 |
+| Dimensions indépendantes | 1,5 | 0,5 | — | — | 0,80 / 0,80 | 1,00 / 1,00 |
+| Dimensions indépendantes | 1,5 | 1,5 | — | — | 0,70 / 0,80 | 1,00 / 1,00 |
+
+Ces cellules ne comportent que deux graines : elles servent à repérer des sensibilités, pas à estimer un taux de population. Sous DGP nul, la sélection psychologique reste très élevée ; le lasso indépendant fait même mieux dans une cellule. Sous dimensions actives, les deux méthodes récupèrent le support, mais le Jaccard du group lasso est parfois plus faible.
+
 ## 4. Interprétation
 
 ### Résultat négatif principal
