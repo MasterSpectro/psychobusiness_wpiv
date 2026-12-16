@@ -178,3 +178,7 @@ def main():
 
 if __name__=="__main__":
     main()
+
+
+# Reproducibility note: this analysis is exploratory unless its protocol and
+# external validation criteria have been independently registered and reviewed.
