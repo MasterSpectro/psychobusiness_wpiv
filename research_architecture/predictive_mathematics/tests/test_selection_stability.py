@@ -1,12 +1,13 @@
 import sys
 import unittest
 import json
+from types import SimpleNamespace
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parents[1]))
 
-from selection_stability import run_selection_stability
+from selection_stability import run_selection_stability, _fit_single_task_lasso
 
 
 class SelectionStabilityTests(unittest.TestCase):
@@ -76,9 +77,49 @@ class SelectionStabilityTests(unittest.TestCase):
                 "psychological_support_recall": cell["psychological_support_recall"],
                 "psychological_false_positive_rate": cell["psychological_false_positive_rate"],
                 "mean_selected_group_count": cell["mean_selected_group_count"],
+                "independent_lasso": {
+                    "mean_pairwise_jaccard": cell["independent_lasso"]["mean_pairwise_jaccard"],
+                    "psychological_selection_frequency": cell["independent_lasso"]["psychological_selection_frequency"],
+                    "psychological_support_recall": cell["independent_lasso"]["psychological_support_recall"],
+                    "psychological_false_positive_rate": cell["independent_lasso"]["psychological_false_positive_rate"],
+                    "mean_selected_group_count": cell["independent_lasso"]["mean_selected_group_count"],
+                },
             }
             for cell in result["cells"]
         ], sort_keys=True))
+
+    def test_independent_lasso_matches_one_feature_closed_form(self):
+        rows = []
+        for index in range(80):
+            x = (index - 39.5) / 10.0
+            rows.append(SimpleNamespace(
+                belief_confidence=x,
+                outcome_economic=2.0 * x,
+            ))
+        beta, lam, iterations, converged, kkt = _fit_single_task_lasso(
+            rows, ("belief_confidence",), "outcome_economic", 0.2
+        )
+        self.assertTrue(converged)
+        self.assertGreater(iterations, 0)
+        self.assertGreater(lam, 0.0)
+        self.assertLessEqual(kkt, 1e-7)
+        x_scale = (sum(row.belief_confidence ** 2 for row in rows) / len(rows)) ** 0.5
+        self.assertAlmostEqual(beta[0], 1.6 * x_scale, places=6)
+
+    def test_group_and_independent_lasso_both_report_convergence(self):
+        result = run_selection_stability(
+            n=90, seeds=2, base_seed=12345,
+            scenarios=("null",), penalty_ratios=(0.3,),
+        )
+        cell = result["cells"][0]
+        self.assertEqual(cell["group_lasso"]["convergence_rate"], 1.0)
+        self.assertEqual(cell["independent_lasso"]["convergence_rate"], 1.0)
+        self.assertGreaterEqual(
+            cell["independent_lasso"]["psychological_false_positive_rate"], 0.0
+        )
+        self.assertLessEqual(
+            cell["independent_lasso"]["psychological_false_positive_rate"], 1.0
+        )
 
     def test_rejects_invalid_stability_design(self):
         with self.assertRaises(ValueError):

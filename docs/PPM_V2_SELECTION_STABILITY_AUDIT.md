@@ -38,3 +38,36 @@ La grille de pénalités est fixe et n'est pas choisie après observation des r�
 Cette première version ne couvre pas encore une gamme continue de niveaux de colinéarité, de rapports signal/bruit, de tailles d'échantillon ou de valeurs manquantes. Elle ne calcule pas d'intervalles de confiance et ne traite pas les graines comme des unités indépendantes pour une inférence statistique. Les prochaines extensions devront préspécifier des plans factoriels, inclure des DGP de transfert négatif et comparer la stabilité à des références concurrentes (ridge, lasso par cible et group lasso).
 
 **Statut de preuve :** expérience synthétique de stabilité de sélection, pas validation empirique du programme Psychobusiness.
+
+
+## Comparateur indépendant : lasso par cible
+
+Une version complémentaire ajuste un lasso séparé pour chaque résultat par descente coordonnée, avec centrage-réduction calculé sur l'échantillon de chaque graine. Le support rapporté est l'union des variables sélectionnées dans au moins une équation de résultat. Le lasso vérifie sa convergence au moyen de ses conditions KKT propres ; il ne réutilise pas les coefficients du group lasso.
+
+Les deux méthodes utilisent le même ratio préspécifié de pénalité, mais **les pénalités absolues ne sont pas équivalentes** : le group lasso utilise un \\(\ell_2\\) sur les coefficients d'une ligne et une pénalité maximale calculée conjointement sur les résultats ; le lasso indépendant utilise un \\(\ell_1\\) par résultat avec un \\(\lambda_{max}\\) propre à chaque résultat. Le ratio commun permet une comparaison de protocole, pas une égalité des fonctions objectif ou une calibration optimale commune.
+
+Les résultats doivent être comparés sur les mêmes DGP, graines, prédicteurs et seuils numériques. La sélection par union du lasso indépendant peut augmenter la taille du support lorsqu'un prédicteur n'est utile qu'à une seule cible. Le comparateur n'est pas un benchmark externe ni une validation empirique. Ridge est un modèle dense et ne possède pas de support sélectionné naturel ; il pourra être comparé sur la prédiction hors échantillon, pas sur un faux indicateur de sélection binaire.
+
+
+## Résultats observés du premier comparatif (simulation uniquement)
+
+Le run CI `49912902337` a terminé avec succès : 58 tests, tests de fumée, moteur M0–M3, benchmark Monte-Carlo et téléversement de l'artefact de benchmark. La grille de comparaison comprend 12 cellules (4 DGP × 3 ratios), trois graines par cellule. Les valeurs ci-dessous sont descriptives des graines et DGP codés ; elles ne sont ni des estimations de fréquence de faux positifs dans une population, ni des intervalles de confiance.
+
+| DGP nul | Group lasso : Jaccard moyen | Lasso indépendant : Jaccard moyen | FPR psychologique : group / lasso |
+|---|---:|---:|---:|
+| Ratio 0,03 | 1,000 | 1,000 | 1,000 / 1,000 |
+| Ratio 0,10 | 0,933 | 0,933 | 0,889 / 0,889 |
+| Ratio 0,30 | 0,440 | 0,565 | 0,111 / 0,111 |
+
+Dans le DGP `independent_dimensions`, le rappel descriptif du support direct est de 1,0 pour les deux méthodes aux trois ratios testés. Dans le DGP `suppressor`, à 0,30, le rappel est de 0,889 pour le group lasso et 1,0 pour le lasso indépendant, tandis que les Jaccard moyens sont respectivement 0,476 et 0,709. Ces résultats ne permettent pas de conclure à une supériorité générale : ils portent sur trois graines, une seule configuration d'échantillon et des mécanismes entièrement artificiels.
+
+**Lecture provisoire :** les deux sélecteurs partagent une tendance forte à retenir des prédicteurs psychologiques sous DGP nul aux faibles pénalités. Une pénalité plus forte réduit cette sélection, mais le recouvrement entre graines peut se dégrader. Le lasso indépendant n'élimine pas ce problème ; dans certaines cellules il est légèrement plus stable, mais il n'est pas uniformément supérieur.
+
+## Statut de validation logicielle
+
+- Run CI de référence : `49912902337` — succès intégral.
+- 58 tests exécutés ; test de solution fermée du lasso sur un prédicteur unique réussi.
+- Smoke tests synthétiques, moteur M0–M3, benchmark Monte-Carlo et téléversement de l'artefact réussis.
+- Une première exécution avait détecté un défaut de test d'échelle (coefficient standardisé comparé à l'échelle brute) ; le test a été corrigé pour comparer la solution fermée dans l'échelle standardisée. Le solveur lasso a également été optimisé par mises à jour de matrice de Gram.
+
+Cette validation porte sur le code et les tests ; elle ne valide pas la théorie Psychobusiness, les construits psychologiques, les relations causales ni les performances en population réelle.
