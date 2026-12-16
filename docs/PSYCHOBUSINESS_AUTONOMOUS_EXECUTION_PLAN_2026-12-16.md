@@ -256,3 +256,18 @@ Un brouillon de protocole est disponible dans `docs/EHCVM_CROSSWAVE_ANALYSIS_PRE
 - Modèle de demande technique à Afrobarometer/CROP préparé ; aucun courriel envoyé.
 
 **Décision :** l'audit du plan d'échantillonnage est désormais plus complet, mais la validation groupée par PSU et l'inférence design-based restent bloquées. Les résultats LPI demeurent descriptifs ; aucune revendication prédictive n'est ajoutée.
+
+
+## Journal d'exécution — 16 décembre 2026, admissibilité Global Findex Togo 2024
+
+**Branche :** `research/global-findex-togo-2024-admissibility-v1` ; **PR #23** ouverte en brouillon, non fusionnée, empilée sur la PR #22.
+
+- Qualification de Global Findex Togo 2024 (World Bank, `TGO_2024_FINDEX_v02_M`, DOI 10.48529/qqrt-tv52) comme source indépendante pour le domaine résilience financière.
+- 1 000 répondants, 199 variables, terrain face-à-face du 21 septembre au 15 octobre 2024, Ewe/français.
+- Poids final `wgt`, poids de base + post-stratification ; effet de plan 2,10 ; marge d'erreur publiée 4,5 points.
+- Exclusion des PSU de moins de 100 habitants, environ 7 % de la population.
+- Mesures subjectives `fin45`, `fin24a`, `fin24b) ; comportements dérivés `saved`, `borrowed`, `account), `dig_account`.
+- Le dictionnaire public ne contient ni identifiant PSU/EA ni champ de strate ; pas de split groupé PSU ni d'inférence design-based. Les mesures subjectives ne sont pas présentées comme des traits psychométriques validés.
+- Aucun microfichier téléchargé ou analysé ; fiche d'admissibilité et registre de données mis à jour.
+
+**Portée :** candidat de réplication exploratoire sur la résilience financière et les comportements d'inclusion, distinct de la pauvreté subjective EHCVM et du LPI Afrobarometer. Pas de conclusion prédictive ou causale avant analyse autorisée et validation adéquate.
