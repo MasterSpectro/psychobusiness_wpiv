@@ -1,0 +1,107 @@
+{
+  "project": "PSYCHOBUSINESS WP IV",
+  "source_repository": "Spectro-Etonam01/psychobusiness_wpiv",
+  "destination_repository": "MasterSpectro/psychobusiness_wpiv",
+  "branch": "automation/wpiv-reproducible-pipeline",
+  "source_run": {
+    "id": 48499901363,
+    "url": "https://github.com/Spectro-Etonam01/psychobusiness_wpiv/actions/runs/48499901363",
+    "head_sha": "1cc7ded734eb15283c6b92ca3b53266efb591448",
+    "conclusion": "success",
+    "artifact_id": 16386520906,
+    "artifact_name": "wpiv-audit-reports",
+    "artifact_sha256": "923b5088f5ac9cecbe256395421707a933d2571870b732d26452d6b5886e9b21",
+    "artifact_created_at": "2026-12-10T09:08:10Z",
+    "artifact_expires_at": "2027-01-09T09:08:08Z"
+  },
+  "overall_status": "COMPLETED_WITH_DOCUMENTED_SECONDARY_LIMITS",
+  "france_audit": {
+    "respondent_wave_rows": 231240,
+    "first_wave": 4,
+    "last_wave": 81,
+    "duplicate_respondent_wave_keys": 0,
+    "valid_probability_rows": 218540,
+    "invalid_probability_rows": 12700,
+    "model_n": 140352
+  },
+  "confirmatory_france": {
+    "H1_U_it": {
+      "coefficient": -0.2549088251,
+      "p_value": 0.1536013777,
+      "supported_at_5_percent": false
+    },
+    "H2_D_gt": {
+      "coefficient": 0.0074963081,
+      "p_value": 0.8019347419,
+      "supported_at_5_percent": false
+    },
+    "joint_Wald": {
+      "chi_square": 2.0958115339,
+      "df": 2,
+      "p_value": 0.3506713682,
+      "supported_at_5_percent": false
+    }
+  },
+  "temporal_holdout": {
+    "waves": [
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80
+    ],
+    "n_test": 12825,
+    "M0": {
+      "mae": 3.3105458604,
+      "rmse": 7.5732983792
+    },
+    "M1": {
+      "mae": 3.3084981823,
+      "rmse": 7.5802655143
+    },
+    "M2": {
+      "mae": 3.31136675,
+      "rmse": 7.5812674995
+    },
+    "M3": {
+      "mae": 3.3071403115,
+      "rmse": 7.5807667265
+    }
+  },
+  "international_exploratory": {
+    "six_country": {
+      "M3_U_it": {
+        "coefficient": -0.364170512,
+        "p_value": 0.0000620479
+      },
+      "M3_D_gt": {
+        "coefficient": -0.0039892829,
+        "p_value": 0.7639246281
+      }
+    },
+    "eleven_country": {
+      "M3_U_it": {
+        "coefficient": -0.2404324025,
+        "p_value": 0.0183031974
+      },
+      "M3_D_gt": {
+        "coefficient": -0.0033364216,
+        "p_value": 0.7919553664
+      }
+    }
+  },
+  "quarterly_extension": {
+    "france_rows": 75227,
+    "quarterly_waves": 26,
+    "exact_monthly_match_rows": 75197,
+    "exact_match_rate": 0.999601207
+  },
+  "interpretation": "French confirmatory H1/H2 not supported at 5%; temporal M3 improvement is negligible; international U_it associations are exploratory and non-causal; D_gt not significant."
+}
