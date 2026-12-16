@@ -61,7 +61,13 @@ La ridge minimise :
 widehat B_lambda=argmin_B|Y-mathbf 1alpha^	op-XB|_F^2
 +lambda|B|_F^2.
 ]
-Cette pénalisation stabilise les coefficients sous colinéarité ; elle ne crée pas de partage entre cibles si les pertes sont séparables. Un véritable modèle multi-tâches doit donc être comparé explicitement à (q) modèles séparés, par exemple via pénalisation de rang, groupes de coefficients ou covariance d'erreur.
+Cette pénalisation stabilise les coefficients sous colinéarité ; elle ne crée pas de partage entre cibles si les pertes sont séparables. Le premier modèle réellement multi-tâches ajouté à PPM V2 est le group lasso multi-sortie :
+\[
+\widehat B_{\lambda}=\arg\min_B
+\frac{1}{2n}\|Y-\mathbf 1\alpha^\top-XB\|_F^2
++\lambda\sum_{j=1}^{p}\|B_{j,\cdot}\|_2.
+\]
+La pénalité agit sur chaque ligne de \(B\) : une variable est sélectionnée ou rétrécie conjointement pour plusieurs cibles. Le paramètre est sélectionné dans une validation chronologique interne sur une perte conjointe normalisée. Ce modèle partage la sélection des variables, mais ne modélise pas encore la covariance des erreurs entre cibles et ne prouve pas qu'un apprentissage partagé améliore la prévision.
 
 Le gain incrémental hors échantillon doit être calculé sur des origines identiques :
 [
