@@ -43,6 +43,30 @@ class SurveyWeightedOLSTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             fit_weighted_ols(self.rows, ("x",), [1, 1, 0, 0, 0, 0])
 
+    def test_default_is_unregularized_weighted_least_squares(self):
+        result = fit_weighted_ols(self.rows, ("x",), [1] * len(self.rows))
+        self.assertAlmostEqual(result["coefficients"][0], 1.0, places=10)
+        self.assertAlmostEqual(result["coefficients"][1], 2.0, places=10)
+        self.assertEqual(result["ridge_penalty"], 0.0)
+
+    def test_ridge_penalty_is_explicit_and_changes_slopes(self):
+        plain = fit_weighted_ols(self.rows, ("x",), [1] * len(self.rows))
+        regularized = fit_weighted_ols(
+            self.rows, ("x",), [1] * len(self.rows), ridge_penalty=10.0
+        )
+        self.assertLess(regularized["coefficients"][1], plain["coefficients"][1])
+        self.assertEqual(regularized["ridge_penalty"], 10.0)
+
+    def test_rejects_invalid_ridge_penalty(self):
+        for penalty in (-1.0, float("nan"), float("inf")):
+            with self.subTest(penalty=penalty):
+                with self.assertRaises(ValueError):
+                    fit_weighted_ols(
+                        self.rows, ("x",), [1] * len(self.rows),
+                        ridge_penalty=penalty,
+                    )
+
+
 
 if __name__ == "__main__":
     unittest.main()
