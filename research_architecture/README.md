@@ -81,3 +81,5 @@ La méthode accepte des matrices 3×3 par vague pour `psych_mean`, `psych_sd` et
 ### V1.4 — covariance psychométrique conjointe
 
 Le module accepte désormais une matrice de covariance 3T×3T pour préserver les dépendances intertemporelles entre les indicateurs moyenne, écart-type et asymétrie. Les facteurs de Cholesky sont pré-calculés une fois par exécution. La voie 3×3 par vague reste disponible avec son hypothèse d'indépendance temporelle explicite. Voir `docs/PPM_JOINT_TEMPORAL_MEASUREMENT_UNCERTAINTY_V1.md`.
+
+La CI de l'extension V1.4 a réussi (run `49765063130`) ; artifact synthétique `16983375465` (30 cellules, 900 tirages).
