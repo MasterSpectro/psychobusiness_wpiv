@@ -341,3 +341,33 @@ Cette modification renforce le diagnostic numérique ; elle ne transforme pas le
 ### 19.1 Classification des groupes actifs de très faible norme
 
 Un second cas limite concernait le seuil absolu de 10⁻¹² utilisé pour distinguer les groupes actifs des groupes nuls dans le contrôle KKT. Un coefficient non nul mais très petit pouvait être classé comme nul ; le test de sous-gradient d'un groupe nul ne vérifie alors plus la direction du sous-gradient exigée pour un groupe actif. La correction classe comme actif tout groupe dont la norme calculée est strictement positive (les groupes exactement nuls issus du seuillage proximal restent nuls). Un test construit un groupe actif de norme 10⁻¹⁴ dont la direction viole la stationnarité et vérifie que le résidu la détecte.
+
+
+## 20. Référence numérique indépendante pour plusieurs groupes
+
+Le cas analytique à un groupe ne permettait pas de vérifier les interactions entre plusieurs blocs de coefficients. Un test supplémentaire implémente, uniquement dans la suite de tests, une descente cyclique par blocs indépendante du solveur proximal de production. À chaque bloc, la minimisation conditionnelle possède une mise à jour fermée par seuillage groupé ; les résidus sont actualisés incrémentalement.
+
+Sur un panel synthétique déclaré, quatre prédicteurs et deux cibles, le test :
+- reconstruit les matrices standardisées à partir des paramètres d'entraînement du solveur ;
+- calcule une solution de référence par descente cyclique par blocs, avec un plafond d'itérations et un critère d'arrêt explicites ;
+- compare les valeurs de l'objectif convexe pénalisé du solveur proximal et de la référence ;
+- vérifie séparément les conditions KKT de la solution de référence, sans appeler le diagnostic KKT de production.
+
+Cette comparaison constitue un contrôle numérique indépendant sur un problème multi-groupes de petite dimension. Elle ne prouve pas l'unicité générale, ne remplace pas une validation sur données réelles et ne démontre aucune supériorité prédictive ou causale.
+
+
+## 21. Couverture effective des tests du solveur dans la CI
+
+L'audit du workflow a révélé que la commande de découverte initiale ciblait uniquement `research_architecture/tests`, alors que les tests du moteur multivarié résident dans `research_architecture/predictive_mathematics/tests`. Leur présence dans le dépôt ne garantissait donc pas leur exécution par le workflow contractuel.
+
+La branche `research/ppm-v2-independent-multigroup-reference` ajoute une étape CI explicite :
+`python -m unittest discover -s research_architecture/predictive_mathematics/tests -v`.
+
+Les anciens runs verts attestent de la réussite des étapes qu'ils exécutaient, mais ne doivent pas être cités comme preuve que la suite spécifique du solveur group lasso a été exécutée. La validation du solveur ne sera revendiquée qu'après réussite du nouveau run couvrant explicitement ce dossier.
+
+
+### 19.2 Résultat négatif conservé : limite de précision sur un signal quasi orthogonal
+
+Le test de bout en bout construit un signal non nul dont la corrélation standardisée maximale est inférieure à l'ancien seuil de 10⁻¹². Le solveur exécute effectivement les itérations (il ne prend pas la branche de solution exactement nulle), mais ne satisfait pas le résidu KKT relatif de 10⁻⁶. Le test exige donc un statut explicite de non-convergence et un résidu supérieur au seuil.
+
+Ce résultat négatif est conservé : le correctif ne prétend pas rendre tous les signaux arbitrairement faibles identifiables en arithmétique flottante. Il empêche surtout le système de déclarer convergente une solution qui ne passe pas le diagnostic KKT. Une stratégie de mise à l'échelle ou une précision numérique différente pourrait être étudiée séparément, avec analyse des effets sur l'objectif et les tolérances ; aucune tolérance n'est relâchée pour faire passer artificiellement le test.
