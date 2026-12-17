@@ -38,6 +38,13 @@ jobs:
               --output-csv "artifacts/eurostat/${code}.csv" \
               --metadata "artifacts/eurostat/${code}_metadata.json"
           done
+          for code in ei_bsco_m ei_bsco_q; do
+            python research_architecture/european_bcs/summarize_eurostat_panel.py \
+              --input "artifacts/eurostat/${code}.csv" \
+              --coverage "artifacts/eurostat/${code}_series_coverage.csv" \
+              --geo-overlap "artifacts/eurostat/${code}_geo_overlap.csv" \
+              --summary "artifacts/eurostat/${code}_coverage_summary.json"
+          done
       - name: Download official consumer packages
         shell: bash
         run: |
