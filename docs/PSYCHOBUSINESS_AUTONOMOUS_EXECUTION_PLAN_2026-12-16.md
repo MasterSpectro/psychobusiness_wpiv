@@ -138,3 +138,12 @@ Le cadre scientifique général est désormais formalisé dans `docs/PSYCHOBUSIN
 Les exigences du logiciel sont spécifiées dans `docs/PSYCHOBUSINESS_SOFTWARE_SCIENTIFIC_REQUIREMENTS_2026-12-17.md`. Le produit cible doit relier données, dictionnaire, construits, hypothèses, scripts, benchmarks et rapports par une traçabilité versionnée. Les statuts de preuve doivent être attachés à un contexte, un échantillon et une version ; aucun « score universel » ni label « validé » automatique n'est autorisé.
 
 **CI Togo R10 — run 18 :** le push du 17 décembre 2026 a déclenché le workflow (run ID `50060628384`), mais le job s'est terminé en échec. L'API n'a retourné aucun artifact et les journaux du job sont indisponibles (BlobNotFound). La cause exacte reste inconnue. Il ne s'agit ni d'un test réussi ni d'une validation des microdonnées. Une correction doit s'appuyer sur des journaux accessibles ou une reproduction locale, pas sur une supposition.
+
+
+## Formalisation et manuscrit scientifique — 17 décembre 2026
+
+Deux livrables complémentaires sont ajoutés : `docs/PSYCHOBUSINESS_FORMALISATION_MINIMALE_ET_ESTIMANDS_2026-12-17.md` définit les niveaux d'analyse, les distinctions entre association, valeur explicative incrémentale et prédiction prospective, les formes de modèles selon le type de résultat et les conditions de réfutation. Il traduit le pilote Togo R10 en un test d'attentes subjectives ordinales, sans assimiler Q6 à une performance économique future réalisée.
+
+`docs/PSYCHOBUSINESS_BOOK_SCIENTIFIC_MANUSCRIPT_ARCHITECTURE_2026-12-17.md` établit une architecture de livre alignée sur les preuves : état de l'art, cadre proposé, mesure, méthodes, études empiriques, logiciel et applications. Les chapitres de résultats ne seront renseignés qu'après exécution vérifiée des analyses. Le manuscrit doit préserver les résultats nuls et distinguer les connaissances établies des propositions PBM.
+
+Les commits correspondants sont `59883dd` (formalisation) et `edef62b` (architecture éditoriale). La recherche de runs Actions associés à ces commits n'a retourné aucune exécution ; aucune réussite CI n'est revendiquée.
