@@ -1,6 +1,6 @@
 # Publication-readiness gate — WPIV and Psychobusiness
 
-**Audit date:** 12 December 2026  
+**Audit date:** 17 December 2026  
 **Research branch:** `research/psychobusiness-multivariate-validation`  
 **Rule:** a manuscript is submission-ready only when its claims, tables, bibliography, code, data provenance and declarations are mutually consistent. A successful workflow is necessary but not sufficient.
 
@@ -42,7 +42,7 @@
 - [ ] Verify exact official CES labels, modalities, module universes, country/wave availability and the release/version used for every variable in the paper.
 - [ ] Add a compact appendix mapping all active Background and Monthly variables to official labels and operational coding.
 - [ ] Reconcile all reported N, missingness, weights and complete-case filters against the archived aggregate reports.
-- [~] CCA ridge-grid inner-validation sensitivity summarized from the three stored splits and added to the manuscript. The selected λ varies across splits; the artifact lacks held-out test scores for every candidate λ, so the full penalty-grid comparison remains a limitation. Category-rarity sensitivity remains open.
+- [x] CCA ridge-grid sensitivity evaluated for all six predeclared penalties on the same three untouched outer-test partitions; no penalty was selected from test scores. The two leading components remain positive and modest across the grid. See `CCA_RIDGE_GRID_OUTER_TEST_SENSITIVITY_2026-12-17.md`. Category-rarity sensitivity remains open.
 - [ ] Ensure bootstrap uncertainty is described as conditional on the eleven observed countries and the fixed outer split; do not imply country-level resampling.
 - [ ] Keep ESS11 trust validation labelled as an unexecuted extension; do not present it as a result.
 - [ ] Release scripts, configurations and aggregate-only outputs publicly or deposit a versioned archive before submission.
@@ -56,15 +56,15 @@
 4. Provide a reproducibility package containing scripts, environment lock/version information, configuration, aggregate reports and a README; exclude individual-level CES/SCE data and identifiers.
 5. Confirm the target journal's scope, word limit, reference style, ethics/data policy and any article-processing charges before submission.
 
-## Supplementary audit on 12 December 2026
+## Supplementary audit on 17 December 2026
 
 - WPIV: the exact unweighted H1 sensitivity estimate was inserted into the working manuscript and writing pack (β = −0.3483, respondent-clustered SE = 0.1575, 95% Wald CI [−0.6570, −0.0396], p = 0.0270, N = 140,352). It is explicitly labelled a same-panel weighting sensitivity; the weighted primary estimate remains non-significant.
 - Psychobusiness: descriptive means of the CCA ridge-grid inner-validation scores were calculated across the three stored splits and the corresponding limitation was added to the manuscript. A supplementary country-level meta-analysis excluding France was calculated from the existing country estimates; it is explicitly not treated as the pooled leave-France-out regression.
-- Exact pooled leave-France-out re-estimation, French endpoint sensitivity and SCE score uncertainty remain open pending execution. Reproducible implementations have been added in `scripts/run_pending_reviewer_sensitivities.py` (A1.1/A1.2) and `scripts/run_nyfed_sce_external_bridge_validation.py` (A2.2 bootstrap mean intervals); these scripts have not been run in this audit session. The complete held-out ridge-grid comparison and final metadata/release gates also remain open. The five-analysis status and calculations are documented in `EMPIRICAL_ANALYSES_STATUS_2026-12-12.md` and `SUPPLEMENTARY_AUDIT_CALCULATIONS_2026-12-12.md`.
+- Exact pooled leave-France-out re-estimation and French endpoint sensitivity are now running through the dedicated CES reviewer-sensitivity workflow. The SCE score-mean bootstrap is also being rerun with an explicit 999-replicate respondent-bootstrap protocol. The complete held-out ridge-grid comparison is closed and reported; final metadata/release gates and category-rarity sensitivity remain open. The five-analysis status and calculations are documented in `EMPIRICAL_ANALYSES_STATUS_2026-12-12.md` and `SUPPLEMENTARY_AUDIT_CALCULATIONS_2026-12-12.md`.
 
 ## Present decision
 
-Both manuscripts remain advanced empirical drafts, **not yet submission-ready**. The remaining blockers are empirical rather than cosmetic: exact pooled leave-France-out estimation, French endpoint sensitivity, SCE total-score uncertainty, complete held-out ridge-grid robustness, final metadata/release reconciliation and target-journal requirements. The CES monthly CSVs for 2022–2026 and the Background CSV are present in the repository branch; the official 2020–2021 monthly files are downloaded at execution time. The multi-hundred-megabyte row-level files are not mounted in the local runtime for direct execution. The SCE analysis script retrieves its public workbooks when run in its configured environment. The new sensitivity scripts are prepared but have not been executed; no new workflow was triggered. No new workflow was triggered and no missing result has been imputed. No manuscript should be labelled “ready for publication” until the remaining gates are closed and the final frozen outputs reproduce its tables.
+Both manuscripts remain advanced empirical drafts, **not yet submission-ready**. The remaining blockers are empirical rather than cosmetic: exact pooled leave-France-out estimation, French endpoint sensitivity, SCE total-score uncertainty, category-rarity sensitivity, final metadata/release reconciliation and target-journal requirements. The CES monthly CSVs for 2022–2026 and the Background CSV are present in the repository branch; the official 2020–2021 monthly files are downloaded at execution time. The multi-hundred-megabyte row-level files are not mounted in the local runtime for direct execution. The SCE analysis script retrieves its public workbooks when run in its configured environment. Dedicated GitHub Actions workflows have been triggered for the pending reviewer sensitivities and SCE bootstrap. Their results are not yet incorporated into the manuscript; no missing result has been imputed. No manuscript should be labelled “ready for publication” until the remaining gates are closed and the final frozen outputs reproduce its tables.
 
 
 ## Working-paper files prepared on 12 December 2026
