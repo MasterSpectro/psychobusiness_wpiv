@@ -6,13 +6,7 @@ harmonise C1150/C1152, infer survey weights, or establish source availability.
 from collections import defaultdict
 import math
 
-from .scientific import (
-    effective_sample_size,
-    jensen_shannon_gap,
-    normalized_entropy,
-    weighted_mean_individual_entropy,
-    weighted_probability_distribution,
-)
+from .scientific import effective_sample_size, normalized_entropy
 
 
 def _number(value, name):
