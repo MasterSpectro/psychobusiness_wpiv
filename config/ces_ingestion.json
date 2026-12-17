@@ -15,12 +15,13 @@
     "country_value": "FR",
     "minimum_wave": 31,
     "frequency": "monthly",
-    "special_values": ["-1", "-2", "-3", "-8", "-9"]
+    "special_values": []
   },
   "provenance": {
     "source": "ECB Consumer Expectations Survey",
-    "source_metadata_version": "ECB CES Microdata Guide 2026, version 10",
+    "source_metadata_version": "ECB CES Microdata Guide 2026, version 9 (23 October 2026)",
     "column_order_note": "C1152 bins are explicitly ordered 1 through 10.",
+    "value_policy": "C1152 probability values must be numeric in the inclusive range 0..100; blanks are missing and undocumented generic special-value codes are not assumed.",
     "limitations": [
       "This mapping does not establish the public release date of any variable.",
       "Monthly and quarterly weights are not interchangeable.",
