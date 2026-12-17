@@ -147,6 +147,17 @@ The 2018/19 baseline is the World Bank catalogue 4298, Version 03 (`TGO_2018_EHC
 
 These are software and simulation results only. They do not establish empirical validity of the psychological constructs or predictive performance on the Togolese population.
 
+### 2.1. Lecture détaillée du nouvel artefact Monte-Carlo
+
+Le ZIP `ppm-simulation-results` du run 49941042049 a été téléchargé et ses deux JSON agrégés inspectés. Le rapport dédié `docs/PPM_V2_MONTE_CARLO_AUDIT_2026-12-17.md` conserve les tableaux complets.
+
+- Sous DGP nul, la sélection psychologique group-lasso est de 0,956 / 0,789 / 0,067 aux pénalités 0,03 / 0,10 / 0,30. Le Jaccard moyen correspondant est 0,967 / 0,864 / 0,720. La réduction des faux positifs s'accompagne donc d'une baisse de stabilité de sélection.
+- Sous DGP nul, M3 vs M0 présente un gain MAE moyen de −0,009 (n=200) et −0,002 (n=350), avec une fréquence de gains positifs de 0,49 et 0,50 ; les gains RMSE moyens sont −0,015 et −0,004.
+- Sous mesure bruitée, M3 vs M0 dégrade également en moyenne MAE (−0,013 / −0,006) et RMSE (−0,014 / −0,007).
+- Sous dispersion, M3 vs M0 montre des gains MAE moyens +0,184 / +0,155 et RMSE +0,198 / +0,185 (n=200 / 350), dans les DGP synthétiques définis.
+
+**Interprétation autorisée :** les mécanismes et les pénalités simulés déterminent fortement les résultats. Les fréquences sur graines ne sont pas des p-values, les DGP ne sont pas des observations de populations réelles et les variables synthétiques ne sont pas des mesures EHCVM ou Afrobarometer. Le résultat le plus utile est la démonstration que les variables mal mesurées peuvent dégrader la prévision et que la sélection group-lasso est sensible à la pénalité.
+
 ### 3. Current evidence status after addendum
 
 | Gate | Updated status | Evidence boundary |
