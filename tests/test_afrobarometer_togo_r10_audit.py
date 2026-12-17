@@ -75,6 +75,26 @@ class TogoR10AuditTests(unittest.TestCase):
         self.assertEqual(result["n_substantive"], 3)
         self.assertEqual(result["n_special_nonresponse"], 2)
 
+    def test_trust_items_use_zero_to_three_domain(self):
+        spec = audit.VARIABLE_SPECS["Q37A"]
+        result = audit.summarize_item(
+            pd.Series([0, 1, 2, 3, 8, 9, 9994]),
+            spec["valid"],
+            special_codes=spec["special"],
+        )
+        self.assertEqual(result["n_substantive"], 4)
+        self.assertEqual(result["n_special_nonresponse"], 3)
+
+    def test_government_performance_items_use_one_to_four_domain(self):
+        spec = audit.VARIABLE_SPECS["Q47A"]
+        result = audit.summarize_item(
+            pd.Series([1, 2, 3, 4, 8, 9, 9994]),
+            spec["valid"],
+            special_codes=spec["special"],
+        )
+        self.assertEqual(result["n_substantive"], 4)
+        self.assertEqual(result["n_special_nonresponse"], 3)
+
     def test_lpi_continuous_domain_is_zero_to_four(self):
         spec = audit.VARIABLE_SPECS["LivedPoverty"]
         result = audit.summarize_item(
