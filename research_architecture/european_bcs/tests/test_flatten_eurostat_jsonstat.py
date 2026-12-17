@@ -9,6 +9,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from flatten_eurostat_jsonstat import flatten
 from inventory_bcs_archives import series_coverage
+from summarize_eurostat_panel import build_coverage
 
 
 class TestEurostatJsonStatFlatten(unittest.TestCase):
@@ -83,6 +84,23 @@ class TestEurostatJsonStatFlatten(unittest.TestCase):
         self.assertEqual({item["frequency"] for item in result["series"]}, {"Q"})
         self.assertEqual(result["series"][0]["first_observation"], "2004-01-01T00:00:00")
         self.assertEqual(result["series"][0]["last_observation"], "2004-07-01T00:00:00")
+
+
+    def test_eurostat_series_coverage_reports_internal_gap(self):
+        frame = pd.DataFrame([
+            {"freq_code":"M","indic_code":"I1","s_adj_code":"SA","unit_code":"BAL","geo_code":"FR","time_code":"1985-01","value":1,"indic_label":"I1","geo_label":"France","s_adj_label":"SA"},
+            {"freq_code":"M","indic_code":"I1","s_adj_code":"SA","unit_code":"BAL","geo_code":"FR","time_code":"1985-02","value":2,"indic_label":"I1","geo_label":"France","s_adj_label":"SA"},
+            {"freq_code":"M","indic_code":"I1","s_adj_code":"SA","unit_code":"BAL","geo_code":"FR","time_code":"1985-03","value":3,"indic_label":"I1","geo_label":"France","s_adj_label":"SA"},
+            {"freq_code":"M","indic_code":"I2","s_adj_code":"SA","unit_code":"BAL","geo_code":"FR","time_code":"1985-01","value":4,"indic_label":"I2","geo_label":"France","s_adj_label":"SA"},
+            {"freq_code":"M","indic_code":"I2","s_adj_code":"SA","unit_code":"BAL","geo_code":"FR","time_code":"1985-03","value":5,"indic_label":"I2","geo_label":"France","s_adj_label":"SA"},
+        ])
+        coverage, overlap, duplicates = build_coverage(frame)
+        self.assertEqual(duplicates, 0)
+        self.assertEqual(len(coverage), 2)
+        self.assertEqual(int(coverage.loc[coverage.indic_code == "I2", "n_missing_periods_between_first_last"].iloc[0]), 1)
+        self.assertEqual(overlap.iloc[0]["common_start_envelope"], "1985-01")
+        self.assertEqual(overlap.iloc[0]["common_end_envelope"], "1985-03")
+        self.assertEqual(int(overlap.iloc[0]["n_series_with_internal_gaps"]), 1)
 
     def test_sparse_values_and_missing_cells(self):
         payload = {
