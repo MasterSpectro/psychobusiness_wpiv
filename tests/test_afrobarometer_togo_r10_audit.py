@@ -75,6 +75,18 @@ class TogoR10AuditTests(unittest.TestCase):
         self.assertEqual(result["n_substantive"], 3)
         self.assertEqual(result["n_special_nonresponse"], 2)
 
+    def test_lpi_continuous_domain_is_zero_to_four(self):
+        spec = audit.VARIABLE_SPECS["LivedPoverty"]
+        result = audit.summarize_item(
+            pd.Series([0.0, 1.2, 2.4, 4.0, 4.2, -1]),
+            valid_min=spec["valid_min"],
+            valid_max=spec["valid_max"],
+            special_codes=spec["special"],
+        )
+        self.assertEqual(result["n_substantive"], 4)
+        self.assertEqual(result["n_special_nonresponse"], 1)
+        self.assertEqual(result["n_unexpected_values"], 1)
+
     def test_age_refusal_codes_are_not_treated_as_valid_ages(self):
         spec = audit.VARIABLE_SPECS["Q1"]
         result = audit.summarize_item(
