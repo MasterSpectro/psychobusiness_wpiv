@@ -243,3 +243,13 @@ Les codes 8 (refus), 9 (ne sait pas/n'a jamais entendu parler) et 9994 (non dema
 - Les associations avec Q6 restent contemporaines et non causales. Elles ne démontrent ni médiation ni mécanisme institutionnel.
 - Les comparaisons de blocs doivent utiliser un échantillon identique et rapporter l'attrition induite par les non-réponses.
 
+
+## 14. État d'exécution CI — transparence
+
+Deux exécutions du workflow ont été observées (runs 9 et 10) et se sont terminées en échec. La récupération des journaux de jobs a renvoyé une erreur de ressource de logs introuvable ; la cause précise de l'échec n'a donc pas pu être établie à partir des journaux disponibles. Le workflow a été modifié pour conserver désormais les journaux de tests, de téléchargement et d'audit dans un artifact de diagnostic, même en cas d'échec.
+
+Aucune exécution postérieure concluante n'a encore été confirmée. En conséquence :
+- les tests du script ne sont pas déclarés réussis ;
+- le téléchargement du CSV sur runner n'est pas déclaré réussi ;
+- aucun résultat empirique sur microdonnées n'est revendiqué ;
+- l'audit documentaire et le code d'automatisation restent distincts de toute preuve empirique.
