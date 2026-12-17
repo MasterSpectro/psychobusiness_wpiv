@@ -37,7 +37,11 @@ class NestedTemporalComparisonTests(unittest.TestCase):
         )
         self.assertEqual(
             {result["results"][name]["outcome_financial"]["n"]
-             for name in result["estimators"]}, {50}
+             for name in result["estimators"]}, {30}
+        )
+        self.assertEqual(
+            {result["results"][name][target]["n"]
+             for name in result["estimators"] for target in result["targets"]}, {30}
         )
         for fold in result["folds"]:
             self.assertLess(fold["train_end_time"], min(fold["test_times"]))
