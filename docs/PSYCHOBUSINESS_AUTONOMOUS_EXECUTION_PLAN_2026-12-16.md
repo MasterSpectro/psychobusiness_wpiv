@@ -169,3 +169,16 @@ Toutes les hypothèses restent au statut `proposed`. Le registre précise popula
 La gouvernance établit une hiérarchie entre mesure, association, contribution explicative, prédiction prospective, causalité et utilité décisionnelle. Les modèles comparés devront employer les mêmes échantillons et ensembles d'information. Les résultats négatifs et les versions antérieures seront conservés.
 
 Commits : `64aa46c` (registre YAML) et `8a6e631` (gouvernance). Ces livrables formalisent le programme de test ; ils ne constituent pas des résultats empiriques. Le blocage microdonnées Togo R10 demeure.
+
+
+## Protocole de comparaison équitable des modèles — 17 décembre 2026
+
+Le protocole détaillé est consigné dans `docs/PSYCHOBUSINESS_FAIR_MODEL_COMPARISON_PROTOCOL_2026-12-17.md`, avec sa version machine-readable `data/registry/psychobusiness_model_comparison_protocol_v0_1.yml`.
+
+Il fixe une architecture B0 (référence nulle), B1 (benchmark économique et matériel crédible), B2 (B1 augmenté d'un bloc psychologique/social préspécifié), B3 (interactions théoriquement justifiées) et B4 (benchmark externe comparable). Les comparaisons doivent porter sur la même cible, le même échantillon, la même information, les mêmes poids et le même protocole de validation.
+
+Pour Togo R10, les comparaisons TG-A à TG-E déclinent les hypothèses enregistrées autour de Q4A, Q6, Q4B, LPI, Q37 et Q47. Les items de confiance et de performance restent distincts ; l'algorithme LPI doit être reproduit. Le plan de sondage n'étant pas encore authentifié, aucune inférence représentative design-based n'est autorisée.
+
+Le protocole sépare explicitement contribution explicative transversale et prédiction prospective. Cette dernière exige une cible ultérieure observable, une séparation temporelle, un jeu de test non consulté, la prévention des fuites et une réplication indépendante. Aucun seuil universel de taille d'échantillon ou d'amélioration n'est imposé sans justification liée à l'usage.
+
+Commits : `daf1468` (protocole méthodologique) et `f057f9d` (registre machine-readable). Ces spécifications ne sont pas des résultats empiriques.
