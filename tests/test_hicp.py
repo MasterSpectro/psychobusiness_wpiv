@@ -4,6 +4,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timezone
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
@@ -72,7 +73,8 @@ class HICPTests(unittest.TestCase):
     def test_archive_writes_raw_csv_and_hash_sidecar(self):
         raw = json.dumps(sample_jsonstat()).encode("utf-8")
         with tempfile.TemporaryDirectory() as directory:
-            metadata = archive_response(raw, directory)
+            fixed_time = datetime(2026, 12, 1, 10, 0, tzinfo=timezone.utc)
+            metadata = archive_response(raw, directory, retrieved_at=fixed_time)
             raw_path = pathlib.Path(directory) / metadata["raw_json_file"]
             csv_path = pathlib.Path(directory) / metadata["normalized_csv_file"]
             self.assertEqual(hashlib.sha256(raw_path.read_bytes()).hexdigest(),
@@ -81,7 +83,7 @@ class HICPTests(unittest.TestCase):
             self.assertEqual(metadata["n_periods"], 3)
             self.assertEqual(metadata["n_missing_values"], 1)
             with self.assertRaises(FileExistsError):
-                archive_response(raw, directory)
+                archive_response(raw, directory, retrieved_at=fixed_time)
 
 
 if __name__ == "__main__":
