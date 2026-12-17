@@ -41,6 +41,7 @@ class TogoDatasetRegistryTests(unittest.TestCase):
             "ehcvm_togo_2018_2019_v03",
         )
         self.assertFalse(item["panel_linkage"]["yes_no_code_mapping_verified"])
+        self.assertFalse(item["panel_linkage"]["panel_flag_code_mapping_verified"])
         self.assertEqual(
             item["panel_linkage"]["followup_baseline_cluster_id"], "s00q07f1"
         )
