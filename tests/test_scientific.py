@@ -9,6 +9,8 @@ from wpiv.scientific import (
     filter_probability_rows,
     jensen_shannon_gap,
     normalized_entropy,
+    safe_mae,
+    safe_rmse,
     weighted_probability_distribution,
 )
 
