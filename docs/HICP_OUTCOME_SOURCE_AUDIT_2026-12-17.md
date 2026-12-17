@@ -69,3 +69,25 @@ La nouvelle nomenclature ECOICOP version 2 et les modifications méthodologiques
 - Eurostat, informations et révisions HICP : https://ec.europa.eu/eurostat/web/hicp/information-data
 - ECB Data Portal, information sur le jeu ICP arrêté et son remplacement : https://data.ecb.europa.eu/data/datasets/ICP/data-information
 
+
+## 8. Correspondance mensuelle CES A0030 → mois HICP cible
+
+Le guide ECB 2026 version 9 distingue explicitement le champ A0030 du **module mensuel** (section 4, p. 57) de celui du module trimestriel (section 5, p. 151). Pour le module mensuel, A0030 est un numéro de vague commençant à 4 pour avril 2020 ; le tableau donne notamment la vague 31 du 7 juillet au 3 août 2022 et la vague 69 du 4 septembre au 1er octobre 2025. Chaque vague mensuelle est séquentielle. Le FAQ ECB précise que chaque vague commence normalement le premier jeudi du mois et se termine avant l'ouverture de la vague suivante.
+
+La correspondance de mois de référence est donc calculable pour le **module mensuel uniquement** :
+- A0030 = 4 → 2020-04 ;
+- A0030 = 31 → 2022-07 ;
+- A0030 = 71 → 2025-11 ;
+- A0030 = 79 → 2026-07.
+
+Le module `wpiv/hicp.py` implémente cette correspondance et calcule le mois cible HICP en ajoutant douze mois calendaires. Il ne convertit pas A0030 en date de publication. La fonction n'est pas applicable aux fichiers trimestriels ou aux modules thématiques.
+
+Avec la couverture Eurostat actuelle jusqu'à 2026-11, les vagues mensuelles 31 à 71 incluses représentent au maximum 41 origines potentielles dont le mois HICP cible est couvert (2023-07 à 2026-11). Ce nombre est une borne de calendrier, pas le nombre d'observations effectivement valides : celui-ci dépendra des valeurs françaises non manquantes, des dates de publication et de la complétude C1152 par vague.
+
+## 9. Distinction indispensable entre mois de vague et date de disponibilité
+
+Le mois A0030 est le mois de référence de la vague, mais ne constitue pas la date à laquelle le chercheur dispose effectivement du fichier microdonnées. Le guide ECB indique que les microdonnées CES sont publiées trimestriellement ; les fichiers mensuels de l'année courante sont remplacés à chaque nouvelle livraison et les fichiers plus anciens peuvent aussi être révisés. Les résultats agrégés mensuels du CES ont un calendrier de publication distinct.
+
+Par conséquent, le fait que l'issue HICP soit observée douze mois après le mois de vague ne signifie pas automatiquement que l'exercice est une prévision opérationnelle à douze mois. Pour une évaluation en temps réel, la date d'origine de prévision doit être la date documentée de publication de la version microdonnées effectivement utilisée. Le délai réel entre cette date et la publication de l'issue HICP cible doit être calculé pour chaque origine. Si les versions historiques trimestrielles ne sont pas archivées, les résultats doivent être décrits comme une évaluation rétrospective à millésime courant, et non comme une preuve de performance en temps réel.
+
+Les règles de gel et de révision doivent aussi s'appliquer aux microdonnées CES : enregistrer la date de téléchargement de chaque fichier, le numéro de livraison, les empreintes SHA-256 et les éventuelles révisions. La disponibilité d'une valeur à la date de collecte ne prouve pas sa disponibilité publique à cette date.
