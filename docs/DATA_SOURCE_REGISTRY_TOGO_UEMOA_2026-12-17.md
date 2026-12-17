@@ -32,18 +32,32 @@ No empirical result is authorized merely by the existence of this metadata recor
 - Analysis reports: https://inseed.tg/rapports-danalyse/
 - Official poverty report resource: https://inseed.tg/download/6613/
 
-The supplied download-category page currently renders a generic publications listing in the available page extraction; it does not expose identifiable EHCVM raw microdata download links in that view. The INSEED reports page lists official poverty analyses based on EHCVM 2018–2019 and 2021–2022. Treat these reports as contextual/benchmark documentation, not as substitutes for microdata.
+The supplied download-category page currently renders a generic publications listing in the available page extraction; it does not expose identifiable EHCVM raw microdata download links in that view. The INSEED reports page lists official poverty analyses based on EHCVM 2018–2019 and 2021–2022. Treat these reports as contextual/benchmark documentation, not as substitutes for microdata. The report is useful to establish the official indicator definitions and published benchmarks, but do not use its published aggregate values as if they were household-level observations.
 
-## 3. BCEAO — Economic and Financial Database
+## 3. BCEAO — Economic and Financial Database (EDEN)
 
 - Information page: https://www.bceao.int/fr/content/la-base-des-donnees-economiques-et-financieres
-- Database portal: https://edenpub.bceao.int/
+- Database portal: https://edenpub.bceao.int/index.php/fr
+- Variable dictionary: https://edenpub.bceao.int/EDEN_DICTIONNAIRE_VARIABLES.pdf
+- User guide: https://edenpub.bceao.int/GUIDEUTILISATEUR.pdf
 
-The BCEAO describes the database as containing approximately 15,300 economic and financial series across the real, monetary and financial, public finance, external and social sectors. Users can select country, frequency and period; results can be viewed as HTML or exported to Excel.
+The BCEAO information page describes approximately 15,300 economic and financial series. The EDEN dictionary describes approximately 15,000 series and groups them into six blocks: real sector, monetary and financial sector, public finance, external sector, monetary issuance and social sector. Treat these totals as approximate and version-dependent. The portal permits selection by country (including Togo), sector, sub-sector, frequency and period. Results can be displayed in HTML and exported to Excel; the user guide also documents CSV/Excel export.
+
+### Priority series identified in the official dictionary
+
+The dictionary search already exposes examples of Togo annual national-account indicators:
+- `TTTSR1042A0BP` — investment rate (percentage; ratio FBCF/PIB × 100).
+- `TTTSR1043A0BP` — domestic savings rate (percentage; ratio domestic savings/PIB × 100).
+- `TTTSR1022A0BQ` — change in inventories at constant prices (FCFA, billions).
+- `TTTSR1023A0BP` — exports of non-factor goods and services (FCFA, billions).
+- `TTTSR1023A0BQ` — exports of non-factor goods and services at constant prices (FCFA, billions).
+- `TTTSR1024A0BP` — imports of non-factor goods and services (FCFA, billions).
+
+These are candidate indicators, not yet downloaded observations. Confirm code, definition, unit, frequency, coverage and availability in the live EDEN portal before inclusion.
 
 ### Acquisition protocol
 
-Create a series inventory for Togo first, then selected UEMOA comparators. For every extracted series, preserve the exact series label/code, unit, frequency, seasonal adjustment status (if available), geography, reference period, publication/update date, extraction date and original export. Do not silently interpolate, splice definitions or mix nominal and real measures. Record missingness and revisions.
+Create a series inventory for Togo first, then selected UEMOA comparators. For every extracted series, preserve the exact series label/code, unit, frequency, seasonal adjustment status (if available), geography, reference period, publication/update date, extraction date and original export. Do not silently interpolate, splice definitions or mix nominal and real measures. Record missingness and revisions. Prefer a coherent set of annual and/or quarterly series with consistent coverage over a larger but incompatible collection.
 
 ## 4. Data governance and repository policy
 
@@ -59,7 +73,7 @@ Create a series inventory for Togo first, then selected UEMOA comparators. For e
 
 1. Obtain an authenticated World Bank Microdata Library session and download the EHCVM Version 02 public-use files and full documentation.
 2. Verify the downloadable inventory against the DDI JSON; inspect dictionaries and survey design variables before merging sections.
-3. Extract a prioritized Togo macroeconomic series set from BCEAO and preserve the original Excel exports plus a machine-readable manifest.
+3. Extract a prioritized Togo macroeconomic series set from BCEAO EDEN and preserve the original CSV/Excel exports plus a machine-readable manifest.
 4. Retrieve INSEED poverty reports and relevant EHCVM documentation as independent contextual references.
 5. Add Afrobarometer Togo R10 after confirming the exact data release, questionnaire/codebook version, access conditions, weights and sample design.
 6. Only then prepare the Psychobusiness variable crosswalk and a pre-specified analysis plan linking household microdata to macroeconomic context.
@@ -69,7 +83,6 @@ Create a series inventory for Togo first, then selected UEMOA comparators. For e
 | Source | Official metadata/page verified | Raw data downloaded in this task | Access condition / next step |
 |---|---:|---:|---|
 | EHCVM Togo 2021–2022 | Yes | No | Free account login and agreement required |
-| INSEED EHCVM category/reports | Yes | No | Identify and retrieve specific report/document links |
-| BCEAO database | Yes | No | Interactive series selection and Excel export |
+| INSEED EHCVM category/reports | Yes | No | Retrieve specific official report/document links |
+| BCEAO EDEN | Yes | No | Use official dictionary and guide; interactive series selection and CSV/Excel export |
 | Afrobarometer Togo R10 | Prior source identified; re-verification pending | No | Confirm release and retrieve authorized microdata |
-
