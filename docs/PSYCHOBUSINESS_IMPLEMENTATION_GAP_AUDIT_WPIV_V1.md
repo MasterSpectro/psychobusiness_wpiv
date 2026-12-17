@@ -100,3 +100,19 @@ Cet audit est fondé sur une lecture statique de README, configuration, module s
 - Les contrats M0–M3 CES, P0–P2 et D0–D3 sont séparés et leurs formules sont vérifiables.
 - Les modèles prédictifs sont évalués chronologiquement contre des baselines simples.
 - Les sorties sont traçables et le niveau de preuve est justifié par des artefacts.
+
+
+## 8. État après le premier lot de corrections
+
+Les constats T0 et une partie de T2 ont reçu un correctif sur la branche de cette PR :
+
+- le chemin explicite `--config` est désormais utilisé pour charger la configuration de l'étude ;
+- les chemins des données brutes, sorties, variables et bins sont configurables depuis les clés scalaires documentées ;
+- le lecteur YAML limité ignore les clés imbriquées au lieu de les interpréter comme des clés de premier niveau ; il reste volontairement un lecteur de scalaires plats, pas un parseur YAML général ;
+- les états du manifeste sont `blocked`, `inputs_audited` et `analysis_ready` ; aucune commande ne prétend avoir terminé les modèles ou la validation prédictive ;
+- les fonctions statistiques rejettent les poids négatifs/non finis, les vecteurs de probabilités invalides, les tolérances non valides et les métriques non appariées/non finies ;
+- les tests couvrent ces cas limites et le chargement d'une configuration personnalisée.
+
+Le workflow GitHub Actions initial a exécuté **18 tests avec succès** sur le commit testé. Des assertions supplémentaires ont ensuite été ajoutées (notamment la séparation des lignes du fichier `run_status.txt` et les tolérances invalides) ; leur résultat CI doit être lu sur le commit le plus récent avant de déclarer le lot entièrement validé.
+
+Ces corrections ne réalisent pas encore l'ingestion/harmonisation CES, la modélisation P0/P1/P2 ou D0–D3, ni la validation prédictive. Elles rendent plus fiable le contrat d'exécution et les garde-fous numériques.
