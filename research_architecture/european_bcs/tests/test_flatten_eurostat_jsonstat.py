@@ -102,6 +102,20 @@ class TestEurostatJsonStatFlatten(unittest.TestCase):
         self.assertEqual(overlap.iloc[0]["common_end_envelope"], "1985-03")
         self.assertEqual(int(overlap.iloc[0]["n_series_with_internal_gaps"]), 1)
 
+
+    def test_quarterly_demographic_sheet_uses_date_column_not_numeric_mean(self):
+        frame = pd.DataFrame({
+            "Unnamed: 0": ["INCOME", None, "2004Q1", "2004Q2", "2004Q3"],
+            "Mean": [1.0, None, 17.4, 15.5, 13.8],
+            "1st Quartile": [2.0, None, 8.0, 7.1, 6.3],
+        })
+        result = series_coverage(frame)
+        self.assertEqual(result["time_column"], "Unnamed: 0")
+        self.assertEqual({item["frequency"] for item in result["series"]}, {"Q"})
+        self.assertEqual(len(result["series"]), 2)
+        self.assertEqual(result["series"][0]["first_observation"], "2004-01-01T00:00:00")
+        self.assertEqual(result["series"][0]["last_observation"], "2004-07-01T00:00:00")
+
     def test_sparse_values_and_missing_cells(self):
         payload = {
             "id": ["geo", "time"],
