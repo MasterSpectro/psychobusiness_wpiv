@@ -1,7 +1,7 @@
 name: EHCVM linkage audit tests
 on:
   push:
-    branches: ["research/ehcvm-linkage-audit-tool-v1"]
+    branches: ["research/ehcvm-linkage-audit-tool-v1", "research/ehcvm-survey-design-longitudinal-pbm-v1"]
     paths:
       - "research_architecture/predictive_mathematics/ehcvm_linkage_audit.py"
       - "research_architecture/predictive_mathematics/tests/test_ehcvm_linkage_audit.py"
