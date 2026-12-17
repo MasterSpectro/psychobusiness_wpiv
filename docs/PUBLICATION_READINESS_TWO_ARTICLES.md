@@ -67,9 +67,10 @@
 Both manuscripts remain advanced empirical drafts, **not yet submission-ready**. The remaining blockers are empirical rather than cosmetic: exact pooled leave-France-out estimation, French endpoint sensitivity, SCE total-score uncertainty, category-rarity sensitivity, final metadata/release reconciliation and target-journal requirements. The CES monthly CSVs for 2022–2026 and the Background CSV are present in the repository branch; the official 2020–2021 monthly files are downloaded at execution time. The multi-hundred-megabyte row-level files are not mounted in the local runtime for direct execution. The SCE analysis script retrieves its public workbooks when run in its configured environment. Dedicated GitHub Actions workflows have been triggered for the pending reviewer sensitivities and SCE bootstrap. Their results are not yet incorporated into the manuscript; no missing result has been imputed. No manuscript should be labelled “ready for publication” until the remaining gates are closed and the final frozen outputs reproduce its tables.
 
 
-## Working-paper files prepared on 12 December 2026
+## Working-paper versions
 
-- `working_papers/WPIV_Working_Paper_v1.1_2026-12-12.md` — complete WPIV manuscript snapshot with an explicit disclosure of the two pending sensitivity analyses.
-- `working_papers/Psychobusiness_Working_Paper_v1.1_2026-12-12.md` — complete exploratory Psychobusiness manuscript snapshot with explicit CCA, SCE-bootstrap and metadata limitations.
+- `working_papers/WPIV_Working_Paper_v1.1_2026-12-12.md` — WPIV manuscript snapshot, retained as the 12 December archive.
+- `working_papers/Psychobusiness_Working_Paper_v1.1_2026-12-12.md` — Psychobusiness manuscript v1.1, retained unchanged as the 12 December archive.
+- `working_papers/Psychobusiness_Working_Paper_v1.2_2026-12-17.md` — current exploratory Psychobusiness manuscript; adds the complete outer-test CCA ridge-grid sensitivity and updates reproducibility status.
 
 These are working-paper versions, not final journal-submission files. They preserve verified results and do not claim that pending analyses have been executed.
