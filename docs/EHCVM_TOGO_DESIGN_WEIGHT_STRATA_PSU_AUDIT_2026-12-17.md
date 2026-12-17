@@ -20,7 +20,7 @@
 
 ### 2.1. EHCVM 2018/19
 
-Le catalogue décrit un sondage à deux degrés, avec sélection de 540 zones de dénombrement/grappes au premier degré et sélection aléatoire de 12 ménages par grappe au second degré. La page de couverture `s00_me_tgo2018` (6 171 cas) expose `vague`, `grappe`, `menage`, région et milieu. Le dictionnaire des caractéristiques individuelles expose `hhid`, `vague`, `grappe`, `menage`, `numind` et `hhweight`.
+Le catalogue décrit un sondage à deux degrés, avec sélection de 540 zones de dénombrement/grappes au premier degré et sélection aléatoire de 12 ménages par grappe au second degré. Un rapport analytique secondaire consacré au Togo décrit ce plan comme stratifié au premier degré ; cette indication ne fournit toutefois pas, à elle seule, le champ officiel de strate à appliquer dans les fichiers microdonnées. La page de couverture `s00_me_tgo2018` (6 171 cas) expose `vague`, `grappe`, `menage`, région et milieu. Le dictionnaire des caractéristiques individuelles expose `hhid`, `vague`, `grappe`, `menage`, `numind` et `hhweight`.
 
 Le fichier `ehcvm_ponderations_tgo2018` est documenté avec 540 cas et deux variables : `grappe` et `hhweight`. Le fichier individuel comporte aussi un champ `hhweight`. Ces objets ne doivent pas être confondus : le rôle, l'échelle et la règle de rattachement du poids du fichier à 540 grappes doivent être établis à partir du manuel de pondération avant usage. Le poids de grappe ne doit jamais être diffusé mécaniquement aux ménages comme s'il s'agissait d'un poids individuel.
 
@@ -34,7 +34,7 @@ La description du plan indique une sélection à deux degrés et précise que le
 
 ## 3. Strates : conclusion provisoire
 
-La documentation de sondage mentionne une stratification au premier degré, mais les pages de dictionnaire consultées ne fournissent pas de champ explicitement attesté comme identifiant de strate pour le plan ménage dans les deux éditions. Les combinaisons `region × milieu`, `region × prefecture`, `vague` ou toute variable géographique ne seront donc pas transformées en strates par déduction.
+Pour 2018/19, un rapport analytique secondaire décrit une stratification au premier degré ; pour 2021/22, la description publique consultée établit le plan à deux degrés et la réutilisation des grappes. Dans les deux cas, les pages de dictionnaire consultées ne fournissent pas de champ explicitement attesté comme identifiant de strate pour le plan ménage. Les combinaisons `region × milieu`, `region × prefecture`, `vague` ou toute variable géographique ne seront donc pas transformées en strates par déduction.
 
 À demander/extraire des documents techniques INSEED/World Bank :
 - définition formelle des strates de tirage par édition ;
@@ -72,7 +72,7 @@ La documentation de sondage mentionne une stratification au premier degré, mais
 - [EHCVM Togo 2018/19 — agrégats de consommation et poids](https://microdata.worldbank.org/catalog/4298/data-dictionary/F65)
 - [EHCVM Togo 2021/22 — description du plan](https://microdata.worldbank.org/catalog/6279)
 - [EHCVM Togo 2021/22 — couverture `s00_me_tgo2021`](https://microdata.worldbank.org/catalog/6279/data-dictionary/F1)
-- [EHCVM Togo 2021/22 — fichier de pondérations](https://microdata.worldbank.org/catalog/6279/data-dictionary/F55)
+- [EHCVM Togo 2021/22 — fichier de pondérations](https://microdata.worldbank.org/catalog/6279/data-dictionary/F55)\n- [Rapport analytique secondaire — description du plan EHCVM 2018 au Togo](https://bsdd-creg.org/wp-content/uploads/2025/08/RAPPORT-ANALYTIQUE-TDNR-TOGO-2021.pdf)
 - [EHCVM Togo 2021/22 — caractéristiques individuelles](https://microdata.worldbank.org/catalog/6279/data-dictionary/F52)
 
 **Statut final de cet audit :** PSU candidat documenté (`grappe`), poids ménage documentés mais rôles précis à harmoniser par fichier, strates et méthode de variance non encore authentifiées. Pas d'estimation design-based autorisée à ce stade.
