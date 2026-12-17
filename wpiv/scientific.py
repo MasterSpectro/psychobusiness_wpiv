@@ -53,6 +53,9 @@ def valid_probability_row(row, probability_columns, tolerance=0.0002):
 
 def filter_probability_rows(rows, probability_columns, tolerance=0.0002):
     """Return valid rows and a reason-count journal for excluded rows."""
+    tolerance = _finite_float(tolerance, "tolerance")
+    if tolerance < 0:
+        raise ValueError("tolerance must be non-negative")
     valid, excluded = [], {}
     for row in rows:
         try:
