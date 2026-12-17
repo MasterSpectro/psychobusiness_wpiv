@@ -9,6 +9,7 @@
 - Catalogue: https://microdata.worldbank.org/catalog/6279
 - Baseline cohort catalogue (EHCVM 2018–2019, Version 03): https://microdata.worldbank.org/catalog/4298
 - Baseline DDI JSON: https://microdata.worldbank.org/metadata/export/4298/json
+The baseline DDI distinguishes `ehcvm_ponderations_tgo2018` (540 clusters, cluster-level `hhweight`) from `ehcvm_welfare_tgo2018` (6,171 households, household-level `hhweight`). These are different weight roles; the cluster weight must not be broadcast to household rows.
 - UEMOA/PHMECV EHCVM2 questionnaire resources (Wave 1 and Wave 2): https://phmecv.uemoa.int/nada/index.php/catalog/66/related-materials
 - Wave 1 questionnaire download: https://phmecv.uemoa.int/nada/index.php/catalog/66/download/431
 - Wave 2 questionnaire download: https://phmecv.uemoa.int/nada/index.php/catalog/66/download/432
