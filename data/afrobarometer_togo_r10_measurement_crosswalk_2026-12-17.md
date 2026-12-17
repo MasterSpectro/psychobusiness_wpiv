@@ -172,3 +172,28 @@ Le dépôt contient désormais :
 - `.github/workflows/afrobarometer-togo-r10-audit.yml` : workflow qui tente de récupérer le CSV public officiel dans un stockage temporaire du runner, exécute les tests et ne publie qu'un rapport agrégé. Le fichier microdonnées est supprimé du runner après l'audit et n'est jamais ajouté au dépôt ni à l'artifact.
 
 **Statut au moment de cette version :** code et workflow enregistrés ; aucune exécution CI concluante n'a encore été observée. Ne pas présenter les tests ou le téléchargement comme réussis avant confirmation d'un workflow terminé avec succès.
+
+## 12. Variables de référence socio-économiques pour B1
+
+L'inspection complémentaire du questionnaire et du codebook identifie un ensemble de contrôles candidats qui précisent le benchmark B1 :
+
+| Variable | Définition documentée | Codage / statut |
+|---|---|---|
+| `Q1` | Âge du répondant en années | Continu ; moyenne publiée 35,34 ans ; valeurs 998/999 non substantielles |
+| `Q101` | Sexe du répondant | Nominal : 1 homme, 2 femme |
+| `Q96` | Plus haut niveau d'instruction | Ordinal : 0 à 9 ; 98 refus, 99 NSP |
+| `Q94A` | Statut d'emploi et recherche d'emploi | 0 sans emploi et ne cherche pas ; 1 sans emploi et cherche ; 2 emploi à temps partiel ; 3 emploi à plein temps ; 8/9 non-réponse |
+| `Q94B` | Activité/occupation principale | Nominal ; catégories 0–12 et 9995 « autre » ; 9998/9999 non-réponse |
+| `REGION` | Région administrative | Codes 1140–1145 ; dimension de stratification annoncée |
+| `URBRUR` | Milieu urbain/rural | 1 urbain, 2 rural ; dimension de stratification annoncée |
+
+Le codebook donne 601 hommes et 599 femmes. Pour Q94A, les fréquences publiées sont 539 sans emploi et ne recherchant pas, 460 sans emploi et recherchant, 55 à temps partiel, 145 à plein temps et 1 NSP. Ces fréquences restent des contrôles documentaires du codebook, pas des recalculs microdonnées.
+
+**Décision B1 :** commencer par Q1, Q101, Q96, Q94A, Q94B, REGION et URBRUR, après vérification de leur présence et de leurs valeurs dans le fichier brut. Éviter d'inclure simultanément Q94A et Q94B dans une interprétation naïve : Q94A décrit l'état d'emploi/recherche, Q94B la profession principale, avec des univers potentiellement différents.
+
+Aucune variable de revenu monétaire direct du ménage n'est encore confirmée dans ce noyau de contrôle. Le LPI ne doit pas être présenté comme revenu ou richesse objective. L'inventaire complet du fichier devra rechercher d'autres proxys de ressources et actifs, avec leurs libellés exacts, avant de déclarer le benchmark B1 « économique » complet.
+
+La variable `EDUC_COND` agrégée du codebook ne doit pas remplacer automatiquement `Q96`. Conserver Q96 dans sa granularité native pour les analyses principales ; toute catégorisation simplifiée doit être justifiée et documentée séparément.
+
+La dimension de strate candidate est `REGION × URBRUR`, car le formulaire technique annonce la stratification par région et milieu et le codebook fournit les deux variables. Cette construction reste à confirmer sur le fichier et le plan officiel. Elle ne remplace jamais l'identifiant PSU.
+
