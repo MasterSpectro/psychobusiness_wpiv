@@ -150,3 +150,9 @@ Les références suivantes étayent les caractéristiques institutionnelles et m
 - European Central Bank. *Consumer Expectations Survey — Microdata Guide*, version 10 (référence de travail citée dans le pré-protocole WP IV ; vérifier la dernière version et les conditions de diffusion avant analyse).
 - Tété Etonam Kondo. *WP IV — Protocole empirique révisé : Des attentes individuelles aux distributions collectives*, pré-protocole v0.2, décembre 2026 (document de travail interne du programme).
 - Afrobarometer. *Round 10 Survey in Togo — Data Codebook*, préparé en juillet 2025 ; questionnaire français révisé le 13 novembre 2024. Les codes Q3, Q4A, Q4B, Q5A, Q5B, Q6, Q7A et Q37A–Q37D sont repris du codebook Togo fourni au projet.
+
+- INSEED / World Bank Microdata Library. *EHCVM Togo 2021–2022*, catalogue et métadonnées : https://microdata.worldbank.org/catalog/6279
+- INSEED / World Bank Microdata Library. *EHCVM 2021–2022 — dictionnaire du module de pauvreté subjective* : https://microdata.worldbank.org/catalog/6279/data-dictionary/F38
+- INSEED / World Bank Microdata Library. *EHCVM 2021–2022 — fichier de couverture et identifiants de liaison* : https://microdata.worldbank.org/catalog/6279/data-dictionary/F1
+- INSEED / World Bank Microdata Library. *EHCVM 2021–2022 — dictionnaire des pondérations* : https://microdata.worldbank.org/catalog/6279/data-dictionary/F55
+- INSEED / World Bank Microdata Library. *EHCVM Togo 2018–2019*, catalogue et documentation : https://microdata.worldbank.org/catalog/4298
