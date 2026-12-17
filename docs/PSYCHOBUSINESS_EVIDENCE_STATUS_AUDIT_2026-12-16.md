@@ -160,6 +160,18 @@ Le ZIP `ppm-simulation-results` du run 49941042049 a été téléchargé et ses 
 
 **Interprétation autorisée :** les mécanismes et les pénalités simulés déterminent fortement les résultats. Les fréquences sur graines ne sont pas des p-values, les DGP ne sont pas des observations de populations réelles et les variables synthétiques ne sont pas des mesures EHCVM ou Afrobarometer. Le résultat le plus utile est la démonstration que les variables mal mesurées peuvent dégrader la prévision et que la sélection group-lasso est sensible à la pénalité.
 
+### 2.2. Afrobarometer R10 — exploratory out-of-region result
+
+A separate reproducible benchmark was run on the user-supplied Togo R10 CSV. The official LPI was reconstructed from Q7A–Q7E (1,192 complete cases). A six-fold Leave-One-Region-Out Ridge benchmark compared M0 demographics, M1 national economic perceptions, M2 institutional trust and M3 pre-specified interactions; both `withinwt_ea` and `withinwt_hh` were used as separate sensitivity weights, with alpha 0.1/1/10/100.
+
+At alpha 10, M1 yielded only a very small gain over M0 under `withinwt_ea` (MAE gain 0.0029; RMSE gain 0.0050) and degraded performance under `withinwt_hh`. M2 and M3 degraded the primary errors under both weights. The apparent M1 gain was heterogeneous across the six held-out regions and sensitive to weighting and penalty. Q4B/Q5B personal living-condition assessments improved fit but were excluded from primary models because they overlap conceptually with the LPI target.
+
+Report and script:
+- `docs/AFROBAROMETER_TOGO_R10_REGION_HELDOUT_EXPLORATORY_2026-12-17.md`
+- `analysis/afrobarometer_togo_r10_region_holdout.py`
+
+**Interpretation:** negative/mixed exploratory evidence. No robust incremental predictive gain from national economic perceptions is demonstrated in this test. The analysis is a single cross-section and region-held-out check, not PSU-held-out or design-based validation; it is not a forecast of future economic outcomes and does not establish causality. It must remain visible as a falsifying result.
+
 ### 3. Current evidence status after addendum
 
 | Gate | Updated status | Evidence boundary |
