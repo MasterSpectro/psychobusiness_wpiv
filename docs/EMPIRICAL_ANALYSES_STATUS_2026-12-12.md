@@ -52,3 +52,40 @@ Held-out canonical-correlation medians are 0.2579 and 0.1752 for the first two w
 The repository branch contains the large CES monthly CSVs for 2022–2026 and the Background CSV under `data/raw/`; the official 2020–2021 monthly files are downloaded at execution time by the existing workflow and now by the new sensitivity runner when absent. The connector can inspect repository metadata and retrieve existing workflow artifacts, but the multi-hundred-megabyte row-level files are not mounted in the local Python runtime, and the connector has not provided a way to stream them into that runtime for direct estimation. The SCE workbooks are downloaded by the existing analysis script when it is run in its configured environment. No new GitHub Actions workflow was triggered for this audit.
 
 Accordingly, only A1.3 is closed from existing output; A2.1 remains partially evidenced; A1.1, A1.2 and A2.2 remain open until the new scripts are executed and their outputs independently checked. The two manuscripts must remain empirical working drafts and must not be labelled submission-ready until the remaining analyses and other release gates are completed. No uncomputed result has been inserted into either article.
+
+
+## Update — 17 décembre 2026 : exécution des sensibilités A1.1 et A1.2
+
+Source : workflow réussi [49725222077](https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/49725222077), artefact `psychobusiness-pending-reviewer-sensitivities` (ID 16968856810). Le JSON a été téléchargé et contrôlé directement. Les fichiers mensuels CES 2020–2026 et le module Background ont été audités ; les résultats ci-dessous proviennent des estimations agrégées de l'artefact.
+
+### A1.1 — Cohortes internationales sans la France
+
+**Statut : exécuté et vérifié.** Il s'agit de réestimations groupées avec effets fixes pays × vague, pondération WGT et erreurs-types clusterisées par répondant ; ce ne sont pas des méta-analyses de coefficients pays.
+
+| Cohorte de référence | Pays conservés | N H1 | β(U_it), M2 | p | β(U_it), M3 | p | β(D_loo), M3 | p |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Cohorte de six pays, France exclue | BE, DE, ES, IT, NL (5 pays) | 571 085 | −0,4037 | 0,000105 | −0,3947 | 0,000155 | −0,00549 | 0,711 |
+| Cohorte de onze pays, France exclue | AT, BE, DE, EL, ES, FI, IE, IT, NL, PT (10 pays) | 592 784 | −0,2228 | 0,0435 | −0,2241 | 0,0495 | −0,00594 | 0,667 |
+
+Le coefficient de l'incertitude individuelle reste négatif dans les deux cohortes sans la France ; sa significativité dépend de la composition de la cohorte et de la période disponible. Le coefficient de désaccord collectif reste non significatif dans les deux modèles. Ces résultats soutiennent une association conditionnelle exploratoire pour U_it, pas une causalité ni une généralisation universelle.
+
+### A1.2 — Exclusion des valeurs extrêmes −100/+100 de C1120
+
+**Statut : exécuté et vérifié.** Les valeurs exactement égales à −100 ou +100 sont rendues manquantes avant la construction des statistiques de groupe. Le panel conserve les lignes afin de ne pas casser les liens temporels.
+
+| Spécification | N | β(U_it) | p | β(D_loo) | p |
+|---|---:|---:|---:|---:|---:|
+| Référence pondérée | 140 352 | −0,25491 | 0,1536 | +0,00750 | 0,8019 |
+| −100/+100 exclus | 140 287 | −0,22579 | 0,2025 | +0,01309 | 0,7186 |
+
+Le contrôle de reproduction confirme exactement l'effectif de référence (140 352) et le coefficient H1 de référence (−0,2549088251, tolérance 10⁻⁸). L'exclusion retire 65 observations de l'échantillon complet estimé ; 162 lignes contenant une valeur extrême sont identifiées dans les données de caractéristiques. Les conclusions H1/H2 ne changent pas : aucun coefficient n'est significatif à 5 % dans cette sensibilité.
+
+### État révisé des cinq analyses
+
+- **A1.1 : clôturée** — réestimation groupée hors France réalisée.
+- **A1.2 : clôturée** — sensibilité aux bornes réalisée et contrôle de reproduction réussi.
+- **A1.3 : clôturée** — estimation non pondérée exacte déjà vérifiée.
+- **A2.1 : partielle** — grille de pénalisation CCA documentée, mais comparaison complète hors échantillon pour chaque pénalité toujours absente.
+- **A2.2 : ouverte** — erreurs-types et IC du score SCE total par bootstrap répondant (999 réplications prévues) non encore vérifiés dans un artefact.
+
+**Décision éditoriale :** intégrer A1.1 et A1.2 au supplément de robustesse et à la synthèse empirique, sans transformer les manuscrits en articles prêts à soumettre. A2.1, A2.2, l'audit d'identification économique et les conditions de diffusion restent des portes de contrôle.
