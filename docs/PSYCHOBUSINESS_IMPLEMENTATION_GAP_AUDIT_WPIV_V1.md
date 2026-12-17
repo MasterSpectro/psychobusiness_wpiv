@@ -113,6 +113,6 @@ Les constats T0 et une partie de T2 ont reçu un correctif sur la branche de cet
 - les fonctions statistiques rejettent les poids négatifs/non finis, les vecteurs de probabilités invalides, les tolérances non valides et les métriques non appariées/non finies ;
 - les tests couvrent ces cas limites et le chargement d'une configuration personnalisée.
 
-Le workflow GitHub Actions initial a exécuté **18 tests avec succès** sur le commit testé. Des assertions supplémentaires ont ensuite été ajoutées (notamment la séparation des lignes du fichier `run_status.txt` et les tolérances invalides) ; leur résultat CI doit être lu sur le commit le plus récent avant de déclarer le lot entièrement validé.
+Le workflow GitHub Actions exécuté sur le commit courant a exécuté **19 tests avec succès** (`python -m unittest discover -s tests -v`, Python 3.11). Les tests couvrent notamment la séparation des lignes du fichier `run_status.txt`, les chemins de configuration personnalisés et les tolérances invalides. Le run `push` du commit courant est réussi ; le run `pull_request` correspondant a également été déclenché.
 
 Ces corrections ne réalisent pas encore l'ingestion/harmonisation CES, la modélisation P0/P1/P2 ou D0–D3, ni la validation prédictive. Elles rendent plus fiable le contrat d'exécution et les garde-fous numériques.
