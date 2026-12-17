@@ -13,7 +13,7 @@
 - Trois partitions répondants 70/30 stratifiées par pays.
 - Centrage within-country et standardisation estimés sur l'échantillon d'apprentissage.
 - Sélection de la pénalité ridge par validation interne 80/20, uniquement dans l'échantillon d'apprentissage.
-- Grille préspécifiée : (lambda in {0.01, 0.03, 0.1, 0.3, 1, 3}).
+- Grille préspécifiée : λ = 0,01 ; 0,03 ; 0,1 ; 0,3 ; 1 ; 3.
 - Les six valeurs de (lambda) ont maintenant aussi été évaluées sur le même échantillon externe de chaque partition, à titre de sensibilité. **Aucune pénalité n'a été choisie à partir des scores du test externe** ; la pénalité primaire reste celle sélectionnée par validation interne.
 - 499 permutations des scores Monthly au sein des pays pour les tests des composantes du modèle sélectionné.
 
