@@ -89,3 +89,16 @@ Le contrôle de reproduction confirme exactement l'effectif de référence (140 
 - **A2.2 : ouverte** — erreurs-types et IC du score SCE total par bootstrap répondant (999 réplications prévues) non encore vérifiés dans un artefact.
 
 **Décision éditoriale :** intégrer A1.1 et A1.2 au supplément de robustesse et à la synthèse empirique, sans transformer les manuscrits en articles prêts à soumettre. A2.1, A2.2, l'audit d'identification économique et les conditions de diffusion restent des portes de contrôle.
+
+
+### Update — 17 décembre 2026 : clôture de A2.2
+
+Source : workflow réussi [49724893316](https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/49724893316), artefact `nyfed-sce-external-bridge-validation` (ID 16964653748), téléchargé et vérifié directement.
+
+**A2.2 : clôturée pour l'estimation bootstrap répondant prévue.** Les deux extractions SCE (2025–2026, N = 1 551 nouveaux répondants complets ; archive 2020–2024, N = 8 184) comportent 999 réplications bootstrap réussies pour chacun des trois scores pondérés. Le score exploratoire à sept items présente :
+- 2025–2026 : moyenne pondérée 5,3502 ; SE bootstrap 0,05434 ; IC95 % [5,2410 ; 5,4551].
+- 2020–2024 : moyenne pondérée 5,3337 ; SE bootstrap 0,02391 ; IC95 % [5,2877 ; 5,3792].
+
+Les scores de numératie et de littératie financière sont également documentés avec leurs SE et IC dans `NYFED_SCE_EXTERNAL_BRIDGE_RUN_49724893316.md`. Ces intervalles sont des approximations bootstrap au niveau répondant, non des variances design-based SCE.
+
+**État révisé :** A1.1, A1.2, A1.3 et A2.2 sont clôturées selon leurs protocoles respectifs ; A2.1 demeure partielle, car la comparaison hors échantillon pour chaque pénalité CCA n'est pas encore disponible. Les diagnostics d'identification économique sur l'échantillon M3 commun restent à exécuter et examiner. Les manuscrits restent des drafts empiriques.
