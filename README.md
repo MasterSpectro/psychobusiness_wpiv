@@ -4,7 +4,7 @@ Cette arborescence transforme le protocole WP IV en pipeline reproductible. Elle
 
 - les **instructions du protocole** : source France, harmonisation C1150/C1152, entropie, leave-one-out, modèles M0-M3, test temporel, robustesses et confidentialité CES ;
 - les **paramètres à confirmer** : noms de colonnes, table de recodage des probabilités, vagues réellement disponibles et seuil d'effectif effectif ;
-- les **actions automatisées** : inventaire, contrôles, préparation du panel, estimation, évaluation et rapport.
+- les **actions actuellement automatisées** : inventaire des fichiers, empreintes SHA-256 et audit CSV partiel ;\n- les **étapes encore à développer** : préparation du panel, estimation M0-M3, évaluation prédictive et rapport empirique.
 
 Le contrat scientifique est consigné dans `config/research_spec.yml`. Il impose trois questions séparées (mesurabilité, information au-delà de la moyenne, gain prédictif) et interdit de présenter un résultat prédictif comme une preuve causale.
 
@@ -29,7 +29,7 @@ Les fonctions scientifiques réutilisables sont dans `wpiv/scientific.py`. Aprè
 python -m unittest discover -s tests
 ```
 
-Chaque exécution produit un manifeste, un journal d'exclusions et un rapport dans `outputs/<run_id>/`. Le pipeline s'arrête avec un statut explicite si les données ou les règles nécessaires ne sont pas confirmées.
+Chaque exécution produit un manifeste et un statut dans `outputs/<run_id>/`. À ce stade, la commande réalise l'inventaire et un audit CSV partiel ; elle ne réalise pas encore les estimations M0-M3. Le statut demeure bloqué tant que le moteur empirique complet n'est pas implémenté et exécuté.
 
 La structure attendue suit le guide CES : fichiers background, mensuels et trimestriels ; identifiant `A0010`, pays `A0020`, vague `A0030`, poids mensuel `WGT`, poids trimestriel `WGT_Q`, quintile de revenu `B7040_QUINTILE`, et modules probabilistes `C1150_1-8`/`C1152_1-10`. Ces noms doivent être contrôlés contre les métadonnées de chaque version avant fusion.
 
