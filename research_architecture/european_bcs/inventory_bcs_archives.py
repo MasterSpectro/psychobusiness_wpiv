@@ -21,6 +21,15 @@ def safe(v):
     if isinstance(v,(pd.Timestamp,datetime)): return v.isoformat()
     return str(v)[:250]
 
+def sheet_notes(df):
+    notes = []
+    for row in df.itertuples(index=False, name=None):
+        values = [str(value).strip() for value in row if not pd.isna(value) and str(value).strip()]
+        if values:
+            notes.append(" | ".join(values))
+    return notes
+
+
 def date_candidates(df):
     out={}
     for col in list(df.columns[:2]):
@@ -100,7 +109,8 @@ def inspect(path,member):
             book=pd.ExcelFile(path)
             for sheet in book.sheet_names:
                 df=pd.read_excel(book,sheet_name=sheet,nrows=1000)
-                rows.append({"member":member,"sheet":sheet,"rows_inspected_max":int(len(df)),"columns":[str(c) for c in df.columns[:150]],"date_candidates":date_candidates(df),"coverage":series_coverage(df),"sample":[[safe(v) for v in row] for row in df.head(3).itertuples(index=False,name=None)]})
+                notes=sheet_notes(df) if sheet.strip().lower() in {"info","index"} else []
+                rows.append({"member":member,"sheet":sheet,"rows_inspected_max":int(len(df)),"columns":[str(c) for c in df.columns[:150]],"date_candidates":date_candidates(df),"coverage":series_coverage(df),"notes":notes,"sample":[[safe(v) for v in row] for row in df.head(3).itertuples(index=False,name=None)]})
         elif ext in {".csv",".tsv"}:
             df=pd.read_csv(path,sep="\t" if ext==".tsv" else None,engine="python",nrows=1000,encoding_errors="replace")
             rows.append({"member":member,"sheet":None,"rows_inspected_max":int(len(df)),"columns":[str(c) for c in df.columns[:150]],"date_candidates":date_candidates(df),"coverage":series_coverage(df),"sample":[[safe(v) for v in row] for row in df.head(3).itertuples(index=False,name=None)]})
