@@ -2,8 +2,6 @@ name: Afrobarometer Togo R10 aggregate audit
 
 on:
   push:
-    branches:
-      - research/empirical-proof-program-2026-12-17
     paths:
       - "scripts/afrobarometer_togo_r10_audit.py"
       - "tests/test_afrobarometer_togo_r10_audit.py"
