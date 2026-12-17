@@ -34,6 +34,20 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _monthly_coverage(dates: pd.Series) -> dict:
+    periods = pd.PeriodIndex(pd.to_datetime(dates), freq="M")
+    if periods.duplicated().any():
+        raise ValueError("Duplicate monthly observations detected.")
+    expected = pd.period_range(periods.min(), periods.max(), freq="M")
+    missing = expected.difference(periods)
+    return {
+        "n": int(len(periods)),
+        "date_min": str(periods.min()),
+        "date_max": str(periods.max()),
+        "missing_months": [str(period) for period in missing],
+    }
+
+
 def distributional_features(shares: np.ndarray) -> dict[str, float]:
     """Return descriptive features for six ordered response shares (percent)."""
     values = np.asarray(shares, dtype=float)
@@ -111,6 +125,11 @@ def extract_uncertainty_archive(archive_path: Path, output_dir: Path) -> dict:
     result = pd.DataFrame(rows).sort_values(["geography", "date"])
     if result.empty:
         raise ValueError("No EU/EA consumer uncertainty observations found.")
+    coverage_by_geography = {
+        geography: _monthly_coverage(pd.to_datetime(group["date"]))
+        for geography, group in result.groupby("geography")
+    }
+    output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / "bcs_consumer_uncertainty_balance.csv"
     result.to_csv(output_path, index=False)
     return {
@@ -121,10 +140,7 @@ def extract_uncertainty_archive(archive_path: Path, output_dir: Path) -> dict:
         "rows": int(len(result)),
         "date_min": str(result["date"].min()),
         "date_max": str(result["date"].max()),
-        "coverage_by_geography": {
-            geo: {"n": int(len(g)), "date_min": str(g["date"].min()), "date_max": str(g["date"].max())}
-            for geo, g in result.groupby("geography")
-        },
+        "coverage_by_geography": coverage_by_geography,
         "output": output_path.name,
         "notes": [
             "This is the official BCS Consumer Uncertainty Indicator balance, not the full response distribution.",
@@ -145,7 +161,7 @@ def extract_archive(archive_path: Path, output_dir: Path, uncertainty_archive: P
     feature_rows: list[dict] = []
     share_rows: list[dict] = []
     max_abs_sum_deviation = 0.0
-    total_observations = 0
+    coverage_by_question_geography = {}
 
     for question, sheet in QUESTIONS.items():
         if sheet not in workbook.sheet_names:
@@ -155,8 +171,10 @@ def extract_archive(archive_path: Path, output_dir: Path, uncertainty_archive: P
         dates = pd.to_datetime(frame[date_col], errors="coerce")
         if dates.isna().any():
             raise ValueError(f"{sheet}: unparseable dates in first column.")
-        if dates.dt.to_period("M").duplicated().any():
-            raise ValueError(f"{sheet}: duplicate monthly observations.")
+        try:
+            sheet_coverage = _monthly_coverage(dates)
+        except ValueError as error:
+            raise ValueError(f"{sheet}: {error}") from error
 
         for geography in GEOGRAPHIES:
             columns = [f"CONS.{geography}.TOT.{question}.{category}.M" for category in CATEGORIES]
@@ -179,6 +197,7 @@ def extract_archive(archive_path: Path, output_dir: Path, uncertainty_archive: P
                     f"at row indexes {bad}."
                 )
 
+            coverage_by_question_geography[f"{geography}_Q{question}"] = sheet_coverage
             for row_index, row in enumerate(matrix):
                 features = distributional_features(row)
                 date = dates.iloc[row_index].date().isoformat()
@@ -203,8 +222,6 @@ def extract_archive(archive_path: Path, output_dir: Path, uncertainty_archive: P
                         "share_percent_raw": float(raw_share),
                         "share_proportion_normalized": float(share),
                     })
-                total_observations += 1
-
     features_frame = pd.DataFrame(feature_rows).sort_values(["geography", "question", "date"])
     shares_frame = pd.DataFrame(share_rows).sort_values(
         ["geography", "question", "date", "response_category"]
@@ -238,6 +255,7 @@ def extract_archive(archive_path: Path, output_dir: Path, uncertainty_archive: P
         },
         "official_methodology_url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/methodology-business-and-consumer-surveys/methodological-concepts_en",
         "observations_per_question_geography": int(len(features_frame) // 4),
+        "coverage_by_question_geography": coverage_by_question_geography,
         "feature_rows": int(len(features_frame)),
         "share_rows": int(len(shares_frame)),
         "date_min": str(features_frame["date"].min()),
