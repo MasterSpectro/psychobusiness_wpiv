@@ -102,3 +102,24 @@ Source : workflow réussi [49724893316](https://github.com/MasterSpectro/psychob
 Les scores de numératie et de littératie financière sont également documentés avec leurs SE et IC dans `NYFED_SCE_EXTERNAL_BRIDGE_RUN_49724893316.md`. Ces intervalles sont des approximations bootstrap au niveau répondant, non des variances design-based SCE.
 
 **État révisé :** A1.1, A1.2, A1.3 et A2.2 sont clôturées selon leurs protocoles respectifs ; A2.1 demeure partielle, car la comparaison hors échantillon pour chaque pénalité CCA n'est pas encore disponible. Les diagnostics d'identification économique sur l'échantillon M3 commun restent à exécuter et examiner. Les manuscrits restent des drafts empiriques.
+
+
+### Update — 17 décembre 2026 : diagnostics d'identification économique exécutés
+
+Source : pipeline WPIV réussi [49729106214](https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/49729106214), artefact `wpiv-audit-reports` (ID 16970198853), fichier `economic_identification_diagnostics.json`, téléchargé et inspecté directement.
+
+**Diagnostic exploratoire : exécuté et vérifié.** M0–M3 ont été réestimés sur le même échantillon français (N = 140 352 ; 13 475 répondants ; 77 vagues). Les gains de R² within sont très faibles : M0→M1 +0,000376 ; M1→M2 +0,0000588 ; M2→M3 +0,00000752. Les tests incrémentaux donnent p = 0,184 pour C1120, p = 0,154 pour U_it et p = 0,960 pour le bloc groupal (μ_loo, D_loo). La covariance répondant × cellule quintile-vague conserve des résultats non significatifs (p = 0,161 pour U_it ; p = 0,785 pour D_loo).
+
+U_it est empiriquement variable (86,3 % des répondants ayant au moins deux observations présentent une variation) et sa corrélation partielle pondérée avec C1120 après contrôles et effets fixes est −0,132. La matrice transformée est de rang complet (11/11), nombre de condition 3,55. Ces diagnostics soutiennent une séparabilité statistique partielle, mais pas une validité psychométrique ni un effet explicatif incrémental démontré.
+
+Précision : l'effectif efficace minimal des cellules analytiques après complete-case est 88,85, alors que le seuil 100 a été appliqué à la construction des statistiques de groupe avant cette restriction. Cette différence est désormais explicitée dans le rapport.
+
+Rapport complet : `WPIV_ECONOMIC_IDENTIFICATION_DIAGNOSTICS_RUN_49729106214.md`.
+
+### État révisé des analyses de contrôle
+
+- A1.1, A1.2, A1.3 : clôturées.
+- A2.2 : clôturée pour le bootstrap répondant approximatif prévu ; aucune variance design-based SCE n'est revendiquée.
+- A2.1 : partielle ; le tableau complet des performances hors échantillon pour chaque pénalité CCA reste à produire.
+- Diagnostics d'identification économique WPIV : exécutés et documentés ; ils ne soutiennent pas H1/H2 dans l'échantillon français.
+- Les manuscrits restent des drafts empiriques ; aucune preuve de causalité ou de validation globale de Psychobusiness n'est revendiquée.
