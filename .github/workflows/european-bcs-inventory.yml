@@ -59,7 +59,7 @@ jobs:
             [consumer_answer_shares_nsa]="https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/datashares_nsa_m_nace2.zip"
           )
           for name in "${!URLS[@]}"; do
-            curl --fail --location --retry 5 --retry-all-errors --retry-delay 3 \
+            curl --fail --location --connect-timeout 30 --max-time 600 --retry 5 --retry-all-errors --retry-delay 3 \
               --user-agent "Psychobusiness research reproducibility inventory" \
               "${URLS[$name]}" -o "artifacts/bcs_raw/${name}.zip"
             unzip -t "artifacts/bcs_raw/${name}.zip"
