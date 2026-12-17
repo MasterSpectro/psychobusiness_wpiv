@@ -235,3 +235,59 @@ La réponse doit être établie cible par cible et horizon par horizon, par des 
 - **Projeté** : trajectoire conditionnelle sous hypothèses.
 - **Simulé** : résultat produit par un système de règles et d'entrées simulées.
 - **Causal** : interprétation soutenue par une stratégie d'identification et ses hypothèses, pas par la seule prédiction ou association.
+
+
+## 13. Intégration des travaux antérieurs : mesure, distribution, prévision et décision
+
+Les échanges scientifiques antérieurs ont proposé une chaîne de production de connaissance en cinq opérations : (1) mesure des réponses et des états observables ; (2) estimation des distributions individuelles et collectives ; (3) évaluation prédictive ; (4) simulation de trajectoires conditionnelles ; (5) information de la décision. Cette chaîne est une architecture opérationnelle de travail, distincte des niveaux M0–M2 et des blocs comparatifs P0–P2.
+
+La décision ne doit pas être automatisée par le seul score d'un modèle. Elle suppose un contexte institutionnel, une fonction de perte explicite, l'examen des groupes affectés, des contraintes juridiques et une responsabilité humaine identifiable.
+
+Le programme PPM décrit dans le document compagnon formalise l'hypothèse selon laquelle les distributions psychologiques peuvent contenir une information supplémentaire à la moyenne. Il utilise les blocs D0–D3 pour isoler progressivement l'apport des caractéristiques distributionnelles. D0–D3 ne remplacent ni M0–M2 ni P0–P2.
+
+### 13.1 Mesures individuelles et collectives
+
+Une distribution collective peut être construite à partir de réponses individuelles seulement si l'instrument, l'échantillonnage, les poids et le support de réponse le permettent. Les moyennes, dispersions, asymétries, entropies et mesures de désaccord ne sont pas interchangeables. Le document PSYCHOBUSINESS_PSYCHOLOGICAL_DISTRIBUTION_MODEL_V1.md définit les formules candidates et leurs limites.
+
+Les données d'enquête ne donnent pas accès à des relations dyadiques ou à un réseau d'influence A(i,j) si ces relations n'ont pas été recueillies. Toute hypothèse de contagion ou d'influence sociale doit être traitée comme une hypothèse nécessitant un autre dispositif empirique.
+
+### 13.2 Prévision quantitative et mathématiques prédictives
+
+La prévision quantitative combine des cibles clairement définies, des variables admissibles à une origine, un modèle statistique ou algorithmique, une validation temporelle et une quantification de l'incertitude. Le modèle ne doit pas être choisi parce qu'il est sophistiqué, mais parce qu'il améliore une référence crédible et satisfait les diagnostics.
+
+Pour les cibles continues, les erreurs de prévision et leur distribution doivent être examinées. Pour les événements, il faut évaluer les probabilités et leur calibration. Pour les trajectoires longues, les ruptures structurelles et les révisions des séries doivent être considérées. La valeur d'une prévision dépend de son utilité décisionnelle, qui doit être évaluée séparément de sa seule précision statistique.
+
+### 13.3 De la prévision à la décision
+
+Une sortie prédictive peut informer une décision, mais ne détermine pas mécaniquement l'action optimale. Une règle de décision doit expliciter les conséquences des faux positifs et faux négatifs, les coûts, les contraintes, les seuils et les populations concernées. Les recommandations doivent être accompagnées d'une analyse de sensibilité et d'une explication de l'incertitude.
+
+## 14. Historique scientifique et statut des preuves
+
+Les work packages WP I à WP IV et les résultats historiques sont consignés dans PSYCHOBUSINESS_EVIDENCE_LEDGER_AND_WORK_PACKAGE_HISTORY_V1.md. Le registre conserve notamment les résultats rapportés pour WP III (six soldes Camme/INSEE) avec leurs limites : protocole post-résultats, révisions possibles des données, comparaison à la persistance, absence de réplication allemande confirmée et absence de validation indépendante.
+
+Ces résultats ne sont pas présentés ici comme une démonstration de la théorie Psychobusiness. Ils constituent des éléments historiques à réauditer. Les simulations PPM ne sont pas des données empiriques. Les résultats synthétiques doivent rester séparés des observations et des validations hors échantillon.
+
+L'échelle de preuve E0–E5 du registre doit être utilisée pour qualifier chaque résultat : proposition, simulation, analyse exploratoire, validation temporelle, réplication externe ou accumulation de réplications. Aucun résultat ne change de niveau sans artefact vérifiable.
+
+## 15. Programme de recherche Togo et contrats de données
+
+La feuille de route PSYCHOBUSINESS_TOGO_DATA_TO_MODEL_ROADMAP_V1.md décrit les variables candidates, les rôles respectifs d'EHCVM, Afrobarometer, Global Findex, BCEAO EDEN et des sources officielles, ainsi que les couches RAW, HARMONIZED et ANALYTICAL.
+
+La disponibilité d'une source ne signifie pas que ses microdonnées ont été acquises ou analysées. Les enquêtes transversales répétées ne sont pas des panels individuels ; les vagues saisonnières EHCVM ne doivent pas être supposées suivre les mêmes ménages ; les rapports agrégés ne sont pas des microdonnées. Les clés, poids, strates, grappes, licences, versions et dates de disponibilité doivent être audités avant toute analyse.
+
+Les horizons de prévision doivent être limités par la fréquence réelle des observations. Il est interdit de fabriquer une fréquence mensuelle ou annuelle d'indicateurs psychologiques à partir de vagues espacées sans modèle et hypothèses documentés.
+
+## 16. Ordre de développement scientifique et logiciel
+
+L'ordre recommandé est :
+1. auditer les sources, les versions, les droits d'accès, les unités statistiques et les métadonnées temporelles ;
+2. stabiliser les contrats RAW → HARMONIZED → ANALYTICAL et les dictionnaires ;
+3. établir les statistiques descriptives pondérées et la qualité des mesures ;
+4. auditer et reproduire les résultats historiques WP III ;
+5. valider les caractéristiques distributionnelles PPM sur données appropriées ;
+6. établir des baselines et une validation temporelle pour les cibles observables ;
+7. comparer P0/P1/P2 et, pour les études PPM, D0/D1/D2/D3 ;
+8. seulement ensuite développer les scénarios prospectifs et la couche d'aide à la décision.
+
+Chaque étape peut être bloquée par des limites de données. Le projet doit enregistrer explicitement ces blocages plutôt que les contourner par interpolation, hypothèses cachées ou données synthétiques présentées comme réelles.
+
