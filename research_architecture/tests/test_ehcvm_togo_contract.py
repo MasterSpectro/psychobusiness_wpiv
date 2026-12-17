@@ -50,6 +50,8 @@ class EHCVMContractTests(unittest.TestCase):
         )
         self.assertEqual(report["status"], "blocked_schema_or_join_failure")
         self.assertIn("one_of:poids", report["missing_required_columns"]["weights"])
+        self.assertIsNone(report["design_based_requirements"]["weight_field_used_for_contract"])
+        self.assertEqual(report["design_based_requirements"]["weight_fields_available"], [])
 
     def test_cluster_level_weight_file_cannot_replace_household_weights(self):
         subjective, welfare, weights = fixture_tables()
