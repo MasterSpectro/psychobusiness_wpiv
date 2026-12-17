@@ -36,6 +36,8 @@ jobs:
         run: python -m unittest research_architecture.predictive_mathematics.tests.test_multivariate_engine -v
       - name: Run PPM temporal nested-CV split tests
         run: python -m unittest research_architecture.predictive_mathematics.tests.test_temporal_nested_cv -v
+      - name: Run nested temporal estimator comparison tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_nested_temporal_comparison -v
       - name: Smoke-test synthetic forecast scenarios
         run: python research_architecture/predictive_mathematics/synthetic_validation.py
       - name: Run PPM M0-M3 synthetic forecast engine
