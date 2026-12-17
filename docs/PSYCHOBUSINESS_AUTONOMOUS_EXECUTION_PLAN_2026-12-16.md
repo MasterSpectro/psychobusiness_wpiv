@@ -301,3 +301,38 @@ Le registre `docs/PSYCHOBUSINESS_CLAIM_EVIDENCE_LEDGER_V1.md` classe les affirma
 ### Résultats préliminaires de stabilité de sélection
 
 Le run CI `49918874487` a produit 12 cellules synthétiques (4 DGP × 3 pénalités, 3 graines, n=90). Le rapport `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md` conserve les résultats négatifs : sous DGP nul, le taux de faux positifs psychologiques est 1,00 à pénalité 0,03, 0,889 à 0,10 et 0,111 à 0,30. Le lasso indépendant donne des résultats proches ; le group lasso n'a pas démontré de supériorité. Ce test de trois graines est trop petit pour une conclusion robuste ; un benchmark plus large est requis.
+
+
+## Journal d'exécution — 16 décembre 2026, benchmark PPM V2 élargi
+
+**Branche :** `research/ppm-v2-selection-stability-benchmark-v1` ; **PR #26** ouverte en brouillon, non fusionnée.
+
+- CI run `49919809250` : succès complet.
+- 94 tests globaux, 10 tests EHCVM et 10 tests Global Findex dédiés, smoke tests et moteur PPM M0–M3 réussis.
+- Stress-test group lasso : 4 DGP × 3 pénalités × 30 graines, n=250, 360 configurations ; convergence 100 %, résidu KKT moyen maximal par cellule 1,88×10⁻⁷.
+- Sous DGP nul, FPR group lasso 0,956 / 0,789 / 0,067 pour pénalités 0,03 / 0,10 / 0,30 ; le lasso indépendant atteint 0,956 / 0,789 / 0,144. Sous DGP suppressor à pénalité 0,30, le rappel group lasso est 0,967 contre 1,00 pour le lasso indépendant. Aucune dominance universelle.
+- Benchmark M0–M3 : 100 graines, n=200 et 350, six DGP, prévision expanding-window à un pas. M2 améliore nettement M1 dans les DGP dispersion/drift, mais pas sous null/weak_mean et dégrade sous noisy_measure ; M3 apporte surtout un gain sous DGP nonlinear.
+- Artefact GitHub Actions `ppm-simulation-results`, ID `17055227956`, contenant `ppm_v2_selection_stability.json` et `monte_carlo_results_v2.json`.
+
+**Portée :** les résultats valident le comportement logiciel sur des DGP synthétiques connus ; ils ne valident ni le construit Psychobusiness, ni la prédiction sur données réelles, ni la causalité.
+
+
+### Benchmark étendu terminé — 16 décembre 2026
+
+Le workflow `49919809250` a réussi sur le commit de la PR #26. L'artefact `ppm-simulation-results` (ID `17055227956`) a été téléchargé et analysé. Le benchmark group lasso comprend 4 DGP × 3 pénalités × 30 graines (n=250), avec 100 % de convergence dans les 12 cellules et résidus KKT moyens de l'ordre de 10⁻⁷. Le Monte-Carlo M0–M3 comprend 100 graines, n=200/350 et six DGP.
+
+Résultat négatif/nuancé : dans le DGP nul, FPR psychologique group lasso = 0,956 / 0,789 / 0,067 aux pénalités 0,03 / 0,10 / 0,30. Le lasso indépendant obtient 0,956 / 0,789 / 0,144. Le group lasso n'est toutefois pas uniformément supérieur : le lasso est plus stable dans le DGP latent partagé à certaines pénalités et conserve un meilleur rappel dans le DGP suppressor à pénalité forte. Dans le Monte-Carlo prédictif, M2 vs M1 dégrade le RMSE moyen sous DGP nul, moyenne faible et mesure bruitée, mais l'améliore sous dispersion et dérive. L'apport prédictif dépend du DGP.
+
+Rapport détaillé : `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md`. Registre mis à jour : `docs/PSYCHOBUSINESS_CLAIM_EVIDENCE_LEDGER_V1.md`. Ces résultats restent synthétiques (T3), sans validation empirique de Psychobusiness.
+
+
+### Audit critique EHCVM et correction du contrat — 16 décembre 2026
+
+L'audit documentaire `docs/EHCVM_CROSSWAVE_CRITICAL_AUDIT_2026-12-16.md` identifie les préalables non satisfaits : comparabilité sémantique des questionnaires, clés ménage/vague différentes entre éditions, correspondance officielle des grappes, provenance des poids, strates et variance, comparabilité de pcexp/zref/déflateurs et attrition. Les microdonnées n'ont pas été téléchargées ni analysées.
+
+Correction logicielle : après consultation du dictionnaire officiel EHCVM2, le contrat exige le champ exact poids (libellé « PS poids de sondage lissé pop_2022 ») et rejette hhweight seul. Le champ hhweight n'est pas accepté comme alias du poids officiel.
+
+
+### Précision documentaire EHCVM et contrat strict du poids
+
+La consultation des dictionnaires officiels montre que s20q00 n'a pas la même description : « code ID du répondant » en EHCVM1, répondant « choisi de façon aléatoire » en EHCVM2. Cette différence potentielle de sélection des répondants est désormais consignée dans l'audit EHCVM. EHCVM2 identifie précisément le poids officiel `poids` comme « PS poids de sondage lissé pop_2022 » ; le contrat exige ce champ et n'accepte plus hhweight seul comme alias. Les microdonnées restent non téléchargées et non analysées.

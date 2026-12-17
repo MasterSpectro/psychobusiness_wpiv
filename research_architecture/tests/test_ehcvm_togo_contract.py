@@ -39,7 +39,7 @@ class EHCVMContractTests(unittest.TestCase):
         self.assertFalse(report["privacy"]["household_identifiers_in_report"])
         self.assertEqual(report["structural_blockers"], [])
 
-    def test_weight_schema_accepts_hhweight_alias(self):
+    def test_official_weight_field_is_required_not_hhweight_alias(self):
         subjective, welfare, weights = fixture_tables()
         for row in weights:
             row["hhweight"] = row.pop("poids")
@@ -48,24 +48,10 @@ class EHCVMContractTests(unittest.TestCase):
             welfare_rows=welfare,
             weight_rows=weights,
         )
-        self.assertEqual(report["status"], "exploratory_weighted_analysis_candidate")
-        self.assertEqual(
-            report["design_based_requirements"]["weight_field_used_for_contract"],
-            "hhweight",
-        )
-        self.assertEqual(report["design_based_requirements"]["weight_field"], "hhweight")
-
-    def test_weight_field_is_required_even_if_other_tables_are_valid(self):
-        subjective, welfare, weights = fixture_tables()
-        for row in weights:
-            row.pop("poids")
-        report = validate_ehcvm_tables(
-            subjective_rows=subjective,
-            welfare_rows=welfare,
-            weight_rows=weights,
-        )
         self.assertEqual(report["status"], "blocked_schema_or_join_failure")
-        self.assertIn("one_of:poids|hhweight", report["missing_required_columns"]["weights"])
+        self.assertIn("one_of:poids", report["missing_required_columns"]["weights"])
+        self.assertIsNone(report["design_based_requirements"]["weight_field_used_for_contract"])
+        self.assertEqual(report["design_based_requirements"]["weight_fields_available"], [])
 
     def test_cluster_level_weight_file_cannot_replace_household_weights(self):
         subjective, welfare, weights = fixture_tables()
@@ -77,6 +63,31 @@ class EHCVMContractTests(unittest.TestCase):
         )
         self.assertEqual(report["status"], "blocked_schema_or_join_failure")
         self.assertIn("menage", report["missing_required_columns"]["weights"])
+
+    def test_conflicting_weight_aliases_block_analysis(self):
+        subjective, welfare, weights = fixture_tables()
+        for row in weights:
+            row["hhweight"] = row["poids"] * 10
+        report = validate_ehcvm_tables(
+            subjective_rows=subjective,
+            welfare_rows=welfare,
+            weight_rows=weights,
+        )
+        self.assertEqual(report["status"], "blocked_schema_or_join_failure")
+        self.assertIn("conflicting_weight_alias_values", report["structural_blockers"])
+        self.assertEqual(report["weight_alias_conflict_count"], 2)
+
+    def test_identical_weight_aliases_are_accepted(self):
+        subjective, welfare, weights = fixture_tables()
+        for row in weights:
+            row["hhweight"] = row["poids"]
+        report = validate_ehcvm_tables(
+            subjective_rows=subjective,
+            welfare_rows=welfare,
+            weight_rows=weights,
+        )
+        self.assertEqual(report["status"], "exploratory_weighted_analysis_candidate")
+        self.assertEqual(report["weight_alias_conflict_count"], 0)
 
     def test_invalid_subjective_category_requires_data_quality_review(self):
         subjective, welfare, weights = fixture_tables()

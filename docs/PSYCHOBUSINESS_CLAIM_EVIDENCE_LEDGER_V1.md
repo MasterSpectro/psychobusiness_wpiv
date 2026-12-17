@@ -60,6 +60,22 @@ Les résultats nuls, négatifs et contradictoires doivent être publiés et cons
 - Contrats EHCVM1/EHCVM2 et Global Findex testés sur fixtures synthétiques.
 - Aucun test logiciel ne constitue une preuve empirique.
 
+
+
+### Monte-Carlo M0–M3
+- 100 graines × 2 tailles (n=200, 350) × 6 DGP ; expanding-window one-step forecast.
+- M2 (ajout dispersion/asymétrie) améliore nettement M1 dans les DGP dispersion et drift, n'apporte pas de gain sous null/weak_mean et dégrade sous noisy_measure.
+- M3 (ajout dynamique/non-linéaire) apporte son principal gain dans le DGP nonlinear.
+- Le rapport complet est `docs/PPM_M0_M3_MONTE_CARLO_RESULTS_2026-12-16.md`. Les gains et fréquences sont descriptifs des DGP, pas des p-values ni une preuve empirique.
+
+### Simulation de sélection
+- Le petit stress-test (n=90, 3 graines, 12 cellules) a trouvé un taux de faux positifs psychologiques sous DGP nul de 1,00, 0,889 et 0,111 pour les pénalités 0,03, 0,10 et 0,30.
+- Le lasso indépendant donne des résultats proches ; le group lasso n'a pas montré de supériorité et a un rappel plus faible dans le DGP suppressor à pénalité forte.
+- Le benchmark étendu PR #26 (n=250, 30 graines, 12 cellules) converge à 100 % ; résidus KKT moyens group lasso de l'ordre de 10⁻⁷. Sous DGP nul, FPR psychologique group lasso = 0,956 / 0,789 / 0,067 aux pénalités 0,03 / 0,10 / 0,30 ; le lasso indépendant donne 0,956 / 0,789 / 0,144.
+- Le group lasso n'est pas dominant : le lasso indépendant a un Jaccard supérieur dans le DGP latent partagé aux pénalités 0,10 et 0,30, et un rappel supérieur dans le DGP suppressor à pénalité 0,30 (1,00 vs 0,967). Comparaison à interpréter avec prudence : le ratio nominal de pénalité est identique, mais les lambda_max sont calculés différemment (joint multi-sorties vs par cible), donc les intensités de régularisation ne sont pas appariées ; une comparaison équitable exige une validation imbriquée commune ou une sparsité comparable.
+- Monte-Carlo prédictif (100 graines, n=200/350) : l'apport M2 vs M1 est négatif en RMSE sous DGP nul, moyenne faible et mesure bruitée, mais positif sous dispersion et dérive. L'amélioration dépend du DGP ; aucun avantage universel n'est démontré.
+- Rapport complet : `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md`, artefact CI #49919809250. Ces résultats restent T3, simulations synthétiques, et ne valident aucune population. Une grille de sensibilité à deux graines (n=90) trouve encore un FPR group lasso de 0,833 sous DGP nul aux quatre combinaisons de chargement latent/bruit testées ; le lasso indépendant est parfois inférieur (0,667). Sous effets directs, le rappel reste 1,00 pour les deux méthodes, mais le Jaccard group lasso varie de 0,70 à 0,90 et est parfois plus faible que le lasso indépendant.
+
 ### Données
 - Afrobarometer R10 : LPI reproduit selon le codebook sur 1 192 répondants complets ; résultats descriptifs seulement. Le plan est partiellement documenté, mais PSU/strates opérationnels manquent dans les exports.
 - EHCVM1/2 : dictionnaires et questionnaires examinés ; microdonnées non traitées dans ce lot ; strates annoncées mais champ opérationnel et variance à confirmer.
