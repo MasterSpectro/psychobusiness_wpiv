@@ -101,3 +101,9 @@ Le programme ne sera pas déclaré terminé par la seule réussite des workflows
 - manuscrit final cohérent avec les preuves effectivement obtenues.
 
 **Décision :** poursuivre immédiatement les chantiers G1 à G5 sans attendre G6. La porte G6 reste séparée et se rouvrira lorsque les métadonnées officielles manquantes seront obtenues.
+
+## Priorité empirique actualisée — 17 décembre 2026
+
+La priorité d'exécution est désormais la preuve empirique : qualité des mesures, validité des construits, comparaison aux modèles économiques de référence, puis réplication indépendante. Le protocole opérationnel détaillé est versionné dans [PSYCHOBUSINESS_EMPIRICAL_VALIDATION_PROTOCOL_2026-12-17.md](PSYCHOBUSINESS_EMPIRICAL_VALIDATION_PROTOCOL_2026-12-17.md).
+
+Cette priorité ne rouvre pas le WPIV/CES confirmatoire gelé. Elle organise des travaux distincts : audit des mesures CES, réplication hors échantillon des deux ponts CCA comme associations provisoires, pilote transversal Afrobarometer Togo sous les limites de plan documentées, et comparaison prédictive seulement lorsque des données temporelles admissibles existent. Les simulations restent des validations de mécanismes logiciels, jamais des preuves empiriques.
