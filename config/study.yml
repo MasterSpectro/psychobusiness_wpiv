@@ -6,6 +6,8 @@ min_effective_n: 100
 entropy_base: 6
 primary_target_horizon_months: 12
 primary_target_time_unit: calendar_months_after_monthly_CES_wave
+primary_forecast_origin: public_release_date_of_exact_CES_microdata_vintage
+monthly_wave_calendar: A0030_monthly_wave_4_is_2020_04
 secondary_micro_outcome_horizon: next_eligible_wave
 primary_model: M3
 aggregate_outcome_inference: HAC_Newey_West_with_temporal_block_bootstrap_sensitivity
