@@ -195,6 +195,83 @@ variables:
     scale: "nominal"
     substantive_values: [1, 2]
     status: "documented design dimension; exact stratum construction pending confirmation"
+  - name: "Q37A"
+    role: "exploratory_institutional_trust"
+    construct: "trust in the president"
+    scale: "ordinal"
+    substantive_values: [0, 1, 2, 3]
+    special_values: [-1, 8, 9, 9994]
+    status: "codebook matched; no composite score authorized"
+  - name: "Q37B"
+    role: "exploratory_institutional_trust"
+    construct: "trust in the National Assembly"
+    scale: "ordinal"
+    substantive_values: [0, 1, 2, 3]
+    special_values: [-1, 8, 9, 9994]
+    status: "codebook matched; no composite score authorized"
+  - name: "Q37C"
+    role: "exploratory_institutional_trust"
+    construct: "trust in the national electoral commission"
+    scale: "ordinal"
+    substantive_values: [0, 1, 2, 3]
+    special_values: [-1, 8, 9, 9994]
+    status: "codebook matched; no composite score authorized"
+  - name: "Q37D"
+    role: "exploratory_institutional_trust"
+    construct: "trust in the communal council"
+    scale: "ordinal"
+    substantive_values: [0, 1, 2, 3]
+    special_values: [-1, 8, 9, 9994]
+    status: "codebook matched; no composite score authorized"
+  - name: "Q37E"
+    role: "exploratory_institutional_trust"
+    construct: "trust in the ruling party"
+    scale: "ordinal"
+    substantive_values: [0, 1, 2, 3]
+    special_values: [-1, 8, 9, 9994]
+    status: "codebook matched; no composite score authorized"
+  - name: "Q37F"
+    role: "exploratory_institutional_trust"
+    construct: "trust in opposition parties"
+    scale: "ordinal"
+    substantive_values: [0, 1, 2, 3]
+    special_values: [-1, 8, 9, 9994]
+    status: "codebook matched; no composite score authorized"
+  - name: "Q47A"
+    role: "exploratory_perceived_government_performance"
+    construct: "perceived performance in economic management"
+    scale: "ordinal"
+    substantive_values: [1, 2, 3, 4]
+    special_values: [-1, 8, 9, 9994]
+    status: "codebook matched; item retained separately"
+  - name: "Q47B"
+    role: "exploratory_perceived_government_performance"
+    construct: "perceived performance in improving poor people's living conditions"
+    scale: "ordinal"
+    substantive_values: [1, 2, 3, 4]
+    special_values: [-1, 8, 9, 9994]
+    status: "codebook matched; item retained separately"
+  - name: "Q47C"
+    role: "exploratory_perceived_government_performance"
+    construct: "perceived performance in job creation"
+    scale: "ordinal"
+    substantive_values: [1, 2, 3, 4]
+    special_values: [-1, 8, 9, 9994]
+    status: "codebook matched; item retained separately"
+  - name: "Q47D"
+    role: "exploratory_perceived_government_performance"
+    construct: "perceived performance in price stability"
+    scale: "ordinal"
+    substantive_values: [1, 2, 3, 4]
+    special_values: [-1, 8, 9, 9994]
+    status: "codebook matched; item retained separately"
+  - name: "Q47E"
+    role: "exploratory_perceived_government_performance"
+    construct: "perceived performance in reducing inequality"
+    scale: "ordinal"
+    substantive_values: [1, 2, 3, 4]
+    special_values: [-1, 8, 9, 9994]
+    status: "codebook matched; item retained separately"
 integrity:
   raw_data_present_in_library: false
   raw_data_downloaded_to_execution_environment: false
