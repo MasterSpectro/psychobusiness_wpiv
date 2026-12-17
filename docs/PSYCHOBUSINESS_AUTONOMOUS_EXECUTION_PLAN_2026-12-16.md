@@ -497,3 +497,11 @@ Le workflow #50015103610 a assemblé le manuscrit après l'intégration de la de
 
 La revue scientifique indépendante, la vérification de tous les chiffres, la lecture bibliographique intégrale et les droits de publication restent explicitement en attente. Le contrôle structurel ne certifie pas la validité scientifique ni l'exactitude factuelle.
 
+
+
+### Mise à jour du livre après intégration BCS — 17 décembre 2026
+
+Le chapitre 19 du livre distingue maintenant explicitement CES microdonnées et BCS distributions agrégées UE/EA, décrit les limites du niveau d'analyse et présente le test distributionnel comme une étude en préparation, sans résultat prédictif revendiqué. Les références méthodologiques officielles BCS ont été ajoutées.
+
+Workflow #50015767616 : succès. Le manuscrit assemblé compte désormais 19 108 mots, 6 parties, 30 chapitres et 2 annexes. L'audit reste `passed_structural_only` ; la revue scientifique, la vérification factuelle complète, les droits et la relecture bibliographique demeurent en attente.
+
