@@ -403,3 +403,52 @@ Le transfert ne consiste jamais à appliquer mécaniquement au Togo les coeffici
 
 **Principe directeur :** l'Europe est un terrain de référence pour établir et éprouver scientifiquement l'architecture Psychobusiness ; le Togo est un terrain prioritaire de validation externe, d'adaptation contextuelle et de prévision prospective. Cet ordre répond à la maturité des données disponibles, non à l'importance des terrains. Un échec de transfert doit être documenté comme résultat scientifique.
 
+
+
+## Journal d'exécution — 17 décembre 2026, intégration science–logiciel–livre
+
+### Logiciel — premier prototype autonome
+
+**Branche :** `software/psychobusiness-standalone-html-v1`  
+**PR :** #49, brouillon, non fusionnée ; base `research/psychobusiness-science-book-v1`.
+
+- Création de `software/psychobusiness_research_studio.html`, application autonome en français, sans dépendance distante ni serveur.
+- Fonctions présentes : import CSV (virgule, point-virgule, tabulation), aperçu, choix de la variable quantitative, groupe, poids et variable catégorielle ; moyenne, variance descriptive pondérée, écart-type, coefficient de variation, asymétrie, quantiles, effectif effectif, entropie de Shannon, tableaux de groupes, histogramme, diagnostics et exports agrégés JSON/CSV.
+- Les données restent dans la mémoire de la page ; aucun réseau ni stockage persistant n'est utilisé.
+- Les limites sont affichées dans l'application et documentées : pas de correction de plan de sondage complexe, pas de modèle prédictif, pas de causalité, pas d'indice global, pas de mesure de polarisation.
+- Ajout de tests automatisés : syntaxe, absence de réseau et de stockage persistant, propriétés numériques, jeu synthétique, import CSV avec guillemets et décimales françaises, comparaison descriptive par groupes.
+- Les premiers runs CI du prototype ont réussi : `50011282847` et `50011317546`. Le run déclenché après extension du test CSV est à vérifier avant clôture du lot.
+
+**Portée :** premier instrument descriptif local ; il ne constitue pas un moteur prédictif validé et ne prouve aucune hypothèse empirique de Psychobusiness.
+
+### Livre — correction de structure et intégration du logiciel
+
+**Branche :** `research/psychobusiness-science-book-v1`  
+**PR :** #4, brouillon, non fusionnée.
+
+- Correction de la section « 18.6. Sensibilité aux panels dynamiques », qui était placée après le chapitre 20 dans le lot source ; elle est désormais replacée sous le chapitre 18.
+- Renforcement de l'audit éditorial : les sous-sections numérotées doivent désormais appartenir au chapitre courant et respecter leur ordre.
+- Le rapport d'audit distingue explicitement réussite structurelle et validation scientifique : `passed_structural_only`; revue scientifique, lecture intégrale bibliographique et droits de publication restent en attente.
+- Ajout au chapitre 30 d'une section sur le logiciel comme instrument scientifique, avec séparation entre méthodes descriptives, exploratoires et fonctions validées.
+- Harmonisation du titre du manuscrit avec l'architecture éditoriale et actualisation du README.
+- Le workflow d'assemblage `50011619924` a réussi. Le manuscrit assemblé compte 18 484 mots, 6 parties, 30 chapitres et 2 annexes. L'ordre des chapitres et sous-sections est contrôlé.
+
+**Portée :** correction éditoriale et audit structurel ; cela ne vaut pas relecture scientifique indépendante, vérification de tous les chiffres, validation bibliographique intégrale ou autorisation de publication.
+
+### Gouvernance des branches
+
+- PR #4 : livre, brouillon, non fusionnée.
+- PR #48 : qualification BCS, brouillon, non fusionnée.
+- PR #49 : logiciel, brouillon, non fusionnée et empilée sur la branche du livre.
+- Aucun push direct sur `main`, aucune fusion automatique, aucune modification du protocole confirmatoire WPIV/CES gelé.
+
+### Prochaines tâches automatiques
+
+1. Vérifier le run CI du test CSV étendu pour la PR #49 ; corriger uniquement si l'échec est reproductible.
+2. Faire un audit fonctionnel et scientifique du prototype : import de fichiers irréguliers, valeurs manquantes, poids invalides, catégories rares, cohérence des quantiles et exactitude des libellés.
+3. Ajouter des tests unitaires plus complets avant d'introduire de nouvelles métriques ; ne pas coder la polarisation tant que l'estimand et la mesure ne sont pas fixés.
+4. Poursuivre l'audit du livre : cohérence des valeurs numériques avec les rapports sources, références, notations, droits ECB/NY Fed, et correspondance entre les six lots et le manuscrit compilé.
+5. Reprendre la démonstration empirique indépendante selon les portes G1–G5, en donnant priorité aux comparaisons contre des références fortes et aux données réellement admissibles.
+6. Conserver le Togo comme terrain de transfert prioritaire, sans inférence design-based avant authentification des éléments de plan de sondage et sans publication de microdonnées.
+
+**Règle de clôture :** aucun lot n'est considéré comme terminé sur la seule base d'un commit ou d'un workflow vert. Il faut une revue du code, de la méthode, des artefacts et de la portée exacte des conclusions.
