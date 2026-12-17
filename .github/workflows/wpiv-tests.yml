@@ -12,6 +12,8 @@ on:
     paths:
       - "wpiv/**"
       - "tests/**"
+      - "scripts/**"
+      - "config/**"
       - ".github/workflows/wpiv-tests.yml"
 
 permissions:
