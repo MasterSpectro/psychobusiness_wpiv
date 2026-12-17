@@ -15,10 +15,11 @@ class WaveFeatureTests(unittest.TestCase):
         ]
         result = build_wave_features(
             rows, wave_column="wave", probability_columns=["p1", "p2"],
-            weight_column="w", min_effective_n=1,
+            weight_column="w", instrument_id="C1152", min_effective_n=1,
         )
         first, second = result["features"]
         self.assertEqual(result["n_waves"], 2)
+        self.assertEqual(result["probability_instrument"], "C1152")
         self.assertAlmostEqual(first["aggregate_entropy"], 1.0)
         self.assertAlmostEqual(first["mean_individual_entropy"], 0.0)
         self.assertAlmostEqual(first["jensen_shannon_gap"], 1.0)
@@ -34,7 +35,7 @@ class WaveFeatureTests(unittest.TestCase):
         ]
         result = build_wave_features(
             rows, wave_column="wave", probability_columns=["p1", "p2"],
-            weight_column="w",
+            weight_column="w", instrument_id="C1152",
         )
         feature = result["features"][0]
         self.assertEqual(feature["n_valid"], 0)
@@ -47,15 +48,22 @@ class WaveFeatureTests(unittest.TestCase):
     def test_missing_wave_is_not_silently_assigned(self):
         result = build_wave_features(
             [{"w": "1", "p1": "100"}], wave_column="wave",
-            probability_columns=["p1"], weight_column="w",
+            probability_columns=["p1"], weight_column="w", instrument_id="C1152",
         )
         self.assertEqual(result["n_missing_wave"], 1)
         self.assertEqual(result["features"], [])
 
+    def test_other_instruments_are_rejected_until_harmonisation_is_validated(self):
+        with self.assertRaises(ValueError):
+            build_wave_features(
+                [{"wave": "1", "w": "1", "p1": "100"}], wave_column="wave",
+                probability_columns=["p1"], weight_column="w", instrument_id="C1150",
+            )
+
     def test_effective_sample_threshold_blocks_wave(self):
         result = build_wave_features(
             [{"wave": "1", "w": "1", "p1": "100"}], wave_column="wave",
-            probability_columns=["p1"], weight_column="w", min_effective_n=100,
+            probability_columns=["p1"], weight_column="w", instrument_id="C1152", min_effective_n=100,
         )
         feature = result["features"][0]
         self.assertFalse(feature["admissible"])
