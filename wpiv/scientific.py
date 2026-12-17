@@ -1,109 +1,183 @@
-"""Core WP IV calculations using only the Python standard library.
+"""Audited, standard-library calculations for WP IV.
 
-The functions deliberately operate on already audited rows. They do not infer
-survey coding, weights, or cross-instrument mappings.
+These routines do not infer survey coding, weights, missing-value rules, or
+cross-instrument mappings. Inputs must already have passed source-specific
+audits. Invalid numeric inputs fail explicitly rather than propagating NaNs.
 """
 import math
 
 
+def _finite_float(value, label):
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        raise ValueError(f"{label} must be numeric")
+    if not math.isfinite(number):
+        raise ValueError(f"{label} must be finite")
+    return number
+
+
+def _probability_values(row, probability_columns, *, points_scale=False):
+    if not probability_columns:
+        raise ValueError("at least one probability column is required")
+    values = [_finite_float(row[c], f"probability {c}") for c in probability_columns]
+    if points_scale:
+        values = [value / 100.0 for value in values]
+    if any(value < 0 or value > 1 for value in values):
+        raise ValueError("probability values must be in [0, 1]")
+    if abs(sum(values) - 1.0) > 0.0002:
+        raise ValueError("probability bins do not sum to one (100 points)")
+    return values
+
+
 def effective_sample_size(weights):
-    total = sum(weights)
-    return total * total / sum(w * w for w in weights) if weights and sum(w * w for w in weights) else 0.0
+    """Kish effective sample size; zero weights are allowed, negative are not."""
+    values = [_finite_float(w, "weight") for w in weights]
+    if any(w < 0 for w in values):
+        raise ValueError("weights must be non-negative")
+    total = sum(values)
+    squared = sum(w * w for w in values)
+    return total * total / squared if squared > 0 else 0.0
 
 
 def valid_probability_row(row, probability_columns, tolerance=0.0002):
-    """Validate one CES points vector after scaling from 0-100."""
+    """Validate one CES points vector on its native 0-100 scale."""
+    if not math.isfinite(float(tolerance)) or tolerance < 0:
+        raise ValueError("tolerance must be finite and non-negative")
     try:
-        values = [float(row[c]) / 100.0 for c in probability_columns]
-    except (KeyError, TypeError, ValueError):
+        values = [_finite_float(row[c], f"probability {c}") / 100.0
+                  for c in probability_columns]
+    except (KeyError, TypeError, ValueError, OverflowError):
         return False
     return bool(values) and all(0 <= v <= 1 for v in values) and abs(sum(values) - 1.0) <= tolerance
 
 
 def filter_probability_rows(rows, probability_columns, tolerance=0.0002):
-    """Return valid rows and a reason-count journal for excluded rows."""
+    """Return valid rows and a reason-count journal; never silently repair rows."""
+    if not math.isfinite(float(tolerance)) or tolerance < 0:
+        raise ValueError("tolerance must be finite and non-negative")
     valid, excluded = [], {}
+
+    def reject(reason):
+        excluded[reason] = excluded.get(reason, 0) + 1
+
     for row in rows:
         try:
-            values = [float(row[c]) / 100.0 for c in probability_columns]
-        except (KeyError, TypeError, ValueError):
-            excluded["missing_or_non_numeric"] = excluded.get("missing_or_non_numeric", 0) + 1
+            values = [_finite_float(row[c], f"probability {c}") / 100.0
+                      for c in probability_columns]
+        except (KeyError, TypeError, ValueError, OverflowError):
+            reject("missing_or_non_numeric")
             continue
-        if any(v < 0 or v > 1 for v in values):
-            excluded["outside_0_100"] = excluded.get("outside_0_100", 0) + 1
+        if any(not math.isfinite(v) or v < 0 or v > 1 for v in values):
+            reject("outside_0_100")
         elif abs(sum(values) - 1.0) > tolerance:
-            excluded["sum_not_100"] = excluded.get("sum_not_100", 0) + 1
+            reject("sum_not_100")
         else:
             valid.append(row)
     return valid, excluded
 
 
 def normalized_entropy(probabilities):
-    """Entropy of a probability vector, normalized to [0, 1]."""
-    p = [float(x) for x in probabilities]
+    """Shannon entropy normalized to [0, 1] for a finite nonnegative vector."""
+    p = [_finite_float(x, "probability") for x in probabilities]
     if not p or any(x < 0 for x in p):
-        raise ValueError("probabilities must be non-negative")
+        raise ValueError("probabilities must be a non-empty non-negative vector")
     total = sum(p)
-    if total <= 0:
-        raise ValueError("probabilities must have positive mass")
+    if not math.isfinite(total) or total <= 0:
+        raise ValueError("probabilities must have finite positive mass")
     p = [x / total for x in p]
     h = -sum(x * math.log(x) for x in p if x > 0)
     return h / math.log(len(p)) if len(p) > 1 else 0.0
 
 
 def weighted_probability_distribution(rows, probability_columns, weight_column):
-    """Return the weighted population probability vector for one wave."""
+    """Return a weighted population probability vector for one wave."""
+    if not rows:
+        raise ValueError("cannot aggregate an empty set of rows")
+    if not probability_columns:
+        raise ValueError("at least one probability column is required")
     totals = [0.0] * len(probability_columns)
     weight_total = 0.0
     for row in rows:
-        weight = float(row[weight_column])
-        values = [float(row[c]) / 100.0 for c in probability_columns]
-        if len(values) != len(probability_columns) or any(v < 0 or v > 1 for v in values):
-            raise ValueError("probability values must be in [0, 100] before scaling")
-        if abs(sum(values) - 1.0) > 0.0002:
-            raise ValueError("probability bins do not sum to 100 points")
+        weight = _finite_float(row[weight_column], "weight")
+        if weight < 0:
+            raise ValueError("weights must be non-negative")
+        values = _probability_values(row, probability_columns, points_scale=True)
         for i, value in enumerate(values):
             totals[i] += weight * value
         weight_total += weight
-    if weight_total <= 0:
-        raise ValueError("weights must have positive mass")
+    if not math.isfinite(weight_total) or weight_total <= 0:
+        raise ValueError("weights must have finite positive mass")
     return [x / weight_total for x in totals]
 
 
 def weighted_mean_individual_entropy(rows, probability_columns, weight_column):
+    if not rows:
+        raise ValueError("cannot aggregate an empty set of rows")
     total_weight = 0.0
     total_entropy = 0.0
     for row in rows:
-        weight = float(row[weight_column])
-        values = [float(row[c]) / 100.0 for c in probability_columns]
+        weight = _finite_float(row[weight_column], "weight")
+        if weight < 0:
+            raise ValueError("weights must be non-negative")
+        values = _probability_values(row, probability_columns, points_scale=True)
         total_entropy += weight * normalized_entropy(values)
         total_weight += weight
-    return total_entropy / total_weight if total_weight else 0.0
+    if not math.isfinite(total_weight) or total_weight <= 0:
+        raise ValueError("weights must have finite positive mass")
+    return total_entropy / total_weight
 
 
 def jensen_shannon_gap(rows, probability_columns, weight_column):
-    """H(mean distribution) - mean H(individual), a disagreement measure."""
+    """H(weighted mean distribution) - weighted mean H(individual).
+
+    This is a distributional disagreement measure, not by itself a measure of
+    polarization or social influence.
+    """
     population = weighted_probability_distribution(rows, probability_columns, weight_column)
-    return normalized_entropy(population) - weighted_mean_individual_entropy(
+    gap = normalized_entropy(population) - weighted_mean_individual_entropy(
         rows, probability_columns, weight_column
     )
+    # The Jensen gap is nonnegative in theory; clamp only floating-point noise.
+    if gap < -1e-10:
+        raise ArithmeticError("negative Jensen-Shannon entropy gap beyond numerical tolerance")
+    return max(0.0, gap)
+
+
+def _paired_finite_values(actual, predicted):
+    a = [_finite_float(x, "actual value") for x in actual]
+    p = [_finite_float(x, "predicted value") for x in predicted]
+    if not a or len(a) != len(p):
+        raise ValueError("actual and predicted must have the same non-zero length")
+    return a, p
 
 
 def safe_mae(actual, predicted):
-    return sum(abs(a - p) for a, p in zip(actual, predicted)) / len(actual)
+    a, p = _paired_finite_values(actual, predicted)
+    return sum(abs(x - y) for x, y in zip(a, p)) / len(a)
 
 
 def safe_rmse(actual, predicted):
-    return math.sqrt(sum((a - p) ** 2 for a, p in zip(actual, predicted)) / len(actual))
+    a, p = _paired_finite_values(actual, predicted)
+    return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, p)) / len(a))
 
 
 def fit_ols(rows, predictors, outcome):
-    """Small normal-equation OLS fit for audited, low-dimensional panels."""
+    """Small unweighted OLS fit for audited, low-dimensional panels.
+
+    This is a transparent baseline implementation, not a replacement for
+    survey-design inference, clustered covariance estimation, or robust
+    production estimators.
+    """
     if not rows:
         raise ValueError("cannot fit an empty panel")
     columns = ["__intercept__"] + list(predictors)
-    x = [[1.0 if c == "__intercept__" else float(row[c]) for c in columns] for row in rows]
-    y = [float(row[outcome]) for row in rows]
+    x = []
+    y = []
+    for row in rows:
+        x.append([1.0 if c == "__intercept__" else _finite_float(row[c], c)
+                  for c in columns])
+        y.append(_finite_float(row[outcome], outcome))
     k = len(columns)
     a = [[sum(x[r][i] * x[r][j] for r in range(len(rows))) for j in range(k)] for i in range(k)]
     b = [sum(x[r][i] * y[r] for r in range(len(rows))) for i in range(k)]
@@ -126,4 +200,19 @@ def fit_ols(rows, predictors, outcome):
 
 
 def predict(rows, coefficients, predictors):
-    return [coefficients["__intercept__"] + sum(coefficients[c] * float(row[c]) for c in predictors) for row in rows]
+    if "__intercept__" not in coefficients:
+        raise ValueError("coefficients must contain __intercept__")
+    intercept = _finite_float(coefficients["__intercept__"], "intercept")
+    for column in predictors:
+        if column not in coefficients:
+            raise ValueError(f"missing coefficient: {column}")
+    predictions = []
+    for row in rows:
+        value = intercept + sum(
+            _finite_float(coefficients[c], f"coefficient {c}") *
+            _finite_float(row[c], c) for c in predictors
+        )
+        if not math.isfinite(value):
+            raise ValueError("prediction is not finite")
+        predictions.append(value)
+    return predictions
