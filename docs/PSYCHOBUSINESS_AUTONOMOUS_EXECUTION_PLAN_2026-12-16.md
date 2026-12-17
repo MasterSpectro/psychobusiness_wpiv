@@ -518,3 +518,21 @@ L'examen des feuilles INFO officielles a identifié des ruptures qui touchent di
 - Les données originales pré-restauration et périodes de chevauchement sont annoncées disponibles sur demande auprès de ECFIN-BCS-MAIL@ec.europa.eu. Aucune demande n'a été envoyée ; une approbation de l'auteur est nécessaire avant toute communication en son nom.
 - Cette limite concerne la source BCS et non l'ensemble de Psychobusiness. Les travaux CES, le logiciel et le livre continuent.
 
+
+
+### Panel BCS–Eurostat aligné et verrou de rupture — 17 décembre 2026
+
+- Le constructeur de panel EU27 a été ajouté et validé par tests automatisés.
+- Workflow de données #50017427432 : succès ; artefact ID 17097184959.
+- Panel aligné : 503 mois ; échantillon complet cœur : 311 mois (2000-12–2026-10) ; sous-échantillon avec CONS_UNC : 91 mois (2019-04–2026-10).
+- Le panel inclut des drapeaux de rupture mensuels et un statut d'admissibilité exploratoire. Le manifeste fixe explicitement `confirmatory_distributional_model_admissible=false`.
+- Aucune variable de retard n'est calculée et aucun modèle n'est estimé.
+- Le registre des ruptures et le rapport d'audit ont été actualisés. Le test BCS demeure bloqué jusqu'à obtention des séries originales/pré-restauration ou d'une correction validée.
+
+### CCA — grille ridge complète
+
+- Workflow #50017701910 : succès ; six pénalités évaluées sur les trois partitions externes sans sélection sur le test.
+- Le rapport `docs/CCA_RIDGE_GRID_OUTER_TEST_SENSITIVITY_2026-12-17.md` a été créé et le tableau correspondant ajouté au working paper v1.2.
+- Les deux premières composantes restent positives et relativement stables sur la grille ; la troisième reste faible.
+- Le point « scores externes absents pour les pénalités candidates » est clos ; la sensibilité aux catégories rares reste ouverte.
+
