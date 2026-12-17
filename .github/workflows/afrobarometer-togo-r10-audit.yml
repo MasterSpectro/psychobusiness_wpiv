@@ -31,31 +31,68 @@ jobs:
         run: python -m pip install --upgrade pip pandas numpy
 
       - name: Run focused scientific safeguards tests
-        run: python -m unittest discover -s tests -p "test_afrobarometer_togo_r10_audit.py" -v
+        id: tests
+        continue-on-error: true
+        run: |
+          mkdir -p outputs/afrobarometer_togo_r10_diagnostics
+          python -m unittest discover -s tests -p "test_afrobarometer_togo_r10_audit.py" -v > outputs/afrobarometer_togo_r10_diagnostics/unit-tests.log 2>&1
+          code=$?
+          cat outputs/afrobarometer_togo_r10_diagnostics/unit-tests.log
+          exit "$code"
 
       - name: Download official public Togo R10 CSV to ephemeral runner storage
+        id: download
+        continue-on-error: true
         env:
           DATA_URL: https://www.afrobarometer.org/wp-content/uploads/2025/12/TOG_R10.Data_11Dec24.wtd_.final_.release_updated.13Feb25-1.csv
         run: |
-          curl --fail --silent --show-error --location --retry 3 --retry-delay 5 --connect-timeout 30 "$DATA_URL" --output "$RUNNER_TEMP/togo_r10.csv"
-          test -s "$RUNNER_TEMP/togo_r10.csv"
-          head -n 1 "$RUNNER_TEMP/togo_r10.csv" | cut -c1-500
+          curl --fail --silent --show-error --location --retry 3 --retry-delay 5 --connect-timeout 30 "$DATA_URL" --output "$RUNNER_TEMP/togo_r10.csv" > outputs/afrobarometer_togo_r10_diagnostics/download.log 2>&1
+          code=$?
+          cat outputs/afrobarometer_togo_r10_diagnostics/download.log
+          if [ "$code" -eq 0 ]; then
+            test -s "$RUNNER_TEMP/togo_r10.csv"
+            head -n 1 "$RUNNER_TEMP/togo_r10.csv" | cut -c1-500 > outputs/afrobarometer_togo_r10_diagnostics/csv-header.txt
+          fi
+          exit "$code"
 
       - name: Produce aggregate-only audit
+        id: audit
+        continue-on-error: true
         run: |
+          if [ ! -s "$RUNNER_TEMP/togo_r10.csv" ]; then
+            echo "Audit skipped: official CSV was not downloaded." > outputs/afrobarometer_togo_r10_diagnostics/audit.log
+            exit 1
+          fi
           python scripts/afrobarometer_togo_r10_audit.py \
             --data "$RUNNER_TEMP/togo_r10.csv" \
-            --out outputs/afrobarometer_togo_r10_audit
+            --out outputs/afrobarometer_togo_r10_audit > outputs/afrobarometer_togo_r10_diagnostics/audit.log 2>&1
+          code=$?
+          cat outputs/afrobarometer_togo_r10_diagnostics/audit.log
+          exit "$code"
 
       - name: Remove raw microdata from runner
         if: always()
         run: rm -f "$RUNNER_TEMP/togo_r10.csv"
 
-      - name: Upload aggregate-only audit artifact
-        if: success()
+      - name: Upload aggregate-only reports and diagnostics
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: afrobarometer-togo-r10-aggregate-audit
-          path: outputs/afrobarometer_togo_r10_audit/
-          if-no-files-found: error
+          name: afrobarometer-togo-r10-audit-diagnostics
+          path: |
+            outputs/afrobarometer_togo_r10_audit/
+            outputs/afrobarometer_togo_r10_diagnostics/
+          if-no-files-found: warn
           retention-days: 30
+
+      - name: Enforce pipeline success
+        if: always()
+        env:
+          TEST_OUTCOME: ${{ steps.tests.outcome }}
+          DOWNLOAD_OUTCOME: ${{ steps.download.outcome }}
+          AUDIT_OUTCOME: ${{ steps.audit.outcome }}
+        run: |
+          printf "tests=%s download=%s audit=%s\n" "$TEST_OUTCOME" "$DOWNLOAD_OUTCOME" "$AUDIT_OUTCOME"
+          test "$TEST_OUTCOME" = "success"
+          test "$DOWNLOAD_OUTCOME" = "success"
+          test "$AUDIT_OUTCOME" = "success"
