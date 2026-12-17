@@ -16,6 +16,21 @@ Official landing page: https://economy-finance.ec.europa.eu/economic-forecast-an
 
 The landing page also publishes country weights (updated 22 January 2026) and a new BCS data browser supporting XLSX, TSV, SDMX-CSV, SDMX metadata and API retrieval. The new browser is marked as testing/transition-phase; preserve the exact route and extraction timestamp for any API query.
 
+## Question-history caveats established from the official User Guide
+
+- Programme history: BCS launched in 1961; the consumer survey was added in 1972. This is programme history, not the start date of the public series for each question and country.
+- Eurostat metadata: BCS data are generally disseminated from 1985, with shorter histories for some countries/surveys. Confirm observed first/last months from the downloaded series.
+- Quantitative consumer-price perception and expectation questions: introduced in 2003.
+- Consumer uncertainty Q21: the harmonised question became compulsory in May 2021; some institutes piloted it in spring/summer 2019. The Commission extended some EU/EA uncertainty aggregates backwards/forwards using partial-country data and estimation. These extended aggregate observations are not equivalent to direct country observations.
+- Q21/EUI is not seasonally adjusted in the cited User Guide because the series does not yet have the necessary length. The balance sign is reversed relative to ordinary balances: negative/difficult-to-predict shares minus positive/easy-to-predict shares. Larger values therefore mean greater perceived uncertainty.
+- The all-sector EUI combines five sectors and gives consumers a 20% weight; it is not a consumer-only measure.
+- Some consumer questions are quarterly, not monthly. Q10 (current saving environment) and Q13 (car purchase likelihood) are suppressed since July 2024.
+
+These distinctions determine the three nested temporal layers in the research design. Do not let the newer Q21 module shorten the long-run core analysis; compare long-run core, inflation-augmented and uncertainty-augmented models on their respective common samples.
+
+Official User Guide: https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/methodological_guidelines/bcs_user_guide.pdf  
+Eurostat metadata: https://ec.europa.eu/eurostat/cache/metadata/en/ei_bcs_esms.htm
+
 ## Minimum ingestion protocol
 
 1. Download the official ZIPs without renaming or modifying their contents.
