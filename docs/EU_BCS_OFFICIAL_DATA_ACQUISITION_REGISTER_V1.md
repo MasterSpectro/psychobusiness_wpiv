@@ -1,0 +1,63 @@
+# European Commission BCS — official acquisition register (V1)
+
+**Status:** acquisition specification only. The ZIP packages are linked from the official DG ECFIN download page; their contents have not yet been ingested or inspected in this repository.
+
+## Official consumer data packages
+
+| Priority | Official package | Intended use | URL |
+|---|---|---|---|
+| P0 | Consumer, seasonally adjusted, total sector | Main monthly aggregate panel | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_total_sa_nace2.zip |
+| P0 | Consumer, not seasonally adjusted, total sector | Seasonal robustness and raw published series | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_total_nsa_nace2.zip |
+| P0 | Consumer categories | Published demographic breakdowns (income, occupation, age, education, sex, working regime, as available) | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_subsectors_nace2.zip |
+| P0 | Consumer inflation perceptions and expectations | Quantitative and qualitative inflation perception/expectation series | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_inflation_nace2.zip |
+| P1 | Detailed data by answer category, totals, NSA monthly | Shares by response option; potential reconstruction/check of balances | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/datashares_nsa_m_nace2.zip |
+
+Official landing page: https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/download-business-and-consumer-survey-data/time-series_en
+
+The landing page also publishes country weights (updated 22 January 2026) and a new BCS data browser supporting XLSX, TSV, SDMX-CSV, SDMX metadata and API retrieval. The new browser is marked as testing/transition-phase; preserve the exact route and extraction timestamp for any API query.
+
+## Minimum ingestion protocol
+
+1. Download the official ZIPs without renaming or modifying their contents.
+2. Record source URL, retrieval timestamp (UTC), HTTP metadata if available, byte size and SHA-256 checksum.
+3. Extract into an immutable raw-data directory; preserve original filenames and directory layout.
+4. Inventory every file, sheet, column, series key, country code, question code, unit, seasonal-adjustment flag and date range.
+5. Build a country × question × category coverage table from observed data, not assumptions based on programme launch dates.
+6. Test duplicate country-question-month keys, missing months, impossible date values, revisions and country code changes.
+7. Reconcile selected balance series against the published response shares using the official balance formula and response direction.
+8. Preserve raw response shares and published balances separately; never replace the original values with reconstructed balances.
+9. Keep SA and NSA in separate tables or with an explicit adjustment dimension.
+10. Create a source manifest and checksum report before any analytical transformation.
+
+## Coverage audit fields
+
+Required fields for each observed series:
+
+- `country`, `question_code`, `category_dimension`, `category_value`
+- `frequency`, `unit`, `seasonal_adjustment`, `answer_option` (if detailed shares)
+- `first_observation`, `last_observation`, `n_observations`, `n_missing_months`
+- `source_package`, `source_file`, `source_version_or_retrieval_date`
+- `known_questionnaire_breaks`, `known_sampling_or_mode_changes`, `continuity_status`
+
+## Response-share and balance integrity
+
+For a three-option item with positive, neutral and negative shares, the balance is positive share minus negative share. For six-option consumer items, the Commission's documented balance uses half-weighted intermediate positive/negative categories:
+`B = (PP + 0.5 P) - (0.5 M + MM)`.
+
+Do not compute this formula until the package's exact answer-option labels and scale ordering have been authenticated. The "don't know" share is not silently assigned to neutral. Reconstructed values are quality-control outputs only and must be compared to, not substituted for, published balances.
+
+## Candidate outcomes and predictors
+
+- Candidate targets: Q9 (expected major-purchase expenditure), Q11 (likelihood of saving), Q2 (expected household financial position).
+- Candidate predictors: Q1, Q3, Q4, Q5, Q6, Q7, Q8, Q10, Q12 and Q21.
+- Quantitative inflation series must be distinguished from qualitative Q5/Q6 balances.
+- Q10 (good moment to save) and Q13 (car purchase likelihood) are noted in the March 2026 User Guide as suppressed since July 2024; their pre-suppression history may still be analytically useful, but must not be treated as continuously observed after suppression.
+- Q21 is a perceived predictability/uncertainty item. Its response distribution or balance is not an individual probability distribution and must not be treated as an entropy measure.
+
+## Access and licensing
+
+The official data download page provides public time-series ZIP packages. The Commission's methodological documentation states that it receives anonymised respondent-level consumer results, but that statement does not establish open researcher access. The collected data remain the property of national partner institutes, while the Commission has a parallel right of free use. Any request for respondent-level records must first establish legal access, permitted purposes, disclosure controls and the relevant institute's terms.
+
+## Gate before empirical modelling
+
+This register is not evidence that the packages have been downloaded, that all variables exist in every country, or that the series are comparable over the full period. The modelling gate remains closed until raw files, checksums, metadata, observed coverage and break audits are committed and independently reproducible.
