@@ -15,7 +15,7 @@ Le **lasso indépendant L n'est pas inclus** : il n'existe pas encore d'estimate
 Pour chaque pli externe chronologique :
 1. construire les plis internes exclusivement à partir du préfixe d'entraînement externe ;
 2. évaluer G et R sur les mêmes plis internes, mêmes lignes et mêmes cibles ;
-3. sélectionner séparément leur hyperparamètre en minimisant la moyenne des MSE par cible, normalisées par l'écart-type de cette cible dans le train interne ;
+3. sélectionner séparément leur hyperparamètre en minimisant la moyenne des MSE par cible, normalisées par l'écart-type de cette cible dans le train interne ; pour ridge, la grille est exprimée en lambda normalisé et convertie en alpha = lambda × n_train, car le solveur minimise une somme de carrés non divisée par n ;
 4. réajuster chaque estimateur sur tout le préfixe externe ;
 5. produire les prédictions sur le même bloc externe que N ;
 6. agréger MAE/RMSE par cible et RMSE conjoint normalisé.
