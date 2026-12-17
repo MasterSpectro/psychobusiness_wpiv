@@ -58,3 +58,32 @@ class TemporalTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_missing_reference_period_fails_closed(self):
+        with self.assertRaises(TemporalLeakageError):
+            validate_feature_as_of({
+                "availability_date": "2022-03-01",
+            }, "2022-04-01")
+
+    def test_malformed_availability_date_fails_closed(self):
+        with self.assertRaises(TemporalLeakageError):
+            validate_feature_as_of({
+                "availability_date": "not-a-date",
+                "reference_period_end": "2021-12-31",
+            }, "2022-04-01")
+
+    def test_same_day_train_end_and_test_start_fails(self):
+        with self.assertRaises(TemporalLeakageError):
+            validate_chronological_split("2022-01-31", "2022-01-31")
+
+    def test_negative_embargo_is_rejected(self):
+        with self.assertRaises(ValueError):
+            validate_chronological_split("2022-01-31", "2022-02-03", embargo_days=-1)
+
+    def test_row_audit_rejects_missing_reference_period(self):
+        report = audit_features_as_of([
+            {"feature_id": "missing-reference", "availability_date": "2022-03-01"},
+        ], "2022-04-01")
+        self.assertFalse(report["passed"])
+        self.assertEqual(report["n_rejected"], 1)
+        self.assertIn("reference_period_end", report["rejected"][0]["reason"])
