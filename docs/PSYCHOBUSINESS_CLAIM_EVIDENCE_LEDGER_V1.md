@@ -1,0 +1,88 @@
+# Registre des affirmations et preuves — Psychobusiness
+
+**Version :** 1.0 — 16 décembre 2026  
+**Statut général :** programme de recherche en construction ; aucune validation empirique confirmatoire ou causale établie.
+
+Ce registre empêche de transformer des hypothèses, simulations, tests logiciels ou associations descriptives en preuves empiriques.
+
+## 1. Échelle de preuve
+
+| Niveau | Signification | Ce que le niveau ne démontre pas |
+|---|---|---|
+| T0 — Théorique | définition, mécanisme proposé, revue de littérature | existence empirique du mécanisme |
+| T1 — Mathématique | proposition formalisée et démontrée sous hypothèses explicites | validité des hypothèses dans le monde réel |
+| T2 — Logiciel | tests unitaires, contrats de données, reproductibilité technique | validité du construit ou du modèle |
+| T3 — Simulation | comportement connu sous DGP synthétique | performance dans une population réelle |
+| T4 — Descriptif exploratoire | distributions, associations ou indicateurs sur données observées | prédiction hors échantillon ou causalité |
+| T5 — Empirique prédictif | amélioration reproductible hors échantillon, comparaison à des baselines | causalité ou généralisation universelle |
+| T6 — Réplication indépendante | résultat reproduit sur autre période, population ou source, protocole préspécifié | causalité sans identification dédiée |
+| T7 — Confirmatoire/externe | réplication indépendante, revue externe, protocole gelé et robustesse | preuve définitive ou loi universelle |
+
+Les niveaux ne sont pas automatiquement cumulatifs : un modèle peut avoir de bons tests logiciels et échouer empiriquement.
+
+## 2. Registre des affirmations centrales
+
+| ID | Affirmation testable | Mesure/test de falsification | Source candidate | État actuel |
+|---|---|---|---|---|
+| PB-01 | Les perceptions économiques subjectives ajoutent une information prédictive sur le bien-être matériel au-delà des variables socio-économiques. | Comparer M1 socio-économique à M2 + perceptions sur test hors grappe ; ΔRMSE/ΔMAE et calibration. | EHCVM1/2 | T0/T2 ; aucune validation empirique |
+| PB-02 | Les mesures subjectives communes sont suffisamment comparables entre EHCVM1 et EHCVM2. | Audit de formulation, modalités, non-réponse, répondant, invariance et distributions. | EHCVM1/2 | T2 ; crosswalk logiciel seulement |
+| PB-03 | Les perceptions subjectives conservent un apport prédictif lors du transfert temporel. | Entraîner EHCVM1, tester EHCVM2 ; distinguer transfert global et grappes tenues à l'écart. | EHCVM1/2 | Protocole pré-enregistré ; non testé |
+| PB-04 | La privation vécue est associée aux perceptions économiques et comportements déclarés. | Régressions/analyses descriptives pondérées, puis prédiction hors échantillon si PSU/strates accessibles. | Afrobarometer R10 | T4 descriptif LPI reproduit ; pas de test prédictif |
+| PB-05 | Les préoccupations financières et la résilience subjective ajoutent une information sur l'inclusion financière. | M1 socio-économique vs M2 + fin45/fin24a/fin24b ; Brier/log-loss/calibration. | Global Findex Togo 2024 | T0/T2 ; contrat et protocole seulement |
+| PB-06 | Le group lasso multi-sorties identifie de façon stable des groupes pertinents entre outcomes distincts. | Stress-test DGP, KKT, comparateur indépendant, fréquence de sélection, Jaccard, stabilité sous bruit/colinéarité. | Simulations PPM V2 | T2/T3 ; aucun résultat populationnel |
+| PB-07 | Les relations observées reflètent des mécanismes causaux psychologiques. | Essai randomisé, quasi-expérience crédible ou stratégie d'identification causale préspécifiée. | Aucune source actuelle suffisante | Non démontré ; aucune revendication autorisée |
+| PB-08 | Il existe un construit latent général « Psychobusiness » mesurable de façon invariance entre domaines. | Théorie de mesure, CFA/IRT, validité convergente/discriminante, invariance inter-enquêtes et inter-pays. | EHCVM, Afrobarometer, Findex | Non défini/validé ; ne pas créer d'index global |
+
+## 3. Résultats négatifs qui réfuteraient les hypothèses
+
+- PB-01 est non soutenue si l'ajout des perceptions ne réduit pas l'erreur prédictive sur le test indépendant ou dégrade la calibration.
+- PB-02 est non soutenue si les formulations, modalités, répondants ou non-réponses empêchent une correspondance défendable.
+- PB-03 est non soutenue si l'amélioration disparaît ou s'inverse sur l'édition suivante ou les grappes tenues à l'écart.
+- PB-04 est non soutenue si les associations ne sont pas robustes aux poids, aux non-réponses et aux spécifications pré-enregistrées.
+- PB-05 est non soutenue si les mesures de préoccupation/résilience n'améliorent pas la prédiction de l'inclusion financière.
+- PB-06 est non soutenue si les sélections sont instables, si le KKT échoue, ou si un comparateur indépendant montre une performance inférieure.
+- PB-07 reste non démontrée en l'absence d'un plan d'identification causale.
+- PB-08 est non soutenue si la structure factorielle ou l'invariance échoue.
+
+Les résultats nuls, négatifs et contradictoires doivent être publiés et conservés dans les artefacts de recherche.
+
+## 4. État des preuves disponibles au 16 décembre 2026
+
+### Fondements et formalisation
+- Revue de positionnement : programme interdisciplinaire en construction, pas discipline autonome validée.
+- Hypothèses PB-01 à PB-08 opérationnalisées.
+- Audits mathématiques du ridge multi-sorties, group lasso, poids, validation groupée et fuite de lags documentés.
+- Solver group lasso : convergence explicite, résidu KKT et référence analytique un groupe ajoutés.
+- Stabilité de sélection : DGP synthétiques et grille 4 scénarios × 3 pénalités testés.
+
+### Logiciel
+- Tests unitaires et CI PPM M0–M3 réussis sur les branches de recherche.
+- Contrats EHCVM1/EHCVM2 et Global Findex testés sur fixtures synthétiques.
+- Aucun test logiciel ne constitue une preuve empirique.
+
+### Données
+- Afrobarometer R10 : LPI reproduit selon le codebook sur 1 192 répondants complets ; résultats descriptifs seulement. Le plan est partiellement documenté, mais PSU/strates opérationnels manquent dans les exports.
+- EHCVM1/2 : dictionnaires et questionnaires examinés ; microdonnées non traitées dans ce lot ; strates annoncées mais champ opérationnel et variance à confirmer.
+- Global Findex : catalogue/dictionnaire examinés ; microdonnées non téléchargées ; poids final documenté, PSU/strates absents du dictionnaire public.
+- Aucun résultat prédictif T5, aucune réplication indépendante T6, aucune validation confirmatoire T7 à ce stade.
+
+## 5. Règles de communication
+
+- Dire « hypothèse », « candidate », « simulation », « descriptif », « exploratoire », « prédictif » ou « causal » avec le niveau de preuve exact.
+- Ne jamais dire « Psychobusiness fonctionne » sur la seule base d'une simulation, d'un ajustement in-sample, d'un LPI descriptif ou d'une CI verte.
+- Ne jamais confondre association, prédiction, transportabilité et causalité.
+- Ne jamais fusionner les scores EHCVM, LPI et Global Findex dans un index psychobusiness unique sans modèle de mesure et invariance.
+- Les PR de recherche restent ouvertes en brouillon et non fusionnées jusqu'à revue scientifique et vérification des dépendances.
+
+## 6. Conditions minimales avant une affirmation de validité
+
+1. Définition du construit et de l'estimand gelée.
+2. Questionnaire, dictionnaire, unité d'analyse, poids, PSU, strates et variance vérifiés.
+3. Baseline pertinente et comparaison préspécifiée.
+4. Validation hors échantillon sans fuite et, si possible, tenue à l'écart de PSU.
+5. Mesures d'erreur, calibration et incertitude appropriées.
+6. Réplication indépendante sur une autre période ou source.
+7. Analyse des résultats négatifs et sensibilités.
+8. Revue externe indépendante.
+
+**Conclusion :** Psychobusiness est actuellement un programme de recherche structuré, doté d'hypothèses testables, de formalisation et d'outils en développement. Son efficacité prédictive réelle, sa validité de mesure, sa transportabilité et toute prétention causale restent à démontrer.

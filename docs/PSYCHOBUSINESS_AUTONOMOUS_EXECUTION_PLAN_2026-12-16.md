@@ -276,3 +276,28 @@ Un brouillon de protocole est disponible dans `docs/EHCVM_CROSSWAVE_ANALYSIS_PRE
 ### Matrice de validation multi-sources
 
 Le document `docs/PSYCHOBUSINESS_MULTI_DATASET_VALIDATION_MATRIX.md` distingue trois sous-domaines empiriques : pauvreté subjective et consommation (EHCVM), privation vécue/perceptions publiques (Afrobarometer), préoccupations et résilience financières (Global Findex). Il interdit de fusionner ces mesures dans un score unique sans théorie de mesure et invariance, distingue les statuts d'accès et les limites de sondage, et ordonne les demandes de métadonnées avant toute validation confirmatoire.
+
+
+## Journal d'exécution — 16 décembre 2026, contrat Global Findex Togo 2024
+
+**Branche :** `research/global-findex-togo-contract-validation-v2` ; **PR #25** ouverte en brouillon, non fusionnée, empilée sur la PR #24.
+
+- Validateur de schéma Global Findex : poids final `wgt`, mesures `fin24a`, `fin24b`, `fin45`, indicateurs `saved`, `borrowed`, `account`, `dig_account` et covariables sociodémographiques.
+- Codes démographiques corrigés après consultation des dictionnaires : female, emp_in et urbanicity utilisent 1/2, pas 0/1.
+- Codes « Ne sait pas » et « Refus » séparés des réponses ordinales ; les indicateurs dérivés 0 = No/DK/Ref sont explicitement interprétés comme absence de réponse affirmative.
+- Le poids `wgt` est validé comme strictement positif sans hypothèse de moyenne 1 ; un test couvre les bornes documentées du fichier.
+- `wpid_random` est interdit comme substitut de PSU ; le design-based reste bloqué sans PSU, strate et source de variance.
+- Pré-enregistrement de travail pour la prédiction de l'inclusion financière ajouté ; aucune causalité revendiquée.
+- Run CI `49918874487` : succès ; **94 tests globaux**, 10 tests EHCVM dédiés et 10 tests Global Findex dédiés réussis ; smoke tests, moteur M0–M3, benchmark Monte-Carlo et artefact réussis.
+
+**Portée :** fixtures synthétiques uniquement. Aucun microfichier Global Findex téléchargé ou analysé.
+
+
+### Registre des affirmations et niveaux de preuve
+
+Le registre `docs/PSYCHOBUSINESS_CLAIM_EVIDENCE_LEDGER_V1.md` classe les affirmations PB-01 à PB-08 selon des niveaux T0–T7 (théorie, mathématiques, logiciel, simulation, descriptif, prédictif, réplication, confirmatoire). Il précise les résultats qui réfuteraient chaque hypothèse et interdit de présenter les tests synthétiques ou la CI comme preuve de validité empirique. Au 16 décembre 2026, aucun niveau T5–T7 n'est encore établi.
+
+
+### Résultats préliminaires de stabilité de sélection
+
+Le run CI `49918874487` a produit 12 cellules synthétiques (4 DGP × 3 pénalités, 3 graines, n=90). Le rapport `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md` conserve les résultats négatifs : sous DGP nul, le taux de faux positifs psychologiques est 1,00 à pénalité 0,03, 0,889 à 0,10 et 0,111 à 0,30. Le lasso indépendant donne des résultats proches ; le group lasso n'a pas démontré de supériorité. Ce test de trois graines est trop petit pour une conclusion robuste ; un benchmark plus large est requis.
