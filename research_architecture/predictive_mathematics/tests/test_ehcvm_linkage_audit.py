@@ -40,12 +40,11 @@ def test_ehcvm_linkage_audit_counts_exact_matches_and_ambiguity(tmp_path):
     assert counts["new_rows_with_ambiguous_old_key_match"] == 1
     assert counts["new_rows_without_old_key_match"] == 1
     assert counts["recalled_old_key_missing"] == 1
-    assert counts["same_dwelling_yes"] == 2
-    assert counts["same_dwelling_no"] == 1
+    assert counts["same_dwelling_raw_codes"] == {"1": 2, "2": 1, "MISSING": 1}
     assert report["status"] == "aggregate_linkage_audit_only"
 
 
-def test_ehcvm_linkage_audit_normalizes_numeric_keys(tmp_path):
+def test_ehcvm_linkage_audit_preserves_identifier_format(tmp_path):
     old = tmp_path / "old.csv"
     new = tmp_path / "new.csv"
     _write(old, [{"grappe": "10", "menage": "2"}])
@@ -54,7 +53,8 @@ def test_ehcvm_linkage_audit_normalizes_numeric_keys(tmp_path):
         "s00q07f1": "10.0", "s00q07f2": "2.0",
     }])
     report = audit_ehcvm_linkage(old, new)
-    assert report["counts"]["new_rows_with_unique_exact_old_key_match"] == 1
+    assert report["counts"]["new_rows_with_unique_exact_old_key_match"] == 0
+    assert report["counts"]["new_rows_without_old_key_match"] == 1
 
 
 def test_ehcvm_linkage_audit_fails_closed_on_missing_fields(tmp_path):
