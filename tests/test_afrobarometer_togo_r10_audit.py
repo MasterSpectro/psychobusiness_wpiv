@@ -75,6 +75,26 @@ class TogoR10AuditTests(unittest.TestCase):
         self.assertEqual(result["n_substantive"], 3)
         self.assertEqual(result["n_special_nonresponse"], 2)
 
+    def test_water_source_codes_eight_and_nine_are_substantive(self):
+        spec = audit.VARIABLE_SPECS["Q92"]
+        result = audit.summarize_item(
+            pd.Series([1, 4, 8, 9, 13, 95, 98, 99]),
+            spec["valid"],
+            special_codes=spec["special"],
+        )
+        self.assertEqual(result["n_substantive"], 6)
+        self.assertEqual(result["n_special_nonresponse"], 2)
+
+    def test_electricity_availability_not_applicable_is_special(self):
+        spec = audit.VARIABLE_SPECS["Q93B"]
+        result = audit.summarize_item(
+            pd.Series([1, 2, 3, 4, 5, 7, 8, 9]),
+            spec["valid"],
+            special_codes=spec["special"],
+        )
+        self.assertEqual(result["n_substantive"], 5)
+        self.assertEqual(result["n_special_nonresponse"], 3)
+
     def test_trust_items_use_zero_to_three_domain(self):
         spec = audit.VARIABLE_SPECS["Q37A"]
         result = audit.summarize_item(
