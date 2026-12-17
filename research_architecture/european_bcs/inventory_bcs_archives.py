@@ -33,6 +33,54 @@ def date_candidates(df):
     if header: out["_date_like_column_headers"]=header[:500]
     return out
 
+def series_coverage(df):
+    # Official workbooks store dates in one of the first columns and series in
+    # columns named like CONS.EU.TOT.1.BS.M. Detect rather than assume the
+    # first column name, because demographic sheets use category codes as headers.
+    time_col = None
+    parsed_dates = None
+    best_ratio = 0.0
+    for col in list(df.columns[:3]):
+        parsed = pd.to_datetime(df[col], errors="coerce")
+        ratio = float(parsed.notna().mean()) if len(parsed) else 0.0
+        if ratio > best_ratio:
+            time_col, parsed_dates, best_ratio = col, parsed, ratio
+    if time_col is None or best_ratio < 0.5:
+        return {"time_column": None, "time_parse_ratio": best_ratio, "series": []}
+
+    series = []
+    for col in df.columns:
+        code = str(col).strip()
+        if "." not in code or code.startswith("Unnamed"):
+            continue
+        freq = code.rsplit(".", 1)[-1]
+        numeric = pd.to_numeric(df[col], errors="coerce")
+        valid = parsed_dates.notna() & numeric.notna()
+        dates = parsed_dates[valid]
+        if dates.empty:
+            series.append({"series_code": code, "frequency": freq, "n_observations": 0,
+                           "first_observation": None, "last_observation": None,
+                           "missing_periods_between_observations": None})
+            continue
+        if freq == "M":
+            periods = pd.PeriodIndex(dates, freq="M").unique()
+        elif freq == "Q":
+            periods = pd.PeriodIndex(dates, freq="Q").unique()
+        else:
+            periods = pd.PeriodIndex(dates, freq="D").unique()
+        periods = periods.sort_values()
+        expected = int(periods[-1].ordinal - periods[0].ordinal + 1) if len(periods) else 0
+        series.append({
+            "series_code": code,
+            "frequency": freq,
+            "n_observations": int(valid.sum()),
+            "first_observation": dates.min().isoformat(),
+            "last_observation": dates.max().isoformat(),
+            "missing_periods_between_observations": max(0, expected - len(periods)),
+        })
+    return {"time_column": str(time_col), "time_parse_ratio": best_ratio, "series": series}
+
+
 def inspect(path,member):
     ext=Path(member).suffix.lower()
     rows=[]
@@ -41,7 +89,7 @@ def inspect(path,member):
             book=pd.ExcelFile(path)
             for sheet in book.sheet_names:
                 df=pd.read_excel(book,sheet_name=sheet,nrows=1000)
-                rows.append({"member":member,"sheet":sheet,"rows_inspected_max":int(len(df)),"columns":[str(c) for c in df.columns[:150]],"date_candidates":date_candidates(df),"sample":[[safe(v) for v in row] for row in df.head(3).itertuples(index=False,name=None)]})
+                rows.append({"member":member,"sheet":sheet,"rows_inspected_max":int(len(df)),"columns":[str(c) for c in df.columns[:150]],"date_candidates":date_candidates(df),"coverage":series_coverage(df),"sample":[[safe(v) for v in row] for row in df.head(3).itertuples(index=False,name=None)]})
         elif ext in {".csv",".tsv"}:
             df=pd.read_csv(path,sep="\t" if ext==".tsv" else None,engine="python",nrows=1000,encoding_errors="replace")
             rows.append({"member":member,"sheet":None,"rows_inspected_max":int(len(df)),"columns":[str(c) for c in df.columns[:150]],"date_candidates":date_candidates(df),"sample":[[safe(v) for v in row] for row in df.head(3).itertuples(index=False,name=None)]})
