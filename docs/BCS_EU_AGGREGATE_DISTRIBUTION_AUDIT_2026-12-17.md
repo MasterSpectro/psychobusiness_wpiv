@@ -88,27 +88,32 @@ Le volume de détail G47 n'est pas la consommation totale des ménages ni le PIB
 - L'artefact contient les données Eurostat, les structures SDMX et les métadonnées nécessaires à la reproduction de l'extraction.
 - Les fichiers bruts ne sont pas ajoutés au dépôt ; ils sont archivés dans l'artefact GitHub Actions et peuvent être régénérés par le workflow.
 
-## 6. Limites à traiter avant tout modèle
+## 6. Ruptures documentées et admissibilité scientifique
 
-1. Les parts BCS Q2/Q9 sont NSA ; les modèles doivent contrôler la saisonnalité mensuelle.
-2. Les agrégats UE/EA ont connu des changements de composition et de pondération. Les ruptures liées aux élargissements et aux révisions doivent être documentées.
-3. Le CCI a été redessiné en janvier 2019 ; il ne doit pas être traité comme homogène sans sensibilité.
-4. Les calendriers de publication et les retards admissibles de retail, HICP et chômage restent à vérifier.
-5. Les données Eurostat sont des dernières valeurs révisées, pas des millésimes historiques. La validation sera pseudo-réaliste, pas un backtest strictement temps réel.
-6. Le volume de détail G47 est une cible économique sectorielle étroite.
-7. Le niveau d'analyse est agrégé ; aucune conclusion individuelle, pays par pays ou causale n'est autorisée.
-8. Le CCI incorpore déjà les soldes des questions Q2 et Q9. La comparaison principale doit donc contrôler les soldes Q2/Q9 avant d'ajouter l'entropie.
+L'extraction des 503 mois est techniquement complète, mais la feuille INFO du package détaillé et celle du package Consumer Total signalent des ruptures qui touchent directement la comparabilité des distributions de réponses. Le registre détaillé est conservé dans [BCS_EU_Q2_Q9_BREAK_REGISTER_2026-12-17.md](BCS_EU_Q2_Q9_BREAK_REGISTER_2026-12-17.md).
+
+Les avertissements les plus critiques sont :
+- **Mai 2019 — Allemagne et Finlande :** les soldes agrégés ont été corrigés, mais les parts détaillées n'ont pas été révisées ; rupture potentielle dans l'UE/EA.
+- **Avril 2020 — COVID-19 :** plusieurs instituts ont changé le mode de collecte (CATI, CAWI ou modes mixtes).
+- **Novembre 2020 — Suède :** les soldes totaux ont été corrigés, mais les données désagrégées et les parts de réponses n'ont pas été révisées ; rupture potentielle dans l'UE.
+- **Janvier 2018 — Pologne :** le nouveau prestataire a conduit à un ajustement des soldes historiques, mais pas des parts sous-jacentes ; rupture potentielle des parts depuis janvier 2018.
+- **Avril 2024 — Roumanie :** les soldes ont été restaurés, mais les catégories et parts détaillées n'ont pas été restaurées de manière cohérente.
+- **Mai 2025 — Espagne :** les soldes ont été reconstruits, mais les distributions détaillées n'ont pas été restaurées de manière cohérente ; rupture signalée.
+- **Mai 2026 — Estonie :** à la reprise des enquêtes, les résultats détaillés par catégorie n'ont pas été restaurés de manière cohérente ; rupture potentielle.
+- **Mai 2026 — Croatie :** les parts détaillées ont été ajustées historiquement ; la correction doit être vérifiée.
+
+Les changements de composition de l'agrégat UE en février 2020 ont fait l'objet d'une révision historique ; les mises à jour annuelles de pondérations peuvent également réviser les valeurs passées. Le CCI a été redessiné en janvier 2019. Ces changements doivent être distingués des ruptures de collecte non corrigées au niveau des parts.
+
+**Point méthodologique :** l'absence de valeurs manquantes, de doublons et d'écarts de somme ne garantit pas la comparabilité de mesure. Les changements de collecte et les restaurations incomplètes peuvent modifier précisément l'entropie, la dispersion et les parts extrêmes que le test souhaite mesurer. Une simple indicatrice de rupture ne corrige pas nécessairement un changement de distribution.
 
 ## 7. Décision et prochaine porte scientifique
 
-**Porte franchie :** acquisition, archivage, extraction des réponses, extraction du benchmark d'incertitude, contrôle des sommes et couverture des séries macroéconomiques.
+**Porte franchie :** acquisition, archivage, extraction Q2/Q9, extraction du benchmark CONS_UNC, contrôle initial des sommes, couverture et empreintes SHA-256.
 
-**Porte non franchie :** audit final des ruptures, calendrier de publication, gel des retards, estimation et validation prédictive.
+**Porte non franchie : comparabilité des distributions Q2/Q9.** En l'état, le test prédictif confirmatoire sur l'ensemble 2000–2026 est bloqué. Il ne faut pas estimer M0–M2 comme si la série était homogène.
 
-Aucun modèle M0–M2 n'a été estimé dans cet audit. La prochaine étape est de finaliser le calendrier d'information disponible, d'auditer les ruptures de composition et de figer le plan d'analyse préalable BCS avant toute estimation. Les résultats nuls ou négatifs resteront des résultats scientifiques recevables.
+Les analyses descriptives avec marqueurs de rupture restent possibles. En revanche, un backtest confirmatoire exige de résoudre les changements documentés ou d'obtenir les séries originales pré-restauration, les parts corrigées et les périodes de chevauchement signalées par la Commission.
 
-## Références officielles
+La Commission indique que certaines données originales et périodes de chevauchement sont disponibles sur demande à ECFIN-BCS-MAIL@ec.europa.eu. Aucune demande n'a été envoyée ; une approbation de l'auteur est nécessaire avant toute communication externe en son nom.
 
-- Commission européenne, *Methodological Concepts — Business and Consumer Surveys* : https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/methodology-business-and-consumer-surveys/methodological-concepts_en
-- Commission européenne, *User Guide to the Joint Harmonised EU Programme of Business and Consumer Surveys*, mars 2026 : https://economy-finance.ec.europa.eu/document/download/426aefda-4888-42e7-ac02-1ac85f979b3d_en?filename=bcs_user_guide_Mar_26.pdf
-- Eurostat, *Business and consumer surveys — metadata* : https://ec.europa.eu/eurostat/cache/metadata/en/ei_bcs_esms.htm
+**Aucun modèle M0–M2 n'a été estimé.** Ce blocage concerne cette source et cette application agrégée ; il ne réfute pas Psychobusiness. Les autres travaux CES et les analyses multivariées restent des pistes distinctes à consolider.
