@@ -10,15 +10,18 @@ empirical evidence for Psychobusiness.
 """
 from math import isfinite, sqrt
 
-from multivariate_engine import (
-    MULTITASK_RATIO_GRID,
-    RIDGE_GRID,
-    _fit_multitask_group_lasso,
-    _predict_multitask,
-    fit_independent_ridge,
-    predict_independent_ridge,
-)
-from temporal_nested_cv import make_nested_expanding_window_splits
+try:
+    from .multivariate_engine import (
+        MULTITASK_RATIO_GRID, RIDGE_GRID, _fit_multitask_group_lasso,
+        _predict_multitask, fit_independent_ridge, predict_independent_ridge,
+    )
+    from .temporal_nested_cv import make_nested_expanding_window_splits
+except ImportError:  # direct script/module execution from this directory
+    from multivariate_engine import (
+        MULTITASK_RATIO_GRID, RIDGE_GRID, _fit_multitask_group_lasso,
+        _predict_multitask, fit_independent_ridge, predict_independent_ridge,
+    )
+    from temporal_nested_cv import make_nested_expanding_window_splits
 
 
 def _target_scale(rows, targets):
