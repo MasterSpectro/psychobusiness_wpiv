@@ -142,6 +142,8 @@ The 2018/19 baseline is the World Bank catalogue 4298, Version 03 (`TGO_2018_EHC
 - EHCVM weight contract now requires the official `poids` field from the household-weight file; `hhweight` alone cannot substitute for it.
 - Conflicting weight aliases are explicitly counted and block the analysis contract.
 - A cohort-linkage validator and synthetic contract tests were added. The validator does not read raw files, publish identifiers or claim an actual panel match.
+- The cohort validator now requires explicit caller-supplied category codes for both `PanelHH` (panel/non-panel) and `s00q07d` (interviewed/not interviewed); no code mapping is inferred from DDI ranges.
+- GitHub Actions run 49942550414 completed successfully with the full contract suite, explicit-code cohort tests, synthetic smoke tests, PPM engine and Monte-Carlo benchmark.
 - GitHub Actions run 49941294289 completed successfully, including the full contract suite, EHCVM cohort-linkage tests, synthetic smoke tests and PPM engine.
 - GitHub Actions run 49941042049 completed successfully, including EHCVM and Global Findex fixtures, PPM selection-stability benchmark (30 seeds), Monte-Carlo benchmark (100 seeds) and aggregate artefact upload.
 
