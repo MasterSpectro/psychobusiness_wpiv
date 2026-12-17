@@ -48,6 +48,7 @@ def build_wave_features(
     wave_column,
     probability_columns,
     weight_column,
+    instrument_id,
     min_effective_n=1.0,
 ):
     """Build one auditable feature record per wave.
@@ -57,6 +58,8 @@ def build_wave_features(
     """
     if not probability_columns:
         raise ValueError("probability_columns must not be empty")
+    if str(instrument_id).upper() != "C1152":
+        raise ValueError("this study pipeline currently accepts C1152 only; no cross-instrument harmonisation is implemented")
     threshold = _number(min_effective_n, "min_effective_n")
     if threshold <= 0:
         raise ValueError("min_effective_n must be positive")
@@ -147,6 +150,6 @@ def build_wave_features(
         "n_input_rows": len(rows),
         "n_missing_wave": missing_wave,
         "n_waves": len(output),
-        "probability_instrument": "caller_declared_only",
+        "probability_instrument": "C1152",
         "features": output,
     }
