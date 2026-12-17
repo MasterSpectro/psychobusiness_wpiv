@@ -71,6 +71,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: european-bcs-inventory-${{ github.run_id }}
-          path: |\n            artifacts/eurostat/\n            artifacts/bcs_inventory.json
+          path: |
+            artifacts/eurostat/
+            artifacts/bcs_inventory.json
           if-no-files-found: error
           retention-days: 90
