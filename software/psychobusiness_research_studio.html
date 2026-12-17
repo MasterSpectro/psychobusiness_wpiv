@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Psychobusiness Research Studio — analyse descriptive locale et reproductible des distributions psychologiques, sociales et économiques.">
+<title>Psychobusiness Research Studio</title>
+<style>
+:root{color-scheme:light;--ink:#18242f;--muted:#667482;--line:#dce3e8;--paper:#f5f7f8;--card:#fff;--accent:#176b67;--accent2:#e7f2f0;--warn:#8a5a10;--warnbg:#fff6e5;--bad:#9b3535;--good:#176b48;--shadow:0 8px 24px rgba(20,40,55,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}header{background:#102b35;color:#fff;padding:22px max(20px,calc((100vw - 1180px)/2)) 20px}header .eyebrow{color:#9ed2c9;text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:700}h1{font-size:clamp(24px,4vw,34px);line-height:1.12;margin:7px 0}header p{color:#d1e0e3;max-width:780px;margin:8px 0 0}.wrap{max-width:1180px;margin:24px auto;padding:0 18px 48px}.notice{padding:12px 14px;border:1px solid #e7d6ae;background:var(--warnbg);border-radius:10px;color:#67470f;margin-bottom:18px}.notice strong{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);min-width:0}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}h2{font-size:18px;margin:0 0 12px}h3{font-size:14px;margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.field{display:flex;flex-direction:column;gap:5px;min-width:160px;flex:1}label{font-size:12px;font-weight:700;color:#42515e}input,select,button{font:inherit}input[type=file],input[type=number],select{border:1px solid #cbd5dc;border-radius:8px;padding:9px;background:#fff;color:var(--ink);max-width:100%}input[type=number]{width:100%}button{border:1px solid #c7d3d9;border-radius:9px;padding:9px 13px;background:#fff;color:var(--ink);font-weight:650;cursor:pointer}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.45;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(.97)}.pill{display:inline-flex;border-radius:999px;background:var(--accent2);color:var(--accent);font-size:11px;padding:3px 9px;font-weight:700}.status{font-size:13px;margin-top:8px}.status.error{color:var(--bad)}.status.ok{color:var(--good)}.status.warn{color:var(--warn)}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.kpi{background:#f7f9fa;border:1px solid #e6ecef;border-radius:10px;padding:12px}.kpi .v{font-size:22px;font-weight:750;letter-spacing:-.03em}.kpi .k{font-size:11px;color:var(--muted)}.table-wrap{overflow:auto;max-height:300px;border:1px solid var(--line);border-radius:9px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid #edf0f2;text-align:left;white-space:nowrap}th{background:#f6f8f9;position:sticky;top:0;z-index:1}td.num{text-align:right;font-variant-numeric:tabular-nums}.metric-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:10px;border:1px solid #e7ecef;border-radius:9px}.metric .name{font-size:11px;color:var(--muted)}.metric .value{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}.chart{width:100%;min-height:180px;display:block}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #cbd5dc;border-radius:10px}.footer{font-size:12px;color:var(--muted);margin-top:22px}.tag{font-size:10px;color:#52616c;background:#edf1f3;border-radius:5px;padding:2px 6px}.checkrow{display:flex;align-items:center;gap:8px;font-size:13px}.hidden{display:none!important}@media(max-width:850px){.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.kpis,.metric-list{grid-template-columns:1fr 1fr}.card{padding:14px}.wrap{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Outil scientifique local · Version prototype 0.1</div>
+ <h1>Psychobusiness Research Studio</h1>
+ <p>Explorer les relations entre mesures psychologiques, sociales et économiques à partir de données tabulaires. Import, contrôles, statistiques descriptives pondérées et rapports reproductibles — directement dans le navigateur.</p>
+</header>
+<main class="wrap">
+ <div class="notice"><strong>Limite scientifique importante</strong>Cette version réalise des analyses descriptives et comparatives simples. Elle ne produit ni prévision validée, ni diagnostic psychologique, ni conclusion causale. Les statistiques calculées dépendent de la qualité des variables, du plan d'enquête et des choix d'analyse.</div>
+ <section class="grid">
+  <article class="card span-5">
+   <h2>1. Charger les données</h2>
+   <div class="field"><label for="file">Fichier CSV</label><input id="file" type="file" accept=".csv,.txt,text/csv,text/plain"></div>
+   <div class="row" style="margin-top:10px"><button class="primary" id="loadSample">Charger un jeu d'exemple</button><button id="clearData">Effacer</button></div>
+   <div id="loadStatus" class="status muted">Aucun fichier chargé. Les données restent dans cette page et ne sont pas envoyées à un serveur.</div>
+   <p class="small">Formats : CSV séparé par virgule, point-virgule ou tabulation. Encodage UTF-8 recommandé. Première ligne = noms des variables.</p>
+  </article>
+  <article class="card span-7">
+   <h2>2. Définir l'analyse</h2>
+   <div class="grid">
+    <div class="field span-6"><label for="valueVar">Variable quantitative principale</label><select id="valueVar" disabled><option>Charger des données</option></select></div>
+    <div class="field span-6"><label for="groupVar">Variable de groupe (facultative)</label><select id="groupVar" disabled><option>Aucun groupe</option></select></div>
+    <div class="field span-6"><label for="weightVar">Poids d'enquête (facultatif)</label><select id="weightVar" disabled><option>Non pondéré</option></select></div>
+    <div class="field span-6"><label for="categoryVar">Variable catégorielle pour l'entropie (facultative)</label><select id="categoryVar" disabled><option>Non calculée</option></select></div>
+   </div>
+   <div class="row" style="margin-top:12px"><button id="analyse" class="primary" disabled>Calculer les indicateurs</button><button id="exportJson" disabled>Exporter rapport JSON</button><button id="exportCsv" disabled>Exporter tableau CSV</button></div>
+   <div id="analysisStatus" class="status muted">L'analyse sera activée après le chargement des données.</div>
+  </article>
+  <article class="card span-12">
+   <div class="row between"><h2>3. Aperçu des données</h2><span class="pill" id="datasetBadge">Aucune donnée</span></div>
+   <div id="preview" class="empty">Importez un fichier ou chargez le jeu d'exemple pour commencer.</div>
+  </article>
+  <article class="card span-12">
+   <div class="row between"><h2>4. Résultats descriptifs</h2><span class="tag">Pas d'inférence causale</span></div>
+   <div id="results" class="empty">Les résultats apparaîtront ici après le calcul.</div>
+  </article>
+  <article class="card span-12">
+   <h2>5. Comparaison descriptive par groupe</h2>
+   <div id="groups" class="empty">Sélectionnez une variable de groupe pour comparer les distributions.</div>
+  </article>
+  <article class="card span-12">
+   <h2>6. Contrôles, provenance et reproductibilité</h2>
+   <div id="diagnostics" class="empty">Les contrôles seront affichés après le calcul.</div>
+  </article>
+  <article class="card span-12">
+   <div class="row between"><h2>7. Vérifications internes</h2><button id="selfTest">Exécuter les tests intégrés</button></div>
+   <div id="testStatus" class="status muted">Les tests vérifient quelques propriétés numériques de base. Ils ne remplacent pas une validation indépendante du logiciel.</div>
+  </article>
+ </section>
+ <p class="footer">Psychobusiness Research Studio · Prototype local sans dépendance externe. Aucun transfert réseau, aucune sauvegarde persistante. Version 0.1 — statistiques descriptives, non confirmatoires.</p>
+</main>
+<script>
+"use strict";
+(function(){
+const $=id=>document.getElementById(id);
+let rows=[],headers=[],fileName="jeu_exemple.csv",lastReport=null;
+const fmt=(x,d=4)=>Number.isFinite(x)?new Intl.NumberFormat("fr-FR",{maximumFractionDigits:d}).format(x):"—";
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function parseCSV(text){
+ const first=(text.split(/\r?\n/,1)[0]||"");
+ const counts=[",",";","\t"].map(delim=>({delim,count:(first.match(new RegExp(delim==="\t"?"\\t":delim===";"?";":",","g"))||[]).length}));
+ counts.sort((a,b)=>b.count-a.count);const delim=counts[0].delim;
+ const out=[];let row=[],cell="",quoted=false;
+ for(let i=0;i<text.length;i++){const ch=text[i];
+  if(quoted){if(ch==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(ch==='"')quoted=false;else cell+=ch;}
+  else if(ch==='"')quoted=true;
+  else if(ch===delim){row.push(cell);cell="";}
+  else if(ch==="\n"){row.push(cell.replace(/\r$/,""));out.push(row);row=[];cell="";}
+  else cell+=ch;
+ }
+ if(cell.length||row.length){row.push(cell.replace(/\r$/,""));out.push(row);}
+ return out.filter(r=>r.some(v=>String(v).trim()!==""));
+}
+function normaliseTable(matrix){
+ if(matrix.length<2)throw Error("Le fichier doit contenir un en-tête et au moins une ligne.");
+ const hs=matrix[0].map((h,i)=>String(h).trim()||("variable_"+(i+1)));
+ if(new Set(hs).size!==hs.length)throw Error("Les noms de colonnes doivent être uniques.");
+ const data=matrix.slice(1).map(r=>{const o={};hs.forEach((h,i)=>o[h]=(r[i]??"").trim());return o;});
+ return {headers:hs,rows:data};
+}
+function isNumericColumn(name){let n=0;for(const r of rows){const v=toNumber(r[name]);if(v!==null)n++;}return n>=Math.max(3,Math.ceil(rows.length*.5));}
+function toNumber(v){if(v===null||v===undefined||String(v).trim()==="")return null;const s=String(v).trim().replace(/\s/g,"").replace(",",".");const x=Number(s);return Number.isFinite(x)?x:null;}
+function setOptions(id,opts,disabled){const el=$(id);el.innerHTML="";opts.forEach(o=>{const op=document.createElement("option");op.value=o.value;op.textContent=o.label;el.appendChild(op);});el.disabled=!!disabled;}
+function loadTable(matrix,name){
+ const t=normaliseTable(matrix);headers=t.headers;rows=t.rows;fileName=name;lastReport=null;
+ const nums=headers.filter(isNumericColumn);
+ setOptions("valueVar",nums.map(x=>({value:x,label:x})),false);
+ setOptions("groupVar",[{value:"",label:"Aucun groupe"},...headers.map(x=>({value:x,label:x}))],false);
+ setOptions("weightVar",[{value:"",label:"Non pondéré"},...nums.map(x=>({value:x,label:x}))],false);
+ setOptions("categoryVar",[{value:"",label:"Non calculée"},...headers.map(x=>({value:x,label:x}))],false);
+ if(nums.length) $("valueVar").value=nums[0];
+ $("loadStatus").className="status ok";$("loadStatus").textContent=rows.length+" lignes chargées · "+headers.length+" variables · traitement local uniquement.";
+ $("datasetBadge").textContent=rows.length+" lignes · "+headers.length+" variables";
+ $("analyse").disabled=nums.length===0;$("exportJson").disabled=true;$("exportCsv").disabled=true;
+ $("analysisStatus").textContent=nums.length?"Choisissez les rôles des variables puis lancez le calcul.":"Aucune variable quantitative détectée.";
+ renderPreview();$("results").className="empty";$("results").textContent="Lancez le calcul pour afficher les indicateurs.";
+ $("groups").className="empty";$("groups").textContent="Sélectionnez une variable de groupe pour comparer les distributions.";
+ $("diagnostics").className="empty";$("diagnostics").textContent="Les contrôles seront affichés après le calcul.";
+}
+function renderPreview(){
+ const sample=rows.slice(0,8);let html="<div class='table-wrap'><table><thead><tr>"+headers.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr></thead><tbody>";
+ sample.forEach(r=>{html+="<tr>"+headers.map(h=>"<td>"+esc(r[h])+"</td>").join("")+"</tr>";});
+ html+="</tbody></table></div><p class='small'>Aperçu des "+sample.length+" premières lignes sur "+rows.length+". Les lignes individuelles ne sont pas incluses dans les exports de résultats.</p>";
+ $("preview").className="";$("preview").innerHTML=html;
+}
+function weightedQuantile(vals,q){
+ const a=vals.filter(x=>Number.isFinite(x.x)&&x.w>0).sort((p,r)=>p.x-r.x);if(!a.length)return null;
+ const total=a.reduce((s,z)=>s+z.w,0),target=q*total;let cum=0;
+ for(const z of a){cum+=z.w;if(cum>=target)return z.x;}return a[a.length-1].x;
+}
+function summarise(items){
+ const valid=items.filter(z=>Number.isFinite(z.x)&&Number.isFinite(z.w)&&z.w>0);
+ const n=valid.length,sw=valid.reduce((s,z)=>s+z.w,0),sw2=valid.reduce((s,z)=>s+z.w*z.w,0);
+ if(!n||!sw)return null;
+ const mean=valid.reduce((s,z)=>s+z.x*z.w,0)/sw;
+ const m2=valid.reduce((s,z)=>s+z.w*(z.x-mean)**2,0)/sw;
+ const sd=Math.sqrt(m2),m3=valid.reduce((s,z)=>s+z.w*(z.x-mean)**3,0)/sw;
+ return {n,weightSum:sw,effectiveN:sw*sw/sw2,mean,variance:m2,sd,cv:mean!==0?sd/Math.abs(mean):null,skewness:sd>0?m3/(sd**3):null,min:Math.min(...valid.map(z=>z.x)),q25:weightedQuantile(valid,.25),median:weightedQuantile(valid,.5),q75:weightedQuantile(valid,.75),max:Math.max(...valid.map(z=>z.x)),missing:items.length-n};
+}
+function entropy(items){
+ const counts=new Map();let sw=0,n=0;
+ items.forEach(z=>{if(z.category!==null&&z.category!==""&&z.w>0){counts.set(String(z.category),(counts.get(String(z.category))||0)+z.w);sw+=z.w;n++;}});
+ if(!sw)return null;
+ const ps=[...counts.values()].map(v=>v/sw),h=-ps.reduce((s,p)=>s+(p>0?p*Math.log(p):0),0),k=counts.size;
+ return {n,categories:k,shannon:h,normalised:k>1?h/Math.log(k):0,shares:[...counts.entries()].map(([category,w])=>({category,weight:w,share:w/sw})).sort((a,b)=>b.share-a.share)};
+}
+function makeItems(valueCol,weightCol,categoryCol){
+ return rows.map(r=>({x:toNumber(r[valueCol]),w:weightCol?toNumber(r[weightCol]):1,category:categoryCol?r[categoryCol]:null}));
+}
+function groupSummaries(valueCol,weightCol,groupCol){
+ const groups=new Map();
+ rows.forEach(r=>{const g=String(r[groupCol]??"").trim()||"(manquant)";if(!groups.has(g))groups.set(g,[]);groups.get(g).push({x:toNumber(r[valueCol]),w:weightCol?toNumber(r[weightCol]):1});});
+ return [...groups.entries()].map(([group,items])=>({group,...(summarise(items)||{})})).sort((a,b)=>(b.n||0)-(a.n||0));
+}
+function svgHistogram(items){
+ const vals=items.filter(z=>z.x!==null&&z.w>0);if(!vals.length)return "";
+ const min=Math.min(...vals.map(z=>z.x)),max=Math.max(...vals.map(z=>z.x)),bins=12,counts=Array(bins).fill(0),range=max-min||1;
+ vals.forEach(z=>{const i=Math.min(bins-1,Math.floor((z.x-min)/range*bins));counts[i]+=z.w;});
+ const top=Math.max(...counts)||1,W=680,H=190,L=34,B=28,barW=(W-L-12)/bins;
+ let s="<svg class='chart' viewBox='0 0 "+W+" "+H+"' role='img' aria-label='Histogramme pondéré'>";
+ s+="<line x1='"+L+"' y1='"+(H-B)+"' x2='"+(W-8)+"' y2='"+(H-B)+"' stroke='#9aa8b2'/>";
+ counts.forEach((v,i)=>{const h=(H-B-22)*v/top,x=L+i*barW+2,y=H-B-h;s+="<rect x='"+x+"' y='"+y+"' width='"+Math.max(2,barW-4)+"' height='"+h+"' rx='3' fill='#287f79'><title>"+fmt(v,2)+"</title></rect>";});
+ s+="<text x='"+L+"' y='"+(H-7)+"' font-size='11' fill='#667482'>"+fmt(min,2)+"</text><text x='"+(W-8)+"' y='"+(H-7)+"' text-anchor='end' font-size='11' fill='#667482'>"+fmt(max,2)+"</text></svg>";return s;
+}
+function metric(name,value,note){return "<div class='metric'><div class='name'>"+name+"</div><div class='value'>"+value+"</div>"+(note?"<div class='small'>"+note+"</div>":"")+"</div>";}
+function runAnalysis(){
+ const v=$("valueVar").value,g=$("groupVar").value,w=$("weightVar").value,c=$("categoryVar").value;
+ if(!v){$("analysisStatus").className="status error";$("analysisStatus").textContent="Sélectionnez une variable quantitative.";return;}
+ const items=makeItems(v,w,c),s=summarise(items);
+ if(!s){$("analysisStatus").className="status error";$("analysisStatus").textContent="Aucune observation valide avec un poids strictement positif.";return;}
+ const ent=c?entropy(items):null;
+ const report={application:"Psychobusiness Research Studio",version:"0.1.0",createdAt:new Date().toISOString(),source:{fileName,rows:rows.length,columns:headers},analysis:{valueVariable:v,groupVariable:g||null,weightVariable:w||null,categoryVariable:c||null,unit:"observation du fichier importé"},summary:s,entropy:ent,groups:g?groupSummaries(v,w,g):null,diagnostics:{invalidOrNonPositiveWeights:w?rows.filter(r=>{const x=toNumber(r[w]);return x===null||x<=0;}).length:0,missingOutcome:rows.filter(r=>toNumber(r[v])===null).length,uniqueGroups:g?new Set(rows.map(r=>String(r[g]??"").trim()||"(manquant)")).size:0},scientificStatus:"descriptive_only"};
+ lastReport=report;
+ let html="<div class='kpis'>"+[
+ ["Observations valides",s.n],["Effectif effectif",fmt(s.effectiveN,1)],["Moyenne pondérée",fmt(s.mean)],["Écart-type",fmt(s.sd)]
+ ].map(a=>"<div class='kpi'><div class='v'>"+a[1]+"</div><div class='k'>"+a[0]+"</div></div>").join("")+"</div>";
+ html+="<h3 style='margin-top:18px'>Distribution de "+esc(v)+"</h3>"+svgHistogram(items);
+ html+="<div class='metric-list'>"+
+ metric("Variance",fmt(s.variance))+
+ metric("Coefficient de variation",s.cv===null?"Non défini":fmt(s.cv), "Écart-type / valeur absolue de la moyenne")+
+ metric("Asymétrie (moment standardisé)",s.skewness===null?"Non définie":fmt(s.skewness))+
+ metric("Minimum / maximum",fmt(s.min)+" / "+fmt(s.max))+
+ metric("Q1 / médiane / Q3",fmt(s.q25)+" / "+fmt(s.median)+" / "+fmt(s.q75))+
+ metric("Observations manquantes / invalides",s.missing+" / "+report.diagnostics.invalidOrNonPositiveWeights)+
+ "</div>";
+ if(ent){html+="<h3 style='margin-top:18px'>Entropie de Shannon — "+esc(c)+"</h3><div class='metric-list'>"+metric("Entropie (nats)",fmt(ent.shannon)) + metric("Entropie normalisée",fmt(ent.normalised),"Normalisation par log(nombre de catégories observées)") + metric("Catégories observées",ent.categories)+"</div><div class='table-wrap' style='margin-top:10px'><table><thead><tr><th>Modalité</th><th>Part pondérée</th></tr></thead><tbody>"+ent.shares.slice(0,15).map(z=>"<tr><td>"+esc(z.category)+"</td><td class='num'>"+fmt(z.share*100,2)+" %</td></tr>").join("")+"</tbody></table></div>";}
+ $("results").className="";$("results").innerHTML=html;
+ if(g){const gs=report.groups||[];let gh="<div class='table-wrap'><table><thead><tr><th>Groupe</th><th>n valide</th><th>n effectif</th><th>Moyenne</th><th>Écart-type</th><th>Médiane</th><th>Manquants</th></tr></thead><tbody>";
+ gs.forEach(z=>{gh+="<tr><td>"+esc(z.group)+"</td><td class='num'>"+(z.n||0)+"</td><td class='num'>"+fmt(z.effectiveN,1)+"</td><td class='num'>"+fmt(z.mean)+"</td><td class='num'>"+fmt(z.sd)+"</td><td class='num'>"+fmt(z.median)+"</td><td class='num'>"+(z.missing||0)+"</td></tr>";});
+ gh+="</tbody></table></div><p class='small'>Comparaison descriptive uniquement. Les écarts entre groupes ne sont pas des effets causaux et ne tiennent pas automatiquement compte du plan de sondage.</p>";
+ $("groups").className="";$("groups").innerHTML=gh;
+ }else{$("groups").className="empty";$("groups").textContent="Aucun groupe sélectionné.";}
+ const d=report.diagnostics;
+ $("diagnostics").className="";$("diagnostics").innerHTML="<div class='metric-list'>"+
+ metric("Fichier source",esc(fileName))+
+ metric("Taille",rows.length+" lignes × "+headers.length+" variables")+
+ metric("Poids invalides / non positifs",d.invalidOrNonPositiveWeights)+
+ metric("Valeurs manquantes de la cible",d.missingOutcome)+
+ metric("Groupes observés",d.uniqueGroups||"Non applicable")+
+ metric("Poids",w?esc(w):"Aucun — analyse non pondérée")+
+ "</div><p class='small'>Les poids fournis sont traités comme des poids positifs d'analyse. Ce calcul ne remplace pas la prise en compte des strates, grappes, poids de réplication, corrections de non-réponse ou de l'incertitude de plan. L'effectif effectif affiché est (somme des poids)² / somme des poids².</p><p class='small'>Manifeste reproductible : version de l'application, date, fichier déclaré, variables et résultats agrégés. Le fichier brut n'est ni conservé ni transmis.</p>";
+ $("analysisStatus").className="status ok";$("analysisStatus").textContent="Calcul terminé. Résultats descriptifs uniquement.";
+ $("exportJson").disabled=false;$("exportCsv").disabled=false;
+}
+function download(name,blob){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);}
+function sample(){const data=[["id","pays","groupe","perception_economie","confiance","poids"],["1","Togo","Urbain","4","3","1.2"],["2","Togo","Rural","2","2","0.9"],["3","Togo","Urbain","3","4","1.1"],["4","Togo","Rural","1","2","1.4"],["5","Togo","Urbain","5","4","0.8"],["6","Togo","Rural","2","1","1.3"],["7","Togo","Urbain","4","3","1.0"],["8","Togo","Rural","3","2","1.2"],["9","Togo","Urbain","5","5","0.7"],["10","Togo","Rural","1","1","1.4"],["11","Togo","Urbain","3","3","1.0"],["12","Togo","Rural","2","2","1.1"]];loadTable(data,"jeu_exemple_synthetique.csv");$("categoryVar").value="confiance";$("weightVar").value="poids";$("groupVar").value="groupe";}
+$("file").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const text=await f.text();loadTable(parseCSV(text),f.name);}catch(err){$("loadStatus").className="status error";$("loadStatus").textContent="Import impossible : "+err.message;}});
+$("loadSample").addEventListener("click",sample);
+$("clearData").addEventListener("click",()=>{rows=[];headers=[];lastReport=null;$("file").value="";["valueVar","groupVar","weightVar","categoryVar"].forEach(id=>setOptions(id,[{value:"",label:"Aucune donnée"}],true));$("analyse").disabled=true;$("exportJson").disabled=true;$("exportCsv").disabled=true;$("datasetBadge").textContent="Aucune donnée";$("loadStatus").textContent="Données effacées de la mémoire de la page.";$("preview").className="empty";$("preview").textContent="Importez un fichier ou chargez le jeu d'exemple pour commencer.";$("results").className="empty";$("results").textContent="Les résultats apparaîtront ici après le calcul.";$("groups").className="empty";$("groups").textContent="Sélectionnez une variable de groupe pour comparer les distributions.";$("diagnostics").className="empty";$("diagnostics").textContent="Les contrôles seront affichés après le calcul.";});
+$("analyse").addEventListener("click",runAnalysis);
+$("exportJson").addEventListener("click",()=>{if(lastReport)download("psychobusiness_rapport.json",new Blob([JSON.stringify(lastReport,null,2)],{type:"application/json"}));});
+$("exportCsv").addEventListener("click",()=>{if(!lastReport)return;const s=lastReport.summary,lines=[["indicateur","valeur"],...Object.entries(s).map(([k,v])=>[k,v])];if(lastReport.entropy)Object.entries(lastReport.entropy).filter(([k,v])=>typeof v==="number").forEach(([k,v])=>lines.push(["entropie_"+k,v]));const csv=lines.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\n");download("psychobusiness_indicateurs.csv",new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));});
+$("selfTest").addEventListener("click",()=>{
+ const checks=[];function test(name,fn){try{if(!fn())throw Error("condition fausse");checks.push({name,ok:true});}catch(e){checks.push({name,ok:false,error:e.message});}}
+ test("Moyenne pondérée",()=>Math.abs(summarise([{x:1,w:1},{x:3,w:3}]).mean-2.5)<1e-10);
+ test("Variance pondérée",()=>Math.abs(summarise([{x:1,w:1},{x:3,w:1}]).variance-1)<1e-10);
+ test("Quantile pondéré médian",()=>weightedQuantile([{x:1,w:1},{x:2,w:1},{x:3,w:1}],.5)===2);
+ test("Entropie uniforme",()=>Math.abs(entropy([{category:"a",w:1},{category:"b",w:1}]).normalised-1)<1e-10);
+ test("Entropie catégorie unique",()=>entropy([{category:"a",w:1}]).normalised===0);
+ const failed=checks.filter(x=>!x.ok);$("testStatus").className="status "+(failed.length?"error":"ok");$("testStatus").innerHTML=checks.map(x=>(x.ok?"✓ ":"✗ ")+esc(x.name)+(x.error?" — "+esc(x.error):"")).join("<br>")+"<br><strong>"+(failed.length?"Échec de "+failed.length+" test(s).":"5 tests réussis.")+"</strong>";
+});
+setOptions("valueVar",[{value:"",label:"Charger des données"}],true);setOptions("groupVar",[{value:"",label:"Aucun groupe"}],true);setOptions("weightVar",[{value:"",label:"Non pondéré"}],true);setOptions("categoryVar",[{value:"",label:"Non calculée"}],true);
+})();
+</script>
+</body>
+</html>
