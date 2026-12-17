@@ -12,6 +12,34 @@ The BCS programme was launched in 1961; the consumer component was introduced in
 
 The ECB CES, by contrast, is an individual-level monthly panel launched in 2020. It remains the appropriate source for linked individual expectations and within-person dynamics. The BCS provides the long-run European historical dimension.
 
+## 1A. Verified Eurostat dissemination dataset — primary monthly backbone
+
+Eurostat exposes the Commission's consumer survey results as dataset **ei_bsco_m**, *Consumers confidence indicator and survey results — monthly data*. At the latest metadata snapshot checked on 17 December 2026, the dataset reports:
+- overall time coverage **1980-01 to 2026-11**;
+- 35 reporting geographies;
+- 12 indicator positions;
+- 318,342 cells;
+- source institution: European Commission, DG ECFIN;
+- latest update: 27 November 2026.
+
+This is a stronger concrete starting point for the monthly historical backbone than relying only on the programme launch date or a generic BCS start date. The reported 1980-01 to 2026-11 interval is the dataset-wide envelope, **not** proof that every country × indicator × seasonal-adjustment series has observations over that entire interval. The coverage matrix must be computed at the series key level.
+
+The companion quarterly dataset **ei_bsco_q** reports 1990-Q1 to 2026-Q4 and 15,814 cells at the same metadata snapshot. It is a complementary source for quarterly consumer questions, not a monthly panel and not a reason to interpolate quarterly questions into monthly observations.
+
+Recommended source hierarchy:
+1. **Eurostat ei_bsco_m** as the first machine-readable monthly aggregate panel.
+2. **Eurostat ei_bsco_q** for quarterly consumer items only.
+3. **DG ECFIN ZIP packages** for category breakdowns, quantitative/qualitative inflation detail and answer-share validation.
+4. **DG ECFIN new BCS browser / SDMX metadata** for structural metadata and alternative reproducible extractions.
+
+The Eurostat Statistics API exposes dataset data through REST and JSON-stat 2.0; Eurostat's newer SDMX 3.0 API supports full or filtered dataset extraction and TSV/SDMX-CSV/JSON-stat formats. Full-dataset extractions may take several minutes, so acquisition should record the exact query and retrieval timestamp and use asynchronous extraction where appropriate.
+
+Official endpoints:
+- Monthly dataset: https://ec.europa.eu/eurostat/databrowser/view/ei_bsco_m/default/table?lang=en
+- Quarterly dataset: https://ec.europa.eu/eurostat/databrowser/view/ei_bsco_q/default/table?lang=en
+- Statistics API guide: https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api
+- SDMX 3.0 guide: https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started
+
 ## 2. Access levels and critical limitation
 
 Three data layers must be kept distinct:
