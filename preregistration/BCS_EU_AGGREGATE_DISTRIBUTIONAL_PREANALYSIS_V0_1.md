@@ -97,21 +97,41 @@ Aucun indice de polarisation n'est calculé dans cette étude : une mesure de po
 
 Le solde BCS `CONS_UNC` est un indicateur direct distinct du CCI et de l'entropie Q2/Q9. Il sera utilisé uniquement dans des analyses secondaires à partir de 2019-04, avec une sensibilité limitée à la période obligatoire à partir de 2021-05. Il ne sera pas interprété directionnellement avant validation de sa convention de signe.
 
-## 4. Variable économique cible et horizon
+## 4. Variable économique cible, horizon et calendrier d'information
 
 La cible primaire est la croissance mensuelle du volume des ventes de détail :
 
-[
-Y_{t+1}=100[log(R_{t+1})-log(R_t)],
-]
+\[
+Y_{t+1}=100[\log(R_{t+1})-\log(R_t)],
+\]
 
-où (R_t) est l'indice Eurostat du volume des ventes de détail, NACE G47, ajusté des effets saisonniers et calendaires.
+où \(R_t\) est l'indice Eurostat du volume des ventes de détail, NACE G47, ajusté des effets saisonniers et calendaires.
 
 L'horizon primaire est un mois. Un horizon cumulé de trois mois sera secondaire. Cette cible représente le commerce de détail, et non la consommation totale des ménages, le PIB ou le bien-être économique.
 
-Les variables BCS de mois (t) sont publiées autour de la fin du mois ; les résultats complets sont généralement publiés à la fin du mois, tandis que le flash CCI intervient plus tôt. Le volume de détail, HICP et le chômage ont des calendriers de publication distincts. Avant l'estimation, un audit des dates de publication devra déterminer les retards admissibles. En l'absence de millésimes historiques, toute validation restera **pseudo-réaliste**, et non une simulation parfaite de l'information réellement disponible à chaque date.
+### 4.1 Convention de disponibilité à l'origine
 
-À titre conservatoire, le modèle ne devra utiliser que des retards macroéconomiques disponibles à la date d'origine. La spécification exacte des retards de la cible, de l'HICP et du chômage sera gelée après l'audit des calendriers de publication, avant toute estimation des performances.
+L'audit des calendriers officiels permet de fixer une convention de retards conservatrice pour une origine de prévision à la fin du mois \(t\) :
+
+| Variable | Disponibilité publiée | Retard retenu à l'origine \(t\) |
+|---|---|---|
+| Parts BCS Q2/Q9 et CONS_UNC | Résultats détaillés publiés deux jours ouvrés avant la fin du mois ; transmission des réponses consommateurs à la Commission généralement sept jours ouvrés avant la fin du mois | \(t\) |
+| CCI agrégé UE/EA | Flash publié autour du 20 du mois ; résultats détaillés BCS peu avant la fin du mois | \(t\), uniquement dans les modèles secondaires post-2019 |
+| HICP complet UE | Publication généralement 15 à 18 jours après la fin du mois de référence ; le mois \(t-1\) est disponible avant la fin de \(t\) | \(t-1\) |
+| Volume de détail G47 | Publication Eurostat autour de \(T+1\) mois ; au dernier jour du mois \(t\), le dernier mois raisonnablement disponible est \(t-2\) | \(t-2\) |
+| Chômage mensuel | Calendrier mensuel Eurostat ; un mois de publication supplémentaire est laissé par prudence | \(t-2\) |
+
+La cible primaire reste \(Y_{t+1}=100[\log(R_{t+1})-\log(R_t)]\). Les retards de \(R\) dans M0 seront calculés uniquement à partir des données disponibles au plus tard en \(t-2\). Les effets saisonniers des parts BCS NSA seront contrôlés par des indicatrices de mois de l'année. Cette convention conservatrice sera appliquée identiquement à M0, M1 et M2.
+
+En l'absence de millésimes historiques, les séries utilisées sont les dernières valeurs révisées. La validation sera donc **pseudo-réaliste**, et non une simulation parfaite de l'information réellement disponible à chaque date. Les dates de publication varient selon les mois et doivent être conservées dans le rapport d'exécution.
+
+### 4.2 Sources du calendrier de publication
+
+- Commission européenne, *User Guide to the Joint Harmonised EU Programme of Business and Consumer Surveys* : terrain consommateur dans les deux à trois premières semaines, transmission des réponses sept jours ouvrés avant la fin du mois, résultats détaillés publiés deux jours ouvrés avant la fin du mois et flash CCI autour du 20 : https://economy-finance.ec.europa.eu/document/download/426aefda-4888-42e7-ac02-1ac85f979b3d_en?filename=bcs_user_guide_Mar_26.pdf
+- Eurostat, métadonnées HICP : données complètes généralement publiées 15 à 18 jours après le mois de référence ; flash euro-area à la fin du mois : https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm
+- Eurostat, calendrier des indicateurs européens : https://ec.europa.eu/eurostat/news/euro-indicators/release-calendar
+- Eurostat, *Statistical Requirements Compendium 2025* : délai T+1M pour les statistiques mensuelles du commerce de détail : https://ec.europa.eu/eurostat/documents/3859598/21351893/KS-01-25-009-EN-N.pdf
+- Eurostat, métadonnées chômage mensuel : publication selon un calendrier mensuel spécifique : https://ec.europa.eu/eurostat/cache/metadata/en/une_rt_m_esms.htm
 
 ## 5. Comparaison des modèles
 
