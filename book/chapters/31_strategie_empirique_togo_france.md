@@ -118,7 +118,7 @@ La séquence la plus réaliste est la suivante :
 
 1. Finaliser les registres de sources, questionnaires, dictionnaires, plans de sondage, accès et droits.
 2. Cartographier les variables exactes et vérifier les périodes de référence, les codes de non-réponse et les pondérations.
-3. Réaliser une première étude transversale Togo–France, mais estimer d'abord les modèles nationaux séparément.
+3. Lancer d'abord PBM-TOGO-001 sur l'EHCVM 2021/22 : tester si les évaluations subjectives s20aq01–s20aq06 améliorent, hors échantillon et au-delà des fondamentaux économiques, la prédiction de l'indicateur de bien-être pcexp. La validation doit retenir des grappes entières et exclure les composantes qui construisent mécaniquement la cible. Conduire ensuite une analyse transversale Afrobarometer R10 distincte ; ne pas fusionner les deux enquêtes. Une comparaison Togo–France ne sera envisagée qu'après audit de comparabilité des mesures.
 4. Vérifier le suivi SRCV post-2020 et le sous-panel EHCVM avant les modèles de transition.
 5. Construire une étude temporelle agrégée à partir de CAMME, avec B0/B1/P1/P2/P3 et un audit des millésimes.
 6. Répliquer les analyses et publier les résultats nuls, négatifs ou instables.
