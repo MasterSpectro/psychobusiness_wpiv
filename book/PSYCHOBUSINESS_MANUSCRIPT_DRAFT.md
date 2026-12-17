@@ -1150,6 +1150,29 @@ Les données transversales peuvent démontrer une prédiction concurrente hors �
 Les horizons de 12, 24, 36 et 60 mois constituent une grille de recherche, non une performance acquise. Une seule transition entre deux éditions ne suffit pas à démontrer une capacité robuste multi-horizons. L'effet prédictif additionnel des mesures psychologiques doit être testé à chaque horizon, face aux références économiques, sur les mêmes origines et avec une information réellement disponible.
 
 
+### 22.11. Mesurer les performances séparément à chaque horizon
+
+Une comparaison multi-horizons doit être construite sur des cas de prévision communs. Pour un horizon donné, les modèles conventionnels (B0 et B1) et les modèles enrichis (P1, P2 et P3) doivent être évalués sur les mêmes origines, les mêmes fenêtres cibles, les mêmes unités statistiques et les mêmes valeurs observées. Si un modèle ne peut produire une prévision pour un cas, il faut soit restreindre tous les modèles à l'intersection commune, soit déclarer explicitement que la comparaison n'est pas appariée. Comparer des scores calculés sur des échantillons différents peut confondre performance et composition de l'échantillon.
+
+Les métriques complémentaires répondent à des questions différentes :
+
+- la MAE mesure l'erreur absolue moyenne et reste exprimée dans l'unité de la cible ;
+- la RMSE pénalise davantage les erreurs importantes ;
+- le biais moyen indique si les prévisions sont systématiquement trop élevées ou trop faibles ;
+- le score de compétence relatif à une référence, défini par (1 - E_{modèle}/E_{référence}), exprime le gain relatif d'erreur. Un score positif indique une erreur plus faible que celle de la référence ; un score négatif indique une dégradation.
+
+Le score de compétence n'est pas défini lorsque l'erreur de la référence est nulle. Il ne faut pas remplacer cette situation par une valeur arbitraire. Les résultats doivent être présentés horizon par horizon : une bonne performance à 12 mois ne permet pas de conclure à une bonne performance à 36 ou 60 mois.
+
+### 22.12. Comparaisons appariées et incertitude des scores
+
+La différence entre le score d'un modèle enrichi et celui de sa référence doit être calculée sur les mêmes cas. Pour une métrique d'erreur, la différence « modèle enrichi moins référence » est favorable au modèle enrichi lorsqu'elle est négative. Cette comparaison appariée est plus informative qu'une simple juxtaposition de deux scores isolés.
+
+Lorsque plusieurs origines temporelles sont disponibles, un bootstrap par blocs peut fournir une mesure exploratoire de l'incertitude en rééchantillonnant des groupes d'origines contiguës. Tous les cas appartenant à une origine doivent rester ensemble afin de préserver leur dépendance interne. Les fenêtres cibles chevauchantes, les origines irrégulièrement espacées, les ruptures structurelles et les dépendances de longue portée compliquent toutefois l'interprétation. Le choix de la longueur des blocs doit faire l'objet d'une analyse de sensibilité.
+
+Un intervalle bootstrap n'est pas une garantie de validité. Il ne corrige ni une mauvaise mesure, ni une fuite temporelle, ni un biais de sélection, ni une source non représentative. Le seuil logiciel minimal de dix origines distinctes utilisé dans le prototype est un garde-fou opérationnel pour éviter de produire un intervalle manifestement fragile ; il ne constitue pas un seuil statistique universel et ne garantit pas la précision.
+
+Les résultats doivent donc distinguer trois niveaux : score descriptif, incertitude estimée sous hypothèses explicites et validation prédictive indépendante. Même une différence prédictive robuste ne démontre pas un effet causal des variables psychologiques. Elle indique seulement une contribution prédictive additionnelle dans la population, la période, les horizons et le protocole effectivement étudiés.
+
 ## Chapitre 23 — Réplications indépendantes et validation externe
 
 ### 23.1. Les degrés de réplication
