@@ -158,3 +158,14 @@ Le protocole de validation externe et de réplication est disponible dans `docs/
 **Nouvelle règle de décision :** ne pas rechercher une base « plus grande » avant d'avoir défini la question, le résultat, le construit et l'horizon. La sélection des données est pilotée par l'estimand, non par la disponibilité apparente d'un fichier. Une réplication qui échoue reste un résultat à publier et peut conduire à réduire le domaine de validité du programme.
 
 Commits : `4cfe49a` (registre des construits) et `10b43d1` (protocole de réplication). Aucun résultat empirique ou statut de validation n'est revendiqué par ces documents.
+
+
+## Registre formel des hypothèses — 17 décembre 2026
+
+Le registre versionné `data/registry/psychobusiness_hypotheses_v0_1.yml` et sa gouvernance `docs/PSYCHOBUSINESS_HYPOTHESIS_REGISTRY_GOVERNANCE_2026-12-17.md` traduisent le programme en cinq propositions réfutables. H01–H04 concernent des associations transversales Togo R10 (attentes nationales et évaluations actuelles ; pauvreté vécue ; évaluation personnelle ; confiance et performance perçue). H05 est explicitement prospective et ne peut être testée avec la coupe transversale R10.
+
+Toutes les hypothèses restent au statut `proposed`. Le registre précise populations, unités, temporalités, mesures, modèles de référence et augmentés, estimands, explications concurrentes, hypothèses d'identification, critères de réfutation et données requises. Les scores composites ne sont pas présumés valides ; les items Q37 et Q47 restent distincts. Q6 est une attente subjective et non une mesure de performance économique future réalisée.
+
+La gouvernance établit une hiérarchie entre mesure, association, contribution explicative, prédiction prospective, causalité et utilité décisionnelle. Les modèles comparés devront employer les mêmes échantillons et ensembles d'information. Les résultats négatifs et les versions antérieures seront conservés.
+
+Commits : `64aa46c` (registre YAML) et `8a6e631` (gouvernance). Ces livrables formalisent le programme de test ; ils ne constituent pas des résultats empiriques. Le blocage microdonnées Togo R10 demeure.
