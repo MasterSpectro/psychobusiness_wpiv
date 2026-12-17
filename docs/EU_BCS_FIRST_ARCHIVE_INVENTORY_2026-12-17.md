@@ -68,4 +68,4 @@ After this first five-package inventory, inspection of the official DG ECFIN tim
 
 https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/uncertainty_total_nsa_nace2.zip
 
-This archive was not included in workflow run 50004468547 and is therefore absent from the five-package SHA-256 manifest above. It has since been added as a sixth acquisition target. This distinction is necessary because the downloaded Eurostat ei_bsco_m cube contains 12 indicators but does not contain the consumer Q21/EUI uncertainty item. The sixth archive must be inventoried separately before the uncertainty series can be considered available.
+This archive was not included in workflow run 50004468547 and is therefore absent from the five-package SHA-256 manifest above. It has since been added as a sixth acquisition target. This distinction is necessary because the downloaded Eurostat ei_bsco_m cube contains 12 indicators but does not contain the consumer Q21/CUI uncertainty item. The sixth archive must be inventoried separately before the uncertainty series can be considered available.
