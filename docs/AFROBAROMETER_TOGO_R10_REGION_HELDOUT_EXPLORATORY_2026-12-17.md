@@ -39,6 +39,8 @@ Modèle Ridge avec variables catégorielles one-hot, âge standardisé, pondéra
 
 | Modèle | Variables ajoutées |
 |---|---|
+M0 est un socle démographique parcimonieux, pas un ajustement socio-économique exhaustif : il n'inclut pas de revenu/consommation ménage ou de statut d'emploi vérifié dans cette spécification. La région est un groupe de validation, jamais un prédicteur.
+
 | M0 | Âge, sexe, instruction, milieu urbain/rural |
 | M1 | M0 + direction du pays (Q3), situation économique nationale (Q4A), comparaison sur 12 mois (Q5A), anticipation à 12 mois (Q6) |
 | M2 | M1 + confiance institutionnelle Q37A–Q37M |
