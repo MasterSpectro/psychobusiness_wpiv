@@ -57,3 +57,12 @@ En cas de contradiction, ne pas écraser silencieusement l'information : ouvrir 
 Toute publication doit distinguer le cadre théorique, le protocole préspécifié, les analyses exploratoires, les simulations, les validations hors échantillon et les réplications indépendantes. Les chiffres historiques WP III ne sont pas des résultats nouvellement reproduits par la seule présence de ce registre. Les tests logiciels ne remplacent pas une validation empirique.
 
 Les données individuelles restreintes, les identifiants et les informations sensibles ne doivent pas être versionnés dans le dépôt. Les artefacts publiables doivent être agrégés et conformes aux conditions des producteurs.
+
+
+## 6. Protocoles d'audit spécialisés
+
+| Document | Fonction | Statut |
+|---|---|---|
+| WP_III_REPLICATION_AND_CONFIRMATORY_AUDIT_PLAN_V1.md | Reconstituer les six soldes Camme/INSEE, auditer les millésimes, reproduire les tests historiques, renforcer les baselines et préspécifier la réplication | Plan d'audit à exécuter |
+
+Le plan WP III traite explicitement le MAE rapporté, les tests Clark–West et Diebold–Mariano, le placebo et la sensibilité à 2020–2021. Il ne transforme pas les valeurs rapportées en résultats confirmés.
