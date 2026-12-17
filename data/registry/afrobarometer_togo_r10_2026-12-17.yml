@@ -272,6 +272,48 @@ variables:
     substantive_values: [1, 2, 3, 4]
     special_values: [-1, 8, 9, 9994]
     status: "codebook matched; item retained separately"
+  - name: "Q91A"
+    role: "household_infrastructure_control"
+    construct: "toilet or latrine location"
+    scale: "nominal"
+    substantive_values: [0, 1, 2, 3]
+    special_values: [-1, 8, 9]
+    status: "codebook-questionnaire matched"
+  - name: "Q91B"
+    role: "household_infrastructure_control"
+    construct: "household water source location"
+    scale: "ordinal"
+    substantive_values: [1, 2, 3]
+    special_values: [-1, 8, 9]
+    status: "codebook-questionnaire matched"
+  - name: "Q92"
+    role: "household_infrastructure_control"
+    construct: "main household water source"
+    scale: "nominal"
+    substantive_values: [1, 4, 5, 6, 7, 8, 9, 10, 11, 13, 95]
+    special_values: [-1, 98, 99]
+    status: "codebook-questionnaire matched; water-source codes 8 and 9 are substantive"
+  - name: "Q93A"
+    role: "household_infrastructure_control"
+    construct: "connection to CEET electricity network"
+    scale: "binary"
+    substantive_values: [0, 1]
+    special_values: [-1, 8, 9]
+    status: "codebook-questionnaire matched"
+  - name: "Q93B"
+    role: "household_infrastructure_control"
+    construct: "frequency of electricity availability"
+    scale: "ordinal"
+    substantive_values: [1, 2, 3, 4, 5]
+    special_values: [-1, 7, 8, 9]
+    status: "codebook-questionnaire matched; not applicable is structurally conditional on Q93A"
+  - name: "Q93C"
+    role: "household_infrastructure_control"
+    construct: "availability of alternative electricity source"
+    scale: "binary"
+    substantive_values: [0, 1]
+    special_values: [-1, 7, 8, 9]
+    status: "codebook-questionnaire matched"
 integrity:
   raw_data_present_in_library: false
   raw_data_downloaded_to_execution_environment: false
