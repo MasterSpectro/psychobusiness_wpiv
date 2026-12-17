@@ -707,6 +707,55 @@ Le holdout temporel disponible comporte 12 825 observations de test. Le modèle 
 
 Cette comparaison ne démontre pas de gain prédictif matériel. Elle fournit une information importante : l'ajout des mesures de dispersion n'a pas, dans ce test précis, amélioré de façon convaincante la prévision de l'anticipation de dépenses. Une évaluation plus complète doit utiliser des fenêtres rolling-origin, des références fortes et des intervalles d'incertitude.
 
+
+### 14.6. Définir la prévision prédictive
+
+La prévision prédictive désigne l'utilisation de méthodes statistiques, probabilistes et algorithmiques pour estimer des valeurs, des distributions ou des événements futurs à partir de données historiques et actuelles. Elle modélise des tendances, des dépendances et des incertitudes ; elle ne consiste ni à deviner l'avenir ni à prolonger mécaniquement une courbe.
+
+Dans Psychobusiness, la question est de savoir si les perceptions économiques, les connaissances, la confiance, les anticipations et les distributions psychologiques collectives apportent une information prédictive supplémentaire sur des comportements et résultats économiques observables. Cette contribution doit être évaluée au-delà des variables économiques, démographiques et temporelles déjà disponibles.
+
+Une formulation générale est :
+
+\[
+P(Y_{t+h}\mid X_t, M_t, \Psi_t, C_t, \mathcal{I}_t)
+\]
+
+où (Y_{t+h}) est la cible future, (X_t) les informations économiques et comportementales, (M_t) les mesures psychologiques, (Psi_t) les structures ou distributions collectives, (C_t) le contexte et (mathcal{I}_t) l'information réellement disponible à la date de prévision. L'horizon (h) doit être annoncé explicitement.
+
+### 14.7. Court, moyen et long terme : une distinction opérationnelle
+
+Les horizons temporels ne sont pas universels : ils dépendent du phénomène, de la fréquence des données et de la décision à éclairer. Pour le programme Psychobusiness, une convention de travail peut être retenue :
+
+- très court terme : jours à 3 mois ;
+- court terme : 3 à 12 mois ;
+- moyen terme : 1 à 3 ans ;
+- long terme : au-delà de 3 ans, avec des fenêtres de 5 ans ou davantage lorsque les données et la question le justifient ;
+- très long terme : 10 ans et plus pour certains exercices de prospective structurelle.
+
+Ainsi, **1 à 3 ans est classé comme moyen terme dans cette convention**, et non comme limite générale du long terme. Les études doivent toujours indiquer l'horizon exact (par exemple 6, 12, 24 ou 60 mois) et éviter de s'appuyer uniquement sur une étiquette vague.
+
+Un modèle validé à 6 mois n'est pas automatiquement validé à 3 ou 5 ans. Chaque horizon exige une évaluation dédiée, car les relations peuvent se modifier sous l'effet des cycles, des politiques, des innovations, des crises et des changements institutionnels.
+
+### 14.8. Prévision, projection et prospective par scénarios
+
+Trois exercices doivent rester distincts.
+
+- **Prévision statistique :** estimation d'une valeur ou d'une distribution future à partir d'informations disponibles et d'un modèle évalué.
+- **Projection conditionnelle :** trajectoire calculée sous des hypothèses explicites sur les variables ou événements futurs ; elle ne signifie pas que ces hypothèses se réaliseront.
+- **Prospective par scénarios :** exploration de plusieurs futurs cohérents lorsque l'incertitude structurelle est trop forte pour une prévision ponctuelle fiable.
+
+Les scénarios de stabilité, de choc durable ou de transformation institutionnelle sont des hypothèses conditionnelles, non des faits annoncés. Leur probabilité ne doit être chiffrée que si une méthode explicite la justifie.
+
+### 14.9. L'incertitude augmente avec l'horizon
+
+À mesure que l'horizon s'allonge, l'incertitude sur les variables exogènes, les changements de régime et les rétroactions s'accumule. Les prévisions de long terme doivent donc privilégier les plages, les distributions et les scénarios, plutôt qu'une valeur unique artificiellement précise.
+
+L'évaluation doit rapporter les performances par horizon, comparer les modèles à des références adaptées et examiner la stabilité entre fenêtres temporelles. Les prévisions dont la cible n'est pas encore observée doivent être étiquetées « non évaluées », et non « réussies ».
+
+### 14.10. Une règle de prudence
+
+La capacité à anticiper des transformations à long terme constitue une ambition légitime de Psychobusiness, mais pas une performance acquise. Le programme doit démontrer séparément la qualité de ses mesures, l'information prédictive additionnelle, la transportabilité et la robustesse à chaque horizon. Une association n'est pas une prévision ; une prévision n'est pas une preuve causale ; une simulation n'est pas une validation sur données réelles.
+
 ## Chapitre 15 — Réplication, transportabilité et validation externe
 
 ### 15.1. Réplication interne et réplication indépendante
