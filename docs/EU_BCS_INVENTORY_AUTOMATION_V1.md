@@ -7,7 +7,7 @@ This workflow downloads the Eurostat monthly (ei_bsco_m) and quarterly (ei_bsco_
 - Lightweight code checks: separate European BCS code checks workflow runs compilation and unit tests when parser/test code changes; it does not download the large source datasets.
 
 ## Outputs
-The Eurostat exports include raw JSON-stat, long CSV and dimension metadata JSON. The sixth DG ECFIN ZIP is the non-seasonally-adjusted uncertainty-indicators package, required because Q21/EUI is not part of the 12-indicator ei_bsco_m dataset. The BCS bcs_inventory.json report records retrieval timestamp, archive name, byte size and SHA-256, every archive member, workbook sheets, inspected dimensions, column labels, sample rows, heuristic date candidates and parsing errors. The JSON-stat converter is unit-tested for dense and sparse observations.
+The Eurostat exports include raw JSON-stat, long CSV and dimension metadata JSON. The sixth DG ECFIN ZIP is the non-seasonally-adjusted uncertainty-indicators package, required because Q21/CUI is not part of the 12-indicator ei_bsco_m dataset. The BCS bcs_inventory.json report records retrieval timestamp, archive name, byte size and SHA-256, every archive member, workbook sheets, inspected dimensions, column labels, sample rows, heuristic date candidates and parsing errors. The JSON-stat converter is unit-tested for dense and sparse observations.
 
 The script does not infer a verified coverage interval from arbitrary date-like columns. A human-reviewed country × question × category coverage matrix and break register must follow.
 
