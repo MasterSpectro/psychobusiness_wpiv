@@ -46,7 +46,10 @@ def distributional_features(shares: np.ndarray) -> dict[str, float]:
         raise ValueError(f"Response shares must sum to 100 within rounding tolerance; got {total:.4f}.")
     p = values / total
     entropy6 = float(-np.sum(np.where(p > 0, p * np.log(np.where(p > 0, p, 1.0)), 0.0)))
-    p5 = p[:5] / p[:5].sum()
+    substantive_total = float(p[:5].sum())
+    if substantive_total <= 0:
+        raise ValueError("At least one substantive response category must have positive share.")
+    p5 = p[:5] / substantive_total
     entropy5 = float(-np.sum(np.where(p5 > 0, p5 * np.log(np.where(p5 > 0, p5, 1.0)), 0.0)))
     ordinal_mean = float(np.dot(p5, SCORES))
     ordinal_variance = float(np.dot(p5, (SCORES - ordinal_mean) ** 2))
