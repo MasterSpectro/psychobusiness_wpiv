@@ -1,6 +1,12 @@
 name: European Commission BCS source inventory
 
 on:
+  push:
+    branches: ["research/eu-bcs-longitudinal-psychology-v1"]
+    paths:
+      - ".github/workflows/european-bcs-inventory.yml"
+      - "macro/download_eurostat.py"
+      - "research_architecture/european_bcs/flatten_eurostat_jsonstat.py"
   workflow_dispatch:
   schedule:
     - cron: "30 5 2 * *"
@@ -18,7 +24,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
-        run: python -m pip install --disable-pip-version-check pandas openpyxl xlrd
+        run: python -m pip install --disable-pip-version-check pandas openpyxl xlrd pytest
+          python -m py_compile macro/download_eurostat.py research_architecture/european_bcs/flatten_eurostat_jsonstat.py
+          python -m pytest -q tests/test_macro_download.py tests/test_macro_features.py
       - name: Compile and test BCS data utilities
         run: |
           python -m compileall -q research_architecture/european_bcs
@@ -44,6 +52,16 @@ jobs:
               --coverage "artifacts/eurostat/${code}_series_coverage.csv" \
               --geo-overlap "artifacts/eurostat/${code}_geo_overlap.csv" \
               --summary "artifacts/eurostat/${code}_coverage_summary.json"
+          done
+      - name: Download and flatten the four pre-specified Eurostat macro series
+        run: |
+          set -euo pipefail
+          python macro/download_eurostat.py --output-dir artifacts/macro_eurostat
+          for code in sts_trtu_m prc_hicp_minr une_rt_m ei_bsco_m; do
+            python research_architecture/european_bcs/flatten_eurostat_jsonstat.py \
+              --input "artifacts/macro_eurostat/${code}.json" \
+              --output-csv "artifacts/macro_eurostat/${code}.csv" \
+              --metadata "artifacts/macro_eurostat/${code}_metadata.json"
           done
       - name: Download official consumer packages
         shell: bash
@@ -75,6 +93,10 @@ jobs:
           name: european-bcs-inventory-${{ github.run_id }}
           path: |
             artifacts/eurostat/
+            artifacts/macro_eurostat/
+            artifacts/bcs_raw/consumer_answer_shares_nsa.zip
+            artifacts/bcs_raw/uncertainty_total_nsa.zip
+            artifacts/bcs_raw/consumer_total_sa.zip
             artifacts/bcs_inventory.json
           if-no-files-found: error
           retention-days: 90
