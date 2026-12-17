@@ -49,3 +49,5 @@ Les analyses confirmatoires WPIV françaises disponibles ne soutiennent pas H1 n
 
 - Chapitre 7 : premier brouillon rédigé dans `chapters/07_prevision_falsification_modeles_concurrents.md`. Il distingue prédiction et causalité, formalise les hypothèses concurrentes, les références naïves, la validation temporelle, les scores et les règles d'abandon.
 - Chapitre 7 : références méthodologiques ajoutées au registre commun ; métadonnées contrôlées, lecture intégrale à poursuivre avant édition finale.
+
+- Chapitre 31 : premier lot rédigé dans `chapters/31_strategie_empirique_togo_france.md`. Il formalise la stratégie empirique comparative Togo–France, distingue coupes transversales, transitions de panel et séries temporelles agrégées, et sépare contribution explicative, valeur prédictive, stabilité, transportabilité et dépendance à l'horizon. Les sources et variables exactes restent à vérifier avant analyses confirmatoires.
