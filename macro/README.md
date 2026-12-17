@@ -81,5 +81,9 @@ The separate EU-aggregate study asks whether the shape of consumer response dist
 - **Structural breaks:** EU aggregate membership and weights have changed over time; the CCI was redesigned in January 2019; the uncertainty question entered the mandatory programme in May 2021 after a testing phase. Break diagnostics and subperiod sensitivities are required.
 - **Interpretation:** aggregate distributional information only. No individual-level psychological mechanism, cross-country effect or causal relationship can be inferred from this design.
 
-The automated extraction utility writes long-form response shares, distributional features and the official uncertainty balance with SHA-256 provenance. It does not fit predictive models. The next research gate is to verify the extraction artifact and freeze a parsimonious pre-analysis plan before fitting any outcome model.
+The automated extraction utility writes long-form response shares, distributional features and the official uncertainty balance with SHA-256 provenance. It does not fit predictive models.
+
+**Admissibility stop rule (17 December 2026):** the official INFO notes identify several uncorrected or incompletely restored breaks in the detailed response shares: Germany/Finland (May 2019), Sweden (November 2020), Romania (April 2024), Spain (May 2025), Estonia (May 2026), and a potential Poland break in January 2018. COVID-related survey-mode changes and annual aggregate-weight revisions add further comparability concerns. The response-share series is therefore technically complete but not yet sufficiently homogeneous for confirmatory predictive modeling over 2000–2026. A dummy variable alone is not assumed to repair distributional changes.
+
+See `docs/BCS_EU_Q2_Q9_BREAK_REGISTER_2026-12-17.md`. **Do not estimate M0–M2 confirmatorily until original pre-restoration data, overlapping periods, or a documented and validated correction method is obtained.** The Commission states that some original data and overlap periods are available on request from ECFIN-BCS-MAIL@ec.europa.eu. No request has been sent.
 
