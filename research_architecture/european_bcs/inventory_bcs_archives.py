@@ -24,7 +24,7 @@ def safe(v):
 def date_candidates(df):
     out={}
     for col in list(df.columns[:3]):
-        vals=df[col].dropna().astype(str).head(500)
+        vals=df[col].dropna().astype(str)
         parsed=pd.to_datetime(vals,errors="coerce",yearfirst=True)
         valid=parsed.dropna()
         if len(valid)>=3 and len(valid)/max(len(vals),1)>=0.5:
@@ -48,12 +48,23 @@ def series_coverage(df):
     if time_col is None or best_ratio < 0.5:
         return {"time_column": None, "time_parse_ratio": best_ratio, "series": []}
 
+    coded_columns = [col for col in df.columns
+                     if re.search(r"\.(M|Q)$", str(col).strip())
+                     and not str(col).startswith("Unnamed")]
+    # Quantitative inflation-estimate workbooks use generic headers such as
+    # Mean/Median/Quartile rather than encoded series names. Retain those too.
+    candidate_columns = coded_columns or [col for col in df.columns if col != time_col]
+    date_months = pd.PeriodIndex(parsed_dates.dropna(), freq="M").unique().sort_values()
+    month_steps = [date_months[i].ordinal - date_months[i-1].ordinal
+                   for i in range(1, len(date_months))]
+    inferred_frequency = "Q" if month_steps and all(step == 3 for step in month_steps) else "M"
+
     series = []
-    for col in df.columns:
+    for col in candidate_columns:
         code = str(col).strip()
-        if not re.search(r"\.(M|Q)$", code) or code.startswith("Unnamed"):
+        if code.startswith("Unnamed") and coded_columns:
             continue
-        freq = code.rsplit(".", 1)[-1]
+        freq = code.rsplit(".", 1)[-1] if code in [str(c).strip() for c in coded_columns] else inferred_frequency
         numeric = pd.to_numeric(df[col], errors="coerce")
         valid = parsed_dates.notna() & numeric.notna()
         dates = parsed_dates[valid]
@@ -62,13 +73,7 @@ def series_coverage(df):
                            "first_observation": None, "last_observation": None,
                            "missing_periods_between_observations": None})
             continue
-        if freq == "M":
-            periods = pd.PeriodIndex(dates, freq="M").unique()
-        elif freq == "Q":
-            periods = pd.PeriodIndex(dates, freq="Q").unique()
-        else:
-            periods = pd.PeriodIndex(dates, freq="D").unique()
-        periods = periods.sort_values()
+        periods = pd.PeriodIndex(dates, freq="Q" if freq == "Q" else "M").unique().sort_values()
         expected = int(periods[-1].ordinal - periods[0].ordinal + 1) if len(periods) else 0
         series.append({
             "series_code": code,
