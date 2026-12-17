@@ -1,0 +1,66 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import afrobarometer_togo_r10_audit as audit
+
+
+class TogoR10AuditTests(unittest.TestCase):
+    def test_q6_uses_ordinal_domain_and_separates_nonresponse(self):
+        values = pd.Series([1, 2, 3, 4, 5, 8, 9, -1, None])
+        result = audit.summarize_item(values, [1, 2, 3, 4, 5])
+        self.assertEqual(result["n_substantive"], 5)
+        self.assertEqual(result["n_special_nonresponse"], 3)
+        self.assertEqual(result["n_system_or_unparseable_missing"], 1)
+        self.assertEqual(result["n_unexpected_values"], 0)
+
+    def test_q7_domain_is_zero_to_four_not_one_to_five(self):
+        values = pd.Series([0, 1, 2, 3, 4, 5, 8, 9])
+        result = audit.summarize_item(values, [0, 1, 2, 3, 4])
+        self.assertEqual(result["n_substantive"], 5)
+        self.assertEqual(result["n_special_nonresponse"], 2)
+        self.assertEqual(result["n_unexpected_values"], 1)
+        self.assertEqual(result["observed_unexpected_values"], [5.0])
+
+    def test_ea_area_indicators_are_not_misidentified_as_psu(self):
+        columns = ["EA_SVC_A", "EA_FAC_B", "REGION", "URBRUR", "PSU_ID", "withinwt_ea"]
+        found = audit.identify_design_candidates(columns, {})
+        self.assertEqual(found["possible_psu_fields_requiring_confirmation"], ["PSU_ID"])
+        self.assertIn("REGION", found["geographic_fields_not_equivalent_to_psu"])
+        self.assertIn("URBRUR", found["geographic_fields_not_equivalent_to_psu"])
+        self.assertNotIn("EA_SVC_A", found["possible_psu_fields_requiring_confirmation"])
+
+    def test_report_does_not_claim_design_ready_from_field_names_alone(self):
+        frame = pd.DataFrame({
+            "Q6": [1, 2, 3, 4, 5],
+            "PSU_ID": [1, 1, 2, 2, 3],
+            "REGION": [1140, 1140, 1141, 1141, 1142],
+            "URBRUR": [1, 1, 2, 2, 1],
+            "withinwt_ea": [1.0, 1.0, 1.2, 1.2, 0.8],
+        })
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "toy.csv"
+            frame.to_csv(path, index=False)
+            report = audit.build_report(
+                frame, {}, path,
+                psu_var="PSU_ID",
+                strata_vars=["REGION", "URBRUR"],
+                weight_var="withinwt_ea",
+            )
+        self.assertFalse(report["explicit_design_specification"]["design_based_ready"])
+        self.assertTrue(report["explicit_design_specification"]["field_names_present"])
+        self.assertFalse(report["explicit_design_specification"]["identifiers_verified_from_producer_documentation"])
+
+    def test_weight_summary_flags_nonpositive_values(self):
+        result = audit.summarize_weight(pd.Series([1.0, 2.0, 0.0, -1.0, None]))
+        self.assertEqual(result["n_positive"], 2)
+        self.assertEqual(result["n_zero"], 1)
+        self.assertEqual(result["n_negative"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
