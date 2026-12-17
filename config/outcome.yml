@@ -1,14 +1,25 @@
 primary_outcome:
   id: hicp_fr_annual_rate_t_plus_12
-  definition: "France HICP all-items annual inflation rate observed 12 calendar months after the CES fieldwork wave."
+  definition: "France HICP all-items annual rate of change for the calendar month twelve months after the CES fieldwork reference month; this compares the price index at t+12 with the index at t."
   unit: percent
-  source: official_euro_area_price_statistics
-  release_lag_rule: "Use only observations available at the analysis freeze date; never backfill a future outcome into a real-time test."
-  alignment: "Map A0030 to its documented fieldwork interval, then take the published month+12 observation."
+  source: Eurostat
+  source_dataset: prc_hicp_minr
+  dimensions:
+    frequency: M
+    geography: FR
+    coicop18: TOTAL
+    unit: RCH_A
+  source_scope: "Monthly HICP, ECOICOP version 2; annual rate of change."
+  availability_rule: "Use the current Eurostat prc_hicp_minr series for the outcome. Preserve download timestamp, dataset update timestamp, query dimensions, observation flags and file SHA-256. For a real-time forecasting evaluation, predictors must be available at the forecast origin; target observations are used only after their release."
+  release_lag_rule: "Map each CES wave to its documented fieldwork reference month, then take the published HICP annual rate for month+12. Do not use an outcome until it has actually been published."
+  revision_policy: "Main analysis uses a frozen, documented Eurostat vintage downloaded after the target release; first-published HICP data should be retained as a sensitivity analysis when a compatible first-release series is available."
+  instrument_break_policy: "The archived ECB ICP extract in data/raw/fr_hicp_annual_rate.csv ends in 2025-12 and belongs to a discontinued dataset. It is archival only and must not be silently concatenated with the replacement Eurostat prc_hicp_minr series."
 secondary_outcomes:
   - id: c1120_next_wave
     definition: "Individual open-ended price expectation in the next eligible CES monthly wave."
     role: behavioral_or_psychological_outcome
 identification_limits:
   - "HICP is an aggregate outcome and cannot establish individual causal effects."
-  - "The 2026 release has no fully observed t+12 HICP outcome for its latest waves at the current freeze."
+  - "The 2026 release has no fully observed t+12 HICP outcome for its latest CES waves at the current freeze."
+  - "Monthly t+12 targets overlap; aggregate forecast errors are serially dependent and require time-series-aware inference."
+  - "The 2026 HICP series follows an ECOICOP version 2 methodological transition; document any back-series revisions and breaks."
