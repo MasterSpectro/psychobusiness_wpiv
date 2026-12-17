@@ -76,7 +76,18 @@ class ScientificTests(unittest.TestCase):
             [{"p1": "inf", "p2": "0"}], ["p1", "p2"]
         )
         self.assertEqual(valid, [])
+        self.assertEqual(excluded["non_finite"], 1)
+
+    def test_probability_exclusion_reasons_are_distinct(self):
+        rows = [
+            {"p1": "", "p2": "100"},
+            {"p1": "nan", "p2": "0"},
+            {"p1": "120", "p2": "0"},
+        ]
+        _, excluded = filter_probability_rows(rows, ["p1", "p2"])
         self.assertEqual(excluded["missing_or_non_numeric"], 1)
+        self.assertEqual(excluded["non_finite"], 1)
+        self.assertEqual(excluded["outside_0_100"], 1)
 
     def test_metrics_require_equal_nonempty_finite_vectors(self):
         self.assertAlmostEqual(safe_mae([1, 3], [2, 1]), 1.5)
