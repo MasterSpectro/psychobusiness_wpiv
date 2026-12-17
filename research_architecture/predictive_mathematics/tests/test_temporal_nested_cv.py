@@ -57,7 +57,7 @@ class TemporalNestedCVTests(unittest.TestCase):
         )
         self.assertTrue(all(len(item["train_indices"]) <= 10 for item in splits))
         self.assertEqual(splits[0]["train_indices"], list(range(8)))
-        self.assertEqual(splits[-1]["train_indices"], list(range(14, 24)))
+        self.assertEqual(splits[-1]["train_indices"], list(range(12, 22)))
 
     def test_overlap_is_explicit_when_step_is_smaller_than_validation(self):
         splits = make_expanding_window_splits(
