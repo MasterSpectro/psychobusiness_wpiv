@@ -12,7 +12,7 @@
 - Producer / primary investigator: INSEED, Government of Togo.
 - Metadata version: Version 02, produced 2026-11-19; edited and anonymized data for public distribution.
 - Coverage: national; household, individual and community units.
-- Approximate sample: 6,100 households.
+- Abstract reports approximately 6,100 households. However, the sampling section and the cover-file metadata report 6,462 households (3,236 in wave 1 and 3,226 in wave 2); this internal discrepancy must be reconciled against the actual downloadable file inventory before fixing the analytic sample size.
 - Collection: wave 1, October 2021–January 2022; wave 2, April–July 2022.
 - Topics include demographics, education, health, employment, non-employment income, savings and credit, consumption, food security, non-agricultural enterprises, housing/assets, transfers, shocks/coping, safety nets, agriculture, livestock, fishing, equipment and subjective poverty.
 - Access gate: the Microdata Library requires a logged-in account (free registration is offered) before data access. The user must accept the confidentiality terms.
@@ -21,9 +21,9 @@
 
 ### Scientific implications
 
-EHCVM is the priority microdata source for household-level economic conditions and subjective poverty in Togo. Before analysis, inspect all section-level dictionaries and determine the correct household/person/community identifiers, survey weights, strata, primary sampling units, wave structure, and merge cardinalities. The two waves were split to account for consumption seasonality; they must not automatically be treated as a conventional respondent panel or pooled without checking the design.
+EHCVM is the priority microdata source for household-level economic conditions and subjective poverty in Togo. Before analysis, inspect all section-level dictionaries and determine the correct household/person/community identifiers, survey weights, strata, primary sampling units, wave structure, and merge cardinalities. The two waves were split to account for consumption seasonality; they must not automatically be treated as a conventional respondent panel or pooled without checking the design. The DDI JSON exposes candidate design fields including `grappe` (cluster identifier), `menage` (household identifier), `vague` (wave 1/2) and a variable labelled `PS poids de sondage lissé pop_2022` in one file. These are metadata leads only: identify the exact file and unit to which each belongs, confirm whether the weight is valid for the target analysis, and verify any stratification/PSU specifications from the full documentation and data before estimation. The metadata's sampling description itself should be checked against the current EHCVM-2 design, as parts of the wording refer to the 2018/2019 sampling frame.
 
-No empirical result is authorized merely by the existence of this metadata record. Download, file integrity checks, variable audit and design reconstruction are required first.
+No empirical result is authorized merely by the existence of this metadata record. Download, file integrity checks, variable audit and design reconstruction are required first. In particular, do not hard-code a 6,100 or 6,462 sample count until the released files and their unit-level record counts have been reconciled.
 
 ## 2. INSEED — EHCVM resources and official reports
 
