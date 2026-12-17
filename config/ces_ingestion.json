@@ -1,0 +1,31 @@
+{
+  "mapping": {
+    "approved": true,
+    "instrument_id": "C1152",
+    "respondent_id": "a0010",
+    "country": "a0020",
+    "wave": "a0030",
+    "weight": "wgt",
+    "probability_columns": [
+      "c1152_1", "c1152_2", "c1152_3", "c1152_4", "c1152_5",
+      "c1152_6", "c1152_7", "c1152_8", "c1152_9", "c1152_10"
+    ]
+  },
+  "study": {
+    "country_value": "FR",
+    "minimum_wave": 31,
+    "frequency": "monthly",
+    "special_values": ["-1", "-2", "-3", "-8", "-9"]
+  },
+  "provenance": {
+    "source": "ECB Consumer Expectations Survey",
+    "source_metadata_version": "ECB CES Microdata Guide 2026, version 10",
+    "column_order_note": "C1152 bins are explicitly ordered 1 through 10.",
+    "limitations": [
+      "This mapping does not establish the public release date of any variable.",
+      "Monthly and quarterly weights are not interchangeable.",
+      "The mapping does not harmonise C1150 with C1152.",
+      "A0030 must be checked against the official wave inventory before panel construction."
+    ]
+  }
+}
