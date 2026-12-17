@@ -146,15 +146,34 @@
         "stratum",
         "primary_sampling_unit",
         "wave",
-        "region"
+        "region",
+        "PanelHH",
+        "s00q07d",
+        "s00q07f1",
+        "s00q07f2",
+        "vague"
       ],
       "limitations": [
-        "Two waves cover distinct sample halves; do not treat as a household panel.",
         "Public-use confidentiality agreement applies.",
-        "Variable and design-field names must be checked in DDI/codebook."
+        "Variable and design-field names must be checked in DDI/codebook.",
+        "Within the 2021/22 edition, the two seasonal waves cover different sample halves; wave 1 and wave 2 must not be treated as repeated interviews of the same households.",
+        "The official Version 02 DDI identifies PanelHH (4,377 panel households; 2,085 non-panel) and retrospective 2018/19 linkage fields s00q07d, s00q07f1 and s00q07f2. INSEED describes the two-edition EHCVM as a cohort panel. Longitudinal use is potentially admissible only after verifying exact 2018/19-to-2021/22 household matches, attrition, harmonized variables and wave-specific weights."
       ],
       "access_status": "public_use_microdata_with_confidentiality_agreement",
-      "raw_data_downloaded": false
+      "raw_data_downloaded": false,
+      "sampling_design": {
+        "seasonal_waves_within_2021_22": "Two halves of the sample; not repeat interviews of the same households",
+        "panel_flag_variable": "PanelHH",
+        "panel_households_DDI": 4377,
+        "non_panel_households_DDI": 2085,
+        "cross_edition_link_fields": [
+          "s00q07d",
+          "s00q07f1",
+          "s00q07f2"
+        ],
+        "cross_edition_longitudinal_linkage_verified": false
+      },
+      "metadata_review_status": "official_DDI_v02_and_INSEED_IPM_report_panel_design_reviewed_2026-12-17"
     },
     {
       "dataset_id": "global_findex_togo_2024",
