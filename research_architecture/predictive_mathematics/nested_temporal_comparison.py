@@ -10,15 +10,17 @@ empirical evidence for Psychobusiness.
 """
 from math import isfinite, sqrt
 
+RIDGE_RATIO_GRID = (1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0)
+
 try:
     from .multivariate_engine import (
-        MULTITASK_RATIO_GRID, RIDGE_GRID, _fit_multitask_group_lasso,
+        MULTITASK_RATIO_GRID, _fit_multitask_group_lasso,
         _predict_multitask, fit_independent_ridge, predict_independent_ridge,
     )
     from .temporal_nested_cv import make_nested_expanding_window_splits
 except ImportError:  # direct script/module execution from this directory
     from multivariate_engine import (
-        MULTITASK_RATIO_GRID, RIDGE_GRID, _fit_multitask_group_lasso,
+        MULTITASK_RATIO_GRID, _fit_multitask_group_lasso,
         _predict_multitask, fit_independent_ridge, predict_independent_ridge,
     )
     from temporal_nested_cv import make_nested_expanding_window_splits
@@ -58,8 +60,10 @@ def _fit_predict_group(train, rows, features, targets, ratio):
     return predictions, fitted
 
 
-def _fit_predict_ridge(train, rows, features, targets, penalty):
-    fitted = fit_independent_ridge(train, features, targets, penalty)
+def _fit_predict_ridge(train, rows, features, targets, penalty_ratio):
+    # _fit_standardized minimizes SSE + alpha*||B||^2; alpha=n*lambda
+    # makes lambda invariant to the size of each inner/outer training fold.
+    fitted = fit_independent_ridge(train, features, targets, penalty_ratio * len(train))
     return [predict_independent_ridge(row, features, fitted) for row in rows], fitted
 
 
@@ -89,13 +93,13 @@ def _select_group_ratio(rows, inner_folds, features, targets):
 
 def _select_ridge_penalty(rows, inner_folds, features, targets):
     best = None
-    for penalty in RIDGE_GRID:
+    for penalty_ratio in RIDGE_RATIO_GRID:
         fold_losses = []
         for fold in inner_folds:
             train = [rows[i] for i in fold["train_indices"]]
             valid = [rows[i] for i in fold["validation_indices"]]
             try:
-                predictions, _ = _fit_predict_ridge(train, valid, features, targets, penalty)
+                predictions, _ = _fit_predict_ridge(train, valid, features, targets, penalty_ratio)
                 fold_losses.append(_joint_loss(
                     valid, predictions, targets, _target_scale(train, targets)
                 ))
@@ -103,7 +107,7 @@ def _select_ridge_penalty(rows, inner_folds, features, targets):
                 fold_losses = []
                 break
         if fold_losses:
-            candidate = (sum(fold_losses) / len(fold_losses), -penalty, penalty)
+            candidate = (sum(fold_losses) / len(fold_losses), -penalty_ratio, penalty_ratio)
             if best is None or candidate[:2] < best[:2]:
                 best = candidate
     if best is None:
@@ -157,13 +161,13 @@ def evaluate_nested_temporal_estimators(
         train = [rows[i] for i in fold["train_indices"]]
         test = [rows[i] for i in fold["test_indices"]]
         ratio = _select_group_ratio(rows, fold["inner_folds"], features, targets)
-        ridge_penalty = _select_ridge_penalty(rows, fold["inner_folds"], features, targets)
+        ridge_ratio = _select_ridge_penalty(rows, fold["inner_folds"], features, targets)
 
         group_predictions, group_fit = _fit_predict_group(
             train, test, features, targets, ratio
         )
         ridge_predictions, _ = _fit_predict_ridge(
-            train, test, features, targets, ridge_penalty
+            train, test, features, targets, ridge_ratio
         )
         means = {target: sum(float(getattr(row, target)) for row in train) / len(train)
                  for target in targets}
@@ -182,7 +186,7 @@ def evaluate_nested_temporal_estimators(
             "train_end_time": train[-1].time,
             "test_times": [row.time for row in test],
             "selected_group_ratio": ratio,
-            "selected_ridge_penalty": ridge_penalty,
+            "selected_ridge_penalty_ratio": ridge_ratio,
             "group_lasso_iterations": group_fit[-3],
             "group_lasso_kkt_residual": group_fit[-1],
         })
@@ -211,7 +215,7 @@ def evaluate_nested_temporal_estimators(
         "folds": origin_records,
         "selection": {
             "group_lasso": "common inner temporal folds; minimum mean target-wise MSE normalized by each inner training target SD",
-            "independent_ridge": "same inner folds and loss; penalty selected independently over common candidate grid",
+            "independent_ridge": "same inner folds and loss; normalized lambda grid; alpha = lambda * n_train because the ridge solver uses unnormalized SSE",
             "tie_break": "stronger penalty selected on exact loss ties",
         },
         "limitations": [
