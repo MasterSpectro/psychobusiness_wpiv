@@ -2,6 +2,20 @@
 
 **Status:** acquisition specification only. The ZIP packages are linked from the official DG ECFIN download page; their contents have not yet been ingested or inspected in this repository.
 
+## Primary machine-readable datasets: Eurostat
+
+**Monthly:** dataset ei_bsco_m, *Consumers confidence indicator and survey results — monthly data*. The metadata snapshot checked 17 December 2026 reports 1980-01 to 2026-11, 35 geographies, 12 indicators and 318,342 cells; source is European Commission DG ECFIN; last update 27 November 2026. This is the primary starting point for the monthly aggregate panel. The overall coverage envelope must not be mistaken for complete coverage of every series key.
+
+API endpoint (JSON-stat 2.0):
+https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bsco_m?lang=en
+
+**Quarterly:** dataset ei_bsco_q reports 1990-Q1 to 2026-Q4 and 15,814 cells in the same metadata snapshot. Use only for questions published quarterly; never interpolate these observations into monthly records.
+
+API endpoint:
+https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_bsco_q?lang=en
+
+The Statistics API returns JSON-stat 2.0. The SDMX 3.0 API also supports full or filtered extraction in TSV, SDMX-CSV and JSON-stat; full-dataset retrieval may take several minutes. Preserve the raw response, metadata, query and retrieval timestamp. The new DG ECFIN browser is still described as being in a testing phase, while the existing ZIP dissemination remains operational.
+
 ## Official consumer data packages
 
 | Priority | Official package | Intended use | URL |
