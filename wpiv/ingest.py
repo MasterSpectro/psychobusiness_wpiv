@@ -7,6 +7,7 @@ identification.
 """
 import csv
 import hashlib
+import json
 import math
 from pathlib import Path
 
@@ -34,6 +35,21 @@ def _finite_number(value, label):
     if not math.isfinite(number):
         raise ValueError(f"{label}:non_finite")
     return number
+
+
+def load_ingestion_config(path):
+    """Load the machine-readable JSON source mapping and study constraints."""
+    config_path = Path(path)
+    try:
+        with config_path.open("r", encoding="utf-8") as stream:
+            config = json.load(stream)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise IngestionError(f"cannot read ingestion config: {exc}")
+    if not isinstance(config, dict) or not isinstance(config.get("mapping"), dict):
+        raise IngestionError("configuration must contain a mapping object")
+    if not isinstance(config.get("study"), dict):
+        raise IngestionError("configuration must contain a study object")
+    return config
 
 
 def ingest_ces_csv(
