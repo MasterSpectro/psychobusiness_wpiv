@@ -188,7 +188,8 @@
         "non_panel_households_DDI": 2085,
         "yes_no_code_mapping_verified": false,
         "cross_edition_longitudinal_linkage_verified": false,
-        "linkage_status": "metadata_documented_not_yet_validated_on_microdata"
+        "linkage_status": "metadata_documented_not_yet_validated_on_microdata",
+        "panel_flag_code_mapping_verified": false
       },
       "weight_roles": {
         "household_level_weight": {
