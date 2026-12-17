@@ -1,6 +1,6 @@
 # European Commission BCS — official acquisition register (V1)
 
-**Status:** acquisition specification only. The ZIP packages are linked from the official DG ECFIN download page; their contents have not yet been ingested or inspected in this repository.
+**Status (17 December 2026):** acquisition and structural inventory have been executed in GitHub Actions. The six official DG ECFIN ZIP packages passed ZIP integrity checks and their archive/workbook structures were inspected; the Eurostat monthly and quarterly JSON-stat datasets were downloaded, flattened and summarized. The source payloads remain in time-limited workflow artifacts rather than Git. This is source acquisition and descriptive coverage work, not respondent-level access or econometric validation. See `docs/EU_BCS_FIRST_ARCHIVE_INVENTORY_2026-12-17.md`, `docs/EU_BCS_CUI_INITIAL_COVERAGE_AUDIT_2026-12-17.md`, and `docs/EUROSTAT_EI_BSCO_INITIAL_COVERAGE_AUDIT_2026-12-17.md`.
 
 ## Primary machine-readable datasets: Eurostat
 
