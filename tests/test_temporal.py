@@ -94,6 +94,13 @@ class TemporalTests(unittest.TestCase):
             }, "2022-04-01")
 
 
+    def test_full_iso8601_timestamp_is_accepted(self):
+        validate_feature_as_of({
+            "availability_date": "2022-03-01T08:30:00Z",
+            "reference_period_end": "2021-12-31",
+        }, "2022-04-01")
+
+
 if __name__ == "__main__":
     unittest.main()
 
