@@ -223,7 +223,7 @@ def build_panel(features_path: Path, uncertainty_path: Path, macro_dir: Path, ou
         "confirmatory_distributional_model_admissible": False,
         "blocking_reason": "Official BCS INFO notes document unresolved or incompletely restored detailed response-share breaks; see docs/BCS_EU_Q2_Q9_BREAK_REGISTER_2026-12-17.md.",
         "break_events": BREAK_EVENTS,
-        "annual_weight_update_flag": "January observations from 2007 onward are flagged; official notes state aggregate weights are updated annually."
+        "annual_weight_update_flag": "January observations from 2007 onward are flagged; official notes state aggregate weights are updated annually.",
         "limitations": [
             "This is an aggregate EU monthly series, not individual microdata or a country panel.",
             "The BCS response-share features are non-seasonally adjusted.",
