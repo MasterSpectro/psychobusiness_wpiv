@@ -121,3 +121,17 @@ La séquence la plus réaliste est la suivante :
 La construction scientifique de Psychobusiness ne dépend pas de la quantité de variables psychologiques ajoutées à un modèle, mais de la capacité à démontrer ce qu'elles apportent, dans quelles conditions, pour quelles populations, à quel niveau d'analyse et avec quelle incertitude. Les données transversales, les panels et les séries temporelles répondent à des questions différentes. Leur distinction n'est pas une contrainte administrative : elle détermine la nature même des conclusions possibles.
 
 L'ambition est donc de construire une science empirique cumulative, capable de montrer aussi bien quand les facteurs psychologiques et sociaux améliorent l'explication ou la prévision que lorsqu'ils n'apportent rien de mesurable. C'est cette capacité de réfutation, de réplication et de limitation des conclusions qui pourra progressivement donner une assise scientifique au programme.
+
+
+## Références documentaires de départ
+
+Les références suivantes étayent les caractéristiques institutionnelles et méthodologiques des sources. Elles ne remplacent pas l'examen des questionnaires, dictionnaires et rapports de pondération de chaque millésime.
+
+- Insee. *Enquête mensuelle de conjoncture auprès des ménages (CAMME) — description de la source*. https://www.insee.fr/fr/metadonnees/source/serie/s1208
+- Insee. *CAMME — documentation méthodologique*. https://www.insee.fr/fr/metadonnees/source/serie/s1208/documentation-methodologique
+- Insee. *CAMME — traitement statistique*. https://www.insee.fr/fr/metadonnees/source/serie/s1208/processus-statistique
+- Insee. *SRCV 2025 — présentation statistique*. https://www.insee.fr/fr/metadonnees/source/operation/s2277/presentation
+- Insee. *SRCV 2025 — traitement statistique et documents de collecte*. https://www.insee.fr/fr/metadonnees/source/operation/s2277/processus-statistique
+- Insee. *SRCV — présentation de l'enquête et suivi en panel*. https://www.insee.fr/fr/information/4230346
+- World Bank Microdata Library. *EHCVM Togo 2021/22 — catalogue et documentation*. https://microdata.worldbank.org/catalog/6521
+- Afrobarometer. *Survey resources — Togo*. https://www.afrobarometer.org/surveys-and-methods/survey-resources/
