@@ -197,3 +197,49 @@ La variable `EDUC_COND` agrégée du codebook ne doit pas remplacer automatiquem
 
 La dimension de strate candidate est `REGION × URBRUR`, car le formulaire technique annonce la stratification par région et milieu et le codebook fournit les deux variables. Cette construction reste à confirmer sur le fichier et le plan officiel. Elle ne remplace jamais l'identifiant PSU.
 
+
+## 13. Variables psychosociales supplémentaires repérées
+
+L'audit du questionnaire/codebook a révélé deux blocs directement pertinents pour le programme Psychobusiness. Ils sont ajoutés comme variables exploratoires distinctes, sans agrégation automatique.
+
+### 13.1 Perception de la performance gouvernementale sur les enjeux économiques — Q47A–Q47E
+
+Le questionnaire demande d'évaluer la manière dont le gouvernement actuel répond aux préoccupations sur plusieurs domaines. Les items économiques pertinents sont :
+
+| Variable | Domaine évalué | Codage |
+|---|---|---|
+| Q47A | Gestion de l'économie | 1 très mal à 4 très bien |
+| Q47B | Amélioration des conditions de vie des pauvres | 1 très mal à 4 très bien |
+| Q47C | Création d'emplois | 1 très mal à 4 très bien |
+| Q47D | Stabilité des prix | 1 très mal à 4 très bien |
+| Q47E | Réduction du fossé entre riches et pauvres | 1 très mal à 4 très bien |
+
+Les codes 8 (refus), 9 (ne sait pas/n'a pas assez entendu parler) et 9994 (non demandé) sont non substantiels. Les fréquences documentaires du codebook donnent respectivement 1 169, 1 193, 1 193, 1 190 et 1 177 réponses substantielles. Le libellé Q47A porte sur l'évaluation de l'action gouvernementale, non sur la situation économique objective.
+
+**Interprétation :** ce bloc peut représenter des perceptions de performance économique publique. Les cinq items ne sont pas automatiquement une échelle réflexive ; ils couvrent des domaines politiques distincts. Les conserver séparés dans l'analyse exploratoire, sauf validation de mesure ultérieure.
+
+### 13.2 Confiance institutionnelle — Q37A–Q37F
+
+Le codebook documente les items suivants :
+
+| Variable | Institution | Codage |
+|---|---|---|
+| Q37A | Président | 0 pas du tout à 3 beaucoup |
+| Q37B | Assemblée nationale | 0 pas du tout à 3 beaucoup |
+| Q37C | Commission électorale nationale | 0 pas du tout à 3 beaucoup |
+| Q37D | Conseil communal | 0 pas du tout à 3 beaucoup |
+| Q37E | Parti au pouvoir | 0 pas du tout à 3 beaucoup |
+| Q37F | Partis de l'opposition | 0 pas du tout à 3 beaucoup |
+
+Les codes 8 (refus), 9 (ne sait pas/n'a jamais entendu parler) et 9994 (non demandé) sont non substantiels. Les fréquences documentaires donnent respectivement 1 186, 1 182, 1 179, 1 175, 1 189 et 1 182 réponses substantielles.
+
+**Interprétation :** il s'agit de confiance envers des institutions/acteurs distincts. Ne pas créer un score global de confiance institutionnelle sans tester la structure, la fiabilité, la validité discriminante et l'invariance. L'analyse exploratoire doit traiter chaque item séparément ou comparer des structures de mesure explicitement justifiées.
+
+### 13.3 Place dans le programme empirique
+
+- Q47A–Q47E constituent un bloc exploratoire de perceptions de performance économique publique, potentiellement complémentaire à Q4A/Q5A.
+- Q37A–Q37F constituent un bloc exploratoire de confiance institutionnelle, potentiellement pertinent pour les anticipations économiques.
+- Ces blocs ne sont pas les hypothèses primaires du pilote ; ils sont examinés séparément pour limiter la multiplicité et la surparamétrisation.
+- Les associations avec Q6 restent contemporaines et non causales. Elles ne démontrent ni médiation ni mécanisme institutionnel.
+- Les comparaisons de blocs doivent utiliser un échantillon identique et rapporter l'attrition induite par les non-réponses.
+
