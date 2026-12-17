@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 
 VARIABLE_SPECS: dict[str, dict[str, Any]] = {
+    "Q1": {"label": "Respondent age", "valid_min": 18},
     "Q3": {"label": "Country direction", "valid": [1, 2]},
     "Q4A": {"label": "Current national economic assessment", "valid": [1, 2, 3, 4, 5]},
     "Q4B": {"label": "Current personal living conditions", "valid": [1, 2, 3, 4, 5]},
@@ -28,8 +29,14 @@ VARIABLE_SPECS: dict[str, dict[str, Any]] = {
     "Q7C": {"label": "Medical-care deprivation frequency", "valid": [0, 1, 2, 3, 4]},
     "Q7D": {"label": "Cooking-fuel deprivation frequency", "valid": [0, 1, 2, 3, 4]},
     "Q7E": {"label": "Cash-income deprivation frequency", "valid": [0, 1, 2, 3, 4]},
+    "Q94A": {"label": "Employment status and job-search status", "valid": [0, 1, 2, 3]},
+    "Q94B": {"label": "Main occupation", "valid": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 9995]},
+    "Q96": {"label": "Highest education level", "valid": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]},
+    "Q101": {"label": "Respondent sex", "valid": [1, 2]},
+    "REGION": {"label": "Administrative region", "valid": [1140, 1141, 1142, 1143, 1144, 1145]},
+    "URBRUR": {"label": "Urban or rural residence", "valid": [1, 2]},
 }
-SPECIAL_CODES = {-1, 7, 8, 9, 96, 97, 98, 99, 996, 997, 999, 9994, 9996, 9997, 9998, 9999}
+SPECIAL_CODES = {-1, 7, 8, 9, 96, 97, 98, 99, 998, 999, 996, 997, 9994, 9996, 9997, 9998, 9999}
 WEIGHT_NAMES = ("withinwt_ea", "withinwt_hh", "combinwt_ea", "combinwt_hh")
 GEOGRAPHIC_NAMES = ("region", "urb rur", "urbrur", "location.level.1", "location.level.2")
 PSU_EXACT_NAMES = {
@@ -73,9 +80,22 @@ def resolve_columns(columns: list[Any]) -> dict[str, Any]:
     return {name: lookup.get(name.lower()) for name in VARIABLE_SPECS}
 
 
-def summarize_item(series: pd.Series, valid_values: list[int]) -> dict[str, Any]:
+def summarize_item(
+    series: pd.Series,
+    valid_values: list[int] | None = None,
+    valid_min: float | None = None,
+    valid_max: float | None = None,
+) -> dict[str, Any]:
     numeric = pd.to_numeric(series, errors="coerce")
-    valid = numeric.isin(valid_values)
+    if valid_values is not None:
+        valid = numeric.isin(valid_values)
+    else:
+        valid = pd.Series(True, index=series.index)
+        if valid_min is not None:
+            valid &= numeric >= valid_min
+        if valid_max is not None:
+            valid &= numeric <= valid_max
+        valid &= numeric.notna()
     special = numeric.isin(SPECIAL_CODES)
     unknown = numeric.notna() & ~valid & ~special
     counts = numeric.value_counts(dropna=False).sort_index()
@@ -147,8 +167,15 @@ def build_report(
                 "present": True,
                 "source_column": str(actual),
                 "label": labels.get(str(actual), spec["label"]),
-                "valid_values": spec["valid"],
-                **summarize_item(frame[actual], spec["valid"]),
+                "valid_values": spec.get("valid"),
+                "valid_min": spec.get("valid_min"),
+                "valid_max": spec.get("valid_max"),
+                **summarize_item(
+                    frame[actual],
+                    spec.get("valid"),
+                    spec.get("valid_min"),
+                    spec.get("valid_max"),
+                ),
             }
 
     design_candidates = identify_design_candidates(columns, labels)
