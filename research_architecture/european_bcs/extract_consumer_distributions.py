@@ -80,7 +80,62 @@ def _find_member(archive: zipfile.ZipFile) -> str:
     return candidates[0]
 
 
-def extract_archive(archive_path: Path, output_dir: Path) -> dict:
+def extract_uncertainty_archive(archive_path: Path, output_dir: Path) -> dict:
+    """Extract the official EU/EA consumer uncertainty balance (secondary benchmark)."""
+    with zipfile.ZipFile(archive_path) as archive:
+        candidates = [name for name in archive.namelist() if Path(name).name == "surveys_uncertainty_nsa_nace2.xlsx"]
+        if len(candidates) != 1:
+            raise ValueError(f"Expected one uncertainty workbook; found {len(candidates)}.")
+        member = candidates[0]
+        workbook_bytes = archive.read(member)
+    workbook = pd.ExcelFile(io.BytesIO(workbook_bytes), engine="openpyxl")
+    if "CONSUMER" not in workbook.sheet_names:
+        raise ValueError("Uncertainty workbook is missing the CONSUMER worksheet.")
+    frame = pd.read_excel(workbook, sheet_name="CONSUMER")
+    date_col = frame.columns[0]
+    dates = pd.to_datetime(frame[date_col], errors="coerce")
+    if dates.isna().any():
+        raise ValueError("Uncertainty workbook contains unparseable dates.")
+    rows = []
+    for geography in GEOGRAPHIES:
+        column = f"CONS.{geography}.TOT.UNC.B.M"
+        if column not in frame.columns:
+            raise ValueError(f"Uncertainty workbook is missing {column}.")
+        values = pd.to_numeric(frame[column], errors="coerce")
+        for date, value in zip(dates, values):
+            if pd.notna(value):
+                if not -100 <= float(value) <= 100:
+                    raise ValueError(f"Uncertainty balance outside [-100, 100]: {value}.")
+                rows.append({"date": date.date().isoformat(), "geography": geography,
+                             "uncertainty_balance_raw": float(value)})
+    result = pd.DataFrame(rows).sort_values(["geography", "date"])
+    if result.empty:
+        raise ValueError("No EU/EA consumer uncertainty observations found.")
+    output_path = output_dir / "bcs_consumer_uncertainty_balance.csv"
+    result.to_csv(output_path, index=False)
+    return {
+        "source_archive": archive_path.name,
+        "source_archive_sha256": sha256_file(archive_path),
+        "source_workbook_member": member,
+        "source_workbook_sha256": hashlib.sha256(workbook_bytes).hexdigest(),
+        "rows": int(len(result)),
+        "date_min": str(result["date"].min()),
+        "date_max": str(result["date"].max()),
+        "coverage_by_geography": {
+            geo: {"n": int(len(g)), "date_min": str(g["date"].min()), "date_max": str(g["date"].max())}
+            for geo, g in result.groupby("geography")
+        },
+        "output": output_path.name,
+        "notes": [
+            "This is the official BCS Consumer Uncertainty Indicator balance, not the full response distribution.",
+            "The EU uncertainty series is available from the April 2019 testing phase; the question became a mandatory programme component in May 2021.",
+            "The balance is retained in its source sign convention; do not interpret a higher value as more uncertainty without confirming the official coding.",
+            "Use as a secondary benchmark on its available subsample, not as a full-period primary predictor.",
+        ],
+    }
+
+
+def extract_archive(archive_path: Path, output_dir: Path, uncertainty_archive: Path | None = None) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(archive_path) as archive:
         member = _find_member(archive)
@@ -201,8 +256,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--archive", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--uncertainty-archive", type=Path, default=None)
     args = parser.parse_args()
-    extract_archive(args.archive, args.output_dir)
+    extract_archive(args.archive, args.output_dir, args.uncertainty_archive)
 
 
 if __name__ == "__main__":
