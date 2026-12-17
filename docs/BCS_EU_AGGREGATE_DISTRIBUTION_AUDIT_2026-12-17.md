@@ -2,7 +2,7 @@
 
 **Date :** 17 décembre 2026  
 **Statut :** extraction et audit initial de couverture réussis ; aucune estimation prédictive ou causale réalisée.  
-**Workflow :** `european-bcs-inventory.yml`, run [#50014509819](https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/50014509819), succès.  
+**Workflow d'extraction :** run [#50014509819](https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/50014509819), succès. **Workflow de panel aligné :** run [#50017427432](https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/50017427432), succès.  
 **Artefact :** `european-bcs-empirical-inputs-50014509819` (artifact ID `17097137057`).
 
 ## 1. Résultat de l'acquisition automatisée
@@ -78,6 +78,19 @@ L'acquisition Eurostat utilise `sinceTimePeriod=1995-01`, conserve onze pays pou
 Pour EU27_2020, les quatre séries ne présentent aucune valeur manquante, aucun doublon mensuel et aucun drapeau d'observation dans les fenêtres indiquées. La fenêtre commune initiale entre cible, HICP, chômage et CCI est **2000-12 à 2026-10, soit 311 mois**, avant l'application des retards de publication et de prévision.
 
 Le volume de détail G47 n'est pas la consommation totale des ménages ni le PIB. Le HICP est un taux annuel de variation, et non un indice de prix brut. Le CCI a connu une refonte en janvier 2019 ; sa comparabilité temporelle doit être traitée séparément.
+
+### 4.1. Panel mensuel aligné et garde-fous de rupture
+
+Le workflow de données a ensuite produit un panel aligné par mois entre les distributions BCS UE et les séries Eurostat EU27_2020.
+
+- **Workflow :** run #50017427432, succès ; artefact `european-bcs-empirical-inputs-50017427432`, ID `17097184959`.
+- Panel complet : 503 mois, janvier 1985–novembre 2026.
+- Échantillon complet pour les variables cœur (retail, HICP, chômage, CCI, soldes Q2/Q9, entropies Q2/Q9) : **311 mois**, décembre 2000–octobre 2026.
+- Sous-échantillon incluant le solde officiel CONS_UNC : **91 mois**, avril 2019–octobre 2026.
+- Les fichiers de panel conservent les indicateurs de rupture par mois, les mises à jour annuelles de pondération à partir de janvier 2007 et le statut `exploratory_only_pending_break_resolution`.
+- Le manifeste indique explicitement `confirmatory_distributional_model_admissible = false`.
+
+Le panel sert à l'audit et aux analyses descriptives contrôlées. Il ne contient ni retards de prévision calculés, ni variable cible transformée, ni estimation M0–M2. Les ruptures documentées ne sont pas « corrigées » par les marqueurs : elles sont signalées pour empêcher une interprétation confirmatoire prématurée.
 
 ## 5. Provenance et reproductibilité
 
