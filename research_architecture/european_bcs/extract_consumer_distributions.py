@@ -155,6 +155,8 @@ def extract_archive(archive_path: Path, output_dir: Path, uncertainty_archive: P
         dates = pd.to_datetime(frame[date_col], errors="coerce")
         if dates.isna().any():
             raise ValueError(f"{sheet}: unparseable dates in first column.")
+        if dates.dt.to_period("M").duplicated().any():
+            raise ValueError(f"{sheet}: duplicate monthly observations.")
 
         for geography in GEOGRAPHIES:
             columns = [f"CONS.{geography}.TOT.{question}.{category}.M" for category in CATEGORIES]
@@ -220,8 +222,21 @@ def extract_archive(archive_path: Path, output_dir: Path, uncertainty_archive: P
         "source_workbook_member": member,
         "source_workbook_sha256": hashlib.sha256(workbook_bytes).hexdigest(),
         "worksheets": QUESTIONS,
+        "question_wording": {
+            "2": "Expected change in the household's financial situation over the next 12 months.",
+            "9": "Expected spending on major purchases over the next 12 months, relative to the previous 12 months.",
+        },
         "geographies": list(GEOGRAPHIES),
         "response_categories": list(CATEGORIES),
+        "response_category_labels": {
+            "PP": "strong positive / much better or much more",
+            "P": "moderate positive / somewhat better or somewhat more",
+            "E": "about the same",
+            "M": "moderate negative / somewhat worse or somewhat less",
+            "MM": "strong negative / much worse or much less",
+            "N": "do not know",
+        },
+        "official_methodology_url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/methodology-business-and-consumer-surveys/methodological-concepts_en",
         "observations_per_question_geography": int(len(features_frame) // 4),
         "feature_rows": int(len(features_frame)),
         "share_rows": int(len(shares_frame)),
@@ -238,6 +253,8 @@ def extract_archive(archive_path: Path, output_dir: Path, uncertainty_archive: P
             "Don't-know is retained as a separate sixth category for primary six-category entropy and reported separately.",
             "No polarization index, causal effect, or predictive performance is calculated by this extraction.",
             "Historical revisions, changing aggregate weights, and survey breaks must be audited before modeling.",
+            "The official Consumer Confidence Indicator already includes balances from questions 2 and 9; any distributional test must compare against this strong benchmark.",
+            "The EU and euro-area series overlap geographically and are sensitivity analyses, not independent replications.",
         ],
     }
     if uncertainty_archive is not None:
