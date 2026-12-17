@@ -56,20 +56,20 @@ The exact Eurostat code-to-question mapping is:
 - Q11/BS-SV-NY; Q12/BS-SFSH;
 - composite CCI/BS-CSMCI.
 
-The current monthly cube has no Q10 indicator position and no Q21/EUI position. Its quarterly companion has only Q14 (home purchase/build intention) and Q15 (home improvements); Q13 is absent from the current cube. See `docs/EUROSTAT_EI_BSCO_INITIAL_COVERAGE_AUDIT_2026-12-17.md` for the country table and observed coverage details.
+The current monthly cube has no Q10 indicator position and no Q21/CUI position. Its quarterly companion has only Q14 (home purchase/build intention) and Q15 (home improvements); Q13 is absent from the current cube. See `docs/EUROSTAT_EI_BSCO_INITIAL_COVERAGE_AUDIT_2026-12-17.md` for the country table and observed coverage details.
 
-## 1B. Indicator-level limitation: Q21/EUI is not in the Eurostat ei_bsco_m cube
+## 1B. Indicator-level limitation: Q21/CUI is not in the Eurostat ei_bsco_m cube
 
 The downloaded Eurostat monthly cube contains 12 indicator codes: 11 consumer survey items plus the Consumer Confidence Indicator (CCI). Its 11 survey-item codes map to the core domains: household financial situation (past/future), general economic situation (past/future), price trends (past/future), unemployment expectations, purchase climate, major-purchase intentions, saving intentions and current household financial position.
 
-**The consumer uncertainty question Q21/EUI is not one of these 12 indicator codes.** Therefore the Eurostat monthly cube cannot, by itself, supply the Q21 uncertainty predictor. Q21/EUI must be acquired from the separate DG ECFIN **Uncertainty indicators** package (currently disseminated as non-seasonally adjusted total-sector data) and inspected independently. The all-sector EUI and the consumer-sector uncertainty component must remain separate variables; only the latter is relevant to consumer-specific hypotheses.
+**The consumer uncertainty question Q21/CUI is not one of these 12 indicator codes.** Therefore the Eurostat monthly cube cannot, by itself, supply the Q21 uncertainty predictor. Q21/CUI must be acquired from the separate DG ECFIN **Uncertainty indicators** package (currently disseminated as non-seasonally adjusted total-sector data) and inspected independently. The all-sector EUI and the consumer-sector uncertainty component must remain separate variables; only the latter is relevant to consumer-specific hypotheses.
 
 The standard Eurostat monthly cube also does not include the suppressed consumer Q10 item in its 12 current indicator positions. Historical Q10 material is separately archived by DG ECFIN through June 2024. It should be treated as a discontinued historical variable, not assumed to be part of the continuous current monthly panel.
 
 This separation creates four distinct data modules:
 1. Long-run monthly consumer core from ei_bsco_m.
 2. Quarterly housing and home-improvement intentions from ei_bsco_q.
-3. Consumer Q21/EUI from the separate DG ECFIN uncertainty package.
+3. Consumer Q21/CUI from the separate DG ECFIN uncertainty package.
 4. Quantitative inflation expectation distributions and demographic detail from the consumer inflation ZIP package.
 
 ## 2. Access levels and critical limitation
@@ -100,7 +100,7 @@ The March 2026 User Guide identifies the following harmonised monthly items:
 | Q10 | Whether it is a good moment to save | Saving climate | Question marked suppressed since July 2024 |
 | Q11 | Likelihood of saving in next 12 months | Saving intention | Intention is not realised saving |
 | Q12 | Current household financial position (saving, making ends meet, drawing savings, debt) | Financial strain / buffer position | Ordinal categorical indicator, not a validated latent scale |
-| Q21 | Ease/difficulty of predicting future household financial situation | Subjective uncertainty / perceived predictability | New harmonised uncertainty question introduced in May 2021; country-level pre-May-2021 coverage is not complete. Commission-extended EUI history before May 2021 is estimated from partial pilot-country observations and must be flagged as model-extended, not directly observed. Q21/EUI series are currently not seasonally adjusted. Its published balance uses the reverse sign convention (negative/difficult-to-predict shares minus positive/easy-to-predict shares), so a higher balance indicates greater perceived uncertainty. The cross-sectoral EUI combines five sectors, with consumers weighted 20%; it is not a consumer-only measure. Not equivalent to probabilistic variance |
+| Q21 | Ease/difficulty of predicting future household financial situation | Subjective uncertainty / perceived predictability | New harmonised uncertainty question introduced in May 2021; country-level pre-May-2021 coverage is not complete. Commission-extended EUI history before May 2021 is estimated from partial pilot-country observations and must be flagged as model-extended, not directly observed. Q21/CUI series are currently not seasonally adjusted. Its published balance uses the reverse sign convention (negative/difficult-to-predict shares minus positive/easy-to-predict shares), so a higher balance indicates greater perceived uncertainty. The cross-sectoral EUI combines five sectors, with consumers weighted 20%; it is not a consumer-only measure. Not equivalent to probabilistic variance |
 
 Quarterly questions include Q13 (car purchase likelihood; suppressed since July 2024), Q14 (home purchase/build intention), and Q15 (home improvement/renovation spending intention). The consumer survey has additional quarterly questions; their frequency must be preserved in the data model and must not be treated as monthly observations.
 
