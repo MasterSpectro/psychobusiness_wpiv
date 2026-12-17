@@ -76,3 +76,21 @@ Cette relation est compatible avec l'idée que les capacités de traitement de l
 Le pont NY Fed SCE constitue un élément indépendant et utile pour la dimension « connaissances financières ↔ incertitude subjective ». Il renforce la plausibilité empirique d'un sous-mécanisme du programme Psychobusiness, mais ne valide ni une théorie globale, ni un indice composite, ni une relation causale.
 
 L'étape suivante est une réplication indépendante avec un score de connaissance préspécifié, une mesure d'incertitude définie à l'avance, une inférence tenant compte du plan d'enquête et, si possible, des comportements économiques ultérieurs.
+
+
+## 7. Bootstrap des moyennes pondérées des scores — vérification de l'artefact
+
+Le contrôle direct de l'artefact `nyfed_sce_external_bridge_validation.json` confirme 999 réplications répondant réussies pour chaque score et chaque période. Les IC sont des intervalles percentiles à 95 %.
+
+| Période | Score | Moyenne pondérée | Erreur-type bootstrap | IC bootstrap 95 % |
+|---|---|---:|---:|---:|
+| 2025–2026 | Numératie (5 items) | 3,6346 | 0,04509 | [3,5448 ; 3,7230] |
+| 2025–2026 | Littératie financière (2 items) | 1,7156 | 0,01852 | [1,6791 ; 1,7486] |
+| 2025–2026 | Total exploratoire (7 items) | 5,3502 | 0,05434 | [5,2410 ; 5,4551] |
+| 2020–2024 | Numératie (5 items) | 3,6342 | 0,01981 | [3,5947 ; 3,6727] |
+| 2020–2024 | Littératie financière (2 items) | 1,6995 | 0,00906 | [1,6824 ; 1,7177] |
+| 2020–2024 | Total exploratoire (7 items) | 5,3337 | 0,02391 | [5,2877 ; 5,3792] |
+
+L'estimand est la moyenne pondérée parmi les premiers enregistrements QNUM complets liés à `Q9_iqr`. À chaque réplication, les répondants sont rééchantillonnés avec remise et le poids WGT est conservé. Ces erreurs-types et intervalles quantifient la variabilité de ce bootstrap répondant ; ils ne sont pas des estimations de variance fondées sur le plan complexe SCE. Le score total reste exploratoire et n'est pas présenté comme une échelle unidimensionnelle validée.
+
+**Décision A2.2 : clôturée au niveau de l'estimation bootstrap approximative prévue.** Une estimation design-based resterait une extension méthodologique distincte et ne doit pas être confondue avec ce résultat.
