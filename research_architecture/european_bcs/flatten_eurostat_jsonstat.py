@@ -53,7 +53,7 @@ def flatten(payload, output_csv, metadata_path):
     count = 0
     with output_csv.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream)
-        writer.writerow([f"{d}_code" for d in dim_ids] + labels + ["value", "status"])
+        writer.writerow([f"{d}_code" for d in dim_ids] + [f"{d}_label" for d in dim_ids] + ["value", "status"])
         for position, value in items:
             if value is None:
                 continue
