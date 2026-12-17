@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from wpiv.hicp import archive_response, month_plus, parse_jsonstat
+from wpiv.hicp import (archive_response, ces_month_from_wave, hicp_target_month_from_wave, month_plus, parse_jsonstat)
 
 
 def sample_jsonstat():
@@ -38,6 +38,16 @@ class HICPTests(unittest.TestCase):
         self.assertEqual(month_plus("2025-11", 12), "2026-11")
         self.assertEqual(month_plus("2025-12", 1), "2026-01")
         self.assertEqual(month_plus("2026-01", -1), "2025-12")
+
+    def test_monthly_ces_wave_mapping_and_twelve_month_target(self):
+        self.assertEqual(ces_month_from_wave(4), "2020-04")
+        self.assertEqual(ces_month_from_wave(31), "2022-07")
+        self.assertEqual(ces_month_from_wave(71), "2025-11")
+        self.assertEqual(ces_month_from_wave(79), "2026-07")
+        self.assertEqual(hicp_target_month_from_wave(31), "2023-07")
+        self.assertEqual(hicp_target_month_from_wave(71), "2026-11")
+        with self.assertRaises(ValueError):
+            ces_month_from_wave(3)
 
     def test_month_plus_rejects_ambiguous_or_invalid_month(self):
         for value in ("2026", "2026-13", "26-01", ""):
