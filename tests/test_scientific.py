@@ -57,6 +57,16 @@ class ScientificTests(unittest.TestCase):
         ]
         self.assertEqual(weighted_probability_distribution(rows, ["p1", "p2"], "w"), [1.0, 0.0])
 
+    def test_weighted_calculations_are_stable_for_large_weights(self):
+        rows = [
+            {"w": "1e308", "p1": "100", "p2": "0"},
+            {"w": "1e308", "p1": "0", "p2": "100"},
+        ]
+        distribution = weighted_probability_distribution(rows, ["p1", "p2"], "w")
+        self.assertAlmostEqual(distribution[0], 0.5)
+        self.assertAlmostEqual(weighted_mean_individual_entropy(rows, ["p1", "p2"], "w"), 0.0)
+        self.assertAlmostEqual(effective_sample_size([1e308, 1e308]), 2.0)
+
     def test_weighted_functions_reject_negative_weights(self):
         rows = [{"w": "-1", "p1": "100", "p2": "0"}]
         with self.assertRaises(ValueError):
