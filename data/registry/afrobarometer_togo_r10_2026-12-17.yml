@@ -16,7 +16,7 @@ design:
   nominal_cluster_size_households: 8
   respondent_selection: "alternating gender quota; eligible persons listed; computer random selection"
   psu_variable: null
-  stratum_variable: null
+  stratum_variable: "REGION × URBRUR (candidate derived strata; confirm exact construction)"
   status: "must be authenticated from raw data metadata or producer documentation"
 weights:
   national:
