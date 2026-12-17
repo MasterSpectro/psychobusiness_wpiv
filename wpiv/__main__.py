@@ -56,21 +56,35 @@ def run(config):
     out = root / cfg.get('output_dir','outputs') / datetime.datetime.now().strftime('%Y%m%dT%H%M%SZ')
     out.mkdir(parents=True, exist_ok=True)
     files = sorted(p for p in raw.rglob('*') if p.is_file()) if raw.exists() else []
-    manifest = {'status':'blocked', 'reason':None, 'run_root':str(out), 'files':[], 'config':cfg, 'variables':var, 'audits':[]}
+    manifest = {'status':'blocked', 'stage':'source_inventory_and_csv_audit', 'model_estimation_performed':False, 'reason':None, 'run_root':str(out), 'files':[], 'config':cfg, 'variables':var, 'audits':[]}
     for p in files:
         manifest['files'].append({'path':str(p.relative_to(root)), 'sha256':sha256(p), 'bytes':p.stat().st_size})
         if p.suffix.lower() == '.csv': manifest['audits'].append(audit_csv(p))
     bins = (root/'config'/'probability_bins.yml').read_text(encoding='utf-8')
+    csv_audits = [audit for audit in manifest['audits']]
     if not files:
-        manifest['reason']='Aucun fichier CES dans data/raw.'
-    elif cfg.get('analysis_mode') == 'post_wave31_c1152_only' and 'native_c1152_validated: true' in bins.lower():
-        manifest['status']='ready_for_post_wave31'
-        manifest['reason']='Instrument C1152 validé pour l’analyse post-vague 31; les réponses dont la somme n’est pas 100 doivent être exclues.'
-    elif 'validated: true' not in bins.lower():
-        manifest['reason']='Table de recodage C1150/C1152 non validée.'
+        manifest['reason']='Aucun fichier CES dans data/raw/.'
+    elif not csv_audits:
+        manifest['reason']='Fichiers présents, mais aucun CSV exploitable pour l’audit.'
     else:
-        manifest['status']='ready_for_full_pipeline'
-        manifest['reason']='Audit initial réussi; brancher les étapes ingest/harmonize/features/models/report.'
+        missing = sorted({name for audit in csv_audits for name in audit.get('missing_required', [])})
+        manifest['reason'] = (
+            'Audit source/CSV exécuté, mais aucune estimation des caractéristiques, '
+            'aucun modèle M0-M3 et aucune validation prédictive ne sont implémentés '
+            'dans cette commande. Le statut reste donc bloqué : aucun résultat empirique '
+            'ne peut être revendiqué.'
+        )
+        if missing:
+            manifest['audit_warning'] = {
+                'type': 'missing_required_columns',
+                'columns': missing,
+            }
+        if cfg.get('analysis_mode') == 'post_wave31_c1152_only' and 'native_c1152_validated: true' in bins.lower():
+            manifest['instrument_scope'] = 'native_c1152_only'
+        elif 'validated: true' not in bins.lower():
+            manifest['instrument_scope'] = 'cross_instrument_harmonisation_not_validated'
+        else:
+            manifest['instrument_scope'] = 'coding_validation_present_but_model_pipeline_missing'
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding='utf-8')
     (out/'run_status.txt').write_text(manifest['status']+'\n'+manifest['reason']+'\n',encoding='utf-8')
     print(json.dumps(manifest,ensure_ascii=False,indent=2))
