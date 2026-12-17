@@ -125,3 +125,33 @@ Create a series inventory for Togo first, then selected UEMOA comparators. For e
 | INSEED EHCVM category/reports | Yes | No | Retrieve specific official report/document links |
 | BCEAO EDEN | Yes | No | Use official dictionary and guide; interactive series selection and CSV/Excel export |
 | Afrobarometer Togo R10 | Prior source identified; re-verification pending | No | Confirm release and retrieve authorized microdata |
+
+
+## 4. Afrobarometer — Togo Round 10 (2024)
+
+**Prior questionnaire/design audit recorded in project discussions; re-check the exact downloadable release and metadata before treating this as a finalized source contract.**
+
+- Country: Togo.
+- Round: Round 10.
+- Questionnaire/codebook sample size recorded in the prior audit: 1,200 respondents.
+- Fieldwork dates recorded: 14–30 November 2024.
+- Response rate recorded: 56.34%.
+- Sampling description recorded: stratification by region and urban/rural residence; PSU selection with probability proportional to population size; eight households selected per PSU.
+- Source materials previously supplied for continuation: Afrobarometer survey resources filtered for Togo, plus the Togo Round 10 French questionnaire. The questionnaire alone does not replace the technical sampling report, codebook or public-use data dictionary.
+
+### Variables and scientific role
+
+Afrobarometer is a candidate source for national economic perceptions, subjective evaluations, trust, expectations, attitudes and social context. It is a repeated cross-sectional survey series unless a specific respondent panel design is documented; do not infer individual trajectories from separate rounds.
+
+### Critical design limitation from the prior file audit
+
+The CSV/SAV files previously inspected were reported not to expose an operational PSU/EA identifier or usable stratum field for the planned grouped validation and design-based variance estimation. The public files also did not establish a complete variance-estimation specification or replicate weights in that audit. Therefore:
+
+1. Do not claim PSU-clustered validation or fully design-based standard errors until the relevant identifiers and technical documentation are obtained and reconciled.
+2. Do not substitute region or urban/rural labels for the PSU identifier.
+3. Preserve survey weights for the estimands they support, but do not assume weights alone recover all design effects.
+4. If design variables remain unavailable, report the limitation and restrict inferential claims accordingly.
+5. Confirm that the questionnaire wording, response categories, weights and population coverage are comparable across rounds before constructing trends.
+
+The prior audit is a documented research note, not a substitute for a new checksum-backed audit of the exact current data release. No new Afrobarometer microdata download or re-analysis is claimed by this documentation update.
+
