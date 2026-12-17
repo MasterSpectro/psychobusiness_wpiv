@@ -20,7 +20,7 @@ The Statistics API returns JSON-stat 2.0. The SDMX 3.0 API also supports full or
 
 | Priority | Official package | Intended use | URL |
 |---|---|---|---|
-| P0 | Uncertainty indicators, non-seasonally adjusted, total sector | Uncertainty indicators by total sector; inspect series codes to isolate consumer Q21/EUI component; separate from ei_bsco_m | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/uncertainty_total_nsa_nace2.zip |
+| P0 | Uncertainty indicators, non-seasonally adjusted, total sector | Uncertainty indicators by total sector; inspect series codes to isolate consumer Q21/CUI component; separate from ei_bsco_m | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/uncertainty_total_nsa_nace2.zip |
 | P0 | Consumer, seasonally adjusted, total sector | Main monthly aggregate panel | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_total_sa_nace2.zip |
 | P0 | Consumer, not seasonally adjusted, total sector | Seasonal robustness and raw published series | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_total_nsa_nace2.zip |
 | P0 | Consumer categories | Published demographic breakdowns (income, occupation, age, education, sex, working regime, as available) | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_subsectors_nace2.zip |
@@ -37,7 +37,7 @@ The landing page also publishes country weights (updated 22 January 2026) and a 
 - Eurostat metadata: BCS data are generally disseminated from 1985, with shorter histories for some countries/surveys. Confirm observed first/last months from the downloaded series.
 - Quantitative consumer-price perception and expectation questions: introduced in 2003.
 - Consumer uncertainty Q21: the harmonised question became compulsory in May 2021; some institutes piloted it in spring/summer 2019. The Commission extended some EU/EA uncertainty aggregates backwards/forwards using partial-country data and estimation. These extended aggregate observations are not equivalent to direct country observations.
-- Q21/EUI is not seasonally adjusted in the cited User Guide because the series does not yet have the necessary length. The balance sign is reversed relative to ordinary balances: negative/difficult-to-predict shares minus positive/easy-to-predict shares. Larger values therefore mean greater perceived uncertainty.
+- Q21/CUI is not seasonally adjusted in the cited User Guide because the series does not yet have the necessary length. The balance sign is reversed relative to ordinary balances: negative/difficult-to-predict shares minus positive/easy-to-predict shares. Larger values therefore mean greater perceived uncertainty.
 - The all-sector EUI combines five sectors and gives consumers a 20% weight; it is not a consumer-only measure.
 - Some consumer questions are quarterly, not monthly. Q10 (current saving environment) and Q13 (car purchase likelihood) are suppressed since July 2024.
 
