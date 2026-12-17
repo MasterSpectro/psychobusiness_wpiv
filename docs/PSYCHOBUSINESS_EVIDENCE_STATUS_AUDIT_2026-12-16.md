@@ -169,6 +169,7 @@ At alpha 10, M1 yielded only a very small gain over M0 under `withinwt_ea` (MAE 
 Report and script:
 - `docs/AFROBAROMETER_TOGO_R10_REGION_HELDOUT_EXPLORATORY_2026-12-17.md`
 - `analysis/afrobarometer_togo_r10_region_holdout.py`
+- GitHub Actions run 49943584467 passed 90 global tests (including the six new Afrobarometer target/predictor tests), EHCVM fixtures, PPM smoke tests and the 100-seed simulation.
 
 **Interpretation:** negative/mixed exploratory evidence. No robust incremental predictive gain from national economic perceptions is demonstrated in this test. The analysis is a single cross-section and region-held-out check, not PSU-held-out or design-based validation; it is not a forecast of future economic outcomes and does not establish causality. It must remain visible as a falsifying result.
 
