@@ -18,6 +18,13 @@ Le dictionnaire officiel EHCVM Togo 2021/22 décrit `pcexp` comme « indicateur 
 
 Le dictionnaire confirme donc que `pcexp` appartient à une famille d'indicateurs de bien-être construits à partir des agrégats de consommation et de corrections de prix. Il ne suffit toutefois pas à établir la formule exacte de `pcexp`, son unité monétaire, la variante d'équivalence adulte retenue, ni l'ordre précis des déflateurs pour le millésime 2021/22. Ces points restent bloquants pour figer définitivement l'estimand.
 
+
+### 1.1. Précision issue de la documentation pauvreté de la Banque mondiale
+
+Le Poverty & Equity Brief consacré au Togo décrit la mesure de bien-être utilisée pour l'estimation de la pauvreté comme une **consommation annuelle par tête, déflatée spatialement et temporellement**. Cette source confirme la logique générale de la mesure de bien-être de l'EHCVM 2021/22. Elle ne documente toutefois pas, à elle seule, la formule informatique exacte de la variable `pcexp`, ni l'ordre des opérations ou l'échelle adulte effectivement appliquée dans le fichier public. La prudence du présent audit reste donc nécessaire.
+
+Le dictionnaire version 02 expose par ailleurs les variables de construction et de sensibilité suivantes : `hhsize`, `eqadu1`, `eqadu2`, `dali`, `dnal`, `dtot`, `def_spa`, `def_temp`, `def_temp_prix2021m10`, `def_temp_cpi`, `def_temp_adj`, `timewvm`, `monthly_cpi`, `cpi2017`, `icp2017` et `dollars`. Cette richesse permet de concevoir un audit de reproduction et de sensibilité, mais pas de déduire une formule en l'absence de documentation technique détaillée et de données autorisées.
+
 ## 2. Ce qui est confirmé et ce qui ne l'est pas
 
 | Élément | Statut | Décision |
@@ -99,6 +106,7 @@ Avant toute estimation confirmatoire :
 ## 8. Sources
 
 - [World Bank Microdata Library — EHCVM Togo 2021/22, catalogue et documentation](https://microdata.worldbank.org/catalog/6279).
+- [World Bank — Poverty & Equity Brief, Togo, méthodologie de mesure du bien-être](https://documents1.worldbank.org/curated/en/099736501062532167/pdf/IDU-d3c6babf-fc26-42d8-9593-8707377f582f.pdf).
 - [Dictionnaire du fichier de bien-être EHCVM 2021/22](https://microdata.worldbank.org/catalog/6279/data-dictionary/F57).
 - [Fichier de bien-être EHCVM 2021/22 — dictionnaire alternatif IHSN](https://catalog.ihsn.org/catalog/12271/data-dictionary/F57).
 - [INSEED / UEMOA — Profil de pauvreté Togo 2018/19, rapport méthodologique](https://phmecv.uemoa.int/index.php/publications?download=9%3Arapports-techniques-du-togo).
