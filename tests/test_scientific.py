@@ -64,6 +64,12 @@ class ScientificTests(unittest.TestCase):
         ]
         self.assertEqual(weighted_probability_distribution(rows, ["p1", "p2"], "w"), [1.0, 0.0])
 
+    def test_probability_filter_rejects_invalid_tolerance(self):
+        with self.assertRaises(ValueError):
+            filter_probability_rows([], ["p1", "p2"], tolerance=float("nan"))
+        with self.assertRaises(ValueError):
+            filter_probability_rows([], ["p1", "p2"], tolerance=-0.1)
+
     def test_metrics_reject_mismatched_and_non_finite_inputs(self):
         with self.assertRaises(ValueError):
             safe_mae([1, 2], [1])
