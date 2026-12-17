@@ -40,6 +40,22 @@ The correct current EHCVM Togo 2021–2022 Version 02 record is catalogue 6279, 
 
 The supplied download-category page currently renders a generic publications listing in the available page extraction; it does not expose identifiable EHCVM raw microdata download links in that view. The INSEED reports page lists official poverty analyses based on EHCVM 2018–2019 and 2021–2022. Treat these reports as contextual/benchmark documentation, not as substitutes for microdata. The report is useful to establish the official indicator definitions and published benchmarks, but do not use its published aggregate values as if they were household-level observations.
 
+## 3. Global Findex 2025 — Togo 2024
+
+- Individual-level catalogue: https://microdata.worldbank.org/catalog/7986
+- DDI / dictionary: https://microdata.worldbank.org/catalog/7986/data-dictionary
+- Country-level download page: https://www.worldbank.org/en/publication/globalfindex/download-data
+- Country-level CSV (all published country indicators): https://thedocs.worldbank.org/en/doc/be6615202d1f08a25855c8ac2d615122-0050012025/related/GlobalFindexDatabase2025.csv
+- Survey reference: `TGO_2024_FINDEX_v02_M`; DOI: https://doi.org/10.48529/qqrt-tv52.
+- Individual-level Togo file: `Findex_Microdata_2025_updateTogo`, 1,000 cases and 199 variables.
+- Data collection period listed for the global edition: 2024; the Togo-specific metadata and country report must be used for exact Togo fieldwork dates and sampling details.
+- The individual microdata are provided through the World Bank Microdata Library. Do not assume access or terms acceptance; use the authorized retrieval flow and record the exact release/version.
+- The country-level indicator file is separately available as CSV/XLSX/Stata from the World Bank download page; it is an aggregate dataset and must not be confused with the Togo respondent-level file.
+
+### Scientific use and limitations
+
+Global Findex can provide external measures of account ownership, mobile money, saving, borrowing, digital payments, financial resilience and connectivity. Its repeated rounds (2011, 2014, 2017, 2021, 2024) are repeated cross-sections, not a longitudinal panel of the same respondents. The Togo public dictionary exposes the final weight `wgt`; the public 199-variable dictionary reviewed for this project does not list PSU/EA or stratum identifiers. Therefore, do not claim full design-based standard errors or PSU-grouped validation from the public file unless supplementary design documentation is obtained. Preserve the distinction between observed behaviors (e.g. saving/borrowing/account ownership) and subjective financial worry/resilience items.
+
 ## 3. BCEAO — Economic and Financial Database (EDEN)
 
 - Information page: https://www.bceao.int/fr/content/la-base-des-donnees-economiques-et-financieres
@@ -65,7 +81,7 @@ These are candidate indicators, not yet downloaded observations. Confirm code, d
 
 Create a series inventory for Togo first, then selected UEMOA comparators. For every extracted series, preserve the exact series label/code, unit, frequency, seasonal adjustment status (if available), geography, reference period, publication/update date, extraction date and original export. Do not silently interpolate, splice definitions or mix nominal and real measures. Record missingness and revisions. Prefer a coherent set of annual and/or quarterly series with consistent coverage over a larger but incompatible collection.
 
-## 4. Data governance and repository policy
+## 5. Data governance and repository policy
 
 1. Keep original downloaded files immutable under a controlled raw-data area; never commit credentials, access tokens, personal data, or data whose terms prohibit repository redistribution.
 2. Prefer storing public documentation, metadata snapshots, checksums, acquisition manifests and reproducible scripts in Git.
@@ -75,7 +91,7 @@ Create a series inventory for Togo first, then selected UEMOA comparators. For e
 6. No simulated data may be described as observed data. No association or predictive gain may be described as causal evidence.
 7. Do not claim empirical validation of Psychobusiness until raw data have been lawfully acquired, design variables reconstructed, quality checks passed and analyses independently reproduced.
 
-## 5. Immediate next actions
+## 6. Immediate next actions
 
 1. Obtain an authenticated World Bank Microdata Library session and download the EHCVM Version 02 public-use files and full documentation.
 2. Verify the downloadable inventory against the DDI JSON; inspect dictionaries and survey design variables before merging sections.
@@ -84,7 +100,7 @@ Create a series inventory for Togo first, then selected UEMOA comparators. For e
 5. Add Afrobarometer Togo R10 after confirming the exact data release, questionnaire/codebook version, access conditions, weights and sample design.
 6. Only then prepare the Psychobusiness variable crosswalk and a pre-specified analysis plan linking household microdata to macroeconomic context.
 
-## 6. Audit status
+## 7. Audit status
 
 | Source | Official metadata/page verified | Raw data downloaded in this task | Access condition / next step |
 |---|---:|---:|---|
