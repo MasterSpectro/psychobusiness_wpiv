@@ -84,6 +84,18 @@ class EHCVMPanelLinkageTests(unittest.TestCase):
         self.assertEqual(report["panel_rows_missing_link_ids"], 0)
         self.assertEqual(report["structural_blockers"], [])
 
+    def test_panel_flag_code_mapping_is_explicit(self):
+        baseline, followup = fixture_tables()
+        report = validate_ehcvm_cohort_linkage(
+            baseline_households=baseline,
+            followup_households=followup,
+            previously_interviewed_yes_code=1,
+            previously_interviewed_no_code=2,
+            panel_household_code=0,
+            non_panel_household_code=1,
+        )
+        self.assertIn("panel_flag_previous_interview_mismatch", report["structural_blockers"])
+
     def test_yes_no_code_mapping_must_be_explicit(self):
         baseline, followup = fixture_tables()
         report = validate_ehcvm_cohort_linkage(
@@ -91,6 +103,8 @@ class EHCVMPanelLinkageTests(unittest.TestCase):
             followup_households=followup,
             previously_interviewed_yes_code=2,
             previously_interviewed_no_code=1,
+            panel_household_code=1,
+            non_panel_household_code=0,
         )
         self.assertIn("panel_flag_previous_interview_mismatch", report["structural_blockers"])
 
