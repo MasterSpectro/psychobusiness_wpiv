@@ -20,7 +20,7 @@ The Statistics API returns JSON-stat 2.0. The SDMX 3.0 API also supports full or
 
 | Priority | Official package | Intended use | URL |
 |---|---|---|---|
-| P0 | Consumer, seasonally adjusted, total sector | Main monthly aggregate panel | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_total_sa_nace2.zip |
+| P0 | Uncertainty indicators, non-seasonally adjusted, total sector | Consumer-specific uncertainty component and cross-sector EUI; separate from ei_bsco_m | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/uncertainty_total_nsa_nace2.zip |\n| P0 | Consumer, seasonally adjusted, total sector | Main monthly aggregate panel | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_total_sa_nace2.zip |
 | P0 | Consumer, not seasonally adjusted, total sector | Seasonal robustness and raw published series | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_total_nsa_nace2.zip |
 | P0 | Consumer categories | Published demographic breakdowns (income, occupation, age, education, sex, working regime, as available) | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_subsectors_nace2.zip |
 | P0 | Consumer inflation perceptions and expectations | Quantitative and qualitative inflation perception/expectation series | https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_inflation_nace2.zip |
