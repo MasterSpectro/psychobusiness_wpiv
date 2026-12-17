@@ -177,6 +177,21 @@ def run_mode(xraw,yraw,w,country,mode,x_names,y_names,seed):
                     "monthly_probability":structure_correlations(yte,test_scores_y,w[te],kept_y,len(kept_y))}
     train_corr=[wcorr(train_scores_x[:,j],train_scores_y[:,j],w[tr]) for j in range(k)]
     test_corr=[wcorr(test_scores_x[:,j],test_scores_y[:,j],w[te]) for j in range(k)]
+    # Diagnostic only: evaluate every predeclared ridge candidate on the same
+    # untouched outer test split. The candidate is never selected from test scores;
+    # the primary lambda remains the one selected by inner validation above.
+    outer_test_grid={}
+    for candidate in RIDGE_GRID:
+        wx_candidate,wy_candidate,_=fit_cca(xtr,ytr,w[tr],candidate)
+        sx_candidate=xte@wx_candidate
+        sy_candidate=yte@wy_candidate
+        candidate_corr=[wcorr(sx_candidate[:,j],sy_candidate[:,j],w[te])
+                        for j in range(min(sx_candidate.shape[1],sy_candidate.shape[1]))]
+        outer_test_grid[str(candidate)]={
+            "test_canonical_correlations":candidate_corr,
+            "selected_by_inner_validation":bool(np.isclose(candidate,ridge)),
+            "selection_rule":"inner_validation_only; outer_test_scores_are_sensitivity_diagnostics",
+        }
     rng=np.random.default_rng(seed+101)
     null=np.zeros((N_PERMUTATIONS,k))
     countries=np.asarray(country)[te].astype(str)
@@ -195,6 +210,7 @@ def run_mode(xraw,yraw,w,country,mode,x_names,y_names,seed):
         "selected_ridge":float(ridge),"inner_validation_first_component_correlations":tuning,
         "training_canonical_correlations":train_corr,
         "test_canonical_correlations":test_corr,
+        "outer_test_ridge_grid_sensitivity":outer_test_grid,
         "training_structure_correlations_top_features":train_structure,
         "test_structure_correlations_top_features":test_structure,
         "permutation_p_values_within_country":pvals,
@@ -246,7 +262,21 @@ def main():
                  float(max(r["test_canonical_correlations"][j] for r in runs))]
                 for j in range(N_COMPONENTS)
             ],
-            "holm_adjusted_permutation_p_values_by_split":[r["holm_adjusted_permutation_p_values"] for r in runs]
+            "holm_adjusted_permutation_p_values_by_split":[r["holm_adjusted_permutation_p_values"] for r in runs],
+            "outer_test_ridge_grid_median_by_component":{
+                str(lam):[
+                    float(np.median([r["outer_test_ridge_grid_sensitivity"][str(lam)]["test_canonical_correlations"][j] for r in runs]))
+                    for j in range(N_COMPONENTS)
+                ] for lam in RIDGE_GRID
+            },
+            "outer_test_ridge_grid_range_by_component":{
+                str(lam):[
+                    [float(min(r["outer_test_ridge_grid_sensitivity"][str(lam)]["test_canonical_correlations"][j] for r in runs)),
+                     float(max(r["outer_test_ridge_grid_sensitivity"][str(lam)]["test_canonical_correlations"][j] for r in runs))]
+                    for j in range(N_COMPONENTS)
+                ] for lam in RIDGE_GRID
+            },
+            "outer_test_grid_note":"All candidates are evaluated on the same untouched outer test splits for sensitivity reporting only; lambda selection remains based exclusively on inner validation."
         }
     report={
         "status":"psychobusiness_regularized_cca_background_monthly_wave81",
