@@ -385,3 +385,18 @@ Rapport détaillé : `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md`. Re
 **Validation :** aucun statut CI disponible pour le dernier commit de cette branche au moment du journal. Les tests synthétiques précédemment réussis sur PR #46 ne valident pas les modifications de ce lot. La suite automatisée doit être vérifiée avant de déclarer le lot logiciel validé.
 
 **Limite scientifique :** la classification administrative `PanelHH`, les diagnostics simulés et les tests de code restent distincts d'un appariement validé et d'une estimation sur microdonnées. La validation empirique de PBM-TOGO-001 demeure en attente des microdonnées EHCVM autorisées, de la documentation du plan de sondage et de la validation technique de `pcexp`.
+
+
+## Journal d'exécution — 17 décembre 2026, durcissement de la comparaison temporelle PPM
+
+**Branche :** `research/ppm-comparison-overlap-budget-guards-v1` ; **PR #58** ouverte en brouillon, empilée sur la PR #57, non fusionnée.
+
+- L'audit PR #57 a été suivi d'une vérification du comparateur temporel imbriqué déjà présent dans le dépôt : group lasso multi-sorties, Ridge indépendant et moyenne d'entraînement utilisent des plis externes communs et des plis internes communs.
+- Correction de protocole : les fenêtres de validation qui se chevauchent sont désormais rejetées pour éviter le double comptage dans les pertes agrégées.
+- Nombre de candidats de réglage harmonisé à cinq pour Ridge et group lasso ; ce rapprochement porte sur le nombre d'essais, pas sur l'équivalence de leurs espaces de recherche.
+- Ajout de tests pour les chevauchements, le budget candidat et le partage des observations test ; ajout des étapes correspondantes dans le workflow PPM.
+- La sélection demeure optimisée sur une perte conjointe normalisée. Lasso indépendant n'est pas inclus dans ce comparateur particulier ; le module de sélection distinct dispose d'autres comparaisons, qui ne doivent pas être confondues avec cette évaluation prédictive.
+
+**CI :** workflows PPM multivarié `50050999834` et contrats Psychobusiness `50050999951` déclenchés pour la PR #58. Leur statut était encore `in_progress` lors de la dernière vérification ; aucun succès n'est revendiqué à ce stade.
+
+**Portée :** durcissement logiciel sur architecture temporelle et scénarios synthétiques. Pas de résultat empirique réel, pas de preuve causale et pas de validation générale de Psychobusiness. L'évaluation EHCVM PBM-TOGO-001 reste transversale et doit conserver une validation groupée par PSU lorsque le plan de sondage sera authentifié.
