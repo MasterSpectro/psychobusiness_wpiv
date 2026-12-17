@@ -87,14 +87,14 @@ def validate_ehcvm_tables(
     required_fields = {
         "subjective": set(ID_FIELDS) | set(SUBJECTIVE_CODES) | {"s20aq06"},
         "welfare": set(ID_FIELDS) | set(NONNEGATIVE_WELFARE_FIELDS) | set(POSITIVE_WELFARE_FIELDS),
-        "weights": set(ID_FIELDS),
+        "weights": set(ID_FIELDS) | {"poids"},
     }
     missing_columns = {}
     for name, table in tables.items():
         columns = set().union(*(set(row.keys()) for row in table["rows"])) if table["rows"] else set()
         missing_columns[name] = sorted(required_fields[name] - columns)
-        if name == "weights" and not (set(WEIGHT_FIELDS) & columns):
-            missing_columns[name].append("one_of:poids|hhweight")
+        # The official household-weight field is `poids`. `hhweight` is
+        # checked only as a consistency alias when both fields are supplied.
 
     duplicate_or_missing_keys = any(
         table["duplicate_key_rows"] or table["missing_key_rows"]
@@ -122,7 +122,7 @@ def validate_ehcvm_tables(
             if any("hhweight" in row for row in table["rows"]):
                 field_rules["hhweight"] = ("positive", None)
         elif name == "weights":
-            for weight_field in WEIGHT_FIELDS:
+            for weight_field in ("poids", "hhweight"):
                 if any(weight_field in row for row in table["rows"]):
                     field_rules[weight_field] = ("positive", None)
         for field, (rule, allowed) in field_rules.items():
@@ -147,12 +147,27 @@ def validate_ehcvm_tables(
         invalid_values[name] = fields
         missing_values[name] = missing
 
+    # Detect disagreement between the official `poids` field and the
+    # secondary `hhweight` alias without allowing the alias to replace it.
+    weight_alias_conflict_count = 0
+    for row in tables["weights"]["rows"]:
+        if "poids" not in row or "hhweight" not in row:
+            continue
+        official = _finite_number(row.get("poids"))
+        alias = _finite_number(row.get("hhweight"))
+        if official is None or alias is None:
+            continue
+        if abs(official - alias) > 1e-12 * max(1.0, abs(official), abs(alias)):
+            weight_alias_conflict_count += 1
+
     structural_blockers = []
     for name, missing in missing_columns.items():
         if missing:
             structural_blockers.append(f"missing_required_columns:{name}")
     if duplicate_or_missing_keys:
         structural_blockers.append("duplicate_or_missing_household_keys")
+    if weight_alias_conflict_count:
+        structural_blockers.append("conflicting_weight_alias_values")
     if not matched:
         structural_blockers.append("no_common_household_keys")
     if any(unmatched_by_table.values()):
@@ -220,6 +235,7 @@ def validate_ehcvm_tables(
         "unmatched_key_counts": unmatched_by_table,
         "invalid_value_counts": invalid_values,
         "missing_value_counts": missing_values,
+        "weight_alias_conflict_count": weight_alias_conflict_count,
         "structural_blockers": structural_blockers,
         "data_quality_flags": data_quality_flags,
         "design_based_requirements": {
