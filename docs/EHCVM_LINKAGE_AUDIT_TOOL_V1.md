@@ -12,7 +12,7 @@ Deux exports CSV locaux des fichiers de couverture :
 - EHCVM 2018/19 : au minimum `grappe`, `menage` ;
 - EHCVM 2021/22 : `PanelHH`, `s00q07d`, `s00q07e`, `s00q07f1`, `s00q07f2`.
 
-Les noms de colonnes et le mapping doivent être confirmés dans la version des fichiers effectivement téléchargée. Les identifiants peuvent être exportés sous forme numérique ou numérique décimale ; l'outil normalise les valeurs entières de type `10.0` vers `10`.
+Les noms de colonnes et le mapping doivent être confirmés dans la version des fichiers effectivement téléchargée. Les identifiants sont comparés comme chaînes après retrait des espaces périphériques ; aucune coercition numérique n’est appliquée, afin de préserver les zéros initiaux et les formats distincts.
 
 ## Exécution locale
 
@@ -47,4 +47,4 @@ Aucune ligne individuelle, clé de ménage, coordonnée GPS ou valeur de répond
 
 ## Tests
 
-Tests synthétiques couvrant correspondances uniques, clés ambiguës, normalisation numérique, colonnes manquantes et absence de fuite d'identifiants dans le rapport. Ces tests vérifient le logiciel, pas les microdonnées réelles.
+Tests synthétiques couvrant correspondances uniques, clés ambiguës, conservation stricte du format des identifiants, colonnes manquantes et absence de fuite d'identifiants dans le rapport. Ces tests vérifient le logiciel, pas les microdonnées réelles.
