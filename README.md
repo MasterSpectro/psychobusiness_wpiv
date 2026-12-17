@@ -10,7 +10,7 @@ Le contrat scientifique est consigné dans `config/research_spec.yml`. Il impose
 
 ## Référence méthodologique
 
-Le chapitre [`docs/CHAPITRE_METHODOLOGIQUE_REFERENCE_WPIV.md`](docs/CHAPITRE_METHODOLOGIQUE_REFERENCE_WPIV.md) formalise le périmètre scientifique, les caractéristiques distributionnelles, les modèles emboîtés M0-M3, la validation temporelle, les tests de robustesse et les critères de décision. Il constitue le document de référence méthodologique ; il ne remplace pas les confirmations de données exigées par la configuration.
+Le chapitre [`docs/CHAPITRE_METHODOLOGIQUE_REFERENCE_WPIV.md`](docs/CHAPITRE_METHODOLOGIQUE_REFERENCE_WPIV.md) formalise le protocole scientifique. L'audit [`docs/AUDIT_MATURITE_MOTEUR_EMPIRIQUE_2026-12-17.md`](docs/AUDIT_MATURITE_MOTEUR_EMPIRIQUE_2026-12-17.md) distingue les contrôles implémentés des étapes empiriques encore manquantes.
 
 ## Démarrage
 
