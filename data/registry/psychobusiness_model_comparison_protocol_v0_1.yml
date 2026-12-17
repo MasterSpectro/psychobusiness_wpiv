@@ -1,0 +1,80 @@
+schema_version: "0.1.0"
+protocol_id: "PBM-COMPARISON-PROTOCOL"
+date: "2026-12-17"
+status: "methodological_specification_not_empirical_evidence"
+comparison_principles:
+  - "Same target, population, time reference, analytic sample, weights and validation design"
+  - "Benchmark must be substantively credible and include documented conventional economic predictors"
+  - "Added block must be prespecified; no opportunistic variable selection"
+  - "Separate conditional association, incremental explanation, prospective prediction and causal effects"
+  - "No inference about population before survey design variables are authenticated"
+benchmark_ladder:
+  B0: "Null/prevalence or outcome-frequency reference"
+  B1: "Conventional economic, demographic and material-constraint predictors available for the estimand"
+  B2: "B1 plus a prespecified psychological/social block"
+  B3: "B1 plus prespecified block and theory-justified interactions; exploratory unless separately registered"
+  B4: "Comparable external published/operational benchmark"
+togo_r10:
+  target: Q4A
+  target_construct: subjective_current_national_economic_evaluation
+  target_warning: "Not objective GDP, inflation or realized future macroeconomic performance"
+  model_family: ordinal_regression
+  comparisons:
+    - id: TG-A
+      benchmark: B1
+      added: [Q6]
+      status: primary_proposed
+      estimand: conditional_association_and_incremental_explanatory_contribution
+    - id: TG-B
+      benchmark: B1
+      added: [LPI]
+      status: primary_proposed
+      estimand: conditional_association_and_incremental_explanatory_contribution
+      prerequisite: "Reproduce official LPI algorithm and missingness rules"
+    - id: TG-C
+      benchmark: "B1 + Q4B"
+      added: [LPI]
+      status: primary_proposed
+      estimand: incremental_contribution_conditional_on_personal_economic_evaluation
+    - id: TG-D
+      benchmark: B1
+      added: [Q37A, Q37B, Q37C, Q37D, Q37E, Q37F]
+      status: exploratory_item_level
+      rule: "Analyze items separately; no presumed validated composite"
+    - id: TG-E
+      benchmark: B1
+      added: [Q47A, Q47B, Q47C, Q47D, Q47E]
+      status: exploratory_item_level
+      rule: "Analyze items separately; no presumed validated composite"
+  survey_design_gate:
+    required: [authenticated_weights, authenticated_strata, authenticated_psu, variance_information]
+    current_status: "not_authenticated; no design-based population inference"
+  sensitivity:
+    - "category coding and nonresponse"
+    - "missingness and common-sample comparisons"
+    - "covariate specification and collinearity"
+    - "ordinal logit/probit and proportional-odds diagnostics"
+    - "rare categories and influential observations"
+    - "survey weighting/design after authentication"
+predictive_validation:
+  required:
+    - "prospectively observed primary outcome and fixed follow-up window"
+    - "predictors measured before outcome"
+    - "untouched temporal or external test set"
+    - "all preprocessing and tuning nested within training data"
+    - "grouped validation where clustering/repeated measures require it"
+    - "comparison against B0 and credible B1"
+    - "calibration, uncertainty, stability and subgroup assessment"
+    - "independent replication"
+  prohibited: "Random cross-sectional holdout alone does not establish temporal predictive validity"
+decision_rules:
+  - observation: "Significant association with negligible or unstable incremental contribution"
+    interpretation: "Association observed; added value not established"
+  - observation: "Robust incremental explanatory contribution in cross-section"
+    interpretation: "Conditional explanatory contribution in tested sample; no causal claim"
+  - observation: "Internal predictive gain only"
+    interpretation: "Exploratory signal; optimism risk remains"
+  - observation: "External/temporal predictive gain with adequate calibration"
+    interpretation: "Predictive validity in tested domain"
+  - observation: "No gain or failed replication"
+    interpretation: "Hypothesis unsupported in tested context; preserve result"
