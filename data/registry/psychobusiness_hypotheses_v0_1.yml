@@ -1,0 +1,203 @@
+schema_version: "0.1.0"
+registry_id: "PSYCHOBUSINESS-HYPOTHESES"
+last_updated: "2026-12-17"
+governance:
+  default_status: proposed
+  status_values: [proposed, specified, data_checked, tested, supported, not_supported, refuted, retired]
+  rule: "A hypothesis remains proposed until its variables, sample, estimand, design and analysis are preregistered or otherwise frozen before outcome inspection."
+  evidence_scope: "No causal, temporal-predictive or decision-utility claim may be inferred from a cross-sectional association."
+  versioning: "Never overwrite a tested hypothesis definition; create a new version and retain the prior record."
+hypotheses:
+  - id: PBM-TG-R10-H01
+    version: "0.1"
+    status: proposed
+    title: "Subjective national economic expectations are associated with current national economic evaluations"
+    population: "Respondents represented by the Togo Afrobarometer Round 10 sample (2024), subject to verified survey design and weights"
+    unit: respondent
+    time_reference: "Cross-sectional interview; Q6 expectation concerns the next 12 months"
+    outcome:
+      variable: Q4A
+      construct: subjective_current_national_economic_evaluation
+      scale: "Ordinal response; exact category coding must follow the official questionnaire and codebook"
+    exposure:
+      variable: Q6
+      construct: subjective_expectation_national_economy_next_12_months
+      scale: "Ordinal; retain native categories and direction"
+    mechanism: "Current evaluations may inform expectations through extrapolation, recent experience and interpretation of public signals."
+    alternatives:
+      - "Common response style or generalized optimism/pessimism"
+      - "Partisan or institutional evaluations"
+      - "Regional, urban-rural or socioeconomic differences"
+      - "Reverse interpretation: expectations shape reports of current conditions"
+    benchmark: "B1 socioeconomic, demographic and infrastructure covariates, without Q6"
+    augmented_model: "B1 plus Q6; ordinal model with identical analytic sample"
+    estimand: "Conditional association and incremental in-sample explanatory contribution of Q6; not a causal effect"
+    expected_direction: null
+    design: "Cross-sectional ordinal regression; proportional-odds assumption assessed; report alternatives if violated"
+    identification_assumptions:
+      - "Correct coding and valid response categories"
+      - "Appropriate survey design and weights verified from source documentation"
+      - "Comparisons use identical complete-case or prespecified missing-data samples"
+    refutation_or_revision:
+      - "No stable conditional association under prespecified specifications"
+      - "Incremental contribution disappears under reasonable confounding and coding sensitivities"
+      - "Measurement ambiguity prevents interpretable ordering"
+    evidence_required: "Official microdata, questionnaire, codebook, authenticated design variables, reproducible audit and prespecified analysis"
+    data_status: "Questionnaire/codebook mapping documented; microdata not yet available in project environment"
+    prohibited_claims:
+      - "Q6 predicts realized national economic performance"
+      - "Q6 causes Q4A"
+      - "The relationship is a longitudinal forecast"
+  - id: PBM-TG-R10-H02
+    version: "0.1"
+    status: proposed
+    title: "Lived poverty is associated with subjective national economic evaluations beyond measured socioeconomic conditions"
+    population: "Respondents represented by the Togo Afrobarometer Round 10 sample (2024), subject to verified survey design and weights"
+    unit: respondent
+    time_reference: "Cross-sectional interview; lived-poverty items refer to reported material deprivation over the questionnaire's recall period"
+    outcome:
+      variable: Q4A
+      construct: subjective_current_national_economic_evaluation
+      scale: "Ordinal; official category coding"
+    exposure:
+      variable: LPI
+      construct: lived_poverty
+      scale: "Official Afrobarometer Lived Poverty Index; reproduce source construction and missing-data rules"
+    mechanism: "Repeated unmet basic needs may shape broader judgments about economic conditions."
+    alternatives:
+      - "Household resources and employment"
+      - "Infrastructure access and geographic disadvantage"
+      - "Different reference groups or expectations"
+      - "Common-method and negative-affect response tendencies"
+    benchmark: "B1 socioeconomic, demographic and infrastructure covariates"
+    augmented_model: "B1 plus the officially constructed LPI"
+    estimand: "Conditional association and incremental explanatory contribution of lived poverty"
+    expected_direction: null
+    design: "Cross-sectional ordinal regression; no causal interpretation"
+    identification_assumptions:
+      - "LPI reproduced exactly or deviations fully documented"
+      - "No substitution of LPI for objective monetary poverty"
+      - "Same-sample benchmark comparison"
+    refutation_or_revision:
+      - "Association is absent or unstable across prespecified specifications"
+      - "LPI adds no meaningful explanatory information beyond B1"
+      - "Index reproduction or construct validity cannot be established"
+    evidence_required: "Microdata, official LPI algorithm, item-level missingness audit and reproducible models"
+    data_status: "Items Q7A-E and LPI identified in codebook; microdata not yet available"
+    prohibited_claims:
+      - "LPI is household income or an official monetary poverty rate"
+      - "Lived poverty causally determines national economic evaluations"
+  - id: PBM-TG-R10-H03
+    version: "0.1"
+    status: proposed
+    title: "Lived poverty contributes information beyond current personal economic evaluation when explaining national economic evaluations"
+    population: "Respondents represented by the Togo Afrobarometer Round 10 sample (2024), subject to verified survey design and weights"
+    unit: respondent
+    time_reference: "Cross-sectional interview"
+    outcome:
+      variable: Q4A
+      construct: subjective_current_national_economic_evaluation
+      scale: "Ordinal"
+    exposures:
+      - variable: Q4B
+        construct: subjective_current_personal_economic_evaluation
+      - variable: LPI
+        construct: lived_poverty
+    mechanism: "Personal material experience and broader national interpretation may carry distinct information."
+    alternatives:
+      - "Q4B and LPI overlap in content"
+      - "Household composition, employment and infrastructure confound both"
+      - "National political evaluations influence all subjective reports"
+    benchmark: "B1 plus Q4B"
+    augmented_model: "B1 plus Q4B plus LPI"
+    estimand: "Incremental conditional explanatory contribution of LPI given Q4B"
+    expected_direction: null
+    design: "Nested ordinal models on the exact same sample; compare fit and predictive performance only with appropriate validation"
+    identification_assumptions:
+      - "Q4B and LPI coding verified"
+      - "No leakage from outcome construction"
+      - "Prespecified handling of missingness"
+    refutation_or_revision:
+      - "LPI adds no robust information after Q4B and B1"
+      - "Results depend on non-comparable samples or arbitrary coding"
+    evidence_required: "Microdata and complete reproducible model comparison"
+    data_status: "Variables mapped; empirical test blocked by missing microdata"
+    prohibited_claims:
+      - "Incremental association proves a psychological causal mechanism"
+  - id: PBM-TG-R10-H04
+    version: "0.1"
+    status: proposed
+    title: "Institutional trust is associated with perceived government performance"
+    population: "Respondents represented by the Togo Afrobarometer Round 10 sample (2024), subject to verified survey design and weights"
+    unit: respondent
+    time_reference: "Cross-sectional interview"
+    outcome:
+      variables: [Q47A, Q47B, Q47C, Q47D, Q47E]
+      construct: perceived_government_performance
+      scale: "Item-level ordinal responses; do not aggregate without validation"
+    exposures:
+      variables: [Q37A, Q37B, Q37C, Q37D, Q37E, Q37F]
+      construct: institutional_trust
+      scale: "Item-level ordinal responses; do not aggregate without validation"
+    mechanism: "Trust may shape how respondents interpret institutional outputs; perceived performance may also shape trust."
+    alternatives:
+      - "Partisanship and political identity"
+      - "Direct exposure to public services"
+      - "Regional differences in service delivery"
+      - "Reciprocal association and common-method variance"
+    benchmark: "Prespecified demographic, socioeconomic, geographic and relevant service-access covariates"
+    augmented_model: "Benchmark plus trust items, analyzed separately or through validated measurement models"
+    estimand: "Item-specific conditional associations; exploratory multivariate structure only if prespecified"
+    expected_direction: null
+    design: "Cross-sectional item-level ordinal models; exploratory multiplicity explicitly controlled or disclosed"
+    identification_assumptions:
+      - "Exact institution-to-item mapping confirmed from codebook"
+      - "Ordinal scales and nonresponse categories handled correctly"
+      - "No unvalidated total trust or performance score"
+    refutation_or_revision:
+      - "Associations are absent, inconsistent or not robust"
+      - "Measurement model fails to distinguish trust from performance perceptions"
+    evidence_required: "Questionnaire/codebook, microdata, item-level diagnostics and multiplicity-aware analysis"
+    data_status: "Q37 and Q47 families identified; detailed item mapping and microdata audit remain necessary"
+    prohibited_claims:
+      - "Trust causes performance perceptions"
+      - "A single validated trust or performance scale already exists"
+  - id: PBM-TG-R10-H05
+    version: "0.1"
+    status: proposed
+    title: "Psychosocial and attitudinal variables improve out-of-sample prediction of a later observed economic behavior"
+    population: "To be defined by a future longitudinal or prospective Togo study"
+    unit: "Person or household, with stable linkage across waves"
+    time_reference: "Baseline predictors measured before a separately observed follow-up outcome"
+    outcome:
+      variable: null
+      construct: "A prespecified observable behavior (for example, saving, borrowing, business investment or service uptake); select one primary outcome before data collection"
+      scale: "Outcome-specific; objective or independently verified measure preferred"
+    exposures:
+      variables: []
+      construct: "Prespecified psychological and social constructs with validated measures"
+    mechanism: "Expectations, perceived risk, trust, norms or time preferences may contribute information about later choices beyond material constraints."
+    alternatives:
+      - "Baseline resources and prior behavior"
+      - "Institutional access and opportunity constraints"
+      - "Attrition and selective follow-up"
+      - "Reverse causation if measurement timing is not respected"
+    benchmark: "Economic and demographic model using baseline information only"
+    augmented_model: "Same benchmark plus prespecified validated psychosocial measures"
+    estimand: "Difference in prespecified out-of-sample predictive performance for the follow-up behavior"
+    expected_direction: null
+    design: "Prospective panel/cohort; temporal separation; held-out or external validation; calibration and decision-relevant metrics"
+    identification_assumptions:
+      - "Predictors precede outcome"
+      - "Outcome definition and follow-up window fixed in advance"
+      - "Leakage prevented; missingness and attrition assessed"
+      - "Validation split respects clusters and repeated observations"
+    refutation_or_revision:
+      - "No reproducible improvement over the economic benchmark"
+      - "Poor calibration or unstable performance across groups/time"
+      - "Improvement disappears in external validation"
+    evidence_required: "New prospective data with baseline and follow-up measures; adequate sample-size justification and analysis plan"
+    data_status: "Not testable with Togo R10 cross-sectional data"
+    prohibited_claims:
+      - "A cross-sectional association is predictive validity"
+      - "A model predicts future behavior without temporally separated outcomes"
