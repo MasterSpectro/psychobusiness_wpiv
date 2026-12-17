@@ -146,3 +146,93 @@ class TogoR10AuditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ComparisonContractTests(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+        import psychobusiness_comparison_contract as contract
+        self.contract = contract
+        self.baseline = {
+            "outcome": "Q6",
+            "population": "Togo adults sampled in R10",
+            "unit": "respondent",
+            "time_window": "survey interview",
+            "predictors": ["age", "education"],
+            "sample_definition": "complete cases on shared variables",
+        }
+        self.augmented = {
+            **self.baseline,
+            "predictors": ["age", "education", "lived_poverty"],
+        }
+
+    def test_valid_nested_cross_sectional_comparison(self):
+        errors = self.contract.validate_comparison(
+            self.baseline, self.augmented,
+            design="cross_sectional", purpose="incremental_explanation",
+        )
+        self.assertEqual(errors, [])
+
+    def test_rejects_different_outcomes_and_samples(self):
+        changed = {**self.augmented, "outcome": "Q4A",
+                   "sample_definition": "different complete cases"}
+        errors = self.contract.validate_comparison(
+            self.baseline, changed,
+            design="cross_sectional", purpose="incremental_explanation",
+        )
+        self.assertTrue(any("outcome differs" in item for item in errors))
+        self.assertTrue(any("sample definitions" in item for item in errors))
+
+    def test_rejects_non_nested_augmented_model_and_outcome_leakage(self):
+        changed = {**self.augmented, "predictors": ["age", "Q6"]}
+        errors = self.contract.validate_comparison(
+            self.baseline, changed,
+            design="cross_sectional", purpose="association",
+        )
+        self.assertTrue(any("retain all baseline" in item for item in errors))
+        self.assertTrue(any("outcome leakage" in item for item in errors))
+
+    def test_rejects_causal_claim_from_cross_sectional_design(self):
+        changed = {**self.augmented, "causal_claim": True}
+        errors = self.contract.validate_comparison(
+            self.baseline, changed,
+            design="cross_sectional", purpose="association",
+        )
+        self.assertTrue(any("cannot assert causal" in item for item in errors))
+
+    def test_prospective_contract_detects_temporal_leakage(self):
+        base = {
+            "outcome": "future_behavior", "population": "cohort A",
+            "unit": "person", "time_window": "baseline to 6 months",
+            "predictors": ["age", "baseline_intention"],
+            "prediction_origin": 10, "outcome_window_start": 11,
+            "predictor_available_at": {"age": 1, "baseline_intention": 10},
+            "sample_definition": "enrolled cohort",
+            "evaluation_split_id": "holdout-2027",
+        }
+        augmented = {
+            **base, "predictors": ["age", "baseline_intention", "later_income"],
+            "predictor_available_at": {
+                "age": 1, "baseline_intention": 10, "later_income": 12,
+            },
+        }
+        errors = self.contract.validate_comparison(
+            base, augmented, design="prospective", purpose="prediction",
+        )
+        self.assertTrue(any("temporal leakage" in item for item in errors))
+
+    def test_prospective_comparison_requires_same_holdout(self):
+        base = {
+            "outcome": "future_behavior", "population": "cohort A",
+            "unit": "person", "time_window": "baseline to 6 months",
+            "predictors": ["age"], "prediction_origin": 10,
+            "outcome_window_start": 11, "predictor_available_at": {"age": 1},
+            "sample_definition": "cohort", "evaluation_split_id": "holdout-A",
+        }
+        augmented = {**base, "predictors": ["age", "baseline_intention"],
+                     "predictor_available_at": {"age": 1, "baseline_intention": 9},
+                     "evaluation_split_id": "holdout-B"}
+        errors = self.contract.validate_comparison(
+            base, augmented, design="prospective", purpose="prediction",
+        )
+        self.assertTrue(any("same prospective evaluation split" in item for item in errors))
