@@ -53,6 +53,7 @@ def audit_csv(path, *, target_country="FR", minimum_c1152_wave=31):
         "waves": {},
         "columns": [],
         "missing_required": [],
+        "missing_c1152_columns": [],
         "c1150_nonempty_country_rows": 0,
         "c1152_nonempty_before_scope": 0,
         "c1152_nonempty_in_scope": 0,
@@ -74,6 +75,11 @@ def audit_csv(path, *, target_country="FR", minimum_c1152_wave=31):
                 result["missing_required"].append(required)
         p8 = [lower.get("c1150_" + str(index)) for index in range(1, 9)]
         p10 = [lower.get("c1152_" + str(index)) for index in range(1, 11)]
+        if role == "monthly":
+            result["missing_c1152_columns"] = [
+                "c1152_" + str(index) for index, column in enumerate(p10, start=1)
+                if column is None
+            ]
         for row in reader:
             result["rows"] += 1
             country = row.get(lower.get("a0020", "a0020"), "")
