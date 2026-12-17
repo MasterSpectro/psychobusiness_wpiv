@@ -16,13 +16,8 @@ def _norm(value):
     value = (value or "").strip()
     if not value:
         return ""
-    # CSV exports sometimes serialize numeric Stata identifiers as "12.0".
-    try:
-        number = float(value)
-        if number.is_integer():
-            return str(int(number))
-    except ValueError:
-        pass
+    # Preserve source representation: leading zeros and decimal formatting
+    # may be meaningful. No numeric coercion without a verified schema contract.
     return value
 
 
@@ -128,10 +123,6 @@ def audit_ehcvm_linkage(
         count - 1 for count in matched_old_keys.values() if count > 1
     )
 
-    same_dwelling_yes = dwelling_counts.get("1", 0)
-    same_dwelling_no = dwelling_counts.get("2", 0)
-    panel_flag_values = {key: value for key, value in panel_counts.items() if key != "MISSING"}
-
     return {
         "status": "aggregate_linkage_audit_only",
         "source_files": {
@@ -157,8 +148,7 @@ def audit_ehcvm_linkage(
             "panel_flag": dict(sorted(panel_counts.items())),
             "interviewed_2018_19_raw_codes": dict(sorted(interviewed_counts.items())),
             "same_dwelling_raw_codes": dict(sorted(dwelling_counts.items())),
-            "same_dwelling_yes": same_dwelling_yes,
-            "same_dwelling_no": same_dwelling_no,
+            "same_dwelling_raw_codes": dict(sorted(dwelling_counts.items())),
             "recalled_old_key_present": valid_recalled_rows,
             "recalled_old_key_missing": len(new_rows) - valid_recalled_rows,
             "new_rows_with_unique_exact_old_key_match": match_status.get("unique_exact_match", 0),
@@ -175,6 +165,7 @@ def audit_ehcvm_linkage(
         "interpretation_guardrails": [
             "PanelHH is reported as supplied; it is not treated as proof of a successful exact match.",
             "Raw response codes are counted but not recoded without a country-specific codebook.",
+            "Identifier strings are not numerically coerced; leading zeros and formatting are preserved.",
             "Same dwelling is not equivalent to same household or same respondent.",
             "A unique exact key match is necessary for this simple key strategy but does not prove longitudinal identity.",
             "Survey weights, strata, PSU variance, attrition adjustment and representativeness are not estimated here.",
