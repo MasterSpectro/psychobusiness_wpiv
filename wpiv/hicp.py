@@ -8,6 +8,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import itertools
+import math
 import json
 import re
 from datetime import datetime, timezone
@@ -35,6 +36,23 @@ def month_plus(month: str, months: int = 12) -> str:
     if target_year < 1:
         raise ValueError("Month shift precedes year 1")
     return f"{target_year:04d}-{zero_month + 1:02d}"
+
+
+def ces_month_from_wave(wave: int) -> str:
+    """Map monthly-module A0030 to its wave reference month.
+
+    The monthly CES guide defines A0030 as a running monthly round starting
+    at 4 for April 2020. This function is not valid for quarterly/topical
+    modules and does not infer a publication date.
+    """
+    if not isinstance(wave, int) or isinstance(wave, bool) or wave < 4:
+        raise ValueError(f"Invalid monthly CES A0030 wave: {wave!r}")
+    return month_plus("2020-04", wave - 4)
+
+
+def hicp_target_month_from_wave(wave: int, horizon_months: int = 12) -> str:
+    """Return the HICP reference month for a monthly CES wave and horizon."""
+    return month_plus(ces_month_from_wave(wave), horizon_months)
 
 
 def _ordered_categories(payload: dict, dimension: str) -> list[str]:
@@ -91,8 +109,10 @@ def parse_jsonstat(payload: dict) -> list[dict]:
         else:
             try:
                 numeric = float(raw_value)
+                if not math.isfinite(numeric):
+                    raise ValueError(f"Non-finite HICP value at {period}: {raw_value!r}")
             except (TypeError, ValueError, OverflowError) as exc:
-                raise ValueError(f"Non-numeric HICP value at {period}: {raw_value!r}") from exc
+                raise ValueError(f"Invalid HICP value at {period}: {raw_value!r}") from exc
         rows.append({
             "time_period": period,
             "obs_value": numeric,
