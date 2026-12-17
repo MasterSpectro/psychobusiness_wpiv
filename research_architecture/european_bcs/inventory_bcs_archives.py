@@ -8,7 +8,7 @@ from typing import Any
 import pandas as pd
 
 SUPPORTED={".xlsx",".xls",".xlsm",".csv",".tsv"}
-DATE_RE=re.compile(r"^(19|20)\\d{2}[-/]?(0[1-9]|1[0-2])?$")
+DATE_RE=re.compile(r"^(19|20)\d{2}[-/]?(0[1-9]|1[0-2])?$")
 
 def sha256(path):
     h=hashlib.sha256()
@@ -43,7 +43,7 @@ def inspect(path,member):
                 df=pd.read_excel(book,sheet_name=sheet,nrows=1000)
                 rows.append({"member":member,"sheet":sheet,"rows_inspected_max":int(len(df)),"columns":[str(c) for c in df.columns[:150]],"date_candidates":date_candidates(df),"sample":[[safe(v) for v in row] for row in df.head(3).itertuples(index=False,name=None)]})
         elif ext in {".csv",".tsv"}:
-            df=pd.read_csv(path,sep="\\t" if ext==".tsv" else None,engine="python",nrows=1000,encoding_errors="replace")
+            df=pd.read_csv(path,sep="\t" if ext==".tsv" else None,engine="python",nrows=1000,encoding_errors="replace")
             rows.append({"member":member,"sheet":None,"rows_inspected_max":int(len(df)),"columns":[str(c) for c in df.columns[:150]],"date_candidates":date_candidates(df),"sample":[[safe(v) for v in row] for row in df.head(3).itertuples(index=False,name=None)]})
     except Exception as exc:
         rows.append({"member":member,"inspection_error":f"{type(exc).__name__}: {exc}"})
