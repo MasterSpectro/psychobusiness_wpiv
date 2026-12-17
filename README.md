@@ -36,3 +36,9 @@ Un premier audit réel des fichiers CES 2026 est consigné dans `DATA_AUDIT_2026
 ## Sécurité scientifique
 
 Le pipeline ne publie jamais de microdonnées. Il conserve les données brutes hors des sorties, exige un audit des variables et n'autorise pas la comparaison C1150/C1152 avant harmonisation déclarée.
+
+
+## Documentation scientifique Psychobusiness
+
+L'index de la documentation scientifique et la nomenclature commune sont disponibles dans [docs/PSYCHOBUSINESS_RESEARCH_DOCUMENTATION_INDEX_V1.md](docs/PSYCHOBUSINESS_RESEARCH_DOCUMENTATION_INDEX_V1.md). Il oriente vers le chapitre méthodologique, le programme PPM, le registre des preuves, la feuille de route empirique Togo, le registre des sources et le protocole temporel.
+
