@@ -107,3 +107,11 @@ Le programme ne sera pas déclaré terminé par la seule réussite des workflows
 La priorité d'exécution est désormais la preuve empirique : qualité des mesures, validité des construits, comparaison aux modèles économiques de référence, puis réplication indépendante. Le protocole opérationnel détaillé est versionné dans [PSYCHOBUSINESS_EMPIRICAL_VALIDATION_PROTOCOL_2026-12-17.md](PSYCHOBUSINESS_EMPIRICAL_VALIDATION_PROTOCOL_2026-12-17.md).
 
 Cette priorité ne rouvre pas le WPIV/CES confirmatoire gelé. Elle organise des travaux distincts : audit des mesures CES, réplication hors échantillon des deux ponts CCA comme associations provisoires, pilote transversal Afrobarometer Togo sous les limites de plan documentées, et comparaison prédictive seulement lorsque des données temporelles admissibles existent. Les simulations restent des validations de mécanismes logiciels, jamais des preuves empiriques.
+
+## Afrobarometer Togo R10 — audit documentaire accompli (17 décembre 2026)
+
+Le questionnaire français et le codebook Togo R10 ont été inspectés. Le crosswalk questionnaire-codebook et les limites du plan de sondage sont consignés dans `data/afrobarometer_togo_r10_measurement_crosswalk_2026-12-17.md`; le registre machine-readable est `data/registry/afrobarometer_togo_r10_2026-12-17.yml`.
+
+La page officielle Afrobarometer confirme la disponibilité du fichier pays en SAV et CSV : https://www.afrobarometer.org/survey-resource/togo-round-10-data-2024/. Les liens directs ont été enregistrés dans le registre. Le téléchargement n'a pas abouti dans l'environnement d'exécution (limitation réseau) ; aucun fichier microdonnées brut n'est donc disponible localement. Le prochain calcul empirique sur Togo reste bloqué jusqu'à l'obtention de ce fichier et de ses métadonnées exactes.
+
+Le questionnaire/codebook permettent déjà de définir Q6 comme anticipation subjective ordinale à 12 mois, Q4A/Q5A comme items d'évaluation macroéconomique distincts, et Q7A–Q7E/LPI comme mesures d'expériences matérielles. Le pilote reste transversal : pas de prédiction temporelle, pas de causalité. L'identifiant PSU doit être authentifié ; il ne sera pas reconstruit depuis les variables administratives.
