@@ -67,3 +67,22 @@ Les étapes suivantes sont bloquantes :
 ## 6. Règle de publication
 
 Aucun chiffre de simulation, test unitaire, audit de fichiers ou exemple synthétique ne doit être présenté comme un résultat empirique sur la population. Le premier résultat empirique ne sera communiqué qu'après exécution sur les microdonnées autorisées, validation des variables et reproduction de l'analyse à partir d'un manifeste complet.
+
+
+## 7. Ingestion CES — lot du 17 décembre 2026
+
+Le dépôt contient des fichiers mensuels CES 2022 à 2026, un fichier trimestriel 2026, un fichier de données de contexte et des classeurs de métadonnées. Le fichier mensuel 2026 a été inspecté au niveau de son en-tête : les champs observés comprennent `a0010`, `a0020`, `a0030`, `wgt` et les dix colonnes `c1152_1` à `c1152_10`. L'ordre physique des colonnes n'est pas l'ordre numérique des classes ; le mapping explicite les ordonne de 1 à 10.
+
+Le module `wpiv/ingest.py` ajoute une ingestion CSV stricte :
+- mapping approuvé et déclaré explicitement ; C1152 seulement ;
+- vérification de l'existence des colonnes et de l'empreinte SHA-256 ;
+- vérification du pays, de l'identifiant, de la vague et des doublons répondant-vague ;
+- exclusion documentée des codes spéciaux, des valeurs non numériques/non finies, des probabilités hors plage, des sommes incohérentes et des poids non positifs ;
+- conservation de la ligne source, des exclusions et de la provenance ;
+- aucune conversion d'un code spécial en zéro.
+
+Les configurations `config/ces_ingestion.json` (machine) et `config/ces_ingestion.yml` (lecture humaine) documentent le mapping mensuel France, vague 31 et suivantes. L'existence du mapping technique ne valide pas à elle seule le construit psychométrique ni les dates historiques de publication des variables. Le classeur de dictionnaire et l'inventaire officiel des vagues doivent encore être confrontés avant l'assemblage définitif du panel.
+
+Les tests `tests/test_ingest.py` couvrent notamment les mappings non approuvés, le périmètre C1152, les colonnes absentes, les codes spéciaux, les doublons et les sommes invalides. Une exécution GitHub Actions associée au lot est observable en échec ; ses journaux ne sont pas accessibles par l'interface GitHub connectée. **Aucun succès CI n'est revendiqué.** La cause de cet échec reste donc à diagnostiquer.
+
+**Statut scientifique inchangé :** les fichiers sources sont présents dans le dépôt, mais l'ingestion intégrale des microdonnées, l'assemblage des observations France, les caractéristiques de vague, les modèles M0-M3 et l'évaluation hors échantillon n'ont pas encore été exécutés. Aucun résultat empirique n'est revendiqué.
