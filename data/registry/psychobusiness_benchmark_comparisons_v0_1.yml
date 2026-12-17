@@ -1,0 +1,55 @@
+schema_version: "0.1.0"
+registry_id: PSYCHOBUSINESS_BENCHMARK_COMPARISONS
+status: protocol_only_not_executed
+last_updated: "2026-12-17"
+global_rules:
+  same_sample_for_fit_comparisons: true
+  same_information_set_for_prediction: true
+  preprocessing_inside_training_folds: true
+  preserve_negative_results: true
+  no_causal_claim_from_cross_section: true
+model_sequence:
+  B0: naive_or_null_reference
+  B1: defensible_economic_demographic_geographic_institutional_benchmark
+  P1: B1_plus_primary_psychosocial_construct_1
+  P2: B1_plus_primary_psychosocial_construct_2
+  P3: B1_plus_prespecified_psychosocial_blocks
+comparisons:
+  - id: PBM-CMP-TG-R10-Q6
+    dataset: Afrobarometer_Togo_R10_2024
+    design: cross_sectional
+    outcome: Q6
+    outcome_meaning: subjective_expectation_about_national_economy_next_12_months
+    realized_future_macro_outcome: false
+    outcome_type: ordinal
+    models: [B0, B1, P1, P2, P3]
+    estimand: conditional_association_and_incremental_fit
+    prospective_prediction: false
+    requirements: [official_coding, common_sample, ordinal_diagnostics, authenticated_survey_design, official_LPI_algorithm_if_used]
+    status: blocked_pending_microdata_and_design_verification
+    permitted_claim: cross_sectional_association_or_incremental_fit
+    prohibited_claim: prediction_of_realized_future_national_economy
+  - id: PBM-CMP-TG-R10-Q4A
+    dataset: Afrobarometer_Togo_R10_2024
+    design: cross_sectional
+    outcome: Q4A
+    outcome_meaning: subjective_current_national_economic_evaluation
+    outcome_type: ordinal
+    models: [B0, B1, P1, P2, P3]
+    estimand: conditional_association_and_incremental_fit
+    prospective_prediction: false
+    requirements: [official_coding, common_sample, missingness_sensitivity, authenticated_survey_design]
+    status: blocked_pending_microdata_and_design_verification
+    permitted_claim: cross_sectional_association_or_incremental_fit
+    prohibited_claim: causal_effect_or_future_prediction
+  - id: PBM-PROSPECTIVE-BEHAVIOR
+    dataset: null
+    design: prospective_panel_or_cohort
+    outcome: null
+    outcome_meaning: one_prespecified_observed_economic_behavior_at_followup
+    models: [economic_benchmark, economic_benchmark_plus_validated_psychosocial_block]
+    estimand: incremental_out_of_sample_prediction
+    requirements: [baseline_precedes_outcome, fixed_followup_horizon, leakage_safe_validation, calibration, naive_benchmark, attrition_analysis, external_or_later_period_validation]
+    status: not_testable_until_prospective_data_exist
+    permitted_claim: prospective_predictive_contribution_after_validation
+    prohibited_claim: causal_mechanism_inferred_from_predictive_gain
