@@ -218,11 +218,11 @@ Aucune estimation ne doit commencer avant :
 2. [x] vérification initiale des sommes, valeurs manquantes, dates, catégories et empreintes SHA-256 ;
 3. fusion exacte des séries EU BCS avec `EU27_2020` et audit des mois communs ;
 4. documentation des ruptures et changements de pondération ;
-5. audit des dates de publication et définition des retards admissibles ;
+5. [x] audit des calendriers officiels et définition d'une convention conservatrice de retards ;
 6. gel de la spécification M0–M2, des origines et des métriques ;
-7. conservation d'un rapport d'analyse qui distingue données, transformations, résultats et limites.
+7. [x] conservation d'un rapport d'audit qui distingue données, transformations, résultats et limites.
 
-**Statut au 17 décembre 2026 :** le workflow #50014509819 a réussi ; l'artefact european-bcs-empirical-inputs-50014509819 (ID 17097137057) contient les séries brutes, les structures SDMX, les parts de réponses Q2/Q9 dérivées, les entropies, les parts extrêmes, les soldes et le benchmark CONS_UNC. Les contrôles initiaux de sommes et de couverture sont réussis. La fusion mensuelle exacte avec EU27_2020, l'audit final des ruptures et le calendrier de publication restent à terminer. Aucune estimation prédictive BCS n'est encore revendiquée.
+**Statut au 17 décembre 2026 :** le workflow #50014509819 a réussi ; l'artefact european-bcs-empirical-inputs-50014509819 (ID 17097137057) contient les séries brutes, les structures SDMX, les parts de réponses Q2/Q9 dérivées, les entropies, les parts extrêmes, les soldes et le benchmark CONS_UNC. Les contrôles initiaux de sommes et de couverture sont réussis. Une convention conservatrice de retards est documentée à partir des calendriers officiels. La fusion mensuelle exacte avec EU27_2020 et l'audit final des ruptures et pondérations restent à terminer ; les millésimes historiques ne sont pas disponibles. Aucune estimation prédictive BCS n'est encore revendiquée.
 
 ## Sources méthodologiques officielles
 
