@@ -23,7 +23,7 @@ NONRESPONSE = {
     "Ne sait pas", "Refuse de répondre",
     "Ne sait pas/ N’en a jamais entendu parler",
     "Ne sait pas / N’en a jamais entendu parler",
-    "Non demandé dans le pays", "Non applicable",
+    "Non demandé dans le pays", "Non applicable", "N’en a jamais entendu parler",
 }
 TRUST = [f"Q37{x}" for x in "ABCDEFGHIJKLM"]
 
