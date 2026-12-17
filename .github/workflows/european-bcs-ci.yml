@@ -18,6 +18,7 @@ on:
       - "macro/**"
       - "tests/test_macro_*.py"
       - "tests/test_bcs_distributional_extraction.py"
+      - "tests/test_bcs_eu27_monthly_panel.py"
   workflow_dispatch:
 
 concurrency:
