@@ -46,6 +46,16 @@ Quarterly questions include Q13 (car purchase likelihood; suppressed since July 
 
 The questionnaire also includes respondent/household categories: household income quartile, occupation, working regime, education, age bands and sex. Their exact historical consistency and availability must be audited by country and period.
 
+## 3A. Three temporal layers — avoid shortening the entire study to the newest item
+
+The variables do not share one common historical start. The analysis must therefore be organised into nested temporal layers:
+
+- **Layer A — long-run consumer core:** household financial situation, general economic situation, savings and major-purchase intentions. The BCS consumer survey began in 1972, but Eurostat says BCS dissemination generally starts in 1985; each country's observed first month still governs. This layer is the basis for long-horizon historical and cycle analysis.
+- **Layer B — inflation perceptions/expectations:** quantitative consumer-price questions have been asked since 2003, alongside qualitative price-perception and price-expectation questions. Analyse this as a shorter historical extension, not as if it existed in the 1980s/1990s.
+- **Layer C — subjective uncertainty/predictability:** the harmonised Q21 question became compulsory in May 2021. A pilot phase existed in spring/summer 2019 in some partner countries. The Commission's longer EU/EA EUI history before May 2021 is model-extended from partial pilot-country observations. This layer supports recent-period analysis; its estimated aggregate pre-history must be explicitly separated from observed country-level Q21 responses.
+
+**Design implication:** do not require Q21 to be present in the long-run model sample. Estimate a long-run core benchmark on Layer A, an inflation-augmented benchmark on Layer B, and an uncertainty-augmented benchmark on Layer C. Compare each augmented model with its own same-period baseline using identical forecast origins. Report the change in sample window alongside any gain in predictive performance. This prevents a misleading comparison in which the apparent value of psychology is confounded with the shorter period or different macroeconomic regimes.
+
 ## 4. Proposed scientific questions
 
 **RQ1 — Explanatory association.** Do household financial expectations (Q2), macroeconomic expectations (Q4), inflation perceptions/expectations (Q5/Q51/Q6/Q61), unemployment expectations (Q7), saving conditions (Q10–Q12) and subjective uncertainty (Q21) co-move with subsequent changes in household consumption intentions (Q8/Q9) and saving intentions (Q11), conditional on macroeconomic controls?
