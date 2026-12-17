@@ -56,6 +56,9 @@ class CliConfigTests(unittest.TestCase):
             self.assertEqual(manifest["config"]["raw_dir"], "alternate_raw")
             self.assertEqual(len(manifest["files"]), 1)
             self.assertNotEqual(manifest["status"], "analysis_completed")
+            status_text = (run_dirs[0] / "run_status.txt").read_text(encoding="utf-8")
+            self.assertEqual(status_text.splitlines()[0], "inputs_audited")
+            self.assertEqual(len(status_text.splitlines()), 2)
 
     def test_missing_explicit_config_fails_closed(self):
         with tempfile.TemporaryDirectory() as directory:
