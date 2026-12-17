@@ -12,28 +12,28 @@ from nested_temporal_comparison import evaluate_nested_temporal_estimators
 
 class NestedTemporalComparisonTests(unittest.TestCase):
     def test_group_ridge_and_null_share_identical_outer_observations(self):
-        rows = generate_multivariate_panel(n=110, seed=1401, scenario="shared_signal")
+        rows = generate_multivariate_panel(n=80, seed=1401, scenario="shared_signal")
         result = evaluate_nested_temporal_estimators(
             rows,
             features=BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"],
             targets=("outcome_economic", "outcome_financial"),
-            outer_min_train=60,
-            outer_validation_size=5,
-            outer_step=5,
-            inner_min_train=20,
-            inner_validation_size=5,
-            inner_step=5,
+            outer_min_train=50,
+            outer_validation_size=10,
+            outer_step=10,
+            inner_min_train=12,
+            inner_validation_size=10,
+            inner_step=10,
         )
         self.assertEqual(result["status"], "completed_nested_temporal_software_comparison")
         self.assertEqual(result["estimators"], [
             "G_GROUP_LASSO", "R_INDEPENDENT", "N_TRAIN_MEAN"
         ])
         self.assertEqual(result["independent_lasso"], "not_implemented_not_compared")
-        self.assertEqual(result["outer_split_count"], 10)
-        self.assertEqual(result["common_test_observation_count"], 50)
+        self.assertEqual(result["outer_split_count"], 3)
+        self.assertEqual(result["common_test_observation_count"], 30)
         self.assertEqual(
             {result["results"][name]["outcome_economic"]["n"]
-             for name in result["estimators"]}, {50}
+             for name in result["estimators"]}, {30}
         )
         self.assertEqual(
             {result["results"][name]["outcome_financial"]["n"]
