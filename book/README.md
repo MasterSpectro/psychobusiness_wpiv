@@ -60,3 +60,5 @@ Les analyses confirmatoires WPIV françaises disponibles ne soutiennent pas H1 n
 
 - Le chapitre 22 du manuscrit et du Lot 5 intègre désormais la faisabilité des horizons 12/24/36/60 mois au regard des sources togolaises, les limites des coupes transversales et vagues irrégulières, ainsi que les exigences de disponibilité historique et de millésime. Les sections 22.5 à 22.10 sont replacées dans l'ordre du chapitre.
 - Le contrôle logiciel de disponibilité temporelle est documenté comme un garde-fou de métadonnées, sans prétendre authentifier les sources ou valider les prévisions.
+
+- Le chapitre 22 et le Lot 5 ont été enrichis des sections 22.11–22.12 : métriques MAE/RMSE/biais, score de compétence relatif aux références, comparaison appariée et bootstrap temporel par blocs. Le manuscrit précise que les intervalles restent dépendants d'hypothèses et que le seuil de dix origines est un garde-fou logiciel, pas une règle statistique universelle. Aucun résultat empirique nouveau n'est revendiqué.
