@@ -59,7 +59,7 @@ jobs:
       - name: Download and flatten the four pre-specified Eurostat macro series
         run: |
           set -euo pipefail
-          python macro/download_eurostat.py --output-dir artifacts/macro_eurostat
+          python macro/download_eurostat.py --output-dir artifacts/macro_eurostat --since 1995-01
           for code in sts_trtu_m prc_hicp_minr une_rt_m ei_bsco_m; do
             python research_architecture/european_bcs/flatten_eurostat_jsonstat.py \
               --input "artifacts/macro_eurostat/${code}.json" \
