@@ -69,3 +69,17 @@ After this first five-package inventory, inspection of the official DG ECFIN tim
 https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/uncertainty_total_nsa_nace2.zip
 
 This archive was not included in workflow run 50004468547 and is therefore absent from the five-package SHA-256 manifest above. It has since been added as a sixth acquisition target. This distinction is necessary because the downloaded Eurostat ei_bsco_m cube contains 12 indicators but does not contain the consumer Q21/CUI uncertainty item. The sixth archive must be inventoried separately before the uncertainty series can be considered available.
+
+### Sixth package — uncertainty indicators
+
+The follow-up acquisition completed successfully in workflow run 50005656605:
+
+| Package | Compressed bytes | ZIP members | Sheets | SHA-256 |
+|---|---:|---:|---:|---|
+| uncertainty_total_nsa | 126,448 | 1 | 8 | `9ee4673bcba5cbb5550f97b9c5e12e0611d1967ffad9bc3b693226f5f23f00f9` |
+
+The workbook contains INDEX, INFO, AGGREGATE, BUILDING, CONSUMER, INDUSTRY, RETAIL and SERVICES sheets. The CONSUMER sheet contains series codes such as `CONS.EU.TOT.UNC.B.M` and `CONS.FR.TOT.UNC.B.M`, identifying the consumer-specific Q21/CUI balance. The AGGREGATE sheet contains `EU.UNC` and `EA.UNC` cross-sector EUI composites. CUI and EUI must not be conflated.
+
+The CUI sheet contains 34 series (EU and euro-area aggregates plus 32 national entities). EU/EA series run from April 2019 to November 2026. National start dates vary from February 2019 to May 2023; many national series contain internal missing months. The full country table and gap counts are in `docs/EU_BCS_CUI_INITIAL_COVERAGE_AUDIT_2026-12-17.md`.
+
+The combined compressed size of the six official ZIP packages is 67,239,386 bytes. The initial five-package inventory above remains a separate first-run manifest; this follow-up records the sixth package and its independent checksum.
