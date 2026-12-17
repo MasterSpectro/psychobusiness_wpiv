@@ -152,6 +152,20 @@ Les tests de Cochran Q ne détectent pas de dispersion statistiquement nette des
 
 La comparaison internationale autorise donc une conclusion limitée : une association négative groupée mérite une réplication indépendante, tandis que la généralisation à chaque pays et à toute période reste ouverte.
 
+### 19.5. BCS agrégé : distributions de réponses et limites du niveau d'analyse
+
+La Commission européenne diffuse, dans le cadre du programme harmonisé des enquêtes auprès des entreprises et des consommateurs (BCS), des soldes et des distributions de réponses permettant d'étudier les anticipations des ménages à une fréquence mensuelle. Cette source complète les microdonnées CES, mais elle ne doit pas être confondue avec elles : les instruments, les populations, les niveaux d'agrégation et les règles de diffusion diffèrent.
+
+Un audit des classeurs officiels de parts de réponses montre que les distributions détaillées des questions Q2 (évolution attendue de la situation financière du ménage au cours des douze prochains mois) et Q9 (intentions de dépenses pour les achats importants) sont disponibles pour les agrégats de l'Union européenne et de la zone euro, mais pas au niveau de chaque pays. Les séries mensuelles couvrent janvier 1985 à novembre 2026. Elles distinguent six modalités : très positif, positif, stable, négatif, très négatif et « ne sait pas ». Les réponses sont non désaisonnalisées.
+
+Cette disponibilité autorise une analyse de séries temporelles agrégées, mais pas la construction d'un panel psychologique pays-mois, ni l'étude des transitions individuelles. Les agrégats UE et zone euro se recouvrent géographiquement et ne constituent pas deux réplications indépendantes. Les caractéristiques calculées à partir de ces parts — par exemple l'entropie de Shannon, la dispersion ordinale ou la part des réponses extrêmes — décrivent la distribution agrégée des réponses ; elles ne mesurent pas directement l'incertitude subjective d'un individu.
+
+Un premier audit de couverture associe ces distributions à des séries Eurostat pour l'agrégat EU27_2020 : volume des ventes de détail NACE G47, inflation HICP, chômage et indicateur de confiance des consommateurs. La fenêtre commune initiale de ces séries est de 311 mois, de décembre 2000 à octobre 2026. Les parts de réponses détaillées couvrent une période plus longue, mais les changements de composition de l'Union, de pondérations et de méthodes d'enquête imposent des analyses de rupture et de sensibilité.
+
+Le test proposé est limité : déterminer si l'entropie des distributions Q2 et Q9 apporte une information prédictive supplémentaire sur la croissance mensuelle du volume des ventes au détail, au-delà des soldes moyens de ces questions et des fondamentaux économiques. Cette comparaison est particulièrement exigeante parce que le Consumer Confidence Indicator officiel inclut déjà les soldes des questions Q2 et Q9. Le CCI a par ailleurs été redessiné en janvier 2019. L'indicateur officiel d'incertitude des consommateurs (CONS_UNC) constitue un benchmark distinct, disponible depuis la phase de test d'avril 2019 et obligatoire dans le programme à partir de mai 2021.
+
+Au 17 décembre 2026, l'acquisition et l'extraction des données sont automatisées et les contrôles initiaux de sommes et de couverture ont réussi. Aucun modèle prédictif BCS n'a encore été estimé. Les calendriers de publication, les retards admissibles et les ruptures d'agrégats doivent être audités avant toute comparaison M0–M2. Faute de millésimes historiques, les évaluations prévues seront pseudo-réalistes et non des simulations strictes de prévision en temps réel. Aucun effet individuel ou causal ne peut être inféré de ce test agrégé.
+
 ## Chapitre 20 — Analyses multivariées : structures descriptives et limites psychométriques
 
 ### 20.1. Background : attitudes, connaissances et décisions
