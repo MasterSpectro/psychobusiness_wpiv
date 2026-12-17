@@ -101,3 +101,56 @@ Le programme ne sera pas déclaré terminé par la seule réussite des workflows
 - manuscrit final cohérent avec les preuves effectivement obtenues.
 
 **Décision :** poursuivre immédiatement les chantiers G1 à G5 sans attendre G6. La porte G6 reste séparée et se rouvrira lorsque les métadonnées officielles manquantes seront obtenues.
+
+
+---
+
+## Mise à jour d'exécution — 17 décembre 2026
+
+Cette section actualise les portes de validation sans remplacer les critères de clôture ci-dessus.
+
+### G0 — Gouvernance
+- Travaux poursuivis sur des branches dédiées et PR en brouillon.
+- Aucune fusion automatique, aucun push direct sur `main`, aucun microfichier ni identifiant individuel versé dans Git.
+- Les PR dépendantes restent empilées ; leur ordre de revue doit être respecté.
+
+### G2 — Formalisation et G3 — Logiciel
+- Le contrat EHCVM 2021/22 exige désormais le champ officiel `poids` du fichier `ehcvm_ponderations_tgo2021`; `hhweight` seul ne peut pas le remplacer.
+- Les alias de poids divergents bloquent le contrat et leur nombre est rapporté.
+- Un validateur de cohorte EHCVM 2018/19–2021/22 a été ajouté. Il vérifie les clés `(grappe, menage)` de référence et les identifiants rétrospectifs `(s00q07f1, s00q07f2)`, ainsi que la cohérence de `PanelHH` et `s00q07d`. Il n'effectue aucun appariement tant que les fichiers réels ne sont pas fournis.
+- GitHub Actions run 49941294289 : succès des tests de contrats, tests de lien de cohorte, tests synthétiques et moteur PPM.
+- GitHub Actions run 49941042049 : succès de la suite complète, y compris les tests EHCVM et Global Findex, benchmark de stabilité PPM à 30 graines, Monte-Carlo à 100 graines et dépôt des artefacts agrégés.
+
+### G4 — Simulations et falsification
+- Les benchmarks synthétiques passent leurs contrôles logiciels.
+- Les résultats restent des propriétés des DGP simulés. Ils ne valident pas les mécanismes psychologiques dans la population togolaise et ne prouvent ni causalité ni supériorité universelle du group lasso.
+- Les résultats négatifs et les compromis de faux positifs/rappel restent consignés dans les rapports dédiés.
+
+### G5 — Données empiriques indépendantes
+- Afrobarometer Togo R10 : le CSV fourni a été audité (1 200 répondants, 373 colonnes) et le Lived Poverty Index a été reproduit selon la syntaxe officielle. Le fichier SPSS a aussi été examiné au niveau du dictionnaire. Les identifiants PSU/strates restent absents des exports audités ; pas d'inférence design-based ni de validation temporelle à partir de cette vague transversale seule.
+- EHCVM Togo 2021/22 : le DDI Version 02 confirme 6 462 ménages, le poids `poids`, les grappes `grappe`, les ménages `menage`, les vagues saisonnières et un indicateur `PanelHH` (4 377 panel / 2 085 non-panel dans le dictionnaire). Le DDI expose aussi `s00q07d`, `s00q07f1` et `s00q07f2`. Le rapport INSEED décrit une cohorte entre les éditions 2018/19 et 2021/22. Cette découverte rend une validation longitudinale potentiellement admissible, mais l'appariement, l'attrition, l'harmonisation et les poids de panel n'ont pas été vérifiés sur les microdonnées.
+- EHCVM 2018/19 Version 03 (catalogue 4298) est désormais enregistré comme base de référence nécessaire à l'analyse de cohorte.
+- Global Findex 2025 Togo 2024 : catalogue individuel identifié (1 000 cas, 199 variables) et voie de téléchargement des agrégats pays CSV documentée. Les microdonnées individuelles ne sont pas téléchargées.
+- BCEAO EDEN : les séries candidates sont documentées, mais aucun export d'observations n'est encore archivé.
+
+### Portes réévaluées
+| Porte | Statut au 17 décembre 2026 | Motif |
+|---|---|---|
+| G0 — Gouvernance | En place, contrôle continu | Branches et PR séparées ; aucune fusion automatique |
+| G1 — Fondements | En cours | La revue critique et la délimitation des construits doivent continuer |
+| G2 — Mathématiques | En cours | Formalisation et benchmarks avancés, mais revue indépendante et limites à compléter |
+| G3 — Logiciel | Tests automatisés verts sur les runs cités | Les contrats et simulateurs passent ; cela ne prouve pas la validité empirique |
+| G4 — Simulations | Avancé, non clôturé | Multi-seeds et DGP exécutés ; revue des résultats et scénarios adversariaux à poursuivre |
+| G5 — Empirique indépendant | Non clôturé | Afrobarometer reste transversal exploratoire ; EHCVM/Findex non acquis et non analysés au niveau micro |
+| G6 — Afrobarometer design-based | Bloqué | PSU/strates/variance officielles toujours manquantes |
+| G7 — Synthèse scientifique | Non clôturé | Pas de validation empirique indépendante complète ni de revue externe |
+
+### Prochaines tâches prioritaires
+1. Obtenir légalement les fichiers EHCVM 2018/19 V03 et 2021/22 V02, puis vérifier les versions, empreintes, unités et dictionnaires.
+2. Tester l'appariement de cohorte sur `(s00q07f1, s00q07f2)` vers `(grappe, menage)`, sans publier de clés ; quantifier appariements, non-appariements, doublons, attrition et remplacements.
+3. Vérifier les codes de `s00q07d`, la comparabilité des mesures subjectives, les déflateurs et les poids appropriés par vague et pour le panel.
+4. Pré-enregistrer une analyse longitudinale distincte des vagues saisonnières, avec comparateurs M0–M3, effets temporels, validation hors échantillon et tests de robustesse.
+5. Télécharger les agrégats Global Findex et les séries BCEAO lorsque les voies officielles le permettent ; documenter unités, fréquences, révisions et périodes manquantes.
+6. Maintenir séparées les analyses CES France, Afrobarometer Togo, EHCVM Togo et Global Findex ; ne pas transférer une conclusion d'une source à l'autre sans test de transportabilité.
+
+**Décision de clôture inchangée :** aucune porte G5, G6 ou G7 n'est déclarée franchie sur la base des tests logiciels ou des simulations. Le programme continue jusqu'à validation sur données réelles admissibles, réplication indépendante et revue scientifique externe.
