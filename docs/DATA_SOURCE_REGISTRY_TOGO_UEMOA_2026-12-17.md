@@ -49,6 +49,10 @@ The correct current EHCVM Togo 2021–2022 Version 02 record is catalogue 6279, 
 
 The supplied download-category page currently renders a generic publications listing in the available page extraction; it does not expose identifiable EHCVM raw microdata download links in that view. The INSEED reports page lists official poverty analyses based on EHCVM 2018–2019 and 2021–2022. Treat these reports as contextual/benchmark documentation, not as substitutes for microdata. The report is useful to establish the official indicator definitions and published benchmarks, but do not use its published aggregate values as if they were household-level observations.
 
+### Verified INSEED benchmark — multidimensional poverty
+
+The INSEED analysis page lists the official report *Pauvreté multidimensionnelle au Togo 2018-2019 et 2021-2022* (direct PDF: https://inseed.tg/download/6613/). The report publishes national MPI (IPM) values of 0.168 in 2018–2019 and 0.127 in 2021–2022; multidimensional-poverty incidence H of 37.1% and 28.9%, respectively; and intensity A of 45.3% and 43.8%. These are official aggregate benchmarks computed from EHCVM, useful for external plausibility checks and reproducing the published MPI methodology. They are not microdata and must never be appended as household-level rows or treated as independent validation data. The INSEED reports page also lists the 2018–2019 poverty-synthesis note and the 2021–2022 EHCVM-2 results context: https://inseed.tg/rapports-danalyse/.
+
 ## 3. Global Findex 2025 — Togo 2024
 
 - Individual-level catalogue: https://microdata.worldbank.org/catalog/7986
