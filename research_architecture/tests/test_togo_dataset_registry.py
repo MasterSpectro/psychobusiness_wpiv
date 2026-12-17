@@ -57,6 +57,21 @@ class TogoDatasetRegistryTests(unittest.TestCase):
         self.assertIn("two seasonal waves", limitations)
         self.assertIn("cohort panel", limitations)
 
+    def test_ehcvm_weight_roles_are_not_conflated(self):
+        baseline = self.by_id["ehcvm_togo_2018_2019_v03"]["weight_roles"]
+        followup = self.by_id["ehcvm_togo_2021_2022_v02"]["weight_roles"]
+        self.assertEqual(
+            baseline["household_level_weight"]["file"], "ehcvm_welfare_tgo2018"
+        )
+        self.assertEqual(
+            baseline["cluster_level_weight"]["file"], "ehcvm_ponderations_tgo2018"
+        )
+        self.assertFalse(baseline["cluster_weight_broadcast_to_households"])
+        self.assertEqual(
+            followup["household_level_weight"]["field"], "poids"
+        )
+        self.assertFalse(followup["panel_weight_adjustment_verified"])
+
     def test_global_findex_is_separate_from_ehcvm(self):
         item = self.by_id["global_findex_togo_2024"]
         self.assertIn("/catalog/7986", item["metadata_url"])
