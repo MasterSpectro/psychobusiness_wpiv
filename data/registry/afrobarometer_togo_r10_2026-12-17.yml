@@ -148,6 +148,53 @@ variables:
     role: "official_computed_indicator"
     construct: "categorical Lived Poverty Index"
     status: "must verify against released computed variable"
+  - name: "Q1"
+    role: "baseline_control"
+    construct: "respondent age in years"
+    scale: "continuous"
+    valid_min: 18
+    special_values: [-1, 998, 999]
+    status: "codebook-questionnaire matched; raw values pending audit"
+  - name: "Q94A"
+    role: "baseline_control"
+    construct: "employment and job-search status"
+    scale: "categorical"
+    substantive_values: [0, 1, 2, 3]
+    special_values: [-1, 8, 9]
+    status: "codebook-questionnaire matched; raw values pending audit"
+  - name: "Q94B"
+    role: "baseline_control"
+    construct: "main occupation"
+    scale: "nominal"
+    substantive_values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 9995]
+    special_values: [-1, 9998, 9999]
+    status: "codebook-questionnaire matched; raw values pending audit"
+  - name: "Q96"
+    role: "baseline_control"
+    construct: "highest education level"
+    scale: "ordinal"
+    substantive_values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    special_values: [-1, 98, 99]
+    status: "codebook-questionnaire matched; raw values pending audit"
+  - name: "Q101"
+    role: "baseline_control"
+    construct: "respondent sex"
+    scale: "nominal"
+    substantive_values: [1, 2]
+    special_values: [-1]
+    status: "codebook matched; raw values pending audit"
+  - name: "REGION"
+    role: "design_stratification_dimension"
+    construct: "administrative region"
+    scale: "nominal"
+    substantive_values: [1140, 1141, 1142, 1143, 1144, 1145]
+    status: "documented design dimension; exact stratum construction pending confirmation"
+  - name: "URBRUR"
+    role: "design_stratification_dimension"
+    construct: "urban-rural residence"
+    scale: "nominal"
+    substantive_values: [1, 2]
+    status: "documented design dimension; exact stratum construction pending confirmation"
 integrity:
   raw_data_present_in_library: false
   raw_data_downloaded_to_execution_environment: false
