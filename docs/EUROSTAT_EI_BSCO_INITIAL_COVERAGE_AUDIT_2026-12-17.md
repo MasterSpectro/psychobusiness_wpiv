@@ -91,7 +91,7 @@ The separately downloaded consumer inflation package includes Q51 and Q61 quanti
 
 1. The long-run monthly core can begin as early as 1980 for some indicators and countries, but Q9 and CCI begin in 1985 at the cube-wide level.
 2. The full 32-country national overlap begins in 2016-05; the 27-EU-country overlap begins in 2005-05. Neither overlap should be called fully balanced until internal gaps are checked.
-3. Q10 and Q21 cannot be extracted from the standard monthly cube. Q10 is historical/suspended; Q21/EUI is a separate uncertainty-data module.
+3. Q10 and Q21 cannot be extracted from the standard monthly cube. Q10 is historical/suspended; Q21/CUI is a separate uncertainty-data module.
 4. The quarterly housing indicators must remain quarterly; no monthly interpolation.
 5. Q51/Q61 are EU/EA quantitative summary distributions and should be used as a separate inflation-expectations layer, not treated as respondent-level or country-level panel data.
 6. Country-specific start dates and methodological breaks must be preserved in all rolling-origin forecast evaluations.
