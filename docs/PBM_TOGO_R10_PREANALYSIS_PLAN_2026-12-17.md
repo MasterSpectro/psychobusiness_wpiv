@@ -47,10 +47,12 @@ Variables candidates documentées :
 - `Q101` sexe ;
 - `Q96` niveau d'instruction (ordinal, catégories 0–9) ;
 - `Q94A` statut d'emploi/recherche d'emploi ;
-- `Q94B` activité principale/occupation ;
-- `REGION` et `URBRUR` pour les différences de contexte territorial.
+- `REGION` et `URBRUR` pour le contexte territorial ;
+- `Q91A` emplacement des toilettes/latrine et `Q93A` raccordement au réseau électrique, comme contrôles principaux d'infrastructure du ménage.
 
-Q94A est le contrôle principal d'emploi. Q94B est une sensibilité d'occupation : ne pas forcer simultanément les deux dans toutes les spécifications, car leurs univers et catégories sont partiellement imbriqués. Le codebook ne confirme pas encore une mesure directe de revenu monétaire du ménage ; le benchmark B1 doit être qualifié de référence socio-économique tant qu'un tel indicateur ou un proxy d'actifs n'est pas authentifié.
+Q94A est le contrôle principal d'emploi. Q94B est une sensibilité d'occupation : ne pas forcer simultanément les deux dans toutes les spécifications, car leurs univers et catégories sont partiellement imbriqués. Q91B (emplacement de l'eau) et Q92 (source principale d'eau) sont des sensibilités matérielles nominales/ordinales ; Q93B est conditionnel au raccordement Q93A et ne sera analysé que parmi les ménages raccordés. Q93C est une sensibilité sur l'existence d'une autre source d'électricité.
+
+Aucune mesure directe de revenu monétaire du ménage n'est confirmée dans ce noyau. B1 est donc une référence socio-économique et d'infrastructure observée, pas un modèle complet de revenu/ richesse.
 
 ### 3.4 Codes spéciaux
 
@@ -63,7 +65,7 @@ Les comparaisons seront faites sur le même échantillon complet admissible pour
 | Modèle | Spécification | Rôle |
 |---|---|---|
 | B0 | Modèle nul / distribution marginale de Q6 | Référence de fréquence |
-| B1 | Q1 + Q101 + Q96 + Q94A + REGION + URBRUR | Référence socio-économique |
+| B1 | Q1 + Q101 + Q96 + Q94A + REGION + URBRUR + Q91A + Q93A | Référence socio-économique et infrastructure du ménage |
 | P1 | B1 + Q4A + Q5A | Valeur ajoutée des perceptions macroéconomiques |
 | P2 | B1 + LivedPoverty | Valeur ajoutée de l'expérience matérielle |
 | P3 | B1 + Q4A + Q5A + LivedPoverty | Modèle augmenté complet |
@@ -149,4 +151,11 @@ Chaque institution est traitée comme un indicateur distinct. Un facteur génér
 P4 et P5 sont estimés séparément avant toute spécification combinée. Les analyses ne démontrent pas de médiation, de causalité institutionnelle ou d'effet sur l'économie réelle. Les blocs psychosociaux doivent être comparés à B1 sur un échantillon identique ; les pertes d'effectifs dues aux NSP sont rapportées.
 
 **Aucune hypothèse primaire n'est ajoutée après inspection des fréquences.** Ces variables restent des extensions exploratoires préspécifiées dans cette version du protocole, et leur statut est conservé dans les rapports.
+
+
+## 11. Conditions matérielles du ménage — version 0.3
+
+Le benchmark B1 inclut désormais Q91A (emplacement des toilettes/latrine) et Q93A (raccordement au réseau CEET) comme contrôles principaux d'infrastructure. Le modèle P2 ajoute le LPI à cette référence enrichie afin de tester si l'expérience de privation apporte une information distincte des infrastructures observées.
+
+Q91B et Q92 sont des sensibilités sur l'accès à l'eau ; Q93B est strictement conditionnel à Q93A et doit être analysé parmi les seuls ménages raccordés ; Q93C est une sensibilité sur les sources d'électricité alternatives. Les codes « non applicable » de Q93B/Q93C ne doivent pas être assimilés à des non-réponses ordinaires.
 
