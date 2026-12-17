@@ -207,7 +207,7 @@ Aucune estimation ne doit commencer avant :
 ## Sources méthodologiques officielles
 
 - European Commission, *Methodological Concepts — Business and Consumer Surveys* : https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/methodology-business-and-consumer-surveys/methodological-concepts_en
-- European Commission, *User Guide to the Joint Harmonised EU Programme of Business and Consumer Surveys* (édition consultée : mars 2026) : https://economy-finance.ec.europa.eu/system/files/2026-03/user_guide_bcs_en.pdf
+- European Commission, *User Guide to the Joint Harmonised EU Programme of Business and Consumer Surveys* (édition consultée : mars 2026) : https://economy-finance.ec.europa.eu/document/download/426aefda-4888-42e7-ac02-1ac85f979b3d_en?filename=bcs_user_guide_Mar_26.pdf
 - Eurostat, *Business and consumer surveys (ei_bcs) — metadata* : https://ec.europa.eu/eurostat/cache/metadata/en/ei_bcs_esms.htm
 - European Commission, *A revised Consumer Confidence Indicator* : https://economy-finance.ec.europa.eu/system/files/2022-12/new_cci_en.pdf
 - European Commission, *European Economic Forecast — Autumn 2021*, section sur le nouvel indicateur d'incertitude : https://economy-finance.ec.europa.eu/system/files/2021-11/ecfin_forecast_autumn_2021_box-1-2-1_en.pdf
