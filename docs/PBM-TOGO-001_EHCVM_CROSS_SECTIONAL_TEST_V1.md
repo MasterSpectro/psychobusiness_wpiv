@@ -116,3 +116,70 @@ Le test sera considéré comme une première étude empirique locale, non comme 
 - [Dictionnaire du fichier individuel](https://microdata.worldbank.org/catalog/6279/data-dictionary/F52).
 - [Dictionnaire du fichier de bien-être](https://microdata.worldbank.org/catalog/6279/data-dictionary/F57).
 - World Bank Microdata Library / INSEED. [EHCVM Togo 2018–2019 — catalogue](https://microdata.worldbank.org/catalog/4298).
+
+
+## 10. Amendement méthodologique — unité d'analyse, contenu des construits et validation
+
+**Statut :** amendement pré-analytique du 17 décembre 2026. Il précise les conditions de validité sans lever les blocages documentaires ni autoriser l'analyse des microdonnées.
+
+### 10.1. Unité d'analyse et répondant sélectionné
+
+La cible candidate `pcexp` est un indicateur de bien-être au niveau du ménage, tandis que les réponses du module subjectif sont fournies par la personne sélectionnée pour la section, repérée par `s20q00`. Le répondant ne doit pas être assimilé au chef de ménage ni à un répondant collectif représentant automatiquement tous les adultes.
+
+Avant fusion :
+1. établir, à partir des questionnaires et dictionnaires, si `s20q00` est un numéro individuel de roster et comment il se relie à la clé individuelle officielle ;
+2. vérifier que chaque ménage possède au plus une réponse valide pour le module, que la sélection aléatoire a été respectée et que les ménages sans répondant admissible sont décrits ;
+3. vérifier les clés ménage entre module subjectif et fichier welfare, sans jointure sur une clé seulement supposée ;
+4. conserver séparément les caractéristiques du chef de ménage et celles du répondant sélectionné ; inclure les caractéristiques du répondant comme contrôles de composition lorsque leur disponibilité est confirmée.
+
+L'estimand primaire est la prédiction de l'indicateur de bien-être du ménage à partir des réponses du répondant sélectionné dans ce ménage. Le poids ménage officiel est le candidat pour les métriques de population de ménages. Ne pas multiplier ou ajuster ce poids par la taille du ménage sans changer explicitement l'estimand vers une population d'individus et documenter la probabilité de sélection du répondant. Les poids d'ajustement des modèles et les poids d'évaluation doivent être distingués.
+
+### 10.2. Séparation des construits subjectifs
+
+Les six questions ne forment pas une seule échelle psychologique. La hiérarchie confirmatoire proposée est désormais :
+
+- **S1 — auto-évaluation économique du ménage :** `s20aq02`. C'est le test primaire, mais son contenu (« niveau de vie compte tenu du revenu ») peut recouvrir conceptuellement la mesure objective de consommation. Un gain prédictif sera interprété comme information déclarative complémentaire, pas comme preuve d'un mécanisme psychologique.
+- **S2 — comparaison sociale :** `s20aq03` et `s20aq04`, testés d'abord séparément puis conjointement. Leur référence sociale différente doit être préservée.
+- **S3 — position subjective de bien-être :** `s20aq05`, analysée comme item ordinal selon les modalités exactes du questionnaire.
+- **S4 — seuil monétaire jugé nécessaire :** `s20aq06`, analysé séparément avec unité, période, valeurs extrêmes et cohérence monétaire vérifiées ; aucune winsorisation globale ne sera décidée après lecture des résultats.
+- **S0 — perception de la pauvreté du pays :** `s20aq01`, dimension macro-subjective distincte ; secondaire exploratoire, pas composante de l'échelle de perception du ménage.
+
+Le modèle de référence B1 est comparé à B1+S1 ; ensuite seulement, les ajouts S2, S3 et S4 sont évalués dans un ordre préspécifié. S0 est ajouté séparément comme extension. Le regroupement en facteur latent ou score composite est interdit dans l'analyse primaire ; une éventuelle analyse psychométrique est un chantier distinct et devra tester structure dimensionnelle, invariance et fiabilité avant tout score.
+
+### 10.3. Contrôle du recouvrement avec la cible
+
+La relation entre `s20aq02` et `pcexp` peut refléter une proximité de contenu, une information sur les ressources, une erreur de mesure ou une combinaison de ces mécanismes. Trois analyses sont à distinguer :
+1. **validité convergente descriptive :** association de l'item avec `pcexp`, sans interprétation causale ;
+2. **validité prédictive incrémentale :** gain hors échantillon par rapport à B1 sur ménages et partitions identiques ;
+3. **robustesse de contenu :** comparer les résultats avec une cible alternative admissible seulement si une définition officielle indépendante et non tautologique est disponible.
+
+Les variables qui entrent dans la construction de `pcexp` (`dali`, `dnal`, `dtot`, déflateurs, seuils et dérivés) restent exclues des prédicteurs primaires. Les variables de taille et d'équivalence adulte ne sont retenues que si leur rôle n'introduit pas de dépendance mécanique avec la formule officielle de la cible.
+
+### 10.4. Validation par grappes : prérequis du plan de sondage
+
+La validation par grappes doit être stratifiée selon les strates officielles et grouper toutes les observations d'une même PSU dans le même pli. Or, le champ officiel de strate et les spécifications de variance ne sont pas encore authentifiés dans les documents consultés. Par conséquent :
+- ne pas inférer les strates de `region × milieu`, de `vague` ou d'une variable du fichier de prix ;
+- ne pas lancer la validation confirmatoire par grappes tant que PSU, strates, poids et unité de chaque fichier ne sont pas réconciliés ;
+- une validation groupée non stratifiée peut être utilisée uniquement comme diagnostic exploratoire clairement étiqueté, si le nombre de grappes et les déséquilibres le permettent ;
+- les intervalles de différences appariées doivent utiliser un rééchantillonnage de PSU respectant les strates et le plan réellement documentés. Si ce plan ne peut être reproduit, rapporter la limite et ne pas présenter les intervalles naïfs comme design-based.
+
+Toutes les opérations de sélection de variables, imputation, encodage, normalisation, transformation, réduction de dimension et réglage sont apprises à l'intérieur des plis d'entraînement. Les modèles concurrents partagent exactement les mêmes ménages de test et le même traitement des données manquantes.
+
+### 10.5. Portée prédictive et terminologie
+
+Même si le test réussit, il s'agit d'une **généralisation prédictive transversale entre ménages d'une même enquête**, pas d'une prévision temporelle. Les expressions « prévoir à 1–3 ans », « anticiper l'évolution future » ou « prédire la trajectoire d'un ménage » sont interdites pour ce test. Il ne mesure pas non plus un effet causal de la perception sur la consommation.
+
+Les conclusions doivent préciser la population, le millésime, la cible, les items, le schéma de validation, les pondérations, les limites de mesure et l'incertitude. Un résultat nul ou négatif est un résultat scientifique à conserver.
+
+### 10.6. Critères de gel du pré-enregistrement
+
+Le protocole ne peut être gelé qu'après :
+1. accès autorisé aux fichiers et documentation technique complète ;
+2. confirmation de la formule, de l'unité et de l'échelle de `pcexp` ;
+3. confirmation de l'unité et de la clé de `s20q00` ;
+4. audit de jointure et du répondant sélectionné ;
+5. authentification des PSU, strates, poids et règles de variance ;
+6. définition des variables B1, des règles de données manquantes et de la métrique primaire ;
+7. définition d'un seuil d'importance pratique fondé sur une justification externe ou une analyse de décision, et non choisi après observation des gains.
+
+**Décision actuelle :** PBM-TOGO-001 demeure un protocole de faisabilité. Aucun résultat empirique, aucune preuve de gain prédictif et aucune validation de Psychobusiness ne sont revendiqués.
