@@ -115,3 +115,11 @@ Le questionnaire français et le codebook Togo R10 ont été inspectés. Le cros
 La page officielle Afrobarometer confirme la disponibilité du fichier pays en SAV et CSV : https://www.afrobarometer.org/survey-resource/togo-round-10-data-2024/. Les liens directs ont été enregistrés dans le registre. Le téléchargement n'a pas abouti dans l'environnement d'exécution (limitation réseau) ; aucun fichier microdonnées brut n'est donc disponible localement. Le prochain calcul empirique sur Togo reste bloqué jusqu'à l'obtention de ce fichier et de ses métadonnées exactes.
 
 Le questionnaire/codebook permettent déjà de définir Q6 comme anticipation subjective ordinale à 12 mois, Q4A/Q5A comme items d'évaluation macroéconomique distincts, et Q7A–Q7E/LPI comme mesures d'expériences matérielles. Le pilote reste transversal : pas de prédiction temporelle, pas de causalité. L'identifiant PSU doit être authentifié ; il ne sera pas reconstruit depuis les variables administratives.
+
+## Togo R10 — crosswalk B1 et audit logiciel (17 décembre 2026)
+
+Le crosswalk est étendu aux contrôles de référence documentés : âge Q1, sexe Q101, instruction Q96, statut d'emploi Q94A, occupation Q94B, région REGION et milieu URBRUR. Le modèle de référence B1 doit conserver les variables dans leur nature et leur granularité natives ; aucune variable de revenu monétaire direct n'est encore confirmée dans le noyau de contrôle.
+
+Le script `scripts/afrobarometer_togo_r10_audit.py` et ses tests dédiés sont enregistrés. Ils séparent les domaines de réponse et les codes spéciaux par variable, notamment le fait que les codes 8/9 sont des non-réponses pour certains items mais des réponses substantielles pour Q96 et Q94B. Le script interdit de considérer la seule présence de champs PSU/strates/poids comme une validation du plan.
+
+Le workflow GitHub Actions `.github/workflows/afrobarometer-togo-r10-audit.yml` a été créé pour récupérer temporairement le CSV officiel et publier un rapport agrégé sans microdonnées. Aucun run CI concluant n'a été observé dans les vérifications disponibles ; l'exécution réelle du téléchargement et des tests reste donc non vérifiée.
