@@ -505,3 +505,16 @@ Le chapitre 19 du livre distingue maintenant explicitement CES microdonnées et 
 
 Workflow #50015767616 : succès. Le manuscrit assemblé compte désormais 19 108 mots, 6 parties, 30 chapitres et 2 annexes. L'audit reste `passed_structural_only` ; la revue scientifique, la vérification factuelle complète, les droits et la relecture bibliographique demeurent en attente.
 
+
+
+### Découverte critique — comparabilité des distributions BCS (17 décembre 2026)
+
+L'examen des feuilles INFO officielles a identifié des ruptures qui touchent directement les parts détaillées Q2/Q9 : Allemagne/Finlande (mai 2019), Suède (novembre 2020), Roumanie (avril 2024), Espagne (mai 2025), Estonie (mai 2026) et rupture potentielle des parts polonaises en janvier 2018. Des changements de mode liés au COVID-19 et des révisions de pondérations s'ajoutent à ces événements. Dans plusieurs cas, les soldes agrégés ont été corrigés mais pas les parts détaillées.
+
+- Création du registre : `docs/BCS_EU_Q2_Q9_BREAK_REGISTER_2026-12-17.md`.
+- Mise à jour du rapport d'audit et du plan d'analyse BCS.
+- La série de 503 mois est techniquement complète, mais sa comparabilité distributionnelle n'est pas établie.
+- **Décision :** le test prédictif confirmatoire BCS M0–M2 est suspendu. Une variable muette ne suffit pas à corriger les changements de distribution.
+- Les données originales pré-restauration et périodes de chevauchement sont annoncées disponibles sur demande auprès de ECFIN-BCS-MAIL@ec.europa.eu. Aucune demande n'a été envoyée ; une approbation de l'auteur est nécessaire avant toute communication en son nom.
+- Cette limite concerne la source BCS et non l'ensemble de Psychobusiness. Les travaux CES, le logiciel et le livre continuent.
+
