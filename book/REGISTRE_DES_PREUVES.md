@@ -13,7 +13,7 @@ Ce tableau prévaut pour l'état présent du programme. Les sections historiques
 | G1 — Fondements | En cours | Cadre interdisciplinaire et hypothèses réfutables présents | Revue de littérature systématique et avis externes |
 | G2 — Mathématiques | En cours | Définitions et formalisation PPM V2, contre-exemples et DGP | Revue indépendante des preuves et domaines de validité |
 | G3 — Logiciel | Avancé | Runs 49941042049 et 49941294289 réussis ; contrats EHCVM/Global Findex et validateur de cohorte testés | Tests logiciels ne démontrent pas les hypothèses scientifiques |
-| G4 — Simulations | Avancé, non clos | Benchmark PPM 30 graines et Monte-Carlo 100 graines exécutés dans le run 49941042049 | Validité externe des DGP et scénarios adversariaux à examiner |
+| G4 — Simulations | Avancé, non clos | Run 49941042049 : benchmark 30 graines et Monte-Carlo 100 graines ; sous DGP nul, sélection psychologique group-lasso 0,956 / 0,789 / 0,067 selon la pénalité ; M3 ne gagne pas en moyenne sous nul ou mesure bruitée | Compromis faux positifs/stabilité, validité externe des DGP et scénarios adversariaux à examiner |
 | G5 — Empirique indépendant | Non satisfait | Afrobarometer R10 audité descriptivement ; EHCVM et Global Findex documentés | Pas encore d'analyse prédictive longitudinale réelle indépendante |
 | G6 — Afrobarometer design-based | Bloqué | CSV/SAV audités, LPI reproduit | PSU/strates/variance authentifiées manquantes dans les exports |
 | G7 — Synthèse et revue externe | Non satisfait | Manuscrit structurellement assemblé et audit de preuves disponible | Réplication indépendante, relecture scientifique, droits et édition |
