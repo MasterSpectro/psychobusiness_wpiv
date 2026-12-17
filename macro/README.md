@@ -41,3 +41,19 @@ The CES readers select and normalize variable names case-insensitively because s
 
 ## Confirmatory gate
 Do not freeze the macro protocol until (i) all four Eurostat datasets and SDMX structures have been downloaded and validated, (ii) CES input audits and aggregates have been generated, (iii) the joined panel has passed coverage/flag/duplicate checks, (iv) power simulations and model benchmarks have been completed, and (v) the temporal evaluation design is frozen.
+
+
+## Separate aggregate BCS distributional study
+
+The official Commission response-share workbook provides monthly EU and euro-area aggregates for the main consumer questions, but its INFO sheet states that the detailed response-share series are not available at country level. Therefore these shares must not be joined to the eleven-country CES panel as if they were country-month psychological measures.
+
+A separate EU-aggregate study is being prepared:
+- **Primary geography:** EU27, mapped to Eurostat `EU27_2020`.
+- **Candidate BCS constructs:** full response distributions for consumer Q2 (expected household financial situation) and Q9 (planned major purchases), with six response categories (++, +, =, −, −−, don't know).
+- **Potential distributional summaries:** Shannon entropy, ordinal dispersion conditional on substantive responses, extreme-response share, and don't-know share. No polarization index is assumed.
+- **Economic outcome candidate:** monthly retail trade volume, NACE G47, Eurostat `sts_trtu_m`.
+- **Conventional benchmarks:** target lags, HICP, unemployment and the official consumer-confidence indicator.
+- **Interpretation:** aggregate population-response distributions only; no individual-level inference and no causal claim.
+- **Time integrity:** BCS response shares are non-seasonally adjusted; month-of-year controls or a pre-specified seasonal treatment are required. Latest revised Eurostat values are not historical vintages, so backtests are pseudo-real-time unless archived vintages are obtained.
+
+The downloader retains the eleven country geographies for the CES country-month work and adds EU27_2020 as an aggregate geography. The BCS aggregate study remains exploratory until the workbook extraction, date alignment, historical breaks, publication lags, and common-sample audit are complete.
