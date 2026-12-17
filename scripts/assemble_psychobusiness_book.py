@@ -51,9 +51,9 @@ def main() -> None:
     bibliography = bibliography_path.read_text(encoding="utf-8").strip()
     toc.append("Bibliographie générale")
 
-    front_matter = """# Psychobusiness
+    front_matter = """# PSYCHOBUSINESS — Science des connaissances, perceptions et anticipations économiques
 
-## Cadre empirique pour l'étude des relations entre perceptions, connaissances, confiance et anticipations économiques
+## Fondements théoriques, méthodes empiriques et programme de validation
 
 **Auteur : Tété Etonam Kondo (T.E. KONDO)**
 
