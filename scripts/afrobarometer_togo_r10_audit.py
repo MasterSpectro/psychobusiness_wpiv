@@ -154,7 +154,9 @@ def build_report(
     design_candidates = identify_design_candidates(columns, labels)
     explicit_fields = [psu_var, *(strata_vars or []), weight_var]
     explicit_missing = [field for field in explicit_fields if field and normalize_name(field) not in lookup]
-    design_ready = bool(psu_var and strata_vars and weight_var and not explicit_missing)
+    field_names_present = bool(psu_var and strata_vars and weight_var and not explicit_missing)
+    # Field presence alone never proves that the supplied IDs match the sample design.
+    design_ready = False
     weights: dict[str, Any] = {}
     for name in WEIGHT_NAMES:
         actual = lookup.get(name.lower())
@@ -177,9 +179,10 @@ def build_report(
             "strata_variables": strata_vars or [],
             "weight_variable": weight_var,
             "missing_explicit_fields": explicit_missing,
+            "field_names_present": field_names_present,
             "identifiers_verified_from_producer_documentation": False,
             "design_based_ready": design_ready,
-            "note": "This audit does not validate the design specification or estimate survey models. A named PSU must be confirmed against the official metadata/manual.",
+            "note": "This audit never certifies design readiness. Field names must be verified against the official metadata/manual and the design specification approved before any design-based inference.",
         },
         "privacy": {
             "respondent_level_rows_exported": False,
