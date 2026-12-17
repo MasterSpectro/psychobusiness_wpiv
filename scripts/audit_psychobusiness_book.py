@@ -35,6 +35,35 @@ def main() -> None:
     if chapter_numbers != expected_numbers:
         raise SystemExit(f"Expected chapters 1–30 in order; found {chapter_numbers}")
 
+    # Numeric subsection headings must belong to the chapter currently in scope.
+    current_chapter = None
+    last_subsection = {}
+    misplaced = []
+    for line_number, line in enumerate(text.splitlines(), start=1):
+        chapter_match = re.match(r"^## Chapitre (\d+)\s+—", line)
+        if chapter_match:
+            current_chapter = int(chapter_match.group(1))
+            last_subsection.setdefault(current_chapter, 0)
+            continue
+        subsection_match = re.match(r"^### (\d+)\.(\d+)\b", line)
+        if subsection_match:
+            declared_chapter = int(subsection_match.group(1))
+            subsection_number = int(subsection_match.group(2))
+            if current_chapter != declared_chapter:
+                misplaced.append(
+                    f"line {line_number}: subsection {declared_chapter}.{subsection_number} "
+                    f"appears under chapter {current_chapter}"
+                )
+            previous = last_subsection.get(declared_chapter, 0)
+            if subsection_number <= previous:
+                misplaced.append(
+                    f"line {line_number}: subsection {declared_chapter}.{subsection_number} "
+                    "is duplicated or out of order"
+                )
+            last_subsection[declared_chapter] = subsection_number
+    if misplaced:
+        raise SystemExit("Misplaced or unordered subsections: " + "; ".join(misplaced))
+
     appendices = re.findall(r"^## Annexe ([A-Z])\s+—\s+(.+)$", text, flags=re.M)
     if [letter for letter, _ in appendices] != ["A", "B"]:
         raise SystemExit(f"Expected appendices A and B; found {appendices}")
@@ -63,7 +92,7 @@ def main() -> None:
         raise SystemExit("Sandbox link found in manuscript")
 
     report = {
-        "status": "passed",
+        "status": "passed_structural_only",
         "parts": len(parts),
         "chapters": len(headings),
         "appendices": len(appendices),
@@ -71,6 +100,9 @@ def main() -> None:
         "bibliography": True,
         "editorial_placeholders": 0,
         "old_repository_links": 0,
+        "scientific_review": "pending",
+        "bibliography_fulltext_review": "pending",
+        "publication_rights": "pending",
         "note": "Structural checks do not certify scientific validity, factual accuracy, or publication rights.",
     }
     output = BOOK / "BOOK_AUDIT_REPORT.json"
