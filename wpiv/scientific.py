@@ -40,22 +40,31 @@ def effective_sample_size(weights):
     return total * total / squared if squared > 0 else 0.0
 
 
+def _validated_tolerance(tolerance):
+    value = _finite_float(tolerance, "tolerance")
+    if value < 0:
+        raise ValueError("tolerance must be finite and non-negative")
+    return value
+
+
 def valid_probability_row(row, probability_columns, tolerance=0.0002):
     """Validate one CES points vector on its native 0-100 scale."""
-    if not math.isfinite(float(tolerance)) or tolerance < 0:
-        raise ValueError("tolerance must be finite and non-negative")
+    tolerance = _validated_tolerance(tolerance)
+    if not probability_columns:
+        return False
     try:
         values = [_finite_float(row[c], f"probability {c}") / 100.0
                   for c in probability_columns]
     except (KeyError, TypeError, ValueError, OverflowError):
         return False
-    return bool(values) and all(0 <= v <= 1 for v in values) and abs(sum(values) - 1.0) <= tolerance
+    return all(0 <= v <= 1 for v in values) and abs(sum(values) - 1.0) <= tolerance
 
 
 def filter_probability_rows(rows, probability_columns, tolerance=0.0002):
     """Return valid rows and a reason-count journal; never silently repair rows."""
-    if not math.isfinite(float(tolerance)) or tolerance < 0:
-        raise ValueError("tolerance must be finite and non-negative")
+    tolerance = _validated_tolerance(tolerance)
+    if not probability_columns:
+        raise ValueError("at least one probability column is required")
     valid, excluded = [], {}
 
     def reject(reason):
@@ -63,19 +72,26 @@ def filter_probability_rows(rows, probability_columns, tolerance=0.0002):
 
     for row in rows:
         try:
-            values = [_finite_float(row[c], f"probability {c}") / 100.0
-                      for c in probability_columns]
-        except (KeyError, TypeError, ValueError, OverflowError):
+            raw_values = [row[c] for c in probability_columns]
+        except (KeyError, TypeError):
             reject("missing_or_non_numeric")
             continue
-        if any(not math.isfinite(v) or v < 0 or v > 1 for v in values):
+        try:
+            numeric = [float(value) for value in raw_values]
+        except (TypeError, ValueError, OverflowError):
+            reject("missing_or_non_numeric")
+            continue
+        if any(not math.isfinite(value) for value in numeric):
+            reject("non_finite")
+            continue
+        values = [value / 100.0 for value in numeric]
+        if any(value < 0 or value > 1 for value in values):
             reject("outside_0_100")
         elif abs(sum(values) - 1.0) > tolerance:
             reject("sum_not_100")
         else:
             valid.append(row)
     return valid, excluded
-
 
 def normalized_entropy(probabilities):
     """Shannon entropy normalized to [0, 1] for a finite nonnegative vector."""
