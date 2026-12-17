@@ -366,3 +366,22 @@ Rapport détaillé : `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md`. Re
 - Validation CI de ce lot en attente au moment de la création de la PR ; aucun résultat de benchmark ou de validation empirique n'est revendiqué.
 
 **Suite :** vérifier le CI, puis implémenter le réglage imbriqué à perte primaire commune, avec réglage indépendant de G, L et R et prédiction de référence nulle. Ajouter les traces des hyperparamètres, les règles déterministes d'égalité et les métriques par cible.
+
+
+## Journal d'exécution — 17 décembre 2026, lot EHCVM / PBM-TOGO-001
+
+**Branche :** `research/ehcvm-survey-design-longitudinal-pbm-v1`  
+**PR :** #47, brouillon, non fusionnée ; basée sur la PR #46.  
+**Périmètre :** audit documentaire, protocoles et note de manuscrit ; aucun microfichier traité.
+
+- Audit des pondérations 2018/19 et 2021/22 : champs `hhweight` et `poids` repérés dans des fichiers distincts ; `grappe` documentée comme PSU candidate ; strate ménage, FPC et méthode de variance non authentifiées.
+- Audit des clés : conservation de `(grappe, menage, vague)`, contrôle de `hhid), puis `(hhid, numind)`; règles spécifiques nécessaires pour les fichiers de pondération qui n'exposent pas tous les mêmes champs.
+- Audit des modalités : noms et libellés des items subjectifs documentés ; codages numériques, non-réponses et sens des catégories à vérifier sur DDI complet, labels et questionnaires des deux éditions.
+- Protocole d'attrition/pondération longitudinale rédigé ; aucun poids longitudinal estimé.
+- PBM-TOGO-001 amendé pour distinguer association explicative, gain prédictif hors échantillon et interprétation psychologique/mécanisme.
+- Note de manuscrit EHCVM créée, explicitement limitée au protocole et sans résultats.
+- Outil de chaînage durci : plus de coercition numérique des identifiants et aucun recodage sémantique de codes bruts de réponse.
+
+**Validation :** aucun statut CI disponible pour le dernier commit de cette branche au moment du journal. Les tests synthétiques précédemment réussis sur PR #46 ne valident pas les modifications de ce lot. La suite automatisée doit être vérifiée avant de déclarer le lot logiciel validé.
+
+**Limite scientifique :** la classification administrative `PanelHH`, les diagnostics simulés et les tests de code restent distincts d'un appariement validé et d'une estimation sur microdonnées. La validation empirique de PBM-TOGO-001 demeure en attente des microdonnées EHCVM autorisées, de la documentation du plan de sondage et de la validation technique de `pcexp`.
