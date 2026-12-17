@@ -29,6 +29,8 @@ VARIABLE_SPECS: dict[str, dict[str, Any]] = {
     "Q7C": {"label": "Medical-care deprivation frequency", "valid": [0, 1, 2, 3, 4]},
     "Q7D": {"label": "Cooking-fuel deprivation frequency", "valid": [0, 1, 2, 3, 4]},
     "Q7E": {"label": "Cash-income deprivation frequency", "valid": [0, 1, 2, 3, 4]},
+    "LivedPoverty": {"label": "Official continuous Lived Poverty Index", "valid_min": 0, "valid_max": 4, "special": [-1]},
+    "LivedPoverty_CAT": {"label": "Official categorical Lived Poverty Index", "valid": [0, 1, 2, 3], "special": [-1]},
     "Q94A": {"label": "Employment status and job-search status", "valid": [0, 1, 2, 3], "special": [-1, 8, 9]},
     "Q94B": {"label": "Main occupation", "valid": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 9995], "special": [-1, 9998, 9999]},
     "Q96": {"label": "Highest education level", "valid": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "special": [-1, 98, 99]},
