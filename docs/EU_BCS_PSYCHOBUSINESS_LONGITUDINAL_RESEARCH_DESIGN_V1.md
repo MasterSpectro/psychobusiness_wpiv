@@ -8,7 +8,7 @@
 
 This workstream concerns the **European Commission Joint Harmonised EU Programme of Business and Consumer Surveys (BCS)**, specifically its consumer survey. It is distinct from the **ECB Consumer Expectations Survey (ECB CES)**.
 
-The BCS programme was launched in 1961; the consumer component was introduced in 1972. The current programme covers 27 EU Member States and five candidate countries (Albania, Montenegro, North Macedonia, Serbia and Türkiye). Five harmonised surveys are conducted monthly, including the consumer survey. The Commission's March 2026 User Guide reports a nominal EU consumer sample of about 32,810 respondents per month. These programme dates do **not** imply that every country-question series is continuously available since 1972. Actual start dates, gaps, breaks and category availability must be audited per country and variable.
+The BCS programme was launched in 1961; the consumer component was introduced in 1972. The current programme covers 27 EU Member States and five candidate countries (Albania, Montenegro, North Macedonia, Serbia and Türkiye). Five harmonised surveys are conducted monthly, including the consumer survey. The Commission's March 2026 User Guide reports a nominal EU consumer sample of about 32,810 respondents per month. These programme dates do **not** imply that every country-question series is continuously available since 1972. Eurostat metadata states that BCS data are generally disseminated from **1985**, with shorter histories for some countries and surveys. The actual consumer-series start dates, gaps, breaks and category availability must still be audited per country and variable; the analytical period cannot be inferred from the programme's founding dates.
 
 The ECB CES, by contrast, is an individual-level monthly panel launched in 2020. It remains the appropriate source for linked individual expectations and within-person dynamics. The BCS provides the long-run European historical dimension.
 
@@ -93,7 +93,7 @@ Before estimation:
 - distinguish seasonally adjusted (SA) and not seasonally adjusted (NSA) series; never mix them in one model without an explicit transformation;
 - preserve original published series and derived transformations separately.
 
-The programme's 1961 start and the consumer survey's 1972 start are historical programme facts, not a guarantee of comparable 1961/1972-to-present data for every variable/country. The actual analysis window is the intersection (or explicitly modelled unbalanced panel) of verified series.
+The programme's 1961 start and the consumer survey's 1972 start are historical programme facts, not a guarantee of comparable 1961/1972-to-present data for every variable/country. The actual analysis window is the intersection (or explicitly modelled unbalanced panel) of verified series. For planning purposes, 1985 is a metadata-level general dissemination reference, not a substitute for the observed first date in each downloaded consumer series.
 
 ## 8. Country and sample comparability
 
