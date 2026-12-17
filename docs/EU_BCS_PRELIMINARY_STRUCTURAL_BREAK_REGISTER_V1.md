@@ -1,3 +1,5 @@
+> **Superseded:** this preliminary register is retained as an initial working note. The fuller register based on complete INFO/INDEX extraction is `docs/EU_BCS_STRUCTURAL_BREAK_REGISTER_V2_2026-12-17.md`.
+
 # Preliminary BCS structural-break and restoration register
 
 **Status:** documentary register, not yet exhaustive. It combines explicit notes found in the first official workbook inventory and DG ECFIN's country restoration methodology note. Each event must be linked to the exact affected series and release vintage before modelling.
