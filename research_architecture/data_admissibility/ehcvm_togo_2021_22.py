@@ -87,7 +87,7 @@ def validate_ehcvm_tables(
     required_fields = {
         "subjective": set(ID_FIELDS) | set(SUBJECTIVE_CODES) | {"s20aq06"},
         "welfare": set(ID_FIELDS) | set(NONNEGATIVE_WELFARE_FIELDS) | set(POSITIVE_WELFARE_FIELDS),
-        "weights": set(ID_FIELDS) | {"poids"},
+        "weights": set(ID_FIELDS),
     }
     missing_columns = {}
     for name, table in tables.items():
@@ -95,6 +95,8 @@ def validate_ehcvm_tables(
         missing_columns[name] = sorted(required_fields[name] - columns)
         # The official household-weight field is `poids`. `hhweight` is
         # checked only as a consistency alias when both fields are supplied.
+        if name == "weights" and "poids" not in columns:
+            missing_columns[name].append("one_of:poids")
 
     duplicate_or_missing_keys = any(
         table["duplicate_key_rows"] or table["missing_key_rows"]
