@@ -133,10 +133,6 @@ def ingest_ces_csv(
                 reject("wave_before_instrument_scope")
                 continue
             key = (respondent, wave)
-            if reject_duplicate_respondent_wave and key in seen:
-                reject("duplicate_respondent_wave")
-                continue
-            seen.add(key)
 
             raw_values = [str(raw.get(column, "")).strip() for column in probability_columns]
             weight_raw = str(raw.get(columns["weight"], "")).strip()
@@ -158,6 +154,10 @@ def ingest_ces_csv(
             if weight <= 0:
                 reject("weight_not_positive")
                 continue
+            if reject_duplicate_respondent_wave and key in seen:
+                reject("duplicate_respondent_wave")
+                continue
+            seen.add(key)
 
             normalized = {
                 "respondent_id": respondent,
