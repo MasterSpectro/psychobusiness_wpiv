@@ -40,6 +40,20 @@ Official endpoints:
 - Statistics API guide: https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api
 - SDMX 3.0 guide: https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started
 
+## 1B. Indicator-level limitation: Q21/EUI is not in the Eurostat ei_bsco_m cube
+
+The downloaded Eurostat monthly cube contains 12 indicator codes: 11 consumer survey items plus the Consumer Confidence Indicator (CCI). Its 11 survey-item codes map to the core domains: household financial situation (past/future), general economic situation (past/future), price trends (past/future), unemployment expectations, purchase climate, major-purchase intentions, saving intentions and current household financial position.
+
+**The consumer uncertainty question Q21/EUI is not one of these 12 indicator codes.** Therefore the Eurostat monthly cube cannot, by itself, supply the Q21 uncertainty predictor. Q21/EUI must be acquired from the separate DG ECFIN **Uncertainty indicators** package (currently disseminated as non-seasonally adjusted total-sector data) and inspected independently. The all-sector EUI and the consumer-sector uncertainty component must remain separate variables; only the latter is relevant to consumer-specific hypotheses.
+
+The standard Eurostat monthly cube also does not include the suppressed consumer Q10 item in its 12 current indicator positions. Historical Q10 material is separately archived by DG ECFIN through June 2024. It should be treated as a discontinued historical variable, not assumed to be part of the continuous current monthly panel.
+
+This separation creates four distinct data modules:
+1. Long-run monthly consumer core from ei_bsco_m.
+2. Quarterly housing and home-improvement intentions from ei_bsco_q.
+3. Consumer Q21/EUI from the separate DG ECFIN uncertainty package.
+4. Quantitative inflation expectation distributions and demographic detail from the consumer inflation ZIP package.
+
 ## 2. Access levels and critical limitation
 
 Three data layers must be kept distinct:
