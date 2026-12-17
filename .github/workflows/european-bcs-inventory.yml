@@ -1,6 +1,11 @@
 name: European Commission BCS source inventory
 
 on:
+  push:
+    branches:
+      - research/eu-bcs-longitudinal-psychology-v1
+    paths:
+      - '.github/workflows/european-bcs-inventory.yml'
   workflow_dispatch:
   schedule:
     - cron: "30 5 2 * *"
@@ -45,6 +50,7 @@ jobs:
           mkdir -p artifacts/bcs_raw
           declare -A URLS=(
             [consumer_total_sa]="https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_total_sa_nace2.zip"
+            [uncertainty_total_nsa]="https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/uncertainty_total_nsa_nace2.zip"
             [consumer_total_nsa]="https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_total_nsa_nace2.zip"
             [consumer_categories]="https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_subsectors_nace2.zip"
             [consumer_inflation]="https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_inflation_nace2.zip"
