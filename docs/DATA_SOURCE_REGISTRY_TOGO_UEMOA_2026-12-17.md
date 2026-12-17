@@ -25,6 +25,12 @@ EHCVM is the priority microdata source for household-level economic conditions a
 
 No empirical result is authorized merely by the existence of this metadata record. Download, file integrity checks, variable audit and design reconstruction are required first. In particular, do not hard-code a 6,100 or 6,462 sample count until the released files and their unit-level record counts have been reconciled.
 
+### Source disambiguation — supplied catalogue 6521 URL
+
+The previously supplied URL `https://microdata.worldbank.org/catalog/6521/get-microdata` is **not** the EHCVM catalogue. Catalogue 6521 identifies the *World Bank Group Country Survey 2024* for Togo (reference `TGO_2024_WBCS_v01_M`, producer: Public Opinion Research Group). It must not be treated as EHCVM data or used to populate EHCVM contracts.
+
+The correct current EHCVM Togo 2021–2022 Version 02 record is catalogue 6279, reference `TGO_2021_EHCVM-2_v02_M`, with DDI JSON at `https://microdata.worldbank.org/metadata/export/6279/json`. Keep the catalogue-6521 record only if a separate World Bank Country Survey research question is explicitly added; otherwise exclude it from the EHCVM acquisition pipeline.
+
 ## 2. INSEED — EHCVM resources and official reports
 
 - EHCVM download category: https://inseed.tg/?dlm_download_category=ehcvm
