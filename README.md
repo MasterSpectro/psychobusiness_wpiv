@@ -27,6 +27,7 @@ Le guide ECB distingue A0030 du module mensuel de celui du module trimestriel. P
 - [Vérification du dictionnaire ECB C1152](docs/ECB_CES_C1152_DICTIONARY_VERIFICATION_2026-12-17.md)
 - [Audit de la source HICP et de son calendrier](docs/HICP_OUTCOME_SOURCE_AUDIT_2026-12-17.md)
 - [Séparation test HICP primaire / micro-panel secondaire](docs/PRIMARY_HICP_VS_MICRO_PANEL_SCOPE_2026-12-17.md)
+- [Journal d'exécution autonome](docs/AUTONOMOUS_PROGRESS_LOG_2026-12-17.md)
 
 ## Ingestion HICP
 
