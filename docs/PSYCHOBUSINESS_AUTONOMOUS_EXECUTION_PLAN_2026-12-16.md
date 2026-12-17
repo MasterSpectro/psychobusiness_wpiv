@@ -400,3 +400,17 @@ Rapport détaillé : `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md`. Re
 **CI :** workflows PPM multivarié `50050999834` et contrats Psychobusiness `50050999951` déclenchés pour la PR #58. Leur statut était encore `in_progress` lors de la dernière vérification ; aucun succès n'est revendiqué à ce stade.
 
 **Portée :** durcissement logiciel sur architecture temporelle et scénarios synthétiques. Pas de résultat empirique réel, pas de preuve causale et pas de validation générale de Psychobusiness. L'évaluation EHCVM PBM-TOGO-001 reste transversale et doit conserver une validation groupée par PSU lorsque le plan de sondage sera authentifié.
+
+
+## Journal d'exécution complémentaire — 17 décembre 2026, incertitude de mesure
+
+**Branche :** `research/ppm-comparison-overlap-budget-guards-v1` ; **PR #58** reste ouverte, brouillon et non fusionnée.
+
+- Audit du module `measurement_uncertainty.py` et de son benchmark : le logiciel propose soit des covariances 3×3 indépendantes entre périodes, soit une covariance jointe 3T×3T qui peut conserver des dépendances temporelles.
+- Formalisation des hypothèses : approximation gaussienne, covariance fournie par l'appelant, borne inférieure de 0,05 pour l'écart-type psychométrique, recalcul des variables dérivées.
+- Limite identifiée et documentée : la reconstruction des retards traite une séquence homogène unique ; elle ne segmente pas automatiquement plusieurs individus/ménages ni les ruptures de séquence. Ne pas appliquer tel quel à un panel multi-unités.
+- La covariance doit être estimée à partir d'une source de fiabilité/mesure défendable (répétitions, test-retest, modèle de mesure, réplicats ou méthode d'enquête). Une covariance arbitraire ne devient pas une mesure de l'erreur réelle.
+- Le workflow PPM a été étendu pour exécuter `test_measurement_uncertainty`. Deux nouveaux workflows associés à la tête de PR #58 ont été déclenchés : PPM multivarié `50053372566` et contrats Psychobusiness `50053372733`.
+- Lors du dernier contrôle, les deux workflows étaient encore en cours. Le workflow PPM avait commencé ses tests unitaires ; le workflow contractuel était à la validation des schémas. Aucun succès final n'est revendiqué.
+
+**Portée scientifique :** le module est un stress-test conditionnel de sensibilité à l'incertitude de mesure, pas un modèle psychométrique validé, pas une estimation de fiabilité sur EHCVM et pas une preuve d'un construit Psychobusiness. La prochaine étape empirique reste l'obtention légale et l'audit des microdonnées, puis l'estimation documentée des propriétés de mesure.
