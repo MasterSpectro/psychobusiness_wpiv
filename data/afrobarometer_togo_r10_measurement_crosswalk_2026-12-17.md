@@ -151,3 +151,15 @@ Le script existant est un audit initial et doit être renforcé avant utilisatio
 Le questionnaire et le codebook établissent un noyau d'items économiques et matériels exploitables pour un pilote transversal. Le Q6 est une cible ordinale d'anticipation économique subjective ; Q4A et Q5A sont des perceptions distinctes, tandis que Q7A–Q7E et le LPI décrivent des privations matérielles vécues. Le codebook donne une documentation utile du plan et des poids, mais la clé PSU et la configuration de variance ne sont pas encore authentifiées dans le fichier microdonnées.
 
 **Décision :** poursuivre le crosswalk et la préparation analytique ; bloquer toute affirmation design-based, tout modèle confirmatoire et toute prétention prédictive jusqu'à obtention et audit des microdonnées et métadonnées exactes.
+
+## 10. Source officielle du fichier microdonnées retrouvée
+
+Après l'audit initial, la page officielle Afrobarometer du jeu Togo Round 10 a été retrouvée. Elle confirme deux liens de téléchargement, SAV et CSV, et est datée du 27 février 2026 :
+
+- Page officielle : https://www.afrobarometer.org/survey-resource/togo-round-10-data-2024/
+- CSV : https://www.afrobarometer.org/wp-content/uploads/2025/12/TOG_R10.Data_11Dec24.wtd_.final_.release_updated.13Feb25-1.csv
+- SAV : https://www.afrobarometer.org/wp-content/uploads/2025/12/TOG_R10.Data_11Dec24.wtd_.final_.release_updated.13Feb25-1.sav
+
+Le lien direct est donc connu et la donnée est publiée en accès téléchargeable par Afrobarometer. Toutefois, le téléchargement automatisé depuis cet environnement a échoué (limitation réseau/exécution), et le fichier brut n'est pas présent dans la bibliothèque. Ce n'est pas une restriction d'accès scientifique déduite du site : il s'agit d'une impossibilité technique de récupération dans cette session.
+
+Le registre machine-readable est conservé dans `data/registry/afrobarometer_togo_r10_2026-12-17.yml`. Il versionne les sources, les variables principales, leurs domaines de valeurs et les champs de plan qui restent à authentifier. Aucun microdata n'est ajouté au dépôt.
