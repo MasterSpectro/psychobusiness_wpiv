@@ -183,3 +183,33 @@ Le protocole ne peut être gelé qu'après :
 7. définition d'un seuil d'importance pratique fondé sur une justification externe ou une analyse de décision, et non choisi après observation des gains.
 
 **Décision actuelle :** PBM-TOGO-001 demeure un protocole de faisabilité. Aucun résultat empirique, aucune preuve de gain prédictif et aucune validation de Psychobusiness ne sont revendiqués.
+
+
+## 11. Vérification complémentaire des métadonnées officielles — 17 décembre 2026
+
+Une inspection directe de la Version 02 du DDI Banque mondiale a confirmé les points suivants :
+
+- Le fichier `s20a_me_tgo2021` comporte 6 462 lignes et 17 variables ; ses identifiants de ménage sont `grappe`, `menage` et `vague`.
+- `s20q00` est documenté comme la réponse à « Qui est le répondant de cette section choisi(e) de façon aléatoire ? ». Le DDI expose une variable numérique continue avec un minimum de 1 et un maximum de 16, mais ne publie pas les libellés de correspondance. Il est donc plausible qu'il s'agisse d'un numéro de personne dans le roster, mais cela n'est pas encore confirmé. Il faut comparer le questionnaire, les modalités et les identifiants du fichier individuel ; aucune jointure par `s20q00` ne sera codée avant cette vérification.
+- Le plan de sondage publié décrit deux degrés : 540 zones de dénombrement sélectionnées, puis 12 ménages par zone. Les 6 462 ménages ont été répartis en deux groupes saisonniers : 3 236 en vague 1 et 3 226 en vague 2. La documentation consultée ne suffit pas à identifier le champ exact des strates analytiques ni les détails de variance ; le statut des strates reste donc bloquant pour l'inférence design-based.
+- Le fichier welfare `ehcvm_welfare_tgo2021` contient 6 462 lignes, `hhweight` (pondération ménage), `grappe`, `menage`, `vague`, `month`, `zae`, `region`, `milieu`, `pcexp`, les agrégats de consommation et plusieurs déflateurs. La correspondance des clés doit être vérifiée sur les données autorisées, pas seulement déduite du nombre identique de lignes.
+
+### 11.1. Formule historique et précaution de millésime
+
+Le rapport technique INSEED de 2018/19 décrit l'indicateur de bien-être comme :
+
+\[
+pcexp_k = \frac{dtot_k}{hhsize_k \times def\_temp_i \times def\_spa_j}
+\]
+
+où `dtot` est la consommation annuelle totale du ménage, `hhsize` la taille du ménage, et les déflateurs temporel et spatial sont indexés par période d'enquête et zone agroécologique × milieu. Cette formule est une référence méthodologique historique pour comprendre la construction de l'indicateur. Elle ne doit pas être attribuée automatiquement au fichier 2021/22 : le DDI Version 02 expose plusieurs variantes de déflateurs, notamment `def_temp_prix2021m10`, `def_temp_cpi` et `def_temp_adj`. La formule effectivement appliquée à `pcexp` en 2021/22 doit être reproduite ou confirmée par la documentation technique de cette édition.
+
+### 11.2. Sources officielles examinées
+
+- DDI Version 02, module de pauvreté subjective : https://microdata.worldbank.org/catalog/6279/data-dictionary/F38
+- DDI Version 02, fichier de couverture et identifiants : https://microdata.worldbank.org/catalog/6279/data-dictionary/F1
+- DDI Version 02, fichier welfare : https://microdata.worldbank.org/catalog/6279/data-dictionary/F57
+- Description de l'étude et du plan de sondage : https://microdata.worldbank.org/catalog/6279/study-description
+- Rapport technique INSEED 2018/19, construction de l'indicateur de bien-être : https://phmecv.uemoa.int/index.php/publications?download=9%3Arapports-techniques-du-togo#page=9
+
+**Conséquence :** les métadonnées réduisent l'incertitude sur la structure des fichiers et le plan en grappes, mais elles ne lèvent ni le verrou d'accès aux microdonnées, ni l'incertitude sur le codage du répondant, les strates de variance et la formule exacte de `pcexp` en 2021/22.
