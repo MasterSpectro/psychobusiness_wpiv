@@ -32,6 +32,22 @@ CORE_COLUMNS = [
     "q9_entropy_six_normalized",
 ]
 
+# Event dates are taken from the official INFO sheets. They are warnings, not
+# automatic corrections to the detailed response-share distributions.
+BREAK_EVENTS = {
+    "2018-01": ["POLAND_PROVIDER_CHANGE_POTENTIAL_DISTRIBUTION_BREAK"],
+    "2019-01": ["CCI_COMPOSITION_REVISED"],
+    "2019-05": ["GERMANY_FINLAND_SHARES_NOT_REVISED"],
+    "2020-02": ["EU_AGGREGATE_REVISED_TO_EU27"],
+    "2020-04": ["COVID_SURVEY_MODE_CHANGES"],
+    "2020-11": ["SWEDEN_SHARES_NOT_REVISED"],
+    "2021-01": ["ITALY_CONSUMER_WEIGHTING_REVISED"],
+    "2024-04": ["ROMANIA_DISTRIBUTION_SHARES_NOT_RESTORED"],
+    "2024-10": ["SPAIN_CONSUMER_SURVEY_SUSPENDED"],
+    "2025-05": ["SPAIN_DISTRIBUTION_SHARES_NOT_RESTORED"],
+    "2026-05": ["ESTONIA_DISTRIBUTION_DATA_NOT_RESTORED", "CROATIA_METHOD_CHANGE_CORRECTED_VERIFY"],
+}
+
 
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -154,6 +170,13 @@ def build_panel(features_path: Path, uncertainty_path: Path, macro_dir: Path, ou
         macro_audit[value_name] = audit
 
     panel["month_of_year"] = pd.PeriodIndex(panel["month"], freq="M").month
+    panel["bcs_break_event_flags"] = panel["month"].map(
+        lambda month: ";".join(BREAK_EVENTS.get(month, []))
+    )
+    panel["annual_aggregate_weight_update"] = panel["month"].map(
+        lambda month: str(month).endswith("-01") and int(str(month)[:4]) >= 2007
+    )
+    panel["bcs_distribution_admissibility"] = "exploratory_only_pending_break_resolution"
     panel = panel.sort_values("month").reset_index(drop=True)
     common = panel.dropna(subset=CORE_COLUMNS).copy()
     uncertainty_sample = common.dropna(subset=["uncertainty_balance_raw"]).copy()
@@ -197,6 +220,10 @@ def build_panel(features_path: Path, uncertainty_path: Path, macro_dir: Path, ou
             "retail_volume_latest_available": 2,
         },
         "analysis_status": "data_alignment_only_no_forecast_lags_no_model_estimation",
+        "confirmatory_distributional_model_admissible": False,
+        "blocking_reason": "Official BCS INFO notes document unresolved or incompletely restored detailed response-share breaks; see docs/BCS_EU_Q2_Q9_BREAK_REGISTER_2026-12-17.md.",
+        "break_events": BREAK_EVENTS,
+        "annual_weight_update_flag": "January observations from 2007 onward are flagged; official notes state aggregate weights are updated annually."
         "limitations": [
             "This is an aggregate EU monthly series, not individual microdata or a country panel.",
             "The BCS response-share features are non-seasonally adjusted.",
