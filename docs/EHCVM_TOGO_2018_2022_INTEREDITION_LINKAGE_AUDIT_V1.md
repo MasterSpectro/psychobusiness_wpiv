@@ -37,6 +37,22 @@ Le fichier `s00_me_tgo2021` (6 462 observations) expose :
 
 Les fichiers agrégés 2021/22 contiennent également des identifiants de ménage et de vague. Le dictionnaire public ne suffit pas à déterminer la signification de chaque code de `PanelHH`, ni à confirmer que les identifiants anciens désignent sans ambiguïté une unité ménage stable.
 
+
+
+### 2.3. Nouvelle vérification des modalités et incohérence à résoudre
+
+La page de détail de la version 02 du dictionnaire World Bank donne pour `PanelHH` :
+- valeur 0 : « Ménage non-panel », 2 085 observations ;
+- valeur 1 : « Ménage panel », 4 377 observations.
+
+Ces nombres décrivent les cas présents dans le fichier public (6 462) ; le dépositaire avertit explicitement qu'ils ne constituent pas des estimations de population. Ils constituent une classification explicite du fichier, mais ne démontrent pas à eux seuls l'exactitude du chaînage avec 2018/19.
+
+Une vérification séparée de la page variable `s00q07e` (version 01 du dictionnaire) affiche seulement 2 077 valeurs valides : 1 941 « Oui » et 136 « Non », avec 4 385 valeurs manquantes. La variable `s00q07f1` affiche également 1 941 valeurs valides, tandis que `s00q07f2` affiche 1 941 valeurs valides. Ces effectifs ne coïncident pas avec les 4 377 cas classés `PanelHH=1`.
+
+Cette divergence ne doit pas être corrigée par hypothèse. Elle peut relever d'une différence de définition, de version de métadonnées, de disponibilité conditionnelle des réponses ou d'un problème dans la documentation publique. Il faut la résoudre sur les fichiers autorisés et les questionnaires/notes techniques avant de définir l'échantillon longitudinal. En particulier, ne pas assimiler automatiquement `PanelHH=1` à `s00q07d=1`, ni à la présence d'un identifiant ancien.
+
+**Conséquence :** le statut du panel est désormais « classification panel explicitement documentée, chaînage effectif non audité et divergence de comptage à résoudre ». Le nombre 4 377 ne doit pas être présenté comme le nombre de ménages appariés avec succès.
+
 ## 3. Schéma de chaînage candidat — non encore autorisé pour analyse
 
 La stratégie à tester sur les fichiers autorisés est :
@@ -78,7 +94,7 @@ La stratégie à tester sur les fichiers autorisés est :
 
 ## 6. Décision scientifique provisoire
 
-**Statut actuel : `LINKAGE_CANDIDATE — NOT VALIDATED`.**
+**Statut actuel : `PANEL_CLASSIFICATION_DOCUMENTED — LINKAGE_NOT_VALIDATED`.**
 
 Le chaînage 2018/19–2021/22 mérite un audit sur microdonnées, mais aucune analyse de transition ne doit être lancée avant les contrôles du tableau ci-dessus. En cas de chaînage valide, l'étude devra distinguer :
 - transitions au niveau du ménage ;
@@ -98,4 +114,4 @@ Même si le chaînage fonctionne, deux éditions seulement ne suffisent pas à �
 
 ## 8. Conclusion
 
-Les dictionnaires établissent l'existence de champs de liaison explicites en 2021/22 et des identifiants correspondants dans les fichiers 2018/19. Ils rendent un panel inter-édition plausible, sans le valider. Le passage saisonnier reste, lui, un partage de l'échantillon en deux sous-groupes. Le prochain pas scientifique est un audit de chaînage sur les microdonnées légalement accessibles, et non une estimation prématurée des transitions.
+Le dictionnaire version 02 classe 4 377 ménages comme panel, mais les variables de suivi consultées dans le dictionnaire version 01 n'ont que 1 941 identifiants anciens renseignés et 2 077 réponses sur la continuité du logement. Cette divergence doit être résolue avant de quantifier le sous-échantillon apparié. Les champs de liaison rendent un panel inter-édition plausible, sans valider l'appariement. Le passage saisonnier reste, lui, un partage de l'échantillon en deux sous-groupes. Le prochain pas scientifique est un audit de chaînage sur les microdonnées légalement accessibles, et non une estimation prématurée des transitions.
