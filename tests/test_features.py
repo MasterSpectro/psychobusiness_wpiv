@@ -53,6 +53,21 @@ class WaveFeatureTests(unittest.TestCase):
         self.assertEqual(result["n_missing_wave"], 1)
         self.assertEqual(result["features"], [])
 
+    def test_numeric_wave_sorting_and_invalid_wave_audit(self):
+        rows = [
+            {"wave": "100", "w": "1", "p1": "100"},
+            {"wave": "31", "w": "1", "p1": "100"},
+            {"wave": "4", "w": "1", "p1": "100"},
+            {"wave": "not-a-wave", "w": "1", "p1": "100"},
+        ]
+        result = build_wave_features(
+            rows, wave_column="wave", probability_columns=["p1"],
+            weight_column="w", instrument_id="C1152",
+        )
+        self.assertEqual([item["wave_id"] for item in result["features"]], [4, 31, 100])
+        self.assertEqual(result["n_invalid_wave"], 1)
+        self.assertEqual(result["n_missing_wave"], 0)
+
     def test_other_instruments_are_rejected_until_harmonisation_is_validated(self):
         with self.assertRaises(ValueError):
             build_wave_features(
