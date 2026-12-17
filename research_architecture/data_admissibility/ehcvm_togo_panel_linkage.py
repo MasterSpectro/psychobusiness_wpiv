@@ -54,14 +54,21 @@ def validate_ehcvm_cohort_linkage(
     followup_households: Iterable[Mapping],
     previously_interviewed_yes_code: int,
     previously_interviewed_no_code: int,
+    panel_household_code: int,
+    non_panel_household_code: int,
 ) -> dict:
     """Audit cross-edition panel links without exposing household identifiers.
 
     Baseline key: 2018/19 s00_me_tgo2018 (grappe, menage).
     Follow-up key: 2021/22 s00_me_tgo2021 (s00q07f1, s00q07f2).
-    Panel flag: PanelHH (1 panel, 0 non-panel), cross-checked against s00q07d.
-    The yes/no coding of s00q07d is deliberately explicit caller input.
+    PanelHH and s00q07d code mappings are explicit caller inputs because the
+    public DDI reviewed here does not expose their category labels.
     """
+    if previously_interviewed_yes_code == previously_interviewed_no_code:
+        raise ValueError("previous-interview yes/no codes must be distinct")
+    if panel_household_code == non_panel_household_code:
+        raise ValueError("PanelHH panel/non-panel codes must be distinct")
+
     baseline = list(baseline_households)
     followup = list(followup_households)
     required_baseline = {"grappe", "menage"}
@@ -101,7 +108,7 @@ def validate_ehcvm_cohort_linkage(
     for row in followup:
         flag = _code(row.get("PanelHH"))
         previous = _code(row.get("s00q07d"))
-        if flag not in {0, 1}:
+        if flag not in {panel_household_code, non_panel_household_code}:
             invalid_panel_flag_rows += 1
             continue
         if previous not in {
@@ -109,7 +116,7 @@ def validate_ehcvm_cohort_linkage(
             previously_interviewed_no_code,
         }:
             invalid_previous_interview_code_rows += 1
-        if flag == 1:
+        if flag == panel_household_code:
             panel_count += 1
             key = _key(row, "s00q07f1", "s00q07f2")
             if key is None:
@@ -118,7 +125,7 @@ def validate_ehcvm_cohort_linkage(
                 panel_link_keys.append(key)
             if previous != previously_interviewed_yes_code:
                 panel_flag_answer_mismatch_rows += 1
-        else:
+        elif flag == non_panel_household_code:
             non_panel_count += 1
             if previous == previously_interviewed_yes_code:
                 panel_flag_answer_mismatch_rows += 1
