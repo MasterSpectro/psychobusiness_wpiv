@@ -40,6 +40,24 @@ Official endpoints:
 - Statistics API guide: https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started/api
 - SDMX 3.0 guide: https://ec.europa.eu/eurostat/en/web/user-guides/data-browser/api-data-access/api-getting-started
 
+## 1C. Observed country and indicator coverage from the first Eurostat extraction
+
+The first downloaded and flattened Eurostat extraction contains 318,342 monthly observations. Indicator-level first/last dates across the 35 published geographies are:
+- 1980-01 to 2026-11: Q1–Q8, Q11 and Q12 components (exact codes and labels are in the coverage-audit document).
+- 1985-01 to 2026-11: Q9 major-purchase intentions and the composite consumer confidence indicator.
+- The earliest national series is Italy (1980-01 for several components); the 1980 start is not a general all-country start.
+- The first observed month across all indicators varies by country from 1980-01 (Italy) to 2016-05 (Albania).
+- The common date envelope for all 27 EU Member States begins in 2005-05; the common envelope for all 32 national entities begins in 2016-05. These are overlap windows, not yet certified gap-free balanced panels.
+
+The exact Eurostat code-to-question mapping is:
+- Q1/BS-FS-LY; Q2/BS-FS-NY; Q3/BS-GES-LY; Q4/BS-GES-NY;
+- Q5/BS-PT-LY; Q6/BS-PT-NY; Q7/BS-UE-NY;
+- Q8/BS-MP-PR; Q9/BS-MP-NY;
+- Q11/BS-SV-NY; Q12/BS-SFSH;
+- composite CCI/BS-CSMCI.
+
+The current monthly cube has no Q10 indicator position and no Q21/EUI position. Its quarterly companion has only Q14 (home purchase/build intention) and Q15 (home improvements); Q13 is absent from the current cube. See `docs/EUROSTAT_EI_BSCO_INITIAL_COVERAGE_AUDIT_2026-12-17.md` for the country table and observed coverage details.
+
 ## 1B. Indicator-level limitation: Q21/EUI is not in the Eurostat ei_bsco_m cube
 
 The downloaded Eurostat monthly cube contains 12 indicator codes: 11 consumer survey items plus the Consumer Confidence Indicator (CCI). Its 11 survey-item codes map to the core domains: household financial situation (past/future), general economic situation (past/future), price trends (past/future), unemployment expectations, purchase climate, major-purchase intentions, saving intentions and current household financial position.
