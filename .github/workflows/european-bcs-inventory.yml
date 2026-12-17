@@ -7,6 +7,8 @@ on:
       - ".github/workflows/european-bcs-inventory.yml"
       - "macro/download_eurostat.py"
       - "research_architecture/european_bcs/flatten_eurostat_jsonstat.py"
+      - "tests/test_macro_download.py"
+      - "tests/test_macro_features.py"
   workflow_dispatch:
   schedule:
     - cron: "30 5 2 * *"
