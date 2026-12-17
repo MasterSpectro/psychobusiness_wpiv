@@ -1,7 +1,7 @@
 # Psychobusiness — plan d'analyse préalable BCS agrégé UE
 
 **Version :** 0.1 — 17 décembre 2026  
-**Statut :** plan d'analyse exploratoire, non enregistré ; extraction et audit initial de couverture réussis ; aucune estimation de résultat n'a été réalisée.  
+**Statut :** plan d'analyse exploratoire, non enregistré ; extraction et audit initial de couverture réussis ; **estimation bloquée en attente de résolution des ruptures de comparabilité documentées**.  
 **Unité :** agrégat UE × mois.  
 **Question centrale :** les caractéristiques de la distribution des réponses des consommateurs apportent-elles une information prédictive supplémentaire sur l'évolution du commerce de détail, au-delà des fondamentaux économiques et des soldes moyens conventionnels ?
 
@@ -190,6 +190,18 @@ Les analyses suivantes seront rapportées :
 
 Les sous-périodes courtes ne seront pas utilisées pour soutenir seules une conclusion prédictive générale. Les résultats dépendant fortement d'une seule période ou d'une seule spécification seront qualifiés d'instables.
 
+### 7.1. Règle d'arrêt pour la comparabilité des parts détaillées
+
+Le registre officiel des mises à jour BCS signale que les parts détaillées de réponses n'ont pas été corrigées de manière cohérente après plusieurs changements de collecte : Allemagne/Finlande (mai 2019), Suède (novembre 2020), Roumanie (avril 2024), Espagne (mai 2025), Estonie (mai 2026) et Pologne (rupture potentielle des parts en janvier 2018). Des changements de mode liés au COVID-19 et des révisions de pondérations s'ajoutent à ces événements.
+
+Ces avertissements affectent les statistiques de distribution elles-mêmes. Une série peut être complète, sommer à 100 % et rester non comparable dans le temps. En conséquence :
+- le modèle confirmatoire M0–M2 sur l'ensemble 2000–2026 est **suspendu** ;
+- une simple variable muette de rupture ne suffit pas à déclarer les distributions comparables ;
+- les analyses descriptives avec marqueurs de rupture restent possibles, mais ne peuvent être présentées comme validation prédictive ;
+- la reprise de l'estimation exige soit des séries originales/pré-restauration et des périodes de chevauchement, soit une méthode de correction documentée et validée.
+
+La Commission indique que certaines données originales et périodes de chevauchement sont disponibles sur demande à ECFIN-BCS-MAIL@ec.europa.eu. Aucune demande externe n'a été envoyée. L'étude BCS ne reprendra pas le statut confirmatoire avant résolution de cette porte.
+
 ## 8. Hypothèses et règles de décision
 
 - **H0 :** l'ajout des entropies Q2/Q9 à M1 n'améliore pas les prévisions hors échantillon.
@@ -217,12 +229,12 @@ Aucune estimation ne doit commencer avant :
 1. [x] réussite de l'extraction automatique des parts Q2/Q9 et du solde CONS_UNC ;
 2. [x] vérification initiale des sommes, valeurs manquantes, dates, catégories et empreintes SHA-256 ;
 3. fusion exacte des séries EU BCS avec `EU27_2020` et audit des mois communs ;
-4. documentation des ruptures et changements de pondération ;
+4. résolution des ruptures de comparabilité documentées et validation des corrections/chevauchements ;
 5. [x] audit des calendriers officiels et définition d'une convention conservatrice de retards ;
 6. gel de la spécification M0–M2, des origines et des métriques ;
 7. [x] conservation d'un rapport d'audit qui distingue données, transformations, résultats et limites.
 
-**Statut au 17 décembre 2026 :** le workflow #50014509819 a réussi ; l'artefact european-bcs-empirical-inputs-50014509819 (ID 17097137057) contient les séries brutes, les structures SDMX, les parts de réponses Q2/Q9 dérivées, les entropies, les parts extrêmes, les soldes et le benchmark CONS_UNC. Les contrôles initiaux de sommes et de couverture sont réussis. Une convention conservatrice de retards est documentée à partir des calendriers officiels. La fusion mensuelle exacte avec EU27_2020 et l'audit final des ruptures et pondérations restent à terminer ; les millésimes historiques ne sont pas disponibles. Aucune estimation prédictive BCS n'est encore revendiquée.
+**Statut au 17 décembre 2026 :** le workflow #50014509819 a réussi ; l'artefact european-bcs-empirical-inputs-50014509819 (ID 17097137057) contient les séries brutes, les structures SDMX, les parts de réponses Q2/Q9 dérivées, les entropies, les parts extrêmes, les soldes et le benchmark CONS_UNC. Les contrôles initiaux de sommes et de couverture sont réussis. Une convention conservatrice de retards est documentée à partir des calendriers officiels. La fusion mensuelle exacte avec EU27_2020 reste à terminer. Le registre des ruptures a identifié plusieurs changements non corrigés au niveau des parts détaillées ; le test confirmatoire est donc bloqué jusqu'à obtention des séries originales ou d'une correction validée. Aucune estimation prédictive BCS n'est encore revendiquée.
 
 ## Sources méthodologiques officielles
 
