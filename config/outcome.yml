@@ -11,7 +11,10 @@ primary_outcome:
     unit: RCH_A
   source_scope: "Monthly HICP, ECOICOP version 2; annual rate of change."
   availability_rule: "Use the current Eurostat prc_hicp_minr series for the outcome. Preserve download timestamp, dataset update timestamp, query dimensions, observation flags and file SHA-256. For a real-time forecasting evaluation, predictors must be available at the forecast origin; target observations are used only after their release."
-  release_lag_rule: "Map each CES wave to its documented fieldwork reference month, then take the published HICP annual rate for month+12. Do not use an outcome until it has actually been published."
+  release_lag_rule: "Map monthly-module A0030 to its CES reference month using the official ECB wave calendar, then take the published HICP annual rate for month+12. Do not use an outcome until it has actually been published."
+  forecast_origin_rule: "For real-time evaluation, use the documented public release date of the exact CES microdata vintage used, not the A0030 wave month or fieldwork start date."
+  horizon_interpretation: "The target is twelve calendar months after the CES wave reference month; this is not necessarily a twelve-month operational forecast from the date the microdata became publicly available."
+  wave_mapping: "Monthly-module A0030=4 maps to 2020-04 and increments by one per monthly round. Do not apply this mapping to quarterly or topical module A0030."
   revision_policy: "Main analysis uses a frozen, documented Eurostat vintage downloaded after the target release; first-published HICP data should be retained as a sensitivity analysis when a compatible first-release series is available."
   instrument_break_policy: "The archived ECB ICP extract in data/raw/fr_hicp_annual_rate.csv ends in 2025-12 and belongs to a discontinued dataset. It is archival only and must not be silently concatenated with the replacement Eurostat prc_hicp_minr series."
 secondary_outcomes:
