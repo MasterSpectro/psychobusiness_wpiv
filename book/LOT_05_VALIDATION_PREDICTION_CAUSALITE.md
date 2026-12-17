@@ -81,6 +81,50 @@ Le protocole doit comparer un modèle démographique à un modèle ajoutant les 
 
 Le run 49725489963 a exécuté cette comparaison sur 19 272 cas complets de la vague 81, en laissant chaque pays entièrement hors de l'entraînement. Le modèle démographie + variables Psychobusiness améliore le (R^2) pondéré par rapport au modèle démographique seul pour quatre issues sur six : anticipation des prix (+0,0284), incertitude prix (+0,0215), incertitude immobilière (+0,0170) et incertitude revenus (+0,0166). Il ne l'améliore pas pour l'anticipation immobilière (−0,0021) ni l'anticipation de revenus (−0,0003). Les métriques MAE suivent une tendance comparable. Le rapport complet est `docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md`.
 
+### 22.5. Horizons de prévision : court, moyen et long terme
+
+La prévision prédictive mobilise des méthodes statistiques, probabilistes et algorithmiques pour estimer des valeurs, distributions ou événements futurs à partir d'informations historiques et actuelles. Dans Psychobusiness, elle doit tester si les mesures psychologiques apportent une information additionnelle sur des résultats économiques futurs, au-delà des références pertinentes.
+
+Les horizons doivent être explicités. À titre de convention opérationnelle, le très court terme peut couvrir les jours à 3 mois, le court terme 3 à 12 mois, le moyen terme 1 à 3 ans et le long terme les périodes supérieures à 3 ans. Des fenêtres de 5 ans ou davantage peuvent être utiles pour des phénomènes structurels, sous réserve de données et d'une validation adaptées. Ces catégories ne sont pas des normes universelles : chaque protocole doit annoncer l'horizon exact.
+
+**La fenêtre de 1 à 3 ans relève donc du moyen terme dans cette convention, et ne constitue pas une limite générale du long terme.** Un modèle validé à 12 mois ne peut pas être présenté comme validé à 5 ans sans évaluation spécifique à cet horizon.
+
+### 22.6. Prévision, projection conditionnelle et scénarios
+
+Une prévision statistique estime une cible future à partir d'informations disponibles. Une projection conditionnelle décrit ce qui se produirait sous des hypothèses spécifiées. Une prospective par scénarios explore plusieurs futurs cohérents, particulièrement lorsque les ruptures et les facteurs exogènes rendent une prévision ponctuelle fragile.
+
+Les trois exercices ont des usages différents et ne doivent pas être présentés sous une même étiquette. Un scénario ne devient pas une prévision probabiliste parce qu'il est plausible ; une projection conditionnelle ne décrit pas nécessairement le futur le plus probable.
+
+### 22.7. L'exigence de validation propre à chaque horizon
+
+Les performances doivent être calculées séparément à chaque horizon et comparées à des références adaptées. L'incertitude sur les variables exogènes et les changements de régime s'accumule généralement avec le temps. À long terme, il peut être plus honnête de publier plusieurs trajectoires conditionnelles, des plages et des sensibilités que de produire une valeur ponctuelle trop précise.
+
+Les prévisions dont la cible n'est pas encore observée restent « non évaluées ». Une simulation synthétique ou un scénario expert peut servir à explorer les mécanismes, mais ne démontre pas une capacité prédictive sur données réelles.
+
+### 22.8. Faisabilité des horizons avec les sources togolaises
+
+Les sources documentées pour le pilote togolais ont des structures différentes :
+
+- Afrobarometer Togo Round 10 est une coupe transversale. Elle permet une analyse des perceptions et une prédiction transversale hors échantillon, mais pas le suivi futur des mêmes répondants.
+- EHCVM 2018/19 et 2021/22 peuvent permettre une analyse de transition sur le sous-panel uniquement après vérification des identifiants, de l'attrition, de l'harmonisation et des poids. Les deux vagues saisonnières de l'édition 2021/22 ne sont pas des entretiens répétés des mêmes ménages.
+- Global Findex comprend des vagues répétées mais irrégulières (2011, 2014, 2017, 2021 et 2024). Elles ne forment ni une série annuelle ni un panel individuel.
+- Les séries BCEAO/INSEED peuvent soutenir des prévisions macroéconomiques si leur fréquence, leur historique, leurs dates de publication et leurs millésimes sont audités. Elles ne fournissent pas, à elles seules, une mesure psychologique.
+
+Les enquêtes existantes ne démontrent donc pas encore une capacité prédictive togolaise à 12, 24, 36 et 60 mois. La matrice de faisabilité et les critères de passage au backtest sont détaillés dans le protocole PPM Togo multi-horizons.
+
+### 22.9. La disponibilité réelle de l'information à la date de prévision
+
+La date de collecte n'est pas la date de disponibilité publique. Une réponse recueillie en novembre 2024 mais diffusée en février 2026 ne pouvait pas être utilisée dans une prévision produite en décembre 2024. Chaque prédicteur doit être accompagné de sa période de référence, de sa date de disponibilité, de sa version et, si possible, de son millésime.
+
+Le contrôle logiciel doit échouer lorsque la période de référence dépasse l'origine, que la publication est postérieure à l'origine, que la version révisée n'était pas disponible ou que la datation est inconnue. Une analyse utilisant des données révisées sans archives historiques doit être qualifiée de rétrospective ou pseudo-temps réel, pas de backtest temps réel.
+
+### 22.10. Ce que le pilote togolais ne permet pas encore d'affirmer
+
+Les données transversales peuvent démontrer une prédiction concurrente hors échantillon ; les vagues répétées peuvent tester une généralisation inter-vagues ; un panel vérifié peut étudier des transitions ; une série macro datée peut permettre une prévision temporelle. Aucun de ces résultats ne doit être automatiquement assimilé aux autres.
+
+Les horizons de 12, 24, 36 et 60 mois constituent une grille de recherche, non une performance acquise. Une seule transition entre deux éditions ne suffit pas à démontrer une capacité robuste multi-horizons. L'effet prédictif additionnel des mesures psychologiques doit être testé à chaque horizon, face aux références économiques, sur les mêmes origines et avec une information réellement disponible.
+
+
 Ce résultat constitue une preuve de transport géographique interne au dispositif CES pour certaines issues, au-delà des caractéristiques démographiques. Il n'est pas une validation indépendante, les différences de performance n'ont pas encore d'intervalles d'incertitude, et les MAM restent des approximations. Il ne valide pas directement les mesures WPIV (U_{it}) et (D_{gt}).
 
 ## Chapitre 23 — Réplications indépendantes et validation externe
@@ -198,24 +242,3 @@ Le statut scientifique le plus exact est donc celui d'un **programme interdiscip
 Le progrès ne consiste pas à accumuler des coefficients significatifs. Il consiste à réduire l'incertitude sur les concepts, à améliorer les mesures, à obtenir des résultats qui résistent à des tests plus exigeants, à découvrir les limites de transportabilité et à identifier les mécanismes causaux lorsque les données le permettent.
 
 La crédibilité future de Psychobusiness dépendra de sa capacité à publier ses résultats nuls, à corriger ses erreurs et à laisser les données contredire ses intuitions initiales.
-
-
-### 22.5. Horizons de prévision : court, moyen et long terme
-
-La prévision prédictive mobilise des méthodes statistiques, probabilistes et algorithmiques pour estimer des valeurs, distributions ou événements futurs à partir d'informations historiques et actuelles. Dans Psychobusiness, elle doit tester si les mesures psychologiques apportent une information additionnelle sur des résultats économiques futurs, au-delà des références pertinentes.
-
-Les horizons doivent être explicités. À titre de convention opérationnelle, le très court terme peut couvrir les jours à 3 mois, le court terme 3 à 12 mois, le moyen terme 1 à 3 ans et le long terme les périodes supérieures à 3 ans. Des fenêtres de 5 ans ou davantage peuvent être utiles pour des phénomènes structurels, sous réserve de données et d'une validation adaptées. Ces catégories ne sont pas des normes universelles : chaque protocole doit annoncer l'horizon exact.
-
-**La fenêtre de 1 à 3 ans relève donc du moyen terme dans cette convention, et ne constitue pas une limite générale du long terme.** Un modèle validé à 12 mois ne peut pas être présenté comme validé à 5 ans sans évaluation spécifique à cet horizon.
-
-### 22.6. Prévision, projection conditionnelle et scénarios
-
-Une prévision statistique estime une cible future à partir d'informations disponibles. Une projection conditionnelle décrit ce qui se produirait sous des hypothèses spécifiées. Une prospective par scénarios explore plusieurs futurs cohérents, particulièrement lorsque les ruptures et les facteurs exogènes rendent une prévision ponctuelle fragile.
-
-Les trois exercices ont des usages différents et ne doivent pas être présentés sous une même étiquette. Un scénario ne devient pas une prévision probabiliste parce qu'il est plausible ; une projection conditionnelle ne décrit pas nécessairement le futur le plus probable.
-
-### 22.7. L'exigence de validation propre à chaque horizon
-
-Les performances doivent être calculées séparément à chaque horizon et comparées à des références adaptées. L'incertitude sur les variables exogènes et les changements de régime s'accumule généralement avec le temps. À long terme, il peut être plus honnête de publier plusieurs trajectoires conditionnelles, des plages et des sensibilités que de produire une valeur ponctuelle trop précise.
-
-Les prévisions dont la cible n'est pas encore observée restent « non évaluées ». Une simulation synthétique ou un scénario expert peut servir à explorer les mécanismes, mais ne démontre pas une capacité prédictive sur données réelles.
