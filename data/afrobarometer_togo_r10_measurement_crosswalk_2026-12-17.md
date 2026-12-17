@@ -246,9 +246,9 @@ Les codes 8 (refus), 9 (ne sait pas/n'a jamais entendu parler) et 9994 (non dema
 
 ## 14. État d'exécution CI — transparence
 
-Deux exécutions du workflow ont été observées (runs 9 et 10) et se sont terminées en échec. La récupération des journaux de jobs a renvoyé une erreur de ressource de logs introuvable ; la cause précise de l'échec n'a donc pas pu être établie à partir des journaux disponibles. Le workflow a été modifié pour conserver désormais les journaux de tests, de téléchargement et d'audit dans un artifact de diagnostic, même en cas d'échec.
+Trois exécutions du workflow ont été observées (runs 9, 10 et 15) et se sont terminées en échec. La récupération des journaux de jobs a renvoyé une erreur de ressource de logs introuvable ; le run 15 n'a pas exposé d'artifact de diagnostic. La cause précise de l'échec n'a donc pas pu être établie à partir des éléments disponibles. Le workflow a été renforcé une seconde fois pour initialiser les diagnostics avant l'installation des dépendances et conserver les résultats de chaque étape, même en cas d'échec.
 
-Aucune exécution postérieure concluante n'a encore été confirmée. En conséquence :
+Aucune exécution postérieure concluante n'a encore été confirmée ; les dernières modifications de workflow n'ont pas produit de run observable au moment de la vérification. En conséquence :
 - les tests du script ne sont pas déclarés réussis ;
 - le téléchargement du CSV sur runner n'est pas déclaré réussi ;
 - aucun résultat empirique sur microdonnées n'est revendiqué ;
