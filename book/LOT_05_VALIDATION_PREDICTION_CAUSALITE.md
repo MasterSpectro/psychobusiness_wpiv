@@ -81,6 +81,8 @@ Le protocole doit comparer un modèle démographique à un modèle ajoutant les 
 
 Le run 49725489963 a exécuté cette comparaison sur 19 272 cas complets de la vague 81, en laissant chaque pays entièrement hors de l'entraînement. Le modèle démographie + variables Psychobusiness améliore le (R^2) pondéré par rapport au modèle démographique seul pour quatre issues sur six : anticipation des prix (+0,0284), incertitude prix (+0,0215), incertitude immobilière (+0,0170) et incertitude revenus (+0,0166). Il ne l'améliore pas pour l'anticipation immobilière (−0,0021) ni l'anticipation de revenus (−0,0003). Les métriques MAE suivent une tendance comparable. Le rapport complet est `docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md`.
 
+Ce résultat constitue une preuve de transport géographique interne au dispositif CES pour certaines issues, au-delà des caractéristiques démographiques. Il n'est pas une validation indépendante, les différences de performance n'ont pas encore d'intervalles d'incertitude, et les MAM restent des approximations. Il ne valide pas directement les mesures WPIV (U_{it}) et (D_{gt}).
+
 ### 22.5. Horizons de prévision : court, moyen et long terme
 
 La prévision prédictive mobilise des méthodes statistiques, probabilistes et algorithmiques pour estimer des valeurs, distributions ou événements futurs à partir d'informations historiques et actuelles. Dans Psychobusiness, elle doit tester si les mesures psychologiques apportent une information additionnelle sur des résultats économiques futurs, au-delà des références pertinentes.
@@ -123,9 +125,6 @@ Le contrôle logiciel doit échouer lorsque la période de référence dépasse 
 Les données transversales peuvent démontrer une prédiction concurrente hors échantillon ; les vagues répétées peuvent tester une généralisation inter-vagues ; un panel vérifié peut étudier des transitions ; une série macro datée peut permettre une prévision temporelle. Aucun de ces résultats ne doit être automatiquement assimilé aux autres.
 
 Les horizons de 12, 24, 36 et 60 mois constituent une grille de recherche, non une performance acquise. Une seule transition entre deux éditions ne suffit pas à démontrer une capacité robuste multi-horizons. L'effet prédictif additionnel des mesures psychologiques doit être testé à chaque horizon, face aux références économiques, sur les mêmes origines et avec une information réellement disponible.
-
-
-Ce résultat constitue une preuve de transport géographique interne au dispositif CES pour certaines issues, au-delà des caractéristiques démographiques. Il n'est pas une validation indépendante, les différences de performance n'ont pas encore d'intervalles d'incertitude, et les MAM restent des approximations. Il ne valide pas directement les mesures WPIV (U_{it}) et (D_{gt}).
 
 ## Chapitre 23 — Réplications indépendantes et validation externe
 
