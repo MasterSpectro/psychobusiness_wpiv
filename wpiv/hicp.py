@@ -1,13 +1,12 @@
-"""Eurostat HICP JSON-stat ingestion and strict month alignment helpers.
+"""Eurostat HICP JSON-stat ingestion and documented monthly CES alignment helpers.
 
-No CES wave-to-month inference is performed here: callers must supply a
-verified CES fieldwork reference month explicitly.
+The A0030 mapping applies only to the CES monthly module, not quarterly or
+topical files, and never infers a public microdata release date.
 """
 from __future__ import annotations
 
 import csv
 import hashlib
-import itertools
 import math
 import json
 import re
@@ -88,8 +87,8 @@ def parse_jsonstat(payload: dict) -> list[dict]:
     if times != sorted(times):
         raise ValueError("Time periods are not in chronological order")
 
-    value = payload.get("value", {})
-    status = payload.get("status", {})
+    value = payload.get("value") or {}
+    status = payload.get("status") or {}
     rows = []
     for time_position, period in enumerate(times):
         coordinates = []
@@ -134,11 +133,15 @@ def fetch_jsonstat(timeout: int = 90) -> bytes:
         return response.read()
 
 
-def archive_response(raw: bytes, output_dir: str | Path) -> dict:
+def archive_response(
+    raw: bytes, output_dir: str | Path, *, retrieved_at: datetime | None = None
+) -> dict:
     """Archive immutable raw JSON, normalized CSV and a provenance sidecar."""
     payload = json.loads(raw.decode("utf-8"))
     rows = parse_jsonstat(payload)
-    retrieved = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    retrieved_at = retrieved_at or datetime.now(timezone.utc)
+    retrieved_at = retrieved_at.astimezone(timezone.utc)
+    retrieved = retrieved_at.strftime("%Y%m%dT%H%M%SZ")
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
     stem = f"eurostat_{DATASET}_FR_M_RCH_A_TOTAL_{retrieved}"
@@ -155,7 +158,7 @@ def archive_response(raw: bytes, output_dir: str | Path) -> dict:
     metadata = {
         "dataset": DATASET,
         "filters": FILTERS,
-        "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+        "retrieved_at_utc": retrieved_at.isoformat(),
         "dataset_updated": payload.get("updated"),
         "json_stat_class": payload.get("class"),
         "raw_json_file": raw_path.name,
