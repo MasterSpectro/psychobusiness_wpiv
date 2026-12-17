@@ -198,3 +198,24 @@ Le statut scientifique le plus exact est donc celui d'un **programme interdiscip
 Le progrès ne consiste pas à accumuler des coefficients significatifs. Il consiste à réduire l'incertitude sur les concepts, à améliorer les mesures, à obtenir des résultats qui résistent à des tests plus exigeants, à découvrir les limites de transportabilité et à identifier les mécanismes causaux lorsque les données le permettent.
 
 La crédibilité future de Psychobusiness dépendra de sa capacité à publier ses résultats nuls, à corriger ses erreurs et à laisser les données contredire ses intuitions initiales.
+
+
+### 22.5. Horizons de prévision : court, moyen et long terme
+
+La prévision prédictive mobilise des méthodes statistiques, probabilistes et algorithmiques pour estimer des valeurs, distributions ou événements futurs à partir d'informations historiques et actuelles. Dans Psychobusiness, elle doit tester si les mesures psychologiques apportent une information additionnelle sur des résultats économiques futurs, au-delà des références pertinentes.
+
+Les horizons doivent être explicités. À titre de convention opérationnelle, le très court terme peut couvrir les jours à 3 mois, le court terme 3 à 12 mois, le moyen terme 1 à 3 ans et le long terme les périodes supérieures à 3 ans. Des fenêtres de 5 ans ou davantage peuvent être utiles pour des phénomènes structurels, sous réserve de données et d'une validation adaptées. Ces catégories ne sont pas des normes universelles : chaque protocole doit annoncer l'horizon exact.
+
+**La fenêtre de 1 à 3 ans relève donc du moyen terme dans cette convention, et ne constitue pas une limite générale du long terme.** Un modèle validé à 12 mois ne peut pas être présenté comme validé à 5 ans sans évaluation spécifique à cet horizon.
+
+### 22.6. Prévision, projection conditionnelle et scénarios
+
+Une prévision statistique estime une cible future à partir d'informations disponibles. Une projection conditionnelle décrit ce qui se produirait sous des hypothèses spécifiées. Une prospective par scénarios explore plusieurs futurs cohérents, particulièrement lorsque les ruptures et les facteurs exogènes rendent une prévision ponctuelle fragile.
+
+Les trois exercices ont des usages différents et ne doivent pas être présentés sous une même étiquette. Un scénario ne devient pas une prévision probabiliste parce qu'il est plausible ; une projection conditionnelle ne décrit pas nécessairement le futur le plus probable.
+
+### 22.7. L'exigence de validation propre à chaque horizon
+
+Les performances doivent être calculées séparément à chaque horizon et comparées à des références adaptées. L'incertitude sur les variables exogènes et les changements de régime s'accumule généralement avec le temps. À long terme, il peut être plus honnête de publier plusieurs trajectoires conditionnelles, des plages et des sensibilités que de produire une valeur ponctuelle trop précise.
+
+Les prévisions dont la cible n'est pas encore observée restent « non évaluées ». Une simulation synthétique ou un scénario expert peut servir à explorer les mécanismes, mais ne démontre pas une capacité prédictive sur données réelles.
