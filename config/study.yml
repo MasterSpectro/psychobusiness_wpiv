@@ -6,7 +6,9 @@ min_effective_n: 100
 entropy_base: 6
 test_horizon: next_wave
 primary_model: M3
-cluster_errors_by: respondent_id
+aggregate_outcome_inference: HAC_Newey_West_with_temporal_block_bootstrap_sensitivity
+aggregate_outcome_error_dependence: overlapping_12_month_targets
+micro_outcome_cluster: respondent_id
 analysis_mode: post_wave31_c1152_only
 outcome_config: config/outcome.yml
 required_confirmations:
