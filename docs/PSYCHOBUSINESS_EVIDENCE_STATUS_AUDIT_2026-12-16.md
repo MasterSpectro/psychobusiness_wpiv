@@ -116,3 +116,57 @@ Aucun de ces niveaux ne doit être présenté comme équivalent à un autre.
 - `docs/PPM_V2_MULTIVARIATE_PROGRAMME.md` — architecture mathématique et limites du PPM V2.
 
 **Décision finale de cet audit :** poursuivre les travaux ; ne pas déclarer Psychobusiness scientifiquement achevé, validé comme discipline autonome, prêt à publication ou causalement démontré.
+
+
+---
+
+## Addendum — 17 December 2026
+
+This addendum records new source and software evidence after the 16 December audit. It does not change the audit's central conclusion: Psychobusiness is a research programme in construction, not yet a validated autonomous discipline.
+
+### 1. EHCVM longitudinal source discovery
+
+The current EHCVM Togo 2021/22 Version 02 DDI and the INSEED multidimensional-poverty report provide additional evidence not captured in the previous audit:
+
+- The EHCVM2 cover file documents `PanelHH`: 4,377 panel households and 2,085 non-panel households among 6,462 records in the catalogue dictionary.
+- Retrospective identifiers `s00q07f1` and `s00q07f2` identify the 2018/19 cluster and household; `s00q07d` asks whether the household was interviewed in 2018/19.
+- The INSEED report describes the two editions as a cohort panel.
+- The two seasonal waves within each edition remain sample halves used to account for seasonality; they must not be mistaken for repeated interviews of the same household.
+
+This makes a cross-edition household panel analysis potentially admissible. It does **not** establish that the released files have been matched correctly. Actual linkage, duplicate/unmatched keys, attrition, replacements, wave effects, harmonization and panel-weight adjustments remain to be tested on authorized microdata.
+
+The 2018/19 baseline is the World Bank catalogue 4298, Version 03 (`TGO_2018_EHCVM_v03_M`); the 2021/22 follow-up is catalogue 6279, Version 02 (`TGO_2021_EHCVM-2_v02_M`). The previously supplied catalogue 6521 URL is a different study (World Bank Group Country Survey 2024), not EHCVM, and is excluded from the EHCVM pipeline.
+
+### 2. Software corrections and CI
+
+- EHCVM weight contract now requires the official `poids` field from the household-weight file; `hhweight` alone cannot substitute for it.
+- Conflicting weight aliases are explicitly counted and block the analysis contract.
+- A cohort-linkage validator and synthetic contract tests were added. The validator does not read raw files, publish identifiers or claim an actual panel match.
+- GitHub Actions run 49941294289 completed successfully, including the full contract suite, EHCVM cohort-linkage tests, synthetic smoke tests and PPM engine.
+- GitHub Actions run 49941042049 completed successfully, including EHCVM and Global Findex fixtures, PPM selection-stability benchmark (30 seeds), Monte-Carlo benchmark (100 seeds) and aggregate artefact upload.
+
+These are software and simulation results only. They do not establish empirical validity of the psychological constructs or predictive performance on the Togolese population.
+
+### 3. Current evidence status after addendum
+
+| Gate | Updated status | Evidence boundary |
+|---|---|---|
+| G0 — Governance | In place, continuous audit | Branches and draft PRs retained; no automatic merges |
+| G1 — Foundations | In progress | Comparative literature and construct boundaries still require independent review |
+| G2 — Mathematics | In progress | Definitions and simulation tests expanded; not every proposition is a proved theorem |
+| G3 — Software | Advanced; cited CI runs green | Test success establishes implementation contracts, not scientific truth |
+| G4 — Simulations | Advanced, not closed | Multi-seed DGP benchmarks pass; external review of DGP coverage still needed |
+| G5 — Independent empirical validation | Not satisfied | Afrobarometer is a cross-sectional exploratory pilot; EHCVM and Global Findex microdata not acquired/analysed |
+| G6 — Afrobarometer design-based inference | Blocked | Authenticated PSU/strata/variance metadata remain unavailable in the audited exports |
+| G7 — Synthesis and external review | Not satisfied | No independent full replication or formal external scientific review |
+
+### 4. Revised next empirical sequence
+
+1. Obtain authorized EHCVM 2018/19 Version 03 and 2021/22 Version 02 files.
+2. Validate the retrospective household links and quantify the matched panel, attrition, replacement and missingness patterns without exporting identifiers.
+3. Verify the code mapping for `s00q07d`, wave definitions, weights, deflators and subjective-outcome harmonization before pre-registering a longitudinal test.
+4. Obtain Global Findex respondent-level data only through the authorized catalogue flow; use public country aggregates separately.
+5. Extract BCEAO EDEN series with units, frequency, vintage and extraction metadata.
+6. Keep CES France, Afrobarometer Togo, EHCVM Togo and Global Findex analyses separate until comparability and transportability are tested.
+
+**Audit decision unchanged:** G5, G6 and G7 remain open. No claim that Psychobusiness has been empirically proven is authorized by the new documentation or CI runs.
