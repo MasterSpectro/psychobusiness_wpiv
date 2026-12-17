@@ -56,6 +56,32 @@ En conséquence :
 - les vagues, identifiants panel, unités d'observation et règles de suivi des ménages doivent être vérifiés avant toute analyse longitudinale ;
 - aucun identifiant de ménage ou de répondant ne sera publié dans le dépôt.
 
+## 3.2. Cohorte panel entre les éditions 2018/19 et 2021/22
+
+Une lecture approfondie du DDI officiel Version 02 de l'EHCVM 2021/22 révèle une dimension longitudinale que la seule description des deux vagues saisonnières ne permettait pas de voir :
+
+- le fichier de couverture `s00_me_tgo2021` contient `PanelHH`, codé 1 « Ménage panel » et 0 « Ménage non-panel » ; le dictionnaire affiche 4 377 ménages panel et 2 085 non-panel sur 6 462 enregistrements ;
+- `s00q07d` demande si le ménage a été interviewé lors de l'EHCVM 2018/19 ;
+- `s00q07f1` et `s00q07f2` portent respectivement le numéro de grappe et le numéro du ménage en 2018/19 ;
+- les identifiants courants `grappe` et `menage` et les identifiants rétrospectifs doivent être rapprochés du fichier ménage de l'édition 2018/19.
+
+Le rapport officiel INSEED sur l'IPM du Togo décrit explicitement les EHCVM 2018/19 et 2021/22 comme des données de panel à logique de cohorte : les ménages interrogés en 2018/19 sont suivis en 2021/22. Cette information distingue deux dimensions qu'il ne faut pas confondre :
+
+1. **Vagues saisonnières au sein d'une édition :** chaque édition répartit l'échantillon entre deux vagues pour tenir compte de la saisonnalité ; ces deux moitiés ne sont pas, à elles seules, des réinterviews du même ménage.
+2. **Panel entre éditions :** un sous-ensemble de ménages 2018/19 est suivi dans l'édition 2021/22. Le drapeau `PanelHH` et les identifiants rétrospectifs permettent de tester ce lien.
+
+Les nombres 4 377 et 2 085 sont des effectifs du dictionnaire de données, pas des estimations de population ni une preuve que chaque lien est valide. Avant toute analyse longitudinale, il faut :
+- vérifier le codage officiel de `s00q07d` dans le codebook/fichier brut ;
+- apparier `(s00q07f1, s00q07f2)` aux `(grappe, menage)` du fichier ménage 2018/19 ;
+- vérifier l'unicité des clés, les liens non appariés, les remplacements et les ménages non retrouvés ;
+- examiner l'attrition, les changements de composition du ménage et les règles d'ajustement des poids de panel ;
+- harmoniser strictement les variables, les périodes de rappel, les prix/déflateurs et les unités de mesure entre éditions ;
+- conserver les vagues saisonnières distinctes ou contrôler la saisonnalité selon un plan d'analyse préspécifié.
+
+Un validateur de lien de cohorte est ajouté dans `research_architecture/data_admissibility/ehcvm_togo_panel_linkage.py`. Il ne lit pas les fichiers et n'effectue aucun appariement réel sans microdonnées fournies ; il vérifie uniquement les tables transmises en mémoire, bloque les liens manquants/dupliqués/non appariés et ne publie aucun identifiant de ménage. Les codes oui/non de `s00q07d` doivent être fournis explicitement après vérification du codebook, plutôt que supposés à partir de la plage numérique.
+
+**Décision méthodologique :** l'EHCVM Togo devient une source candidate de validation longitudinale externe pour les ménages du sous-échantillon panel. Cette admissibilité est conditionnelle ; aucun effet temporel, pouvoir prédictif ou lien causal n'est établi tant que les microdonnées des deux éditions n'ont pas été légalement acquises, appariées et auditées.
+
 ## 4. Protocole empirique proposé — à pré-enregistrer après accès
 
 ### Question primaire
