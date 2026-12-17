@@ -51,7 +51,7 @@ def series_coverage(df):
     series = []
     for col in df.columns:
         code = str(col).strip()
-        if not re.search(r"\\.(M|Q)$", code) or code.startswith("Unnamed"):
+        if not re.search(r"\.(M|Q)$", code) or code.startswith("Unnamed"):
             continue
         freq = code.rsplit(".", 1)[-1]
         numeric = pd.to_numeric(df[col], errors="coerce")
