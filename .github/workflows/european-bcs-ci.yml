@@ -10,6 +10,7 @@ on:
       - "macro/**"
       - "tests/test_macro_*.py"
       - "tests/test_bcs_distributional_extraction.py"
+      - "tests/test_bcs_eu27_monthly_panel.py"
   pull_request:
     paths:
       - ".github/workflows/european-bcs-ci.yml"
@@ -45,6 +46,7 @@ jobs:
           python -m py_compile research_architecture/european_bcs/flatten_eurostat_jsonstat.py
           python -m py_compile research_architecture/european_bcs/inventory_bcs_archives.py
           python -m py_compile research_architecture/european_bcs/extract_consumer_distributions.py
+          python -m py_compile research_architecture/european_bcs/build_eu27_monthly_panel.py
       - name: Run macro and BCS measurement tests
         run: |
-          python -m pytest -q tests/test_macro_*.py tests/test_bcs_distributional_extraction.py research_architecture/european_bcs/tests
+          python -m pytest -q tests/test_macro_*.py tests/test_bcs_distributional_extraction.py tests/test_bcs_eu27_monthly_panel.py research_architecture/european_bcs/tests
