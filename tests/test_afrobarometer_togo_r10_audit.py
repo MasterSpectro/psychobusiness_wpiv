@@ -55,6 +55,36 @@ class TogoR10AuditTests(unittest.TestCase):
         self.assertTrue(report["explicit_design_specification"]["field_names_present"])
         self.assertFalse(report["explicit_design_specification"]["identifiers_verified_from_producer_documentation"])
 
+    def test_q96_codes_eight_and_nine_are_substantive_education_levels(self):
+        spec = audit.VARIABLE_SPECS["Q96"]
+        result = audit.summarize_item(
+            pd.Series([0, 4, 8, 9, 98, 99]),
+            spec["valid"],
+            special_codes=spec["special"],
+        )
+        self.assertEqual(result["n_substantive"], 4)
+        self.assertEqual(result["n_special_nonresponse"], 2)
+
+    def test_q94b_codes_eight_and_nine_are_occupational_categories(self):
+        spec = audit.VARIABLE_SPECS["Q94B"]
+        result = audit.summarize_item(
+            pd.Series([8, 9, 9995, 9998, 9999]),
+            spec["valid"],
+            special_codes=spec["special"],
+        )
+        self.assertEqual(result["n_substantive"], 3)
+        self.assertEqual(result["n_special_nonresponse"], 2)
+
+    def test_age_refusal_codes_are_not_treated_as_valid_ages(self):
+        spec = audit.VARIABLE_SPECS["Q1"]
+        result = audit.summarize_item(
+            pd.Series([18, 35, 72, 998, 999]),
+            valid_min=spec["valid_min"],
+            special_codes=spec["special"],
+        )
+        self.assertEqual(result["n_substantive"], 3)
+        self.assertEqual(result["n_special_nonresponse"], 2)
+
     def test_weight_summary_flags_nonpositive_values(self):
         result = audit.summarize_weight(pd.Series([1.0, 2.0, 0.0, -1.0, None]))
         self.assertEqual(result["n_positive"], 2)
