@@ -26,8 +26,10 @@ def load_simple_yaml(path):
     path = pathlib.Path(path)
     out = {}
     for number, raw_line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if raw_line[:1].isspace():
+            continue
         line = raw_line.strip()
-        if not line or line.startswith("#") or line.startswith("-") or line.startswith(" "):
+        if not line or line.startswith("#") or line.startswith("-"):
             continue
         if ":" not in line:
             continue
@@ -37,7 +39,7 @@ def load_simple_yaml(path):
             continue
         if key in out:
             raise ValueError(f"duplicate configuration key {key!r} at line {number}")
-        out[key] = value.strip().strip('"\\'')
+        out[key] = value.strip().strip('"').strip("'")
     return out
 
 
