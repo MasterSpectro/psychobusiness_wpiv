@@ -245,3 +245,9 @@ Le rapport complet et les limites figurent dans `docs/NYFED_SCE_EXTERNAL_BRIDGE_
 - Georgarakos, D., & Kenny, G. (2022). Household Spending and Fiscal Support During the COVID-19 Pandemic: Insights from a New Consumer Survey. *Journal of Monetary Economics*, 129, 1–14.
 - Federal Reserve Bank of New York. *Survey of Consumer Expectations — Data and methodology*. https://www.newyorkfed.org/microeconomics/sce
 - Federal Reserve Bank of New York. *Survey of Consumer Expectations: Frequently Asked Questions*. https://www.newyorkfed.org/microeconomics/sce/sce-faq
+
+- European Commission. (2026). *User Guide to the Joint Harmonised EU Programme of Business and Consumer Surveys* (March 2026). https://economy-finance.ec.europa.eu/document/download/426aefda-4888-42e7-ac02-1ac85f979b3d_en?filename=bcs_user_guide_Mar_26.pdf
+- European Commission. *Methodological Concepts — Business and Consumer Surveys*. https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/methodology-business-and-consumer-surveys/methodological-concepts_en
+- Eurostat. *Business and consumer surveys (ei_bcs) — metadata*. https://ec.europa.eu/eurostat/cache/metadata/en/ei_bcs_esms.htm
+- European Commission. (2019). *A revised Consumer Confidence Indicator*. https://economy-finance.ec.europa.eu/system/files/2022-12/new_cci_en.pdf
+- European Commission. (2021). *European Economic Forecast — Autumn 2021*, Box 1.2.1: consumer uncertainty indicator. https://economy-finance.ec.europa.eu/system/files/2021-11/ecfin_forecast_autumn_2021_box-1-2-1_en.pdf
