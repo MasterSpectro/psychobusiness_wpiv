@@ -4,7 +4,8 @@ Cette arborescence transforme le protocole WP IV en pipeline reproductible. Elle
 
 - les **instructions du protocole** : source France, harmonisation C1150/C1152, entropie, leave-one-out, modèles M0-M3, test temporel, robustesses et confidentialité CES ;
 - les **paramètres à confirmer** : noms de colonnes, table de recodage des probabilités, vagues réellement disponibles et seuil d'effectif effectif ;
-- les **actions actuellement automatisées** : inventaire des fichiers, empreintes SHA-256 et audit CSV partiel ;\n- les **étapes encore à développer** : préparation du panel, estimation M0-M3, évaluation prédictive et rapport empirique.
+- les **actions actuellement automatisées** : inventaire des fichiers, empreintes SHA-256 et audit CSV partiel ;
+- les **étapes encore à développer** : préparation du panel, estimation M0-M3, évaluation prédictive et rapport empirique.
 
 Le contrat scientifique est consigné dans `config/research_spec.yml`. Il impose trois questions séparées (mesurabilité, information au-delà de la moyenne, gain prédictif) et interdit de présenter un résultat prédictif comme une preuve causale.
 
