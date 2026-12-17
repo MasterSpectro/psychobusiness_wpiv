@@ -1,6 +1,6 @@
 # Psychobusiness — European Commission BCS research design (V1)
 
-**Status:** source qualification and preregistration-ready design; no BCS microdata or time-series file has yet been downloaded or analysed.  
+**Status:** source qualification, aggregate-data acquisition and initial coverage/break audits completed; no respondent-level BCS microdata are available in this workstream, and no confirmatory explanatory or predictive model has yet been estimated.  
 **Branch:** `research/eu-bcs-longitudinal-psychology-v1`  
 **Parent:** EHCVM documentary work, PR #47 (not merged).
 
@@ -232,6 +232,39 @@ A composite latent construct requires a theory of measurement, item-level covari
 | Togo EHCVM / Afrobarometer / Global Findex | External-domain validation and African/Togo applicability, only when data/design are admissible | Survey-specific | Different constructs, waves and sampling designs |
 
 Do not pool these sources into one respondent-level file. Use them for triangulation and external validity, with construct mappings stated explicitly. The Togo workstream remains valuable but is not forced into the European long-run design.
+
+## 11A. Strategic role of Togo: staged transfer and prediction terrain
+
+### Why the Togo workstream has not yet advanced to full empirical prediction
+
+The Togo case has not been set aside for lack of scientific relevance. Its progression has been constrained by practical data conditions: restricted or incomplete access to some authorised microdata; incomplete access to certain sampling-design elements and technical documentation (including fully authenticated strata/variance information); gaps in historical continuity and harmonised repeated observations; and uncertainty around some variable definitions, modalities, identifiers and linkages. In EHCVM, for example, the available public catalogues and dictionaries permit a rigorous documentary design, but they do not by themselves authenticate every microdata join, response code, survey-design field or longitudinal match. The Afrobarometer Round 10 material similarly supports questionnaire and variable mapping, while some design identifiers and survey-design details still require confirmation from the data provider.
+
+These are **data-access and data-readiness constraints**, not evidence that the Togolese case is unsuitable, nor proof that psychological and social variables have no explanatory or predictive value. The correct scientific response is to preserve the Togo protocol, document each unresolved dependency and avoid manufacturing continuity, identifiers, weights or observations.
+
+### Staged empirical strategy
+
+1. **Establish the framework on data-rich reference terrains.** Use the European BCS aggregate time series to test long-run country-level associations and forecasting; use ECB CES respondent-level panel data to test individual expectations, heterogeneity and within-person mechanisms. These are complementary tests at different levels of analysis, not interchangeable datasets.
+2. **Demonstrate incremental value under strict benchmarks.** Compare Psychobusiness specifications with transparent economic and autoregressive baselines; evaluate out of sample, across multiple horizons and forecast origins; report calibration, uncertainty, stability, ablations and negative results. A framework is not “established” merely because it fits one dataset or one period.
+3. **Freeze a transferable specification.** Document the constructs, measurement rules, required inputs, model parameters, uncertainty estimates, data-quality requirements and known domain limits. Separate general relationships from parameters specific to European institutions, currencies, welfare systems or survey instruments.
+4. **Re-enter the Togo case as a transfer and local-adaptation study.** When authorised Togolese data and documentation become available, map local indicators to the validated constructs, assess measurement equivalence where possible, recalibrate parameters, and test whether European relationships transport to Togo. If measurement equivalence fails, redesign or replace the construct rather than forcing a false correspondence.
+5. **Build a prospective Togolese prediction system.** Combine validated historical survey information with admissible local macroeconomic, household, labour-market, business and social indicators. Establish a Togo-specific baseline, a calibration period and a genuinely untouched temporal holdout. Only then produce forecasts, with explicit prediction intervals and model-risk warnings.
+
+### What “Togo as a prediction terrain” means
+
+The objective is not to import European coefficients and announce forecasts for Togo. It is to use the scientifically tested Psychobusiness architecture as a starting point for a **country-specific predictive model**. Togo becomes a test of external validity and adaptation, then a prospective forecasting environment. The model must demonstrate local predictive skill against Togo-specific economic baselines and naïve forecasts before it is used operationally.
+
+The first Togolese targets should be chosen according to data quality and policy/business relevance, not convenience. Candidate targets may include household financial stress or perceived living-standard transitions, consumption/saving intentions, business confidence, employment expectations, and selected macroeconomic or welfare outcomes. Each target requires its own temporal frequency, population, observation unit and forecast horizon; they must not be combined into one generic “economic situation” score without a validated measurement model.
+
+### Transferability gates
+
+- **Construct comparability:** equivalent questions or defensible local proxies; translation and response-scale checks.
+- **Population and institutional shift:** account for differences in income structure, informality, social protection, market access, monetary context and survey design.
+- **Data readiness:** legal access, provenance, coverage, identifiers, weights, strata/PSU and missingness documented.
+- **Local recalibration:** parameters and thresholds estimated on Togolese training data, without leakage from the evaluation period.
+- **Incremental predictive value:** Psychobusiness beats local naïve and economic benchmarks on a locked temporal holdout, with uncertainty intervals.
+- **Stability and usefulness:** robustness to shocks, missingness, structural breaks and plausible changes in measurement; forecast value must be assessed for a stated decision context.
+
+**Strategic principle:** Europe is a reference environment for scientific establishment; Togo is a priority environment for external validation, local adaptation and prospective prediction. The order reflects data readiness, not a hierarchy of scientific importance. Failure to transfer is itself an important result and must be reported rather than concealed.
 
 ## 12. Pre-analysis gates
 
