@@ -45,15 +45,41 @@ Do not freeze the macro protocol until (i) all four Eurostat datasets and SDMX s
 
 ## Separate aggregate BCS distributional study
 
-The official Commission response-share workbook provides monthly EU and euro-area aggregates for the main consumer questions, but its INFO sheet states that the detailed response-share series are not available at country level. Therefore these shares must not be joined to the eleven-country CES panel as if they were country-month psychological measures.
+### Data access and admissibility audit (17 December 2026)
 
-A separate EU-aggregate study is being prepared:
-- **Primary geography:** EU27, mapped to Eurostat `EU27_2020`.
-- **Candidate BCS constructs:** full response distributions for consumer Q2 (expected household financial situation) and Q9 (planned major purchases), with six response categories (++, +, =, −, −−, don't know).
-- **Potential distributional summaries:** Shannon entropy, ordinal dispersion conditional on substantive responses, extreme-response share, and don't-know share. No polarization index is assumed.
-- **Economic outcome candidate:** monthly retail trade volume, NACE G47, Eurostat `sts_trtu_m`.
-- **Conventional benchmarks:** target lags, HICP, unemployment and the official consumer-confidence indicator.
-- **Interpretation:** aggregate population-response distributions only; no individual-level inference and no causal claim.
-- **Time integrity:** BCS response shares are non-seasonally adjusted; month-of-year controls or a pre-specified seasonal treatment are required. Latest revised Eurostat values are not historical vintages, so backtests are pseudo-real-time unless archived vintages are obtained.
+The official Commission response-share workbook contains monthly EU and euro-area aggregates for consumer questions 2 and 9. The workbook's INFO sheet explicitly states that the detailed response-share series for these questions are not available at country level. These series therefore cannot be joined to the eleven-country CES panel as if they were country-month psychological measures.
 
-The downloader retains the eleven country geographies for the CES country-month work and adds EU27_2020 as an aggregate geography. The BCS aggregate study remains exploratory until the workbook extraction, date alignment, historical breaks, publication lags, and common-sample audit are complete.
+A preliminary inspection of the official workbooks found:
+- Q2 (expected household financial situation over the next 12 months) and Q9 (planned major purchases over the next 12 months): EU and EA response shares from January 1985 through November 2026, 503 monthly observations per geography and question in the current extract.
+- Six response categories: PP, P, E, M, MM and N ("don't know"). Monthly response shares sum to approximately 100, with small deviations attributable to rounding; the extraction normalises within month after validating a ±1 percentage-point tolerance.
+- The series are non-seasonally adjusted and aggregate-level, not respondent microdata.
+- The official consumer uncertainty balance (CONS_UNC) is available for EU and EA from April 2019 through November 2026 (92 observations); 2019 observations belong to the testing phase, while the question became a mandatory programme component in May 2021.
+- The EU and EA aggregates overlap geographically and are not independent replications.
+
+The Eurostat macro download now retains eleven country geographies and adds the EU27 aggregate `EU27_2020`. Preliminary archived coverage for EU27_2020:
+| Series | Coverage | Observations |
+|---|---:|---:|
+| Retail trade volume, NACE G47, SCA, index 2021=100 | 2000-01 to 2026-10 | 322 |
+| HICP annual rate | 2000-12 to 2026-10 | 311 |
+| Unemployment rate, seasonally adjusted | 2000-01 to 2026-10 | 322 |
+| Consumer confidence indicator | 1995-01 to 2026-11 | 383 |
+
+The common monthly sample for the retail target, HICP, unemployment and confidence indicator is currently 2000-12 to 2026-10 (311 observations), before joining the BCS response-share features. These are latest downloaded/revised values, not archived real-time vintages.
+
+### Measurement and proposed test
+
+The separate EU-aggregate study asks whether the shape of consumer response distributions contains incremental information about future retail trade volume beyond conventional macroeconomic controls and the average balance of responses.
+
+- **Primary geography:** EU aggregate, aligned to Eurostat `EU27_2020`; EA is a sensitivity analysis only.
+- **Primary survey questions:** Q2 (expected household financial situation) and Q9 (planned major purchases).
+- **Candidate distributional features:** six-category Shannon entropy, entropy excluding "don't know", ordinal-score variance under an explicit equal-spacing assumption, extreme-response share and "don't know" share. No polarization index is currently defined or estimated.
+- **Economic target:** monthly retail trade volume, NACE G47, seasonally and calendar adjusted.
+- **Conventional controls:** target lags, HICP, unemployment and official confidence/balance measures.
+- **Critical benchmark:** the official Consumer Confidence Indicator already includes the balances of Q1, Q2, Q4 and Q9. The test must therefore ask whether distributional measures add information beyond these conventional balance measures, not merely whether Q2/Q9 correlate with retail activity.
+- **Secondary uncertainty benchmark:** CONS_UNC, on its shorter 2019-04 onward sample; it is a direct uncertainty balance, not a full response distribution.
+- **Seasonality:** the response shares are NSA; month-of-year controls or a pre-specified seasonal treatment are required.
+- **Structural breaks:** EU aggregate membership and weights have changed over time; the CCI was redesigned in January 2019; the uncertainty question entered the mandatory programme in May 2021 after a testing phase. Break diagnostics and subperiod sensitivities are required.
+- **Interpretation:** aggregate distributional information only. No individual-level psychological mechanism, cross-country effect or causal relationship can be inferred from this design.
+
+The automated extraction utility writes long-form response shares, distributional features and the official uncertainty balance with SHA-256 provenance. It does not fit predictive models. The next research gate is to verify the extraction artifact and freeze a parsimonious pre-analysis plan before fitting any outcome model.
+
