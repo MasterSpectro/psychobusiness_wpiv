@@ -31,7 +31,7 @@ Le fichier `s00_me_tgo2021` (6 462 observations) expose :
 - `grappe`, `menage`, `vague` ;
 - `PanelHH`, libellé « panel » ;
 - `s00q07d` : le ménage a-t-il été interviewé lors de l'enquête ménage en 2018/19 ?
-- `s00q07e) : le ménage occupait-il le même logement lors de l'enquête de 2018/19 ?
+- `s00q07e` : le ménage occupait-il le même logement lors de l'enquête de 2018/19 ?
 - `s00q07f1` : numéro de grappe en 2018/19 ;
 - `s00q07f2` : numéro de ménage en 2018/19.
 
