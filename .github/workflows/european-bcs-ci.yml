@@ -1,0 +1,28 @@
+name: European BCS code checks
+
+on:
+  push:
+    branches:
+      - research/eu-bcs-longitudinal-psychology-v1
+    paths:
+      - '.github/workflows/european-bcs-ci.yml'
+      - 'research_architecture/european_bcs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install parser dependencies
+        run: python -m pip install --disable-pip-version-check pandas openpyxl xlrd
+      - name: Compile and test utilities
+        run: |
+          python -m compileall -q research_architecture/european_bcs
+          python -m unittest discover -s research_architecture/european_bcs/tests -p 'test_*.py'
