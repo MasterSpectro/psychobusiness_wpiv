@@ -1,5 +1,10 @@
+import sys
 import unittest
 from dataclasses import replace
+from pathlib import Path
+
+HERE = Path(__file__).resolve()
+sys.path.insert(0, str(HERE.parents[1]))
 
 from multivariate_engine import BASE_FEATURES, generate_multivariate_panel
 from nested_temporal_comparison import evaluate_nested_temporal_estimators
