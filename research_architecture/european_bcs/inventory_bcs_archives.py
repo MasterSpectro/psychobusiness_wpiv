@@ -23,7 +23,9 @@ def safe(v):
 
 def date_candidates(df):
     out={}
-    for col in list(df.columns[:3]):
+    for col in list(df.columns[:2]):
+        if pd.api.types.is_numeric_dtype(df[col]):
+            continue
         vals=df[col].dropna().astype(str)
         parsed=pd.to_datetime(vals,errors="coerce",yearfirst=True)
         valid=parsed.dropna()
@@ -41,6 +43,8 @@ def series_coverage(df):
     parsed_dates = None
     best_ratio = 0.0
     for col in list(df.columns[:3]):
+        if pd.api.types.is_numeric_dtype(df[col]):
+            continue
         parsed = pd.to_datetime(df[col], errors="coerce")
         ratio = float(parsed.notna().mean()) if len(parsed) else 0.0
         if ratio > best_ratio:
@@ -66,6 +70,8 @@ def series_coverage(df):
             continue
         freq = code.rsplit(".", 1)[-1] if code in [str(c).strip() for c in coded_columns] else inferred_frequency
         numeric = pd.to_numeric(df[col], errors="coerce")
+        if not numeric.notna().any():
+            continue
         valid = parsed_dates.notna() & numeric.notna()
         dates = parsed_dates[valid]
         if dates.empty:
