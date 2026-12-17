@@ -121,6 +121,7 @@ Cette section actualise les portes de validation sans remplacer les critères de
 - GitHub Actions run 49941294289 : succès des tests de contrats, tests de lien de cohorte, tests synthétiques et moteur PPM.
 - GitHub Actions run 49942550414 : suite complète réussie après durcissement du validateur ; les codes `PanelHH` et `s00q07d` sont des paramètres obligatoires, et aucune correspondance de catégories n'est présumée.
 - GitHub Actions run 49943584467 : succès de 90 tests globaux (dont les 6 tests Afrobarometer), des fixtures EHCVM, des smoke tests, du moteur PPM et du Monte-Carlo 100 graines ; le script d'analyse Afrobarometer et le rapport agrégé sont intégrés à la branche dédiée.
+- GitHub Actions run 49942682562 : succès du test de registre des sources, y compris les deux rôles de poids EHCVM 2018/19, le poids ménage `poids` 2021/22, le lien de cohorte et le statut non vérifié des codes de catégorie.
 - GitHub Actions run 49941042049 : succès de la suite complète, y compris les tests EHCVM et Global Findex, benchmark de stabilité PPM à 30 graines, Monte-Carlo à 100 graines et dépôt des artefacts agrégés.
 
 ### G4 — Simulations et falsification
