@@ -385,3 +385,21 @@ Rapport détaillé : `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md`. Re
 **Validation :** aucun statut CI disponible pour le dernier commit de cette branche au moment du journal. Les tests synthétiques précédemment réussis sur PR #46 ne valident pas les modifications de ce lot. La suite automatisée doit être vérifiée avant de déclarer le lot logiciel validé.
 
 **Limite scientifique :** la classification administrative `PanelHH`, les diagnostics simulés et les tests de code restent distincts d'un appariement validé et d'une estimation sur microdonnées. La validation empirique de PBM-TOGO-001 demeure en attente des microdonnées EHCVM autorisées, de la documentation du plan de sondage et de la validation technique de `pcexp`.
+
+
+## Orientation stratégique — Togo comme terrain de transfert et de prévision
+
+Le ralentissement du volet empirique togolais ne signifie pas que le Togo est secondaire ou scientifiquement inadapté. Il résulte de contraintes documentées de disponibilité et d'accès aux données : microdonnées dont l'accès autorisé reste à obtenir, documentation incomplète de certains éléments de plan de sondage, définitions et modalités à authentifier, identifiants et appariements non encore vérifiés, ainsi que manque de séries longitudinales harmonisées suffisamment continues pour certaines questions.
+
+La stratégie de travail est donc séquencée :
+
+1. **Consolider Psychobusiness sur des terrains mieux documentés.** BCS sert à étudier les relations agrégées de long terme et la prévision au niveau pays-mois. ECB CES sert à tester les mécanismes et dynamiques au niveau individuel. Les deux niveaux ne doivent pas être confondus.
+2. **Établir la valeur scientifique par comparaison.** Toute valeur ajoutée doit être démontrée face à des références économiques et naïves, sur des données de test hors échantillon, plusieurs horizons et origines temporelles, avec calibration, incertitude, robustesse et résultats négatifs publiés.
+3. **Préparer le transfert.** Stabiliser les définitions des construits, les variables requises, les règles de mesure, les paramètres transportables et ceux qui dépendent du contexte institutionnel.
+4. **Reprendre le terrain togolais dès que les conditions de données le permettent.** Obtenir les microdonnées et autorisations nécessaires, compléter la documentation de sondage, vérifier les identifiants et les modalités, puis réaliser une adaptation et une calibration locales.
+5. **Établir une capacité prédictive propre au Togo.** Évaluer les modèles sur un holdout temporel togolais non utilisé pendant la sélection, face à des références locales. Les prévisions opérationnelles ne seront autorisées qu'après preuve de gain prédictif local et quantification de l'incertitude.
+
+Le transfert ne consiste jamais à appliquer mécaniquement au Togo les coefficients estimés en Europe. Les différences de populations, de mesure, d'institutions, d'informalité, de structures de revenus et d'exposition aux chocs imposent des tests de comparabilité et une recalibration. Si un construit n'est pas mesuré de manière équivalente, il faut le redéfinir ou renoncer à son transfert.
+
+**Principe directeur :** l'Europe est un terrain de référence pour établir et éprouver scientifiquement l'architecture Psychobusiness ; le Togo est un terrain prioritaire de validation externe, d'adaptation contextuelle et de prévision prospective. Cet ordre répond à la maturité des données disponibles, non à l'importance des terrains. Un échec de transfert doit être documenté comme résultat scientifique.
+
