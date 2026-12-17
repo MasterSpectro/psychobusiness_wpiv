@@ -1,101 +1,121 @@
-# Registre d'admissibilité des variables et des sources — V1
+# Audit documentaire des sources et de la disponibilité temporelle — V1.1
 
-**Date :** 17 décembre 2026  
-**Statut :** registre de travail. Il ne certifie ni accès aux microdonnées ni présence effective des variables candidates.  
-**Périmètre :** Togo et France ; coupes transversales, transitions de panel et séries temporelles agrégées.
+**Date de mise à jour :** 17 décembre 2026  
+**Statut :** registre de travail enrichi par inspection de documents de référence disponibles dans le projet. Aucun microfichier individuel CES, Afrobarometer, EHCVM ou SRCV n'a été traité dans cette étape.
 
-## 1. Règle d'admissibilité
+## 1. Principe d'admissibilité
 
-Aucune variable ne devient utilisable parce que son concept paraît plausible. Chaque champ doit être documenté depuis le questionnaire, le dictionnaire, le fichier de données et la documentation de plan de sondage correspondants. Tant que l'identifiant exact, le libellé et la période de référence ne sont pas vérifiés, le candidat conserve le statut `UNVERIFIED`.
+Une variable n'est pas admissible parce que son concept paraît pertinent. Chaque mesure doit être vérifiée dans le questionnaire, le dictionnaire et les données du millésime concerné. Les dates de terrain, de référence, de première diffusion et de révision sont des attributs distincts.
 
-Une variable destinée à un modèle temporel doit en plus posséder :
-- une date de terrain ou de mesure ;
-- une période de référence de la valeur mesurée ;
-- une date de première disponibilité publique ou opérationnelle ;
-- un millésime/version de la donnée réellement disponible à chaque origine ;
-- une trace des révisions, imputations et transformations ;
-- une preuve que l'information était disponible à l'origine de prévision.
+Une variable destinée à une prévision doit avoir été réellement disponible à l'origine considérée. Une enquête recueillie avant une origine mais publiée après celle-ci n'est pas un prédicteur disponible en temps réel à cette origine.
 
-**Date de terrain ≠ date de diffusion ≠ date de révision.** Une variable collectée avant une origine mais publiée après celle-ci est inadmissible à cette origine, sauf preuve d'un canal d'accès antérieur.
+## 2. Décision méthodologique prioritaire : CES avant CAMME pour WP IV
 
-## 2. Constat documentaire confirmé
+L'examen du document interne **WP_IV_Protocole_Empirique_CES_v0_2.docx** conduit à préciser le classement des sources : le **Consumer Expectations Survey (CES) de la BCE** est la source principale du WP IV français, tandis que CAMME devient une source complémentaire/historique. Ce choix repose sur la disponibilité de microdonnées mensuelles individuelles, d'un identifiant de répondant pour relier les vagues, de pondérations mensuelles et trimestrielles et d'allocations probabilistes individuelles des anticipations d'inflation.
 
-### 2.1 France — CAMME
+Le pré-protocole WP IV indique une couverture mensuelle à partir d'avril 2020 et des fichiers publics identifiés jusqu'au troisième trimestre 2026. Ces dates doivent être confirmées sur les fichiers réellement téléchargés ; le registre n'affirme pas que les microdonnées ont déjà été acquises ou auditées. Le guide CES v10 cité dans le pré-protocole donne notamment :
+- `A0010` : identifiant stable du répondant ;
+- `A0020` : pays ;
+- `A0030` : vague ;
+- `WGT` et `WGT_Q` : pondérations mensuelle et trimestrielle ;
+- `C1120` : anticipation ponctuelle de l'inflation à 12 mois ;
+- `C1150_1–8` jusqu'à la vague 30 (juin 2022), puis `C1152_1–10` à partir de la vague 31 (juillet 2022) : allocation probabiliste de 100 points sur des catégories d'inflation ;
+- `C6120` : anticipation de variation des dépenses du ménage sur les 12 prochains mois ;
+- `C6020` : variation rétrospective déclarée des dépenses sur les 12 derniers mois ;
+- `C3010/C3110` : situation financière passée/anticipée ;
+- `B7040_QUINTILE` : quintile de revenu disponible dérivé/imputé et calculé par pays-vague ;
+- `B4050` : mesure d'attitude face au risque ;
+- `B4100` : mesure de confiance interpersonnelle ;
+- `Q2302/Q2352` : probabilités de retrouver/perdre un emploi, dans les sous-populations concernées.
 
-La documentation Insee décrit CAMME comme une enquête mensuelle auprès des ménages, avec collecte téléphonique au cours des trois premières semaines du mois. Le plan est un panel rotatif de trois mois : les nouveaux ménages entrent chaque mois et les unités sont réinterrogées sur trois mois consécutifs. Les résultats agrégés sont calculés en soldes d'opinion et corrigés des variations saisonnières ; les coefficients saisonniers sont recalculés en fin de mois, ce qui peut réviser légèrement les valeurs historiques. Voir la [documentation méthodologique Insee](https://www.insee.fr/fr/metadonnees/source/serie/s1208/documentation-methodologique) et la [documentation statistique détaillée](https://www.insee.fr/fr/metadonnees/source/serie/s1208).
+### 2.1. Ruptures et limites CES à conserver
 
-Conséquences :
-1. CAMME est une candidate série temporelle agrégée mensuelle, sous réserve d'obtenir les séries historiques et de reconstituer les dates de publication/millésimes.
-2. Le panel de trois mois ne constitue pas un panel individuel pluriannuel.
-3. Les séries corrigées des variations saisonnières doivent être versionnées ; l'emploi de la dernière série révisée dans toutes les origines historiques créerait une fuite d'information.
-4. Insee indique que les microdonnées complètes sont mises à disposition des chercheurs au cours de l'année N+1 via Progedo. Le calendrier et les conditions exactes d'accès doivent être vérifiés pour chaque millésime ; cela rend particulièrement important le décalage entre date de terrain et disponibilité effective des réponses individuelles.
-5. Les agrégats publics mensuels et les microdonnées individuelles sont deux produits distincts et doivent avoir deux identifiants de source.
+1. Ne pas comparer directement les entropies calculées sur huit catégories avant juillet 2022 et dix catégories après juillet 2022. Le pré-protocole propose une partition commune en six classes, dont la construction et les sommes de probabilité doivent être testées sur les fichiers.
+2. Le recodage mensuel `EMP_STATUS` commence à la vague 32 (août 2022) selon le pré-protocole ; son harmonisation antérieure n'est pas présumée.
+3. `C6120` est une anticipation déclarée de dépenses, pas une consommation observée. Le test primaire t→t+1 mesure l'évolution d'une anticipation au panel, pas la réalisation des dépenses anticipées.
+4. `C6020` est rétrospectif et auto-déclaré ; il n'est pas une transaction administrative.
+5. Les pondérations combinent des échantillons probabilistes et non probabilistes. La calibration ne garantit pas l'absence de biais de sélection.
+6. Le guide signale une mise à jour des identifiants de panel autour de la diffusion T2 2024 ; le chaînage doit suivre le guide et les fichiers officiels, sans reconstruire des liens spéculatifs.
+7. Les conditions d'utilisation CES décrites dans le pré-protocole réservent les fichiers à un usage scientifique, excluent l'usage commercial et la ré-identification, et interdisent la redistribution des microdonnées. Vérifier la version actuelle des conditions avant téléchargement ou diffusion.
 
-Les documents disponibles décrivent environ 1 700 à 2 000 réponses mensuelles selon les millésimes méthodologiques consultés. Le nombre exact doit être repris de la documentation attachée à chaque vague, et non figé comme constante.
+### 2.2. Hypothèses WP IV distinctes
 
-### 2.2 France — SRCV / EU-SILC
+- H1 : l'incertitude subjective intra-individuelle dérivée des allocations probabilistes apporte une information incrémentale sur `C6120` à la vague suivante, au-delà de `C1120`, de l'anticipation de dépenses antérieure et des contrôles.
+- H2 : le désaccord interindividuel dans les anticipations ponctuelles `C1120` apporte une information supplémentaire, au-delà de la moyenne du groupe et de l'incertitude individuelle.
+- H3 : robustesse aux spécifications, valeurs extrêmes et pondérations.
+- H4 : réplication externe dans d'autres pays CES après audit de comparabilité.
 
-L'Insee décrit SRCV comme une enquête annuelle fournissant des données transversales et longitudinales. Depuis la refonte de 2020, la durée du panel est de quatre ans. Les vagues historiques pré-2020 utilisaient un suivi pouvant atteindre neuf années. La refonte de 2020 a modifié questionnaires et chaîne de traitement ; les périodes pré- et post-2020 doivent donc rester séparées jusqu'à l'achèvement d'un audit de comparabilité.
+H1 et H2 ne doivent pas être fusionnées. L'entropie d'un répondant et la dispersion des réponses entre répondants sont deux objets statistiques différents. Les résultats du WP IV ne valideraient qu'une sous-partie observable de Psychobusiness, pas la théorie entière.
 
-Le questionnaire SRCV 2025 est publié dans la documentation de l'opération et l'échantillon 2025 est décrit comme environ 17 000 ménages répondants et 37 800 personnes de plus de 16 ans. Ces chiffres décrivent le millésime 2025, pas nécessairement les autres années. Références : [présentation SRCV 2025](https://www.insee.fr/fr/metadonnees/source/operation/s2277/presentation), [traitement statistique SRCV 2025](https://www.insee.fr/fr/metadonnees/source/operation/s2277/processus-statistique), [questionnaire et documents de collecte](https://www.insee.fr/fr/metadonnees/source/operation/s2277/processus-statistique).
+## 3. Togo — Afrobarometer R10 : variables vérifiées dans le codebook fourni
 
-Conséquences :
-- Une transition individuelle ne peut être calculée qu'après vérification des identifiants longitudinaux, du statut de suivi, des poids longitudinaux, de l'attrition et des périodes de référence.
-- Les quatre ans du panel récent ne démontrent pas une prévision individuelle à cinq ans.
-- Les variables de revenu issues d'appariements administratifs doivent être distinguées des réponses déclaratives ; leur date de référence et leur disponibilité ne sont pas interchangeables.
-- La présence d'un questionnaire annuel ne garantit pas la présence d'un item identique chaque année.
+Le codebook Togo R10 et le questionnaire français révisé du 13 novembre 2024 ont été retrouvés dans les fichiers du projet et inspectés. Le codebook confirme notamment :
+- `Q3` : orientation du pays ;
+- `Q4A` : situation économique actuelle du pays ;
+- `Q4B` : conditions de vie actuelles du répondant ;
+- `Q5A` : conditions économiques du pays comparées à il y a 12 mois ;
+- `Q5B` : conditions de vie personnelles comparées à il y a 12 mois ;
+- `Q6` : conditions économiques du pays pour les 12 mois à venir ;
+- `Q7A` : fréquence de manque de nourriture ;
+- `Q37A` : confiance envers le président ;
+- `Q37B` : confiance envers l'Assemblée nationale ;
+- `Q37C` : confiance envers la commission électorale nationale ;
+- `Q37D` : confiance envers le conseil communal.
 
-### 2.3 Togo — EHCVM, Afrobarometer, Global Findex
+Ces items ne forment pas un score psychologique unique. Q4A/Q4B/Q5A/Q5B/Q6 sont des évaluations subjectives économiques distinctes ; Q37A–Q37D mesurent la confiance institutionnelle envers des institutions différentes ; Q7A est une expérience de privation alimentaire et doit être distinguée des perceptions. Les modalités de refus et « ne sait pas » sont explicites dans le codebook et doivent être recodées selon la documentation, jamais traitées comme des niveaux ordinaux ordinaires.
 
-Le registre source Togo–France identifie les domaines candidats, mais les identifiants de variables restent volontairement non renseignés jusqu'à inspection des questionnaires et dictionnaires exacts. EHCVM 2021/22 comporte deux passages saisonniers et un sous-ensemble réinterrogé ; il faut distinguer les identifiants des ménages, les passages saisonniers et les réinterviews d'une vague à l'autre. Aucun panel complet ne doit être présumé.
+Le guide technique du codebook décrit une enquête nationale auprès des citoyens de 18 ans et plus, échantillon aléatoire stratifié, en grappes et à plusieurs degrés ; stratification par région et milieu urbain/rural ; sélection des PSU avec probabilité proportionnelle à la taille ; huit ménages par PSU ; sélection du répondant avec alternance de quotas de genre ; taille d'échantillon 1 200 ; terrain du 14 au 30 novembre 2024. Les poids pays incluent `withinwt_ea` et `withinwt_hh`. Les identifiants exacts de PSU/EA et le poids à privilégier doivent encore être vérifiés dans le fichier de données et le guide de l'édition.
 
-Afrobarometer Togo R10 est traité comme une coupe transversale. La date de diffusion publique (27 février 2026) est postérieure à la collecte de novembre 2024 : cette vague ne peut pas servir de prédicteur historiquement disponible à la date de terrain 2024 dans une simulation de prévision en temps réel.
+La date de diffusion publique indiquée dans les métadonnées du projet est le 27 février 2026. Cette vague ne peut donc pas être utilisée comme prédicteur connu en novembre 2024 dans une expérience de prévision pseudo-réelle. Elle reste utilisable pour une analyse transversale rétrospective, sous réserve des conditions de licence/citation.
 
-Global Findex doit être géré vague par vague comme coupes répétées irrégulières ; l'harmonisation des questions, de la population et des pondérations est une tâche empirique et non une présomption.
+## 4. Togo — EHCVM, Global Findex et séries macroéconomiques
 
-## 3. Schéma obligatoire du registre
+Les identifiants exacts EHCVM ne sont pas encore extraits. Il faut obtenir le questionnaire ménage, le questionnaire individuel, les dictionnaires de chaque fichier, les identifiants de ménage/personne, les poids, strates, grappes et métadonnées des deux éditions. Pour 2021/22, les passages saisonniers et le sous-échantillon éventuellement réinterrogé ne doivent pas être confondus avec un panel complet entre éditions.
 
-Le fichier CSV associé fournit une ligne par couple source-version/famille de variables. Les colonnes obligatoires sont :
-- identification : `source_id`, `source_version`, `country`, `wave_or_period` ;
-- structure : `structure`, `unit_of_analysis` ;
-- mesure : `concept_family`, `candidate_variable_id`, `question_or_measure`, `reference_period` ;
-- calendrier : `fieldwork_start`, `fieldwork_end`, `public_release_date`, `revision_or_vintage_date` ;
-- plan : `weight_variable`, `strata_variable`, `cluster_variable` ;
-- conformité : `license_or_access_terms`, `harmonization_status`, `admissibility_status`, `blocking_issue`.
+Global Findex doit être cartographié vague par vague. Les vagues espacées et les évolutions du questionnaire interdisent de présumer un panel individuel ou une mesure identique.
 
-Les valeurs `TO_VERIFY`, `UNVERIFIED` et `not_started` sont des valeurs d'état explicites, jamais des valeurs imputées.
+Les séries BCEAO/INSEED doivent être enregistrées individuellement par indicateur : fréquence, période de référence, date de publication, révisions, changements de définition et disponibilité historique.
 
-## 4. Statuts autorisés
+## 5. France — CAMME et SRCV
 
-| Statut | Signification |
-|---|---|
-| `UNVERIFIED` | Identifiant ou mesure non confirmé dans le questionnaire/dictionnaire |
-| `DOCUMENTED` | Question, code et période de référence confirmés |
-| `ACCESS_PENDING` | Variable documentée mais données non encore accessibles |
-| `ADMISSIBLE_CROSS_SECTION` | Admissible uniquement pour coupe transversale |
-| `ADMISSIBLE_PANEL_TRANSITION` | Identifiants, suivi, attrition et poids longitudinaux vérifiés |
-| `ADMISSIBLE_TEMPORAL_ORIGIN` | Disponibilité à l'origine et millésime vérifiés pour une prévision |
-| `REJECTED` | Fuite temporelle, mesure incompatible, droits non conformes ou défaut bloquant |
+### 5.1 CAMME
 
-Le statut doit être attaché à une version précise de la source, pas à un concept abstrait.
+La documentation Insee décrit CAMME comme une enquête mensuelle auprès des ménages. Le plan est un panel rotatif de trois mois : les ménages sont réinterrogés sur trois mois consécutifs, et non suivis sur plusieurs années. Les résultats agrégés sont corrigés des variations saisonnières ; les coefficients sont réestimés et les historiques peuvent être révisés. CAMME est donc une candidate pour l'étude agrégée temporelle et une source complémentaire à WP IV, mais non le socle principal du test distributionnel individuel. Voir la [documentation méthodologique Insee](https://www.insee.fr/fr/metadonnees/source/serie/s1208/documentation-methodologique) et la [description de la source](https://www.insee.fr/fr/metadonnees/source/serie/s1208).
 
-## 5. Prochaines opérations, ordre strict
+### 5.2 SRCV / EU-SILC
 
-1. Obtenir les questionnaires, dictionnaires, fichiers de métadonnées et rapports de pondération des millésimes retenus.
-2. Extraire automatiquement les noms de variables et libellés, puis faire une vérification humaine item par item.
-3. Ajouter identifiants exacts, modalités, codes manquants, unités, poids, strates, grappes et dates.
-4. Contrôler les identifiants de panel et les poids longitudinaux SRCV ; séparer 2004–2019 et 2020+.
-5. Contrôler les identifiants de suivi EHCVM entre éditions et les éventuelles pondérations de panel.
-6. Pour CAMME, acquérir les agrégats historiques et rechercher des archives de millésimes ; à défaut, fixer une politique de délai conservatrice et déclarer que les prévisions pseudo-réelles ne reconstituent pas les vintages.
-7. Produire des jeux d'analyse admissibles sans publier ni committer les microdonnées.
+SRCV est une enquête annuelle transversale et longitudinale. Depuis la refonte de 2020, le suivi du panel est de quatre ans ; les périodes antérieures ont une architecture différente et doivent être séparées jusqu'à audit des questionnaires, identifiants et poids longitudinaux. La présence d'un panel ne garantit ni la disponibilité d'une variable identique chaque année ni la représentativité des répondants qui restent.
 
-## 6. Critère de sortie
+Références : [présentation SRCV 2025](https://www.insee.fr/fr/metadonnees/source/operation/s2277/presentation) et [traitement statistique et documents de collecte](https://www.insee.fr/fr/metadonnees/source/operation/s2277/processus-statistique).
 
-Aucune analyse confirmatoire ne commence tant que chaque variable utilisée n'a pas un identifiant vérifié, une mesure et période de référence établies, une version et des droits documentés, un plan de sondage traité et une date de disponibilité compatible avec le dessin empirique. Les inconnues restent visibles dans le registre ; elles ne sont pas comblées par supposition.
+## 6. Statuts d'admissibilité
 
-## Sources officielles consultées
+- `UNVERIFIED` : item ou code non confirmé dans le questionnaire/dictionnaire.
+- `DOCUMENTED` : libellé/code repéré dans une documentation, sans validation sur les données.
+- `ACCESS_PENDING` : variable documentée, fichier non encore acquis.
+- `ADMISSIBLE_CROSS_SECTION` : utilisable pour une coupe transversale sous réserve du plan d'échantillonnage.
+- `ADMISSIBLE_PANEL_TRANSITION` : identifiants, suivi, attrition et poids longitudinaux vérifiés.
+- `ADMISSIBLE_TEMPORAL_ORIGIN` : disponibilité et millésime vérifiés à l'origine.
+- `REJECTED` : fuite temporelle, mesure incompatible, droits non conformes ou défaut bloquant.
 
-- Insee, CAMME — [description de la source](https://www.insee.fr/fr/metadonnees/source/serie/s1208).
-- Insee, CAMME — [documentation méthodologique](https://www.insee.fr/fr/metadonnees/source/serie/s1208/documentation-methodologique).
-- Insee, SRCV 2025 — [présentation statistique](https://www.insee.fr/fr/metadonnees/source/operation/s2277/presentation).
-- Insee, SRCV 2025 — [traitement statistique et documents de collecte](https://www.insee.fr/fr/metadonnees/source/operation/s2277/processus-statistique).
+Le statut est attaché à une source-version et à un dessin empirique, jamais au concept seul.
+
+## 7. Opérations suivantes
+
+1. Télécharger et auditer les fichiers CES France, leur guide v10, dictionnaires, révisions et liens d'identifiants ; ne pas supposer que les fichiers sont déjà présents.
+2. Produire les effectifs bruts et effectifs pondérés/efficaces, attrition, doublons, complétude des variables et cohérence de l'allocation probabiliste.
+3. Exécuter les contrôles du pré-protocole WP IV avant toute estimation confirmatoire.
+4. Pour Afrobarometer R10, relier le codebook au fichier de données, confirmer poids/PSU, contrôler les modalités et préparer uniquement une analyse transversale rétrospective.
+5. Obtenir les questionnaires/dictionnaires EHCVM et vérifier le panel avant de créer un jeu de transition.
+6. Garder SRCV, CAMME et CES comme trois produits statistiques distincts.
+7. Ne jamais déposer les microdonnées dans GitHub ; publier uniquement code, documentation et résultats agrégés autorisés.
+
+## 8. Références documentaires
+
+- European Central Bank. *Consumer Expectations Survey — Microdata Guide*, version 10 (référence citée dans le pré-protocole WP IV).
+- Insee. [CAMME — description de la source](https://www.insee.fr/fr/metadonnees/source/serie/s1208).
+- Insee. [CAMME — documentation méthodologique](https://www.insee.fr/fr/metadonnees/source/serie/s1208/documentation-methodologique).
+- Insee. [SRCV 2025 — présentation statistique](https://www.insee.fr/fr/metadonnees/source/operation/s2277/presentation).
+- Insee. [SRCV 2025 — traitement statistique et documents de collecte](https://www.insee.fr/fr/metadonnees/source/operation/s2277/processus-statistique).
+- World Bank Microdata Library. [EHCVM Togo 2021/22](https://microdata.worldbank.org/catalog/6521).
+- Afrobarometer. [Survey resources — Togo](https://www.afrobarometer.org/surveys-and-methods/survey-resources/).
