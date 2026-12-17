@@ -46,6 +46,17 @@ These distinctions determine the three nested temporal layers in the research de
 Official User Guide: https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/methodological_guidelines/bcs_user_guide.pdf  
 Eurostat metadata: https://ec.europa.eu/eurostat/cache/metadata/en/ei_bcs_esms.htm
 
+## Q21/CUI versus EUI — do not conflate
+
+- **Q21 / Consumer Uncertainty Indicator (CUI):** consumer-specific balance derived from the question about how easy or difficult it is to predict the household's future financial situation.
+- **Economic Uncertainty Indicator (EUI):** a cross-sector composite that includes consumer uncertainty but is not a household-only measure; DG ECFIN documentation describes the consumer component as 20% of the composite.
+- The official time-series page lists a separate Uncertainty indicators ZIP (NSA total-sector). Inspect its series codes and metadata to isolate the consumer CUI and other sector components; do not assume that the package contains only consumers.
+- The Q21 balance has a reversed sign convention: difficult-to-predict responses minus easy-to-predict responses. Larger values indicate greater perceived uncertainty.
+- Do not assume one seasonal-adjustment status for every Q21/CUI series. The standard uncertainty package is NSA; DG ECFIN's Spain restoration note shows seasonal adjustment of reconstructed Spanish Q21 balances. Record SA/NSA and observed/restored status at the individual series level.
+
+**Spain restoration reference (December 2025):** https://economy-finance.ec.europa.eu/document/download/89d26b00-ab6c-440a-87dd-879ae120fa3a_en?filename=Restoration+of+consistent+CONS+series+for+ES+2025.pdf  
+The note documents a provider/mode change, a seven-month missing period, backcasting and level shifts for Spanish consumer Q1–Q12 and Q21. Estimated months must never be represented as observed survey responses.
+
 ## Minimum ingestion protocol
 
 1. Download the official ZIPs without renaming or modifying their contents.
