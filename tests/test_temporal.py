@@ -86,6 +86,14 @@ class TemporalTests(unittest.TestCase):
         self.assertIn("reference_period_end", report["rejected"][0]["reason"])
 
 
+    def test_valid_date_prefix_with_malformed_suffix_is_rejected(self):
+        with self.assertRaises(TemporalLeakageError):
+            validate_feature_as_of({
+                "availability_date": "2022-03-01-not-a-timestamp",
+                "reference_period_end": "2021-12-31",
+            }, "2022-04-01")
+
+
 if __name__ == "__main__":
     unittest.main()
 
