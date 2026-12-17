@@ -232,7 +232,7 @@ def evaluate_nested_temporal_estimators(
             "no independent lasso estimator is implemented or compared",
             "no historical feature-availability or data-vintage reconstruction",
             "no survey design, weights, strata, PSU or replicate-weight inference",
-            "overlapping outer validation blocks can duplicate test observations when outer_step is smaller than outer_validation_size",
+            "overlapping outer and inner validation blocks are rejected to prevent duplicated scoring/validation observations",
             "software and synthetic tests are not empirical validation or causal evidence",
         ],
     }
