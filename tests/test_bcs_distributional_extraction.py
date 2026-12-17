@@ -11,6 +11,7 @@ from research_architecture.european_bcs.extract_consumer_distributions import (
     CATEGORIES,
     distributional_features,
     extract_archive,
+    extract_uncertainty_archive,
 )
 
 
@@ -80,3 +81,25 @@ def test_rounding_tolerance_is_normalised_before_feature_calculation():
     assert result["share_sum_pct"] == pytest.approx(99.4)
     assert result["balance_pp"] == pytest.approx(0.0)
     assert 0.0 <= result["entropy_six_normalized"] <= 1.0
+
+def test_extracts_official_uncertainty_balance_for_eu_and_ea(tmp_path):
+    archive_path = tmp_path / "synthetic_uncertainty.zip"
+    frame = pd.DataFrame({
+        "date": ["2019-04-30", "2019-05-31"],
+        "CONS.EU.TOT.UNC.B.M": [-19.7, -18.8],
+        "CONS.EA.TOT.UNC.B.M": [-9.5, -8.2],
+    })
+    buffer = io.BytesIO()
+    with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
+        frame.to_excel(writer, sheet_name="CONSUMER", index=False)
+    with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("surveys_uncertainty_nsa_nace2.xlsx", buffer.getvalue())
+
+    output_dir = tmp_path / "derived"
+    output_dir.mkdir()
+    manifest = extract_uncertainty_archive(archive_path, output_dir)
+    result = pd.read_csv(output_dir / "bcs_consumer_uncertainty_balance.csv")
+    assert manifest["rows"] == 4
+    assert set(result["geography"]) == {"EU", "EA"}
+    assert result["date"].min() == "2019-04-30"
+    assert result["date"].max() == "2019-05-31"
