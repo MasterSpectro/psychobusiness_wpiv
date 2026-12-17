@@ -1,3 +1,4 @@
+# Source-specific variable aliases for ECB CES.
 respondent_id: A0010
 country: A0020
 wave_id: A0030
@@ -8,4 +9,7 @@ employment_status: EMP_STATUS
 income_quintile: B7040_QUINTILE
 monthly_weight: WGT
 quarterly_weight: WGT_Q
-special_values: ["-1", "-2", "-3", "-8", "-9"]
+
+# Do not apply generic missing-value codes globally.
+# C1152 values are validated on their documented 0..100 domain; blanks are missing.
+# Other variables require their own variable-level dictionary rules.
