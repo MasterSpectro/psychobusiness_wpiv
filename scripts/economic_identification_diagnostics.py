@@ -43,7 +43,7 @@ def within_support(x, variables):
           "respondents_with_within_person_change":int((nu>1).sum()),
           "share_repeated_respondents_with_change":float((nu>1).mean()) if len(nu) else None,
           "median_within_person_sd":float(sd2.median()) if len(sd2) else None,
-          "pooled_within_person_sd":float(np.sqrt(sum(float(((grp-grp.mean())**2).sum()) for _,grp in g if len(grp)>1) /
+          "pooled_within_person_sd_unweighted":float(np.sqrt(sum(float(((grp-grp.mean())**2).sum()) for _,grp in g if len(grp)>1) /
               sum(len(grp)-1 for _,grp in g if len(grp)>1))) if any(len(grp)>1 for _,grp in g) else None
         }
     return out
