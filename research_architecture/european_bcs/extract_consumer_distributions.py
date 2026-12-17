@@ -240,6 +240,11 @@ def extract_archive(archive_path: Path, output_dir: Path, uncertainty_archive: P
             "Historical revisions, changing aggregate weights, and survey breaks must be audited before modeling.",
         ],
     }
+    if uncertainty_archive is not None:
+        manifest["official_uncertainty_benchmark"] = extract_uncertainty_archive(
+            uncertainty_archive, output_dir
+        )
+        manifest["outputs"].append("bcs_consumer_uncertainty_balance.csv")
     manifest_path = output_dir / "bcs_consumer_distributional_manifest.json"
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
