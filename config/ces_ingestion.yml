@@ -1,7 +1,6 @@
-# Explicit source-column mapping for the ECB CES monthly microdata.
-# Reviewed against the repository's ECB CES variable metadata and the native
-# C1152 instrument definition. The order below is semantic (bin 1..10), not
-# the alphabetical order in the CSV header.
+# Explicit source-column mapping for ECB CES monthly microdata.
+# Reviewed against ECB CES Microdata Guide 2026, version 9 (23 October 2026).
+# C1152 bins are ordered semantically 1..10, not by CSV header sort order.
 mapping:
   approved: true
   instrument_id: C1152
@@ -25,12 +24,13 @@ study:
   country_value: FR
   minimum_wave: 31
   frequency: monthly
-  special_values: ["-1", "-2", "-3", "-8", "-9"]
+  special_values: []
 
 provenance:
   source: ECB Consumer Expectations Survey
-  source_metadata_version: "ECB CES Microdata Guide 2026, version 10"
+  source_metadata_version: "ECB CES Microdata Guide 2026, version 9 (23 October 2026)"
   column_order_note: "C1152 bins are explicitly ordered 1 through 10."
+  value_policy: "C1152 probabilities must be numeric in [0,100]; blanks are missing; undocumented generic special codes are not assumed."
   limitations:
     - "This mapping does not establish the public release date of any variable."
     - "Monthly and quarterly weights are not interchangeable."
