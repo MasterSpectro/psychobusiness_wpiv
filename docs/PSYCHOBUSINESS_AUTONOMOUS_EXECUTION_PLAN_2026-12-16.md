@@ -147,3 +147,14 @@ Deux livrables complémentaires sont ajoutés : `docs/PSYCHOBUSINESS_FORMALISATI
 `docs/PSYCHOBUSINESS_BOOK_SCIENTIFIC_MANUSCRIPT_ARCHITECTURE_2026-12-17.md` établit une architecture de livre alignée sur les preuves : état de l'art, cadre proposé, mesure, méthodes, études empiriques, logiciel et applications. Les chapitres de résultats ne seront renseignés qu'après exécution vérifiée des analyses. Le manuscrit doit préserver les résultats nuls et distinguer les connaissances établies des propositions PBM.
 
 Les commits correspondants sont `59883dd` (formalisation) et `edef62b` (architecture éditoriale). La recherche de runs Actions associés à ces commits n'a retourné aucune exécution ; aucune réussite CI n'est revendiquée.
+
+
+## Registre des construits et validation externe — 17 décembre 2026
+
+Le registre initial des construits et mécanismes concurrents est disponible dans `docs/PSYCHOBUSINESS_CONSTRUCT_REGISTRY_AND_COMPETING_MECHANISMS_2026-12-17.md`. Il interdit de rebaptiser des concepts établis comme s'ils étaient nouveaux, de fusionner des items hétérogènes sans modèle de mesure et de confondre attentes subjectives, ressources objectives, intentions, comportements et résultats.
+
+Le protocole de validation externe et de réplication est disponible dans `docs/PSYCHOBUSINESS_EXTERNAL_VALIDATION_AND_REPLICATION_PROTOCOL_2026-12-17.md`. Il sépare reproductibilité informatique, validation temporelle, validation géographique/populationnelle, réplication conceptuelle et validation prospective. Il exige une fiche de comparabilité et une justification de l'estimand avant toute harmonisation de sources (Afrobarometer, INSEED/EHCVM, Global Findex, BCEAO, Banque mondiale ou données nationales).
+
+**Nouvelle règle de décision :** ne pas rechercher une base « plus grande » avant d'avoir défini la question, le résultat, le construit et l'horizon. La sélection des données est pilotée par l'estimand, non par la disponibilité apparente d'un fichier. Une réplication qui échoue reste un résultat à publier et peut conduire à réduire le domaine de validité du programme.
+
+Commits : `4cfe49a` (registre des construits) et `10b43d1` (protocole de réplication). Aucun résultat empirique ou statut de validation n'est revendiqué par ces documents.
