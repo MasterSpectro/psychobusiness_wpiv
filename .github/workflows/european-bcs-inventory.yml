@@ -19,6 +19,7 @@ permissions:
 jobs:
   inventory:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -90,6 +91,30 @@ jobs:
             --archive artifacts/bcs_raw/consumer_answer_shares_nsa.zip \
             --uncertainty-archive artifacts/bcs_raw/uncertainty_total_nsa.zip \
             --output-dir artifacts/bcs_derived
+      - name: Align EU BCS distributions with EU27 macro series
+        run: |
+          python research_architecture/european_bcs/build_eu27_monthly_panel.py \
+            --features artifacts/bcs_derived/bcs_consumer_distributional_features.csv \
+            --uncertainty artifacts/bcs_derived/bcs_consumer_uncertainty_balance.csv \
+            --macro-dir artifacts/macro_eurostat \
+            --output-dir artifacts/bcs_derived/panel
+
+      - name: Enforce exploratory-only BCS admissibility guard
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path("artifacts/bcs_derived/panel/bcs_eu27_monthly_panel_manifest.json").read_text())
+          assert manifest["confirmatory_distributional_model_admissible"] is False
+          assert manifest["common_sample"]["n"] > 0
+          assert manifest["uncertainty_subsample"]["n"] > 0
+          print(json.dumps({
+              "common_sample": manifest["common_sample"],
+              "uncertainty_subsample": manifest["uncertainty_subsample"],
+              "confirmatory_distributional_model_admissible": manifest["confirmatory_distributional_model_admissible"],
+          }, indent=2))
+          PY
+
       - name: Inventory archives and tables
         run: |
           python research_architecture/european_bcs/inventory_bcs_archives.py \
