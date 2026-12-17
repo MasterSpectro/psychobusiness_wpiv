@@ -1,7 +1,7 @@
 # Psychobusiness — plan d'analyse préalable BCS agrégé UE
 
 **Version :** 0.1 — 17 décembre 2026  
-**Statut :** plan d'analyse exploratoire, non enregistré ; aucune estimation de résultat n'a été réalisée dans le cadre de ce protocole.  
+**Statut :** plan d'analyse exploratoire, non enregistré ; extraction et audit initial de couverture réussis ; aucune estimation de résultat n'a été réalisée.  
 **Unité :** agrégat UE × mois.  
 **Question centrale :** les caractéristiques de la distribution des réponses des consommateurs apportent-elles une information prédictive supplémentaire sur l'évolution du commerce de détail, au-delà des fondamentaux économiques et des soldes moyens conventionnels ?
 
@@ -194,15 +194,15 @@ Si M2 n'améliore pas les prévisions, le résultat limitera la portée de la pr
 ## 10. Conditions avant estimation
 
 Aucune estimation ne doit commencer avant :
-1. réussite de l'extraction automatique des parts Q2/Q9 et du solde CONS_UNC ;
-2. vérification des sommes, valeurs manquantes, dates, catégories et empreintes SHA-256 ;
+1. [x] réussite de l'extraction automatique des parts Q2/Q9 et du solde CONS_UNC ;
+2. [x] vérification initiale des sommes, valeurs manquantes, dates, catégories et empreintes SHA-256 ;
 3. fusion exacte des séries EU BCS avec `EU27_2020` et audit des mois communs ;
 4. documentation des ruptures et changements de pondération ;
 5. audit des dates de publication et définition des retards admissibles ;
 6. gel de la spécification M0–M2, des origines et des métriques ;
 7. conservation d'un rapport d'analyse qui distingue données, transformations, résultats et limites.
 
-**Statut au 17 décembre 2026 :** les sources et couvertures initiales sont auditées ; le pipeline d'extraction automatique des caractéristiques BCS est en cours de validation. Aucune estimation prédictive BCS n'est encore revendiquée.
+**Statut au 17 décembre 2026 :** le workflow #50014509819 a réussi ; l'artefact european-bcs-empirical-inputs-50014509819 (ID 17097137057) contient les séries brutes, les structures SDMX, les parts de réponses Q2/Q9 dérivées, les entropies, les parts extrêmes, les soldes et le benchmark CONS_UNC. Les contrôles initiaux de sommes et de couverture sont réussis. La fusion mensuelle exacte avec EU27_2020, l'audit final des ruptures et le calendrier de publication restent à terminer. Aucune estimation prédictive BCS n'est encore revendiquée.
 
 ## Sources méthodologiques officielles
 
