@@ -8,6 +8,10 @@ Cette arborescence transforme le protocole WP IV en pipeline reproductible. Elle
 
 Le contrat scientifique est consigné dans `config/research_spec.yml`. Il impose trois questions séparées (mesurabilité, information au-delà de la moyenne, gain prédictif) et interdit de présenter un résultat prédictif comme une preuve causale.
 
+## Référence méthodologique
+
+Le chapitre [`docs/CHAPITRE_METHODOLOGIQUE_REFERENCE_WPIV.md`](docs/CHAPITRE_METHODOLOGIQUE_REFERENCE_WPIV.md) formalise le périmètre scientifique, les caractéristiques distributionnelles, les modèles emboîtés M0-M3, la validation temporelle, les tests de robustesse et les critères de décision. Il constitue le document de référence méthodologique ; il ne remplace pas les confirmations de données exigées par la configuration.
+
 ## Démarrage
 
 1. Déposer les fichiers CES originaux dans `data/raw/` (sans les modifier).
