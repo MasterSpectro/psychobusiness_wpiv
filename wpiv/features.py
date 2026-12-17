@@ -51,10 +51,12 @@ def build_wave_features(
     instrument_id,
     min_effective_n=1.0,
 ):
-    """Build one auditable feature record per wave.
+    """Build one auditable feature record per numeric survey wave.
 
-    Invalid rows are counted by explicit exclusion reason. A wave below the
-    effective-sample threshold is returned but marked inadmissible.
+    A0030 is a numeric wave identifier, not a calendar date. Sorting is
+    numeric; malformed wave identifiers are counted and excluded explicitly.
+    Invalid response rows are counted by reason. A wave below the effective
+    sample threshold is returned but marked inadmissible.
     """
     if not probability_columns:
         raise ValueError("probability_columns must not be empty")
@@ -66,12 +68,18 @@ def build_wave_features(
 
     groups = defaultdict(list)
     missing_wave = 0
+    invalid_wave = 0
     for row in rows:
-        wave = row.get(wave_column)
-        if wave is None or str(wave).strip() == "":
+        raw_wave = row.get(wave_column)
+        if raw_wave is None or str(raw_wave).strip() == "":
             missing_wave += 1
             continue
-        groups[str(wave)].append(row)
+        try:
+            wave = int(str(raw_wave).strip())
+        except (TypeError, ValueError, OverflowError):
+            invalid_wave += 1
+            continue
+        groups[wave].append(row)
 
     output = []
     for wave in sorted(groups):
@@ -120,7 +128,6 @@ def build_wave_features(
             })
             continue
 
-        # Pass validated rows into the shared scientific routines.
         distribution = [
             sum(w * p[i] / 100.0 for w, p in zip(scaled_weights, probabilities)) / total_weight
             for i in range(len(probability_columns))
@@ -149,6 +156,7 @@ def build_wave_features(
     return {
         "n_input_rows": len(rows),
         "n_missing_wave": missing_wave,
+        "n_invalid_wave": invalid_wave,
         "n_waves": len(output),
         "probability_instrument": "C1152",
         "features": output,
