@@ -23,7 +23,7 @@ def safe(v):
 
 def date_candidates(df):
     out={}
-    for col in df.columns:
+    for col in list(df.columns[:3]):
         vals=df[col].dropna().astype(str).head(500)
         parsed=pd.to_datetime(vals,errors="coerce",yearfirst=True)
         valid=parsed.dropna()
@@ -51,7 +51,7 @@ def series_coverage(df):
     series = []
     for col in df.columns:
         code = str(col).strip()
-        if "." not in code or code.startswith("Unnamed"):
+        if not re.search(r"\\.(M|Q)$", code) or code.startswith("Unnamed"):
             continue
         freq = code.rsplit(".", 1)[-1]
         numeric = pd.to_numeric(df[col], errors="coerce")
@@ -92,7 +92,7 @@ def inspect(path,member):
                 rows.append({"member":member,"sheet":sheet,"rows_inspected_max":int(len(df)),"columns":[str(c) for c in df.columns[:150]],"date_candidates":date_candidates(df),"coverage":series_coverage(df),"sample":[[safe(v) for v in row] for row in df.head(3).itertuples(index=False,name=None)]})
         elif ext in {".csv",".tsv"}:
             df=pd.read_csv(path,sep="\t" if ext==".tsv" else None,engine="python",nrows=1000,encoding_errors="replace")
-            rows.append({"member":member,"sheet":None,"rows_inspected_max":int(len(df)),"columns":[str(c) for c in df.columns[:150]],"date_candidates":date_candidates(df),"sample":[[safe(v) for v in row] for row in df.head(3).itertuples(index=False,name=None)]})
+            rows.append({"member":member,"sheet":None,"rows_inspected_max":int(len(df)),"columns":[str(c) for c in df.columns[:150]],"date_candidates":date_candidates(df),"coverage":series_coverage(df),"sample":[[safe(v) for v in row] for row in df.head(3).itertuples(index=False,name=None)]})
     except Exception as exc:
         rows.append({"member":member,"inspection_error":f"{type(exc).__name__}: {exc}"})
     return rows
