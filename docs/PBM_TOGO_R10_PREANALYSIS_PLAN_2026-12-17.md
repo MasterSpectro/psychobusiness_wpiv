@@ -122,3 +122,31 @@ L'estimation reste bloquée tant que :
 5. la règle exacte de reproduction du LPI n'est pas comparée à la variable publiée.
 
 La réussite des tests du script ou du workflow ne vaut pas preuve empirique. Les analyses ne doivent pas être lancées tant que le fichier microdonnées n'est pas effectivement disponible et audité.
+
+## 10. Extensions psychosociales exploratoires — version 0.2
+
+L'inspection documentaire a identifié deux blocs additionnels. Ils ne modifient pas les hypothèses primaires H1–H3 et ne doivent pas être interprétés comme des échelles validées.
+
+### P4 — Perception de la performance économique gouvernementale
+
+Items Q47A–Q47E : gestion de l'économie, amélioration des conditions de vie des pauvres, création d'emplois, stabilité des prix, réduction des inégalités. Échelle ordinale 1 (très mal) à 4 (très bien), avec codes de non-réponse 8/9 et non demandé 9994.
+
+Les cinq items seront analysés séparément, puis dans un bloc conjoint si les effectifs et la colinéarité le permettent. Aucun score global ne sera construit à ce stade. Q47A est le plus proche du domaine macroéconomique de Q4A/Q5A ; les analyses devront documenter leur chevauchement conceptuel et la corrélation potentielle de méthode commune.
+
+### P5 — Confiance institutionnelle
+
+Items Q37A–Q37F : confiance envers le président, l'Assemblée nationale, la commission électorale, le conseil communal, le parti au pouvoir et les partis d'opposition. Échelle ordinale 0 (pas du tout confiance) à 3 (beaucoup confiance), codes 8/9 et 9994 non substantiels.
+
+Chaque institution est traitée comme un indicateur distinct. Un facteur général de confiance ne sera estimé qu'en analyse de mesure séparée, après justification théorique, diagnostic de structure interne, validité discriminante et, si comparaison de groupes, invariance. Les résultats par item sont exploratoires et soumis à correction ou contrôle de multiplicité.
+
+### Comparaisons exploratoires supplémentaires
+
+| Modèle | Spécification | Statut |
+|---|---|---|
+| P4 | B1 + Q47A–Q47E | Exploratoire, performance publique perçue |
+| P5 | B1 + Q37A–Q37F | Exploratoire, confiance institutionnelle |
+
+P4 et P5 sont estimés séparément avant toute spécification combinée. Les analyses ne démontrent pas de médiation, de causalité institutionnelle ou d'effet sur l'économie réelle. Les blocs psychosociaux doivent être comparés à B1 sur un échantillon identique ; les pertes d'effectifs dues aux NSP sont rapportées.
+
+**Aucune hypothèse primaire n'est ajoutée après inspection des fréquences.** Ces variables restent des extensions exploratoires préspécifiées dans cette version du protocole, et leur statut est conservé dans les rapports.
+
