@@ -129,3 +129,12 @@ Le plan d'analyse du pilote transversal est préspécifié dans `docs/PBM_TOGO_R
 Le crosswalk Togo inclut également les items Q47A–Q47E de perception de la performance gouvernementale sur l'économie, l'emploi, les prix, la pauvreté et les inégalités, ainsi que Q37A–Q37F de confiance institutionnelle. Ces blocs sont exploratoires et les items restent séparés. Le plan d'analyse v0.2 fixe P4/P5 comme comparaisons secondaires distinctes, sans score latent ou composite présumé valide.
 
 **CI non concluante :** les exécutions 9, 10 et 15 du workflow Togo R10 ont échoué. Les journaux et artifacts n'ont pas été récupérables via l'API GitHub disponible ; la cause n'est donc pas attribuée. Le workflow a été renforcé pour enregistrer les diagnostics dès le début du job, mais aucune exécution réussie n'est confirmée. Aucun résultat de microdonnées n'est revendiqué.
+
+
+## Fondements scientifiques et exigences logicielles — 17 décembre 2026
+
+Le cadre scientifique général est désormais formalisé dans `docs/PSYCHOBUSINESS_SCIENTIFIC_FOUNDATIONS_AND_FALSIFIABILITY_2026-12-17.md`. Il définit le programme comme une recherche interdisciplinaire en construction, précise l'objet d'étude, les niveaux d'analyse, les distinctions de mesure et les critères de réfutation. Il interdit de confondre association, causalité et prévision, et fixe une échelle de preuve allant de la qualité des mesures à la réplication et à l'utilité décisionnelle.
+
+Les exigences du logiciel sont spécifiées dans `docs/PSYCHOBUSINESS_SOFTWARE_SCIENTIFIC_REQUIREMENTS_2026-12-17.md`. Le produit cible doit relier données, dictionnaire, construits, hypothèses, scripts, benchmarks et rapports par une traçabilité versionnée. Les statuts de preuve doivent être attachés à un contexte, un échantillon et une version ; aucun « score universel » ni label « validé » automatique n'est autorisé.
+
+**CI Togo R10 — run 18 :** le push du 17 décembre 2026 a déclenché le workflow (run ID `50060628384`), mais le job s'est terminé en échec. L'API n'a retourné aucun artifact et les journaux du job sont indisponibles (BlobNotFound). La cause exacte reste inconnue. Il ne s'agit ni d'un test réussi ni d'une validation des microdonnées. Une correction doit s'appuyer sur des journaux accessibles ou une reproduction locale, pas sur une supposition.
