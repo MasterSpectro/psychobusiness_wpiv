@@ -74,6 +74,10 @@ def test_builds_eu27_common_and_uncertainty_samples(tmp_path):
     assert common.loc[0, "q2_balance_pp"] == pytest.approx(-5.0)
     assert common.loc[0, "q9_entropy_six_normalized"] == pytest.approx(0.8)
     assert common.loc[0, "month_of_year"] == 1
+    assert common.loc[0, "annual_aggregate_weight_update"]
+    assert "EU_AGGREGATE_REVISED_TO_EU27" in common.loc[1, "bcs_break_event_flags"]
+    assert set(common["bcs_distribution_admissibility"]) == {"exploratory_only_pending_break_resolution"}
+    assert manifest["confirmatory_distributional_model_admissible"] is False
     assert manifest["common_sample"]["n"] == 2
     assert manifest["uncertainty_subsample"]["n"] == 2
     assert manifest["analysis_status"] == "data_alignment_only_no_forecast_lags_no_model_estimation"
