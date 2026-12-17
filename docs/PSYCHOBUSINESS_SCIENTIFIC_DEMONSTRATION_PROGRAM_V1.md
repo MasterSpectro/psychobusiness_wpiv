@@ -156,13 +156,27 @@ Voies complémentaires :
 
 **Porte de sortie :** résultat hors échantillon, métriques appariées, incertitude, calibration, contrôles négatifs et réplication. Si le gain n'est pas établi, le rapport doit le dire.
 
-### Priorité 4 — BCS européen, dimension agrégée de long terme
+### Priorité 4 — BCS européen, distributions agrégées et dynamique macroéconomique
 
-Objectif : tester les associations et prévisions agrégées sur un historique plus long, en conservant les ruptures et les changements de couverture.
+Objectif : tester si les propriétés de la distribution des réponses des consommateurs ajoutent une information explicative ou prédictive au-delà des soldes moyens et des références macroéconomiques.
 
-Les données publiques BCS sont agrégées. Elles peuvent contribuer à des analyses pays-mois et à des prévisions agrégées, mais ne permettent pas d'estimer l'incertitude probabiliste individuelle ou des transitions répondant par répondant. Les séries CUI, CCI et les questions individuelles/agrégées doivent rester conceptuellement distinctes.
+**Distinction de données essentielle :**
+- Les soldes BCS et plusieurs indicateurs composites existent au niveau des pays et des agrégats, sous réserve de leur couverture et de leur comparabilité.
+- Les parts de réponses détaillées du classeur officiel pour les questions consommateurs Q2 (situation financière attendue) et Q9 (intentions d'achats importants) sont disponibles pour les agrégats UE et zone euro, mais pas au niveau des pays. Elles ne peuvent donc pas être transformées en panel psychologique pays-mois.
+- Les séries de parts de réponses sont non désaisonnalisées et agrégées ; elles ne sont pas des microdonnées individuelles et ne permettent pas d'étudier des transitions de répondants.
+- L'indicateur officiel d'incertitude des consommateurs (`CONS_UNC`) est un solde direct distinct du CCI et de l'entropie des distributions. Il est disponible sur une période plus courte, à partir de la phase de test d'avril 2019 ; la question est devenue obligatoire en mai 2021.
 
-**Porte de sortie :** panel de séries qualifié, modèles de référence et extensions comparés sur fenêtres identiques, robustesse aux ruptures, sans inférence individuelle.
+**Test ciblé en préparation :**
+- géographie primaire : UE, alignée sur Eurostat `EU27_2020` ; zone euro en sensibilité, non comme réplication indépendante ;
+- mesures primaires : entropie de Shannon des six catégories Q2 et Q9, avec soldes Q2/Q9 contrôlés ;
+- résultat économique : croissance mensuelle du volume des ventes au détail, NACE G47 ;
+- références : retards du résultat, inflation HICP, chômage et soldes moyens ;
+- comparaison principale : M0 fondamentaux économiques, M1 + soldes Q2/Q9, M2 + entropies Q2/Q9 ;
+- validation : origines temporelles expansives, test hors échantillon, sensibilité aux ruptures et analyse distincte post-2019/post-2021.
+
+L'audit de couverture Eurostat donne pour EU27_2020 une fenêtre commune initiale de 311 mois (2000-12 à 2026-10) pour le volume de détail, HICP, chômage et CCI. Les parts BCS Q2/Q9 couvrent 1985-01 à 2026-11, mais la composition et les pondérations des agrégats ont évolué. Le CCI a été redessiné en janvier 2019. Les données actuelles sont des dernières valeurs révisées, pas des millésimes historiques ; sans reconstruction des dates de publication et des vintages, la validation sera qualifiée de pseudo-réaliste.
+
+**Porte de sortie :** extraction vérifiée et traçable ; alignement temporel et calendrier de publication audités ; ruptures documentées ; plan d'analyse gelé ; M0–M2 comparés sur les mêmes origines ; résultat nul ou négatif publié avec la même rigueur qu'un gain. Aucune inférence individuelle ou causale n'est autorisée.
 
 ### Priorité 5 — Transfert au Togo
 
