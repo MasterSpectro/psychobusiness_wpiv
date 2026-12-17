@@ -56,9 +56,6 @@ class TemporalTests(unittest.TestCase):
             validate_chronological_split("2022-01-31", "2022-02-02", embargo_days=2)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
     def test_missing_reference_period_fails_closed(self):
         with self.assertRaises(TemporalLeakageError):
             validate_feature_as_of({
@@ -87,3 +84,8 @@ if __name__ == "__main__":
         self.assertFalse(report["passed"])
         self.assertEqual(report["n_rejected"], 1)
         self.assertIn("reference_period_end", report["rejected"][0]["reason"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
