@@ -119,6 +119,7 @@ Cette section actualise les portes de validation sans remplacer les critères de
 - Les alias de poids divergents bloquent le contrat et leur nombre est rapporté.
 - Un validateur de cohorte EHCVM 2018/19–2021/22 a été ajouté. Il vérifie les clés `(grappe, menage)` de référence et les identifiants rétrospectifs `(s00q07f1, s00q07f2)`, ainsi que la cohérence de `PanelHH` et `s00q07d`. Les codes panel/non-panel et oui/non sont des paramètres obligatoires : le DDI public consulté ne fournit pas les libellés de catégories. Il n'effectue aucun appariement tant que les fichiers réels ne sont pas fournis.
 - GitHub Actions run 49941294289 : succès des tests de contrats, tests de lien de cohorte, tests synthétiques et moteur PPM.
+- GitHub Actions run 49942550414 : suite complète réussie après durcissement du validateur ; les codes `PanelHH` et `s00q07d` sont des paramètres obligatoires, et aucune correspondance de catégories n'est présumée.
 - GitHub Actions run 49941042049 : succès de la suite complète, y compris les tests EHCVM et Global Findex, benchmark de stabilité PPM à 30 graines, Monte-Carlo à 100 graines et dépôt des artefacts agrégés.
 
 ### G4 — Simulations et falsification
