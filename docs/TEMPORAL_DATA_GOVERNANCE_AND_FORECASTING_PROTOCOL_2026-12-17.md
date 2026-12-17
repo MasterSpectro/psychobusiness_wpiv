@@ -161,3 +161,32 @@ No Psychobusiness forecasting claim may pass the scientific release gate until:
 - an independent reproduction can regenerate the results from the same manifests and cutoffs.
 
 **Current status:** this protocol has been specified. Its software enforcement, source-level date population and empirical forecast validation remain pending. No scientific validation is implied by this document.
+
+
+## 11. Operational forecast horizons and prospective use
+
+The following horizon bands are Psychobusiness operational conventions, not universal scientific standards. They must be selected in relation to the target's observation frequency, data coverage, release delay, forecast origin and empirically demonstrated predictability.
+
+| Horizon | Operational interval | Typical use |
+|---|---|---|
+| Very short term | Up to 3 months | High-frequency signals and near-term indicators |
+| Short term | More than 3 to 12 months | Immediate economic and behavioural developments |
+| Medium term | More than 1 to 3 years | Intermediate economic and behavioural trends |
+| Long term | More than 3 to 10 years | Structural change and socioeconomic trajectories |
+| Very long term | More than 10 years | Demographic, social, institutional and economic transformations |
+
+The boundaries are conventions and may be adapted for a specific target, but any change must be versioned and justified. The strategic foresight process is cross-cutting: it may explore 5-, 10-, 20-, 30-year or longer futures. It is not simply another forecast horizon.
+
+Keep four output types distinct:
+- **Forecast:** an estimate of a future outcome conditional on information available at a specified origin, with performance assessable against later observations.
+- **Conditional projection:** a trajectory calculated under explicit assumptions.
+- **Prospective scenario:** a coherent possible future among several alternatives; it is not assigned empirical certainty by its construction.
+- **Simulation:** a computational consequence of specified inputs, parameters and transition rules.
+
+As the horizon expands, structural uncertainty, regime changes and assumption sensitivity generally become more important. Long- and very-long-term outputs should therefore emphasize conditional scenarios, ranges and sensitivity analysis rather than unsupported point precision.
+
+The observation frequency constrains forecast frequency. A small number of cross-sectional survey rounds cannot be converted into a credible monthly behavioural series by interpolation. Horizon selection must not manufacture temporal information that the source data do not contain.
+
+Every forecast experiment must record its target, origin, horizon, data frequency, source vintages, baseline, uncertainty method and evaluation design. Results must be reported separately by horizon; a model's short-term performance must not be extrapolated as evidence of long-term performance.
+
+**Status:** these horizon bands are a methodological specification. Their empirical usefulness and model-specific forecastability remain to be assessed for each Togo target and source.
