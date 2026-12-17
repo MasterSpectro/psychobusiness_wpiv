@@ -59,14 +59,14 @@ def _paired_difference(groups, selected_origins, metric):
 def _moving_block_interval(groups, metric, *, replicates, block_length, seed):
     origins = sorted(groups)
     count = len(origins)
+    if isinstance(replicates, bool) or not isinstance(replicates, int) or replicates < 200:
+        raise ValueError("bootstrap_replicates must be an integer >= 200")
     if count < 10:
         return {
             "status": "unavailable_insufficient_origins",
             "unique_origins": count,
             "minimum_required_origins": 10,
         }
-    if isinstance(replicates, bool) or not isinstance(replicates, int) or replicates < 200:
-        raise ValueError("bootstrap_replicates must be an integer >= 200")
     if block_length is None:
         block_length = max(2, int(sqrt(count)))
     if isinstance(block_length, bool) or not isinstance(block_length, int):
@@ -139,18 +139,24 @@ def score_multihorizon_comparison(
         }
 
     cases_by_id = {str(case["case_id"]): case for case in cases}
+    # The audit accepts model outputs as ordered record lists. Index them once
+    # by case_id for deterministic, horizon-specific scoring.
+    runs_by_model = {
+        model: {str(record["case_id"]): record for record in records}
+        for model, records in model_runs.items()
+    }
     outputs = {}
     for horizon in horizons:
         case_ids = [
             str(case["case_id"]) for case in cases
             if case["horizon_months"] == horizon
         ]
-        actual = [model_runs[model_names[0]][case_id]["actual"] for case_id in case_ids]
+        actual = [runs_by_model[model_names[0]][case_id]["actual"] for case_id in case_ids]
         scores = {}
         for model in model_names:
             errors = [
-                model_runs[model][case_id]["prediction"]
-                - model_runs[model][case_id]["actual"]
+                runs_by_model[model][case_id]["prediction"]
+                - runs_by_model[model][case_id]["actual"]
                 for case_id in case_ids
             ]
             scores[model] = {
@@ -173,7 +179,7 @@ def score_multihorizon_comparison(
                     else 1.0 - candidate_score / baseline_score
                 )
                 groups = _origin_groups(
-                    case_ids, cases_by_id, model_runs, model, reference, metric
+                    case_ids, cases_by_id, runs_by_model, model, reference, metric
                 )
                 point_difference = candidate_score - baseline_score
                 interval = _moving_block_interval(
