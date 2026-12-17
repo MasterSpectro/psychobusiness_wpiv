@@ -146,7 +146,7 @@ def run(config, root=None):
         )
 
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
-    (out / "run_status.txt").write_text(manifest["status"] + "\\n" + manifest["reason"] + "\\n", encoding="utf-8")
+    (out / "run_status.txt").write_text(manifest["status"] + "\n" + manifest["reason"] + "\n", encoding="utf-8")
     print(json.dumps(manifest, ensure_ascii=False, indent=2))
     return 2 if manifest["status"] == "blocked" else 0
 
