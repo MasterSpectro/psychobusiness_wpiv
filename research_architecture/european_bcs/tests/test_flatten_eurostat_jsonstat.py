@@ -8,7 +8,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from flatten_eurostat_jsonstat import flatten
-from inventory_bcs_archives import series_coverage
+from inventory_bcs_archives import series_coverage, sheet_notes
 from summarize_eurostat_panel import build_coverage
 
 
@@ -115,6 +115,17 @@ class TestEurostatJsonStatFlatten(unittest.TestCase):
         self.assertEqual(len(result["series"]), 2)
         self.assertEqual(result["series"][0]["first_observation"], "2004-01-01T00:00:00")
         self.assertEqual(result["series"][0]["last_observation"], "2004-07-01T00:00:00")
+
+
+    def test_workbook_info_notes_are_preserved(self):
+        frame = pd.DataFrame({
+            "date": ["November 2026", "October 2026"],
+            "note": ["Estonia survey resumed; prior series level-shifted.", "Croatia survey method changed."]
+        })
+        notes = sheet_notes(frame)
+        self.assertEqual(len(notes), 2)
+        self.assertIn("November 2026", notes[0])
+        self.assertIn("Estonia survey resumed", notes[0])
 
     def test_sparse_values_and_missing_cells(self):
         payload = {
