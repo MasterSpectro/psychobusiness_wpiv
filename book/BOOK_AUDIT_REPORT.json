@@ -1,11 +1,14 @@
 {
-  "status": "passed",
+  "status": "passed_structural_only",
   "parts": 6,
   "chapters": 30,
   "appendices": 2,
-  "words": 18147,
+  "words": 18484,
   "bibliography": true,
   "editorial_placeholders": 0,
   "old_repository_links": 0,
+  "scientific_review": "pending",
+  "bibliography_fulltext_review": "pending",
+  "publication_rights": "pending",
   "note": "Structural checks do not certify scientific validity, factual accuracy, or publication rights."
 }
