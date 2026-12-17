@@ -720,7 +720,7 @@ Une formulation générale est :
 P(Y_{t+h}\mid X_t, M_t, \Psi_t, C_t, \mathcal{I}_t)
 \]
 
-où (Y_{t+h}) est la cible future, (X_t) les informations économiques et comportementales, (M_t) les mesures psychologiques, (Psi_t) les structures ou distributions collectives, (C_t) le contexte et (mathcal{I}_t) l'information réellement disponible à la date de prévision. L'horizon (h) doit être annoncé explicitement.
+où \(Y_{t+h}\) est la cible future, \(X_t\) les informations économiques et comportementales, \(M_t\) les mesures psychologiques, \(\Psi_t\) les structures ou distributions collectives, \(C_t\) le contexte et \(\mathcal{I}_t\) l'information réellement disponible à la date de prévision. L'horizon \(h\) doit être annoncé explicitement.
 
 ### 14.7. Court, moyen et long terme : une distinction opérationnelle
 
