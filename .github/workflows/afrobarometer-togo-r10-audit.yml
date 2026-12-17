@@ -6,6 +6,7 @@ on:
       - "scripts/afrobarometer_togo_r10_audit.py"
       - "tests/test_afrobarometer_togo_r10_audit.py"
       - "data/registry/afrobarometer_togo_r10_2026-12-17.yml"
+      - "docs/PSYCHOBUSINESS_SCIENTIFIC_FOUNDATIONS_AND_FALSIFIABILITY_2026-12-17.md"
       - ".github/workflows/afrobarometer-togo-r10-audit.yml"
   workflow_dispatch:
 
