@@ -1,7 +1,7 @@
 # Psychobusiness : structures multidimensionnelles des attitudes et anticipations économiques des ménages — une étude exploratoire sur la Consumer Expectations Survey de la BCE
 
 **Working paper — version 1.2, 17 décembre 2026**  
-**Statut :** working paper exploratoire, non prêt pour soumission. Les résultats multivariés présentés sont ceux des artefacts vérifiés disponibles au 12 décembre 2026. La grille de pénalités CCA dispose désormais de scores externes de sensibilité pour chaque valeur préspécifiée, sans sélection sur le test ; le bootstrap SCE des corrélations et des moyennes a été exécuté avec 999 réplications répondant, avec une réserve explicite sur le caractère non design-based des intervalles. Aucune échelle psychométrique générale ni aucun indice global Psychobusiness n'est revendiqué.
+**Statut :** working paper exploratoire, non prêt pour soumission. Les résultats multivariés présentés sont ceux des artefacts vérifiés disponibles au 17 décembre 2026. La grille de pénalités CCA dispose désormais de scores externes de sensibilité pour chaque valeur préspécifiée, sans sélection sur le test ; le bootstrap SCE des corrélations et des moyennes a été exécuté avec 999 réplications répondant, avec une réserve explicite sur le caractère non design-based des intervalles. Aucune échelle psychométrique générale ni aucun indice global Psychobusiness n'est revendiqué.
 
 **Mots-clés :** Consumer Expectations Survey; Psychobusiness; analyses multivariées; incertitude subjective; anticipations économiques; confiance institutionnelle.
 
