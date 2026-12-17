@@ -37,6 +37,11 @@ class TogoDatasetRegistryTests(unittest.TestCase):
         self.assertEqual(item["sampling_design"]["panel_households_DDI"], 4377)
         self.assertEqual(item["sampling_design"]["non_panel_households_DDI"], 2085)
         self.assertEqual(
+            item["panel_linkage"]["baseline_dataset_id"],
+            "ehcvm_togo_2018_2019_v03",
+        )
+        self.assertFalse(item["panel_linkage"]["yes_no_code_mapping_verified"])
+        self.assertEqual(
             item["panel_linkage"]["followup_baseline_cluster_id"], "s00q07f1"
         )
         self.assertEqual(
