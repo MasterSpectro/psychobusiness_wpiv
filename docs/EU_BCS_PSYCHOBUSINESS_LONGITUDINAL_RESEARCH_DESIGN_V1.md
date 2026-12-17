@@ -32,17 +32,17 @@ The March 2026 User Guide identifies the following harmonised monthly items:
 | Q2 | Expected household financial situation, next 12 months | Household financial expectations / optimism | Expectation, not realised outcome |
 | Q3 | Retrospective general economic situation | Macro perception | Aggregate context, not personal welfare |
 | Q4 | Expected general economic situation | Macro expectations | May be influenced by common news |
-| Q5 / Q51 | Perceived consumer-price change; numeric estimate where routed | Inflation perception and possible perception error | Questionnaire routing and units require exact data dictionary |
-| Q6 / Q61 | Expected consumer-price development; numeric estimate where routed | Inflation expectations | Qualitative and numeric versions are not interchangeable |
+| Q5 / Q51 | Perceived consumer-price change; numeric estimate where routed | Inflation perception and possible perception error | Quantitative perceived/expected price-change questions have been included since 2003; questionnaire routing and units require exact data dictionary |
+| Q6 / Q61 | Expected consumer-price development; numeric estimate where routed | Inflation expectations | Quantitative perceived/expected price-change questions have been included since 2003; qualitative and numeric versions are not interchangeable |
 | Q7 | Expected unemployment development | Labour-market expectations / insecurity | Country-level labour outcomes needed for validation |
 | Q8 | Whether it is a good time for major purchases | Purchase climate / confidence | Normative judgement |
 | Q9 | Expected spending on major purchases | Consumption intentions | Intention is not expenditure |
 | Q10 | Whether it is a good moment to save | Saving climate | Question marked suppressed since July 2024 |
 | Q11 | Likelihood of saving in next 12 months | Saving intention | Intention is not realised saving |
 | Q12 | Current household financial position (saving, making ends meet, drawing savings, debt) | Financial strain / buffer position | Ordinal categorical indicator, not a validated latent scale |
-| Q21 | Ease/difficulty of predicting future household financial situation | Subjective uncertainty / perceived predictability | Directly useful but not equivalent to probabilistic variance |
+| Q21 | Ease/difficulty of predicting future household financial situation | Subjective uncertainty / perceived predictability | New harmonised uncertainty question introduced in May 2021; country-level pre-May-2021 coverage is not complete. Some EU/EA aggregate pre-history was estimated from partial pilot-country observations, so it must not be mistaken for observed country-level history or a respondent-level panel. Not equivalent to probabilistic variance |
 
-Quarterly questions include Q13 (car purchase likelihood; suppressed since July 2024), Q14 (home purchase/build intention), and Q15 (home improvement/renovation spending intention).
+Quarterly questions include Q13 (car purchase likelihood; suppressed since July 2024), Q14 (home purchase/build intention), and Q15 (home improvement/renovation spending intention). The consumer survey has additional quarterly questions; their frequency must be preserved in the data model and must not be treated as monthly observations.
 
 The questionnaire also includes respondent/household categories: household income quartile, occupation, working regime, education, age bands and sex. Their exact historical consistency and availability must be audited by country and period.
 
@@ -93,7 +93,7 @@ Before estimation:
 - distinguish seasonally adjusted (SA) and not seasonally adjusted (NSA) series; never mix them in one model without an explicit transformation;
 - preserve original published series and derived transformations separately.
 
-The programme's 1961 start and the consumer survey's 1972 start are historical programme facts, not a guarantee of comparable 1961/1972-to-present data for every variable/country. The actual analysis window is the intersection (or explicitly modelled unbalanced panel) of verified series. For planning purposes, 1985 is a metadata-level general dissemination reference, not a substitute for the observed first date in each downloaded consumer series.
+The programme's 1961 start and the consumer survey's 1972 start are historical programme facts, not a guarantee of comparable 1961/1972-to-present data for every variable/country. The quantitative consumer-price questions date from 2003, while the harmonised uncertainty question dates from May 2021. Earlier EU/EA uncertainty aggregates may include Commission estimates based on partial pilot-country observations and must be flagged separately from directly observed country series. The actual analysis window is the intersection (or explicitly modelled unbalanced panel) of verified series. For planning purposes, 1985 is a metadata-level general dissemination reference, not a substitute for the observed first date in each downloaded consumer series.
 
 ## 8. Country and sample comparability
 
