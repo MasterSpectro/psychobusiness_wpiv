@@ -1,43 +1,70 @@
-# Automatisation des travaux WP IV
+# Psychobusiness — WP IV (France, ECB CES)
 
-Cette arborescence transforme le protocole WP IV en pipeline reproductible. Elle distingue :
+Ce dépôt développe un test empirique reproductible de l'apport des distributions d'anticipations individuelles à l'explication et à la prévision d'une issue économique agrégée. Les simulations et les contrôles logiciels ne sont pas des preuves empiriques.
 
-- les **instructions du protocole** : source France, harmonisation C1150/C1152, entropie, leave-one-out, modèles M0-M3, test temporel, robustesses et confidentialité CES ;
-- les **paramètres à confirmer** : noms de colonnes, table de recodage des probabilités, vagues réellement disponibles et seuil d'effectif effectif ;
-- les **actions actuellement automatisées** : inventaire des fichiers, empreintes SHA-256 et audit CSV partiel ;
-- les **étapes encore à développer** : préparation du panel, estimation M0-M3, évaluation prédictive et rapport empirique.
+## Question primaire
 
-Le contrat scientifique est consigné dans `config/research_spec.yml`. Il impose trois questions séparées (mesurabilité, information au-delà de la moyenne, gain prédictif) et interdit de présenter un résultat prédictif comme une preuve causale.
+Les caractéristiques distributionnelles des anticipations probabilistes d'inflation (C1152) apportent-elles une information explicative et prédictive supplémentaire au-delà des variables économiques de référence et de la moyenne pondérée des anticipations ?
 
-## Référence méthodologique
+La comparaison confirmatoire est **M3 contre M2**, sur les mêmes origines de prévision et les mêmes observations de test :
+- M0 : référence parcimonieuse (persistance/niveau et saisonnalité préspécifiés) ;
+- M1 : M0 augmenté de contrôles économiques conventionnels disponibles à l'origine ;
+- M2 : M1 augmenté de la moyenne pondérée des anticipations ;
+- M3 : M2 augmenté de caractéristiques distributionnelles C1152 présélectionnées.
 
-Le chapitre [`docs/CHAPITRE_METHODOLOGIQUE_REFERENCE_WPIV.md`](docs/CHAPITRE_METHODOLOGIQUE_REFERENCE_WPIV.md) formalise le protocole scientifique. L'audit [`docs/AUDIT_MATURITE_MOTEUR_EMPIRIQUE_2026-12-17.md`](docs/AUDIT_MATURITE_MOTEUR_EMPIRIQUE_2026-12-17.md) distingue les contrôles implémentés des étapes empiriques encore manquantes.
+L'analyse primaire est limitée au module mensuel France, C1152, vague A0030 31 et suivantes. C1150 n'est pas fusionné dans l'analyse primaire. Les caractéristiques distributionnelles ne sont pas assimilées à la polarisation ni à l'influence sociale.
 
-## Démarrage
+## Issue primaire et calendrier
 
-1. Déposer les fichiers CES originaux dans `data/raw/` (sans les modifier).
-2. Renseigner `config/study.yml` et `config/variables.yml` à partir des dictionnaires CES.
-3. Valider `config/probability_bins.yml` contre le guide CES avant toute estimation.
-4. Lancer :
+L'issue primaire est le taux annuel de variation HICP France « all-items » du mois de vague CES + 12 mois, provenant du jeu Eurostat `prc_hicp_minr`, dimensions `freq=M`, `geo=FR`, `coicop18=TOTAL`, `unit=RCH_A`.
 
-```text
-python -m wpiv --config config/study.yml run
+Le guide ECB distingue A0030 du module mensuel de celui du module trimestriel. Pour le module mensuel, A0030 commence à 4 pour avril 2020 et progresse d'une unité par vague mensuelle. La date d'origine d'une prévision en temps réel est toutefois la date de publication publique du millésime exact des microdonnées CES utilisé, et non le mois A0030. L'issue cible est à douze mois du mois de vague, mais son horizon opérationnel peut être inférieur à douze mois lorsque les microdonnées sont publiées plus tard.
+
+## Références et audits
+
+- [Chapitre méthodologique de référence](docs/CHAPITRE_METHODOLOGIQUE_REFERENCE_WPIV.md)
+- [Audit de maturité du moteur empirique](docs/AUDIT_MATURITE_MOTEUR_EMPIRIQUE_2026-12-17.md)
+- [Vérification du dictionnaire ECB C1152](docs/ECB_CES_C1152_DICTIONARY_VERIFICATION_2026-12-17.md)
+- [Audit de la source HICP et de son calendrier](docs/HICP_OUTCOME_SOURCE_AUDIT_2026-12-17.md)
+- [Séparation test HICP primaire / micro-panel secondaire](docs/PRIMARY_HICP_VS_MICRO_PANEL_SCOPE_2026-12-17.md)
+
+## Ingestion HICP
+
+La récupération reproductible de la série Eurostat est préparée avec :
+
+```bash
+python scripts/fetch_hicp.py
 ```
 
-Les fonctions scientifiques réutilisables sont dans `wpiv/scientific.py`. Après installation d’un interpréteur Python, les tests minimaux se lancent avec :
+Le script archive le JSON-stat brut, un CSV normalisé et un manifeste de provenance (date de récupération, date de mise à jour déclarée, dimensions, indicateurs, valeurs manquantes et SHA-256). Il ne doit pas écraser un millésime existant. L'extraction doit être exécutée dans un environnement disposant d'un accès réseau avant tout assemblage ou estimation.
 
-```text
-python -m unittest discover -s tests
+Les fonctions de parsing et de correspondance mensuelle sont dans `wpiv/hicp.py`. Elles incluent le calcul du mois de cible HICP à partir du numéro A0030 **mensuel** ; elles ne déterminent pas la date de publication du fichier microdonnées CES.
+
+## Ingestion CES et tests
+
+1. Déposer les fichiers CES originaux dans `data/raw/` sans les modifier.
+2. Vérifier les dictionnaires et métadonnées correspondant au millésime exact.
+3. Contrôler l'instrument, les vagues, les poids, les doublons et la complétude des vecteurs.
+4. Archiver chaque version des fichiers avec SHA-256 et date de téléchargement.
+
+Les identifiants de référence sont A0010 (répondant), A0020 (pays), A0030 (vague mensuelle), WGT (poids mensuel), WGT_Q (poids trimestriel), B7040_QUINTILE et les modules C1150/C1152. Les poids mensuels et trimestriels ne sont pas interchangeables.
+
+Lancer les tests standards :
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
-Chaque exécution produit un manifeste et un statut dans `outputs/<run_id>/`. À ce stade, la commande réalise l'inventaire et un audit CSV partiel ; elle ne réalise pas encore les estimations M0-M3. Le statut demeure bloqué tant que le moteur empirique complet n'est pas implémenté et exécuté.
+GitHub Actions exécute la suite sur les changements du code, des tests, des scripts et de la configuration. Les derniers jobs observés n'avaient pas de runner assigné et aucune étape d'exécution ; leur échec ne prouve donc pas un échec des tests.
 
-La structure attendue suit le guide CES : fichiers background, mensuels et trimestriels ; identifiant `A0010`, pays `A0020`, vague `A0030`, poids mensuel `WGT`, poids trimestriel `WGT_Q`, quintile de revenu `B7040_QUINTILE`, et modules probabilistes `C1150_1-8`/`C1152_1-10`. Ces noms doivent être contrôlés contre les métadonnées de chaque version avant fusion.
+## Statut scientifique
 
-Le pipeline ajoute aussi les contraintes de diffusion CES : usage scientifique, aucune tentative de désanonymisation ou de rapprochement individuel, citation « ECB Consumer Expectations Survey », mention obligatoire et transmission d’une copie de la recherche à `ecb-ces@ecb.europa.eu`.
+Le CLI `python -m wpiv --config config/study.yml run` effectue actuellement l'inventaire et un audit CSV partiel. Il ne réalise pas encore l'estimation primaire HICP M0–M3 ni la validation prédictive.
 
-Un premier audit réel des fichiers CES 2026 est consigné dans `DATA_AUDIT_2026.md`. Il confirme que C1152 est l’instrument actif et renseigné dans le mensuel 2026, tandis que C1150 est absent de ces vagues. La normalisation des points (0–100) en probabilités (0–1) est documentée, mais l’harmonisation inter-instruments reste bloquée tant que le support commun du WP IV n’est pas fixé.
+Le script `scripts/run_wpiv.py` est une analyse secondaire de panel individuel dont l'issue est C6120 à la vague suivante. Ses résultats éventuels ne doivent pas être présentés comme validation du test primaire HICP ; les deux périmètres et leurs modèles sont documentés séparément.
 
-## Sécurité scientifique
+Aucune estimation M0–M3 ni preuve d'un gain prédictif de M3 sur M2 n'est actuellement disponible.
 
-Le pipeline ne publie jamais de microdonnées. Il conserve les données brutes hors des sorties, exige un audit des variables et n'autorise pas la comparaison C1150/C1152 avant harmonisation déclarée.
+## Conditions d'utilisation des microdonnées CES
+
+Les microdonnées CES sont réservées à un usage scientifique. Aucune tentative de désanonymisation ou de rapprochement visant à identifier des individus n'est permise. Toute publication doit citer « ECB Consumer Expectations Survey », inclure la mention « This paper uses data from the ECB Consumer Expectations Survey. » et transmettre une copie de la recherche à `ecb-ces@ecb.europa.eu`.
