@@ -1,0 +1,29 @@
+name: WP IV scientific tests
+
+on:
+  push:
+    paths:
+      - "wpiv/**"
+      - "tests/**"
+      - ".github/workflows/wpiv-tests.yml"
+  pull_request:
+    paths:
+      - "wpiv/**"
+      - "tests/**"
+      - ".github/workflows/wpiv-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run standard-library test suite
+        run: python -m unittest discover -s tests -v
