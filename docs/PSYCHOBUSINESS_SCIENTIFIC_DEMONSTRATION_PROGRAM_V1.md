@@ -176,7 +176,9 @@ Objectif : tester si les propriétés de la distribution des réponses des conso
 
 L'audit de couverture Eurostat donne pour EU27_2020 une fenêtre commune initiale de 311 mois (2000-12 à 2026-10) pour le volume de détail, HICP, chômage et CCI. Les parts BCS Q2/Q9 couvrent 1985-01 à 2026-11, mais la composition et les pondérations des agrégats ont évolué. Le CCI a été redessiné en janvier 2019. Les données actuelles sont des dernières valeurs révisées, pas des millésimes historiques ; sans reconstruction des dates de publication et des vintages, la validation sera qualifiée de pseudo-réaliste.
 
-**Porte de sortie :** extraction vérifiée et traçable ; alignement temporel et calendrier de publication audités ; ruptures documentées ; plan d'analyse gelé ; M0–M2 comparés sur les mêmes origines ; résultat nul ou négatif publié avec la même rigueur qu'un gain. Aucune inférence individuelle ou causale n'est autorisée.
+**État actuel : extraction réussie, mais porte de comparabilité non franchie.** Les INFO notes officielles signalent que les parts détaillées n'ont pas été restaurées de façon cohérente après les changements Allemagne/Finlande (mai 2019), Suède (novembre 2020), Roumanie (avril 2024), Espagne (mai 2025) et Estonie (mai 2026), ainsi qu'une rupture potentielle des parts polonaises en janvier 2018. Les changements de mode liés au COVID-19 et les révisions de pondérations ajoutent des risques. Le registre détaillé est dans `docs/BCS_EU_Q2_Q9_BREAK_REGISTER_2026-12-17.md`.
+
+**Décision :** aucun modèle prédictif confirmatoire M0–M2 ne doit être estimé sur la série complète tant que les données originales pré-restauration, les périodes de chevauchement ou une correction validée ne sont pas obtenues. La Commission indique que certaines données sont disponibles sur demande à ECFIN-BCS-MAIL@ec.europa.eu ; aucune demande n'a été envoyée. Les analyses descriptives avec marqueurs de rupture restent possibles. Aucune inférence individuelle ou causale n'est autorisée.
 
 ### Priorité 5 — Transfert au Togo
 
