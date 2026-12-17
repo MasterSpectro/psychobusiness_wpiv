@@ -3,7 +3,7 @@ name: Psychobusiness Togo R10 audit unit tests
 on:
   push:
     paths:
-      - "scripts/afrobarometer_togo_r10_audit.py"
+      - "scripts/afrobarometer_togo_r10_audit.py"\n      - "scripts/psychobusiness_comparison_contract.py"
       - "tests/test_afrobarometer_togo_r10_audit.py"
       - ".github/workflows/psychobusiness-togo-r10-tests.yml"
   pull_request:
