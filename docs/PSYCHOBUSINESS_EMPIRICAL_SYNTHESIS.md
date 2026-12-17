@@ -273,3 +273,65 @@ Le run 49726995545 a audité 168 185 répondants. Le KR-20 des quatre items obje
 ## 13. Confiance institutionnelle : cohérence descriptive élevée, invariance non établie
 
 Le bloc C8011 de la vague 80 présente 18 679 cas complets, 80,91 % de variance sur le premier axe et alpha standardisé 0,941. La CFA ordinale WLSMV a des diagnostics mixtes : RMSEA robuste élevé pour le modèle configural, indices absolus plus favorables après contraintes, mais tests de différence qui rejettent certaines contraintes de seuils entre pays et vagues. L'égalité des charges est mieux soutenue temporellement que par pays. Il n'est pas justifié de construire un score latent unique ou de comparer des moyennes latentes. Rapports : `docs/INSTITUTIONAL_TRUST_BLOCK_WAVE80_RUN_49727001894.md` et `docs/ORDINAL_CFA_TRUST_INVARIANCE_RUN_49727008359.md`.
+
+
+---
+
+# Mise à jour de la synthèse — 17 décembre 2026
+
+Cette section actualise les conclusions précédentes à partir des artefacts vérifiés le 17 décembre 2026. Elle prévaut sur tout statut antérieur des analyses A1.1, A1.2, A2.2 et du diagnostic économique WPIV.
+
+## A. Robustesse internationale sans la France — A1.1
+
+Le workflow 49725222077 a réestimé les cohortes internationales sans inclure la France. L'association de l'entropie individuelle U_it avec l'espérance de dépense suivante reste négative : β = −0,3947 (p = 0,000155) dans la cohorte de cinq pays issue du panel de six pays, et β = −0,2241 (p = 0,0495) dans la cohorte de dix pays issue du panel de onze pays. Le désaccord D_loo n'est significatif dans aucune des deux cohortes (p = 0,711 et p = 0,667).
+
+**Interprétation :** le signal négatif international de U_it ne dépend pas uniquement de la présence de la France, mais son amplitude et sa significativité sont sensibles à la composition de la cohorte. Il reste exploratoire et ne compense pas l'absence de confirmation dans l'estimation française primaire.
+
+## B. Sensibilité aux valeurs extrêmes — A1.2
+
+Après exclusion des réponses C1120 exactement égales à −100 ou +100, le coefficient français U_it est β = −0,2258 (SE = 0,1772 ; p = 0,2025), contre β = −0,2549 (p = 0,1536) dans la référence. D_loo reste non significatif (β = +0,0131 ; p = 0,7186). Le contrôle de reproduction retrouve exactement le N et le coefficient H1 de référence avant exclusion.
+
+**Interprétation :** la sensibilité ne modifie pas la conclusion confirmatoire française. Le signe reste négatif, mais l'incertitude statistique demeure importante.
+
+## C. Incertitude des scores SCE — A2.2
+
+Le bootstrap répondant du NY Fed SCE a produit 999 réplications réussies pour les scores de numératie, de littératie financière et le total exploratoire à sept items, dans les deux extractions (2020–2024 et 2025–2026). Les moyennes pondérées, erreurs-types et intervalles percentiles sont consignés dans `docs/NYFED_SCE_EXTERNAL_BRIDGE_RUN_49724893316.md`.
+
+**Interprétation :** l'incertitude d'échantillonnage des moyennes de scores est désormais documentée par le bootstrap approximatif prévu. Ce n'est pas une variance design-based du plan SCE. Le score total reste exploratoire et n'est pas une échelle unidimensionnelle validée.
+
+## D. Diagnostic économique WPIV sur échantillon commun
+
+Le workflow 49729106214 a réestimé M0–M3 sur le même échantillon français (N = 140 352 ; 13 475 répondants ; 77 vagues). L'ajout de U_it à M1 augmente le R² within de seulement 0,0000588 et le test incrémental donne p = 0,154. L'ajout du bloc groupal à M2 augmente le R² within de 0,00000752 et le test joint donne p = 0,960. La corrélation partielle pondérée entre U_it et C1120 après contrôles et effets fixes est −0,132 ; 86,3 % des répondants répétés présentent une variation de U_it. La covariance répondant × cellule quintile-vague ne change pas les conclusions (p = 0,161 pour U_it ; p = 0,785 pour D_loo).
+
+**Interprétation :** U_it est statistiquement séparable de C1120 et varie dans le temps chez la majorité des répondants observés plusieurs fois, mais son apport explicatif incrémental n'est pas démontré pour l'issue WPIV. D_loo n'apporte pas d'information incrémentale détectable dans cette spécification. Le détail et la réserve sur l'effectif efficace post-complete-case figurent dans `docs/WPIV_ECONOMIC_IDENTIFICATION_DIAGNOSTICS_RUN_49729106214.md`.
+
+## E. État consolidé de la preuve
+
+| Dimension scientifique | État au 17 décembre 2026 | Conclusion |
+|---|---|---|
+| Structures multivariées descriptives Background et Monthly | Reproductibilité interne et temporelle documentée | Structures statistiques observables, pas facteurs latents validés |
+| Deux ponts CCA Background–Monthly | Bootstrap, trois vagues et LOCO positifs | Relations interblocs reproductibles dans la CES, non causales |
+| Pont connaissances–incertitude | Soutien externe partiel NY Fed SCE | Convergence conceptuelle partielle, non réplication exacte |
+| Confiance institutionnelle | CFA ordinale à facteur unique non convaincante | Cinq items conservés séparément |
+| WPIV France U_it → C6120(t+1) | Non significatif ; gain de R² très faible sur même échantillon | H1 non confirmée dans le test français |
+| WPIV France D_loo → C6120(t+1) | Non significatif ; test groupal conjoint p = 0,960 | H2 non confirmée |
+| WPIV international sans France | U_it négatif et significatif dans les cohortes étudiées | Association exploratoire dépendante de la cohorte |
+| Typologie générale et indice Psychobusiness global | Non validés | Ne pas construire ni commercialiser de score global |
+
+## F. Décision scientifique et ordre des travaux
+
+La formulation la plus défendable reste celle d'un **programme de recherche empirique multidimensionnel** étudiant les relations entre attitudes, connaissances, perceptions, contextes et anticipations économiques. La preuve est plus forte pour l'existence de structures descriptives et de deux ponts statistiques interblocs dans la CES que pour l'effet incrémental des mesures WPIV sur les anticipations de dépense.
+
+L'objectif n'est pas de confirmer Psychobusiness à tout prix. Le programme doit pouvoir conclure qu'une hypothèse est non soutenue, qu'un construit n'est pas validé ou qu'un modèle n'améliore pas les références.
+
+### Prochaines priorités
+
+1. **A2.1 — CCA :** compléter l'évaluation hors échantillon de chaque pénalité de régularisation, avec le même protocole de partitions externes et des métriques comparables. Tant que ce tableau n'existe pas, la sélection du paramètre reste insuffisamment documentée.
+2. **Benchmarks prédictifs plus exigeants :** comparer les variables Background à des références démographiques, économiques et macroéconomiques préspécifiées, avec validation rolling-origin et incertitude sur les différences de performance.
+3. **Réplication indépendante :** tester les relations dans une source indépendante comportant des variables comparables ; distinguer validation de construit, transportabilité et prédiction.
+4. **Validation au Togo :** construire un protocole distinct avec les sources nationales et régionales disponibles (notamment EHCVM/INSEED et Afrobarometer), après audit des questionnaires, des univers, des vagues et des possibilités de suivi. Ne pas transposer directement les scores CES ou SCE.
+5. **Mesure :** conserver les items observés tant que la structure factorielle, la validité convergente/discriminante, l'invariance et l'incertitude des scores ne sont pas établies.
+6. **Logiciel :** implémenter les indicateurs comme modules traçables, avec provenance, définition, domaine de validité, incertitude et avertissements. Ne pas afficher un « indice Psychobusiness » global avant validation.
+7. **Livre :** distinguer clairement les propositions théoriques, les résultats empiriques, les hypothèses non confirmées et les applications pratiques ; ne pas présenter les résultats exploratoires comme des lois établies.
+
+**Statut de clôture :** les sensibilités A1.1, A1.2, A1.3 et A2.2 sont clôturées selon leurs protocoles respectifs ; A2.1 reste partielle. Les diagnostics économiques WPIV sont documentés. Les articles ne sont pas prêts à soumettre et la validation scientifique globale de Psychobusiness n'est pas acquise.
