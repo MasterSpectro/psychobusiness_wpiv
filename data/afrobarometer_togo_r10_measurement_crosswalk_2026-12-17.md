@@ -253,3 +253,23 @@ Aucune exécution postérieure concluante n'a encore été confirmée. En consé
 - le téléchargement du CSV sur runner n'est pas déclaré réussi ;
 - aucun résultat empirique sur microdonnées n'est revendiqué ;
 - l'audit documentaire et le code d'automatisation restent distincts de toute preuve empirique.
+
+## 15. Indicateurs observés d'infrastructure du ménage
+
+Le questionnaire et le codebook permettent d'ajouter un bloc de conditions matérielles observées, utile pour comparer le LPI à des caractéristiques d'infrastructure :
+
+| Variable | Définition | Codage / fréquences publiées |
+|---|---|---|
+| Q91A | Emplacement de la toilette/latrine | 0 aucune latrine (268), 1 intérieur maison (280), 2 intérieur concession (372), 3 extérieur concession (280) |
+| Q91B | Emplacement de la source d'eau du ménage | 1 intérieur maison (201), 2 intérieur concession (264), 3 hors concession (734), 9 NSP (1) |
+| Q92 | Source principale d'eau | Catégories nominales : réseau public/communautaire 261 ; forage 474 ; puits protégé 184 ; puits non protégé 167 ; source protégée 11 ; source non protégée 18 ; pluie 3 ; eau de surface 82 |
+| Q93A | Raccordement du domicile au réseau CEET | 0 non (426), 1 oui (774) |
+| Q93B | Fréquence de disponibilité de l'électricité | 1 jamais (7), 2 parfois (101), 3 environ moitié du temps (114), 4 la plupart du temps (420), 5 tout le temps (129), 7 non applicable (426), 9 NSP (3) |
+| Q93C | Utilisation d'une autre source d'électricité | 0 non (940), 1 oui (260) |
+
+Ces indicateurs sont des conditions d'infrastructure rapportées au niveau du ménage, pas des mesures directes de revenu ou de patrimoine. Q93B est structurellement conditionnel à Q93A : les 426 cas « non applicable » correspondent aux domiciles non raccordés ; ne pas les traiter comme une non-réponse ordinaire ni les imputer comme une fréquence nulle sans construire une variable dérivée justifiée.
+
+**Proposition de benchmark B1 enrichi :** conserver les contrôles démographiques et d'emploi (Q1, Q101, Q96, Q94A) et ajouter Q91A (assainissement) et Q93A (accès au réseau électrique) comme indicateurs matériels principaux. Q91B et Q92 peuvent être utilisés en sensibilité descriptive ou en catégories regroupées uniquement après justification substantielle. Q93B doit être analysé conditionnellement aux ménages raccordés ; Q93C est une sensibilité d'accès énergétique.
+
+Le LPI peut alors être évalué au-delà de ces conditions matérielles observées. Cette comparaison ne transforme pas le LPI en mesure objective de revenu : elle teste si les privations vécues apportent une information distincte des infrastructures déclarées.
+
