@@ -189,6 +189,19 @@
         "yes_no_code_mapping_verified": false,
         "cross_edition_longitudinal_linkage_verified": false,
         "linkage_status": "metadata_documented_not_yet_validated_on_microdata"
+      },
+      "weight_roles": {
+        "household_level_weight": {
+          "file": "ehcvm_ponderations_tgo2021",
+          "field": "poids",
+          "key": [
+            "grappe",
+            "menage"
+          ],
+          "case_count_DDI": 6462
+        },
+        "panel_flag_in_weight_file": "panel",
+        "panel_weight_adjustment_verified": false
       }
     },
     {
@@ -344,7 +357,23 @@
       "access_status": "public_use_files_subject_to_confidentiality_terms",
       "raw_data_downloaded": false,
       "user_supplied_files_audited": false,
-      "metadata_review_status": "official_DDI_v03_and_2021_22_panel_link_fields_reviewed_2026-12-17"
+      "metadata_review_status": "official_DDI_v03_and_2021_22_panel_link_fields_reviewed_2026-12-17",
+      "weight_roles": {
+        "household_level_weight": {
+          "file": "ehcvm_welfare_tgo2018",
+          "field": "hhweight",
+          "case_count_DDI": 6171
+        },
+        "cluster_level_weight": {
+          "file": "ehcvm_ponderations_tgo2018",
+          "field": "hhweight",
+          "key": [
+            "grappe"
+          ],
+          "case_count_DDI": 540
+        },
+        "cluster_weight_broadcast_to_households": false
+      }
     }
   ]
 }
