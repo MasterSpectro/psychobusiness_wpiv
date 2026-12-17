@@ -35,8 +35,12 @@ def effective_sample_size(weights):
     values = [_finite_float(w, "weight") for w in weights]
     if any(w < 0 for w in values):
         raise ValueError("weights must be non-negative")
-    total = sum(values)
-    squared = sum(w * w for w in values)
+    scale = max(values, default=0.0)
+    if scale == 0:
+        return 0.0
+    scaled = [w / scale for w in values]
+    total = sum(scaled)
+    squared = sum(w * w for w in scaled)
     return total * total / squared if squared > 0 else 0.0
 
 
@@ -112,36 +116,40 @@ def weighted_probability_distribution(rows, probability_columns, weight_column):
         raise ValueError("cannot aggregate an empty set of rows")
     if not probability_columns:
         raise ValueError("at least one probability column is required")
-    totals = [0.0] * len(probability_columns)
-    weight_total = 0.0
+    parsed = []
     for row in rows:
         weight = _finite_float(row[weight_column], "weight")
         if weight < 0:
             raise ValueError("weights must be non-negative")
         values = _probability_values(row, probability_columns, points_scale=True)
-        for i, value in enumerate(values):
-            totals[i] += weight * value
-        weight_total += weight
-    if not math.isfinite(weight_total) or weight_total <= 0:
+        parsed.append((weight, values))
+    scale = max((weight for weight, _ in parsed), default=0.0)
+    if scale <= 0:
         raise ValueError("weights must have finite positive mass")
-    return [x / weight_total for x in totals]
+    scaled = [(weight / scale, values) for weight, values in parsed]
+    weight_total = sum(weight for weight, _ in scaled)
+    return [
+        sum(weight * values[i] for weight, values in scaled) / weight_total
+        for i in range(len(probability_columns))
+    ]
 
 
 def weighted_mean_individual_entropy(rows, probability_columns, weight_column):
     if not rows:
         raise ValueError("cannot aggregate an empty set of rows")
-    total_weight = 0.0
-    total_entropy = 0.0
+    parsed = []
     for row in rows:
         weight = _finite_float(row[weight_column], "weight")
         if weight < 0:
             raise ValueError("weights must be non-negative")
         values = _probability_values(row, probability_columns, points_scale=True)
-        total_entropy += weight * normalized_entropy(values)
-        total_weight += weight
-    if not math.isfinite(total_weight) or total_weight <= 0:
+        parsed.append((weight, normalized_entropy(values)))
+    scale = max((weight for weight, _ in parsed), default=0.0)
+    if scale <= 0:
         raise ValueError("weights must have finite positive mass")
-    return total_entropy / total_weight
+    scaled = [(weight / scale, entropy) for weight, entropy in parsed]
+    total_weight = sum(weight for weight, _ in scaled)
+    return sum(weight * entropy for weight, entropy in scaled) / total_weight
 
 
 def jensen_shannon_gap(rows, probability_columns, weight_column):
