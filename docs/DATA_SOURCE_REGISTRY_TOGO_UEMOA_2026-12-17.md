@@ -11,6 +11,10 @@
 - Baseline DDI JSON: https://microdata.worldbank.org/metadata/export/4298/json
 The baseline DDI distinguishes `ehcvm_ponderations_tgo2018` (540 clusters, cluster-level `hhweight`) from `ehcvm_welfare_tgo2018` (6,171 households, household-level `hhweight`). These are different weight roles; the cluster weight must not be broadcast to household rows.
 - UEMOA/PHMECV EHCVM2 questionnaire resources (Wave 1 and Wave 2): https://phmecv.uemoa.int/nada/index.php/catalog/66/related-materials
+  - Official catalogue page identifies the study as *Enquête harmonisée sur les conditions de vie des ménages (EHCVM) Edition 2 au Togo, 2021/2022*, produced by INSEED and UEMOA; created and last modified 20 November 2023.
+  - Wave 1 file title: `TGO-EHCVM2-QNR-MEN-EXCEL-VAGUE1`, XLSM, 480.71 KB; direct download: https://phmecv.uemoa.int/nada/index.php/catalog/66/download/431.
+  - Wave 2 file title: `TGO-EHCVM2-QNR-MEN-EXCEL-VAGUE2`, XLSM, 534.53 KB; direct download: https://phmecv.uemoa.int/nada/index.php/catalog/66/download/432.
+  - The catalogue page confirms the documentation entries and download URLs, but the binary XLSM files were not retrievable through the current web fetch route. Their contents and response-code mappings have therefore not yet been inspected.
 - Wave 1 questionnaire download: https://phmecv.uemoa.int/nada/index.php/catalog/66/download/431
 - Wave 2 questionnaire download: https://phmecv.uemoa.int/nada/index.php/catalog/66/download/432
 - IHSN mirror also lists both household questionnaires and the Basic Information Document: https://datacatalog.ihsn.org/catalog/12271/related-materials
