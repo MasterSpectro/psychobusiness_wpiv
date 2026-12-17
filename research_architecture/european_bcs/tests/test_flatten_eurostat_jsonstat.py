@@ -4,9 +4,11 @@ import tempfile
 import unittest
 import sys
 from pathlib import Path
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from flatten_eurostat_jsonstat import flatten
+from inventory_bcs_archives import series_coverage
 
 
 class TestEurostatJsonStatFlatten(unittest.TestCase):
@@ -51,6 +53,23 @@ class TestEurostatJsonStatFlatten(unittest.TestCase):
             self.assertEqual(rows[2]["geo_label"], "Germany")
             self.assertEqual(rows[3]["value"], "4.0")
             self.assertTrue(meta_path.exists())
+
+
+    def test_bcs_series_coverage_detects_monthly_gap(self):
+        frame = pd.DataFrame({
+            "Unnamed: 0": pd.to_datetime(["1985-01-31", "1985-02-28", "1985-04-30"]),
+            "CONS.EU.TOT.1.BS.M": [1.0, 2.0, 3.0],
+            "notes": ["a", "b", "c"],
+        })
+        result = series_coverage(frame)
+        self.assertEqual(result["time_column"], "Unnamed: 0")
+        self.assertEqual(len(result["series"]), 1)
+        series = result["series"][0]
+        self.assertEqual(series["series_code"], "CONS.EU.TOT.1.BS.M")
+        self.assertEqual(series["n_observations"], 3)
+        self.assertEqual(series["first_observation"], "1985-01-31T00:00:00")
+        self.assertEqual(series["last_observation"], "1985-04-30T00:00:00")
+        self.assertEqual(series["missing_periods_between_observations"], 1)
 
     def test_sparse_values_and_missing_cells(self):
         payload = {
