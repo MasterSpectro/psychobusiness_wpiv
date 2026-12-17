@@ -707,6 +707,55 @@ Le holdout temporel disponible comporte 12 825 observations de test. Le modèle 
 
 Cette comparaison ne démontre pas de gain prédictif matériel. Elle fournit une information importante : l'ajout des mesures de dispersion n'a pas, dans ce test précis, amélioré de façon convaincante la prévision de l'anticipation de dépenses. Une évaluation plus complète doit utiliser des fenêtres rolling-origin, des références fortes et des intervalles d'incertitude.
 
+
+### 14.6. Définir la prévision prédictive
+
+La prévision prédictive désigne l'utilisation de méthodes statistiques, probabilistes et algorithmiques pour estimer des valeurs, des distributions ou des événements futurs à partir de données historiques et actuelles. Elle modélise des tendances, des dépendances et des incertitudes ; elle ne consiste ni à deviner l'avenir ni à prolonger mécaniquement une courbe.
+
+Dans Psychobusiness, la question est de savoir si les perceptions économiques, les connaissances, la confiance, les anticipations et les distributions psychologiques collectives apportent une information prédictive supplémentaire sur des comportements et résultats économiques observables. Cette contribution doit être évaluée au-delà des variables économiques, démographiques et temporelles déjà disponibles.
+
+Une formulation générale est :
+
+\[
+P(Y_{t+h}\mid X_t, M_t, \Psi_t, C_t, \mathcal{I}_t)
+\]
+
+où \(Y_{t+h}\) est la cible future, \(X_t\) les informations économiques et comportementales, \(M_t\) les mesures psychologiques, \(\Psi_t\) les structures ou distributions collectives, \(C_t\) le contexte et \(\mathcal{I}_t\) l'information réellement disponible à la date de prévision. L'horizon \(h\) doit être annoncé explicitement.
+
+### 14.7. Court, moyen et long terme : une distinction opérationnelle
+
+Les horizons temporels ne sont pas universels : ils dépendent du phénomène, de la fréquence des données et de la décision à éclairer. Pour le programme Psychobusiness, une convention de travail peut être retenue :
+
+- très court terme : jours à 3 mois ;
+- court terme : 3 à 12 mois ;
+- moyen terme : 1 à 3 ans ;
+- long terme : au-delà de 3 ans, avec des fenêtres de 5 ans ou davantage lorsque les données et la question le justifient ;
+- très long terme : 10 ans et plus pour certains exercices de prospective structurelle.
+
+Ainsi, **1 à 3 ans est classé comme moyen terme dans cette convention**, et non comme limite générale du long terme. Les études doivent toujours indiquer l'horizon exact (par exemple 6, 12, 24 ou 60 mois) et éviter de s'appuyer uniquement sur une étiquette vague.
+
+Un modèle validé à 6 mois n'est pas automatiquement validé à 3 ou 5 ans. Chaque horizon exige une évaluation dédiée, car les relations peuvent se modifier sous l'effet des cycles, des politiques, des innovations, des crises et des changements institutionnels.
+
+### 14.8. Prévision, projection et prospective par scénarios
+
+Trois exercices doivent rester distincts.
+
+- **Prévision statistique :** estimation d'une valeur ou d'une distribution future à partir d'informations disponibles et d'un modèle évalué.
+- **Projection conditionnelle :** trajectoire calculée sous des hypothèses explicites sur les variables ou événements futurs ; elle ne signifie pas que ces hypothèses se réaliseront.
+- **Prospective par scénarios :** exploration de plusieurs futurs cohérents lorsque l'incertitude structurelle est trop forte pour une prévision ponctuelle fiable.
+
+Les scénarios de stabilité, de choc durable ou de transformation institutionnelle sont des hypothèses conditionnelles, non des faits annoncés. Leur probabilité ne doit être chiffrée que si une méthode explicite la justifie.
+
+### 14.9. L'incertitude augmente avec l'horizon
+
+À mesure que l'horizon s'allonge, l'incertitude sur les variables exogènes, les changements de régime et les rétroactions s'accumule. Les prévisions de long terme doivent donc privilégier les plages, les distributions et les scénarios, plutôt qu'une valeur unique artificiellement précise.
+
+L'évaluation doit rapporter les performances par horizon, comparer les modèles à des références adaptées et examiner la stabilité entre fenêtres temporelles. Les prévisions dont la cible n'est pas encore observée doivent être étiquetées « non évaluées », et non « réussies ».
+
+### 14.10. Une règle de prudence
+
+La capacité à anticiper des transformations à long terme constitue une ambition légitime de Psychobusiness, mais pas une performance acquise. Le programme doit démontrer séparément la qualité de ses mesures, l'information prédictive additionnelle, la transportabilité et la robustesse à chaque horizon. Une association n'est pas une prévision ; une prévision n'est pas une preuve causale ; une simulation n'est pas une validation sur données réelles.
+
 ## Chapitre 15 — Réplication, transportabilité et validation externe
 
 ### 15.1. Réplication interne et réplication indépendante
@@ -1056,6 +1105,73 @@ Le protocole doit comparer un modèle démographique à un modèle ajoutant les 
 Le run 49725489963 a exécuté cette comparaison sur 19 272 cas complets de la vague 81, en laissant chaque pays entièrement hors de l'entraînement. Le modèle démographie + variables Psychobusiness améliore le (R^2) pondéré par rapport au modèle démographique seul pour quatre issues sur six : anticipation des prix (+0,0284), incertitude prix (+0,0215), incertitude immobilière (+0,0170) et incertitude revenus (+0,0166). Il ne l'améliore pas pour l'anticipation immobilière (−0,0021) ni l'anticipation de revenus (−0,0003). Les métriques MAE suivent une tendance comparable. Le rapport complet est `docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md`.
 
 Ce résultat constitue une preuve de transport géographique interne au dispositif CES pour certaines issues, au-delà des caractéristiques démographiques. Il n'est pas une validation indépendante, les différences de performance n'ont pas encore d'intervalles d'incertitude, et les MAM restent des approximations. Il ne valide pas directement les mesures WPIV (U_{it}) et (D_{gt}).
+
+### 22.5. Horizons de prévision : court, moyen et long terme
+
+La prévision prédictive mobilise des méthodes statistiques, probabilistes et algorithmiques pour estimer des valeurs, distributions ou événements futurs à partir d'informations historiques et actuelles. Dans Psychobusiness, elle doit tester si les mesures psychologiques apportent une information additionnelle sur des résultats économiques futurs, au-delà des références pertinentes.
+
+Les horizons doivent être explicités. À titre de convention opérationnelle, le très court terme peut couvrir les jours à 3 mois, le court terme 3 à 12 mois, le moyen terme 1 à 3 ans et le long terme les périodes supérieures à 3 ans. Des fenêtres de 5 ans ou davantage peuvent être utiles pour des phénomènes structurels, sous réserve de données et d'une validation adaptées. Ces catégories ne sont pas des normes universelles : chaque protocole doit annoncer l'horizon exact.
+
+**La fenêtre de 1 à 3 ans relève donc du moyen terme dans cette convention, et ne constitue pas une limite générale du long terme.** Un modèle validé à 12 mois ne peut pas être présenté comme validé à 5 ans sans évaluation spécifique à cet horizon.
+
+### 22.6. Prévision, projection conditionnelle et scénarios
+
+Une prévision statistique estime une cible future à partir d'informations disponibles. Une projection conditionnelle décrit ce qui se produirait sous des hypothèses spécifiées. Une prospective par scénarios explore plusieurs futurs cohérents, particulièrement lorsque les ruptures et les facteurs exogènes rendent une prévision ponctuelle fragile.
+
+Les trois exercices ont des usages différents et ne doivent pas être présentés sous une même étiquette. Un scénario ne devient pas une prévision probabiliste parce qu'il est plausible ; une projection conditionnelle ne décrit pas nécessairement le futur le plus probable.
+
+### 22.7. L'exigence de validation propre à chaque horizon
+
+Les performances doivent être calculées séparément à chaque horizon et comparées à des références adaptées. L'incertitude sur les variables exogènes et les changements de régime s'accumule généralement avec le temps. À long terme, il peut être plus honnête de publier plusieurs trajectoires conditionnelles, des plages et des sensibilités que de produire une valeur ponctuelle trop précise.
+
+Les prévisions dont la cible n'est pas encore observée restent « non évaluées ». Une simulation synthétique ou un scénario expert peut servir à explorer les mécanismes, mais ne démontre pas une capacité prédictive sur données réelles.
+
+### 22.8. Faisabilité des horizons avec les sources togolaises
+
+Les sources documentées pour le pilote togolais ont des structures différentes :
+
+- Afrobarometer Togo Round 10 est une coupe transversale. Elle permet une analyse des perceptions et une prédiction transversale hors échantillon, mais pas le suivi futur des mêmes répondants.
+- EHCVM 2018/19 et 2021/22 peuvent permettre une analyse de transition sur le sous-panel uniquement après vérification des identifiants, de l'attrition, de l'harmonisation et des poids. Les deux vagues saisonnières de l'édition 2021/22 ne sont pas des entretiens répétés des mêmes ménages.
+- Global Findex comprend des vagues répétées mais irrégulières (2011, 2014, 2017, 2021 et 2024). Elles ne forment ni une série annuelle ni un panel individuel.
+- Les séries BCEAO/INSEED peuvent soutenir des prévisions macroéconomiques si leur fréquence, leur historique, leurs dates de publication et leurs millésimes sont audités. Elles ne fournissent pas, à elles seules, une mesure psychologique.
+
+Les enquêtes existantes ne démontrent donc pas encore une capacité prédictive togolaise à 12, 24, 36 et 60 mois. La matrice de faisabilité et les critères de passage au backtest sont détaillés dans le protocole PPM Togo multi-horizons.
+
+### 22.9. La disponibilité réelle de l'information à la date de prévision
+
+La date de collecte n'est pas la date de disponibilité publique. Une réponse recueillie en novembre 2024 mais diffusée en février 2026 ne pouvait pas être utilisée dans une prévision produite en décembre 2024. Chaque prédicteur doit être accompagné de sa période de référence, de sa date de disponibilité, de sa version et, si possible, de son millésime.
+
+Le contrôle logiciel doit échouer lorsque la période de référence dépasse l'origine, que la publication est postérieure à l'origine, que la version révisée n'était pas disponible ou que la datation est inconnue. Une analyse utilisant des données révisées sans archives historiques doit être qualifiée de rétrospective ou pseudo-temps réel, pas de backtest temps réel.
+
+### 22.10. Ce que le pilote togolais ne permet pas encore d'affirmer
+
+Les données transversales peuvent démontrer une prédiction concurrente hors échantillon ; les vagues répétées peuvent tester une généralisation inter-vagues ; un panel vérifié peut étudier des transitions ; une série macro datée peut permettre une prévision temporelle. Aucun de ces résultats ne doit être automatiquement assimilé aux autres.
+
+Les horizons de 12, 24, 36 et 60 mois constituent une grille de recherche, non une performance acquise. Une seule transition entre deux éditions ne suffit pas à démontrer une capacité robuste multi-horizons. L'effet prédictif additionnel des mesures psychologiques doit être testé à chaque horizon, face aux références économiques, sur les mêmes origines et avec une information réellement disponible.
+
+
+### 22.11. Mesurer les performances séparément à chaque horizon
+
+Une comparaison multi-horizons doit être construite sur des cas de prévision communs. Pour un horizon donné, les modèles conventionnels (B0 et B1) et les modèles enrichis (P1, P2 et P3) doivent être évalués sur les mêmes origines, les mêmes fenêtres cibles, les mêmes unités statistiques et les mêmes valeurs observées. Si un modèle ne peut produire une prévision pour un cas, il faut soit restreindre tous les modèles à l'intersection commune, soit déclarer explicitement que la comparaison n'est pas appariée. Comparer des scores calculés sur des échantillons différents peut confondre performance et composition de l'échantillon.
+
+Les métriques complémentaires répondent à des questions différentes :
+
+- la MAE mesure l'erreur absolue moyenne et reste exprimée dans l'unité de la cible ;
+- la RMSE pénalise davantage les erreurs importantes ;
+- le biais moyen indique si les prévisions sont systématiquement trop élevées ou trop faibles ;
+- le score de compétence relatif à une référence, défini par (1 - E_{modèle}/E_{référence}), exprime le gain relatif d'erreur. Un score positif indique une erreur plus faible que celle de la référence ; un score négatif indique une dégradation.
+
+Le score de compétence n'est pas défini lorsque l'erreur de la référence est nulle. Il ne faut pas remplacer cette situation par une valeur arbitraire. Les résultats doivent être présentés horizon par horizon : une bonne performance à 12 mois ne permet pas de conclure à une bonne performance à 36 ou 60 mois.
+
+### 22.12. Comparaisons appariées et incertitude des scores
+
+La différence entre le score d'un modèle enrichi et celui de sa référence doit être calculée sur les mêmes cas. Pour une métrique d'erreur, la différence « modèle enrichi moins référence » est favorable au modèle enrichi lorsqu'elle est négative. Cette comparaison appariée est plus informative qu'une simple juxtaposition de deux scores isolés.
+
+Lorsque plusieurs origines temporelles sont disponibles, un bootstrap par blocs peut fournir une mesure exploratoire de l'incertitude en rééchantillonnant des groupes d'origines contiguës. Tous les cas appartenant à une origine doivent rester ensemble afin de préserver leur dépendance interne. Les fenêtres cibles chevauchantes, les origines irrégulièrement espacées, les ruptures structurelles et les dépendances de longue portée compliquent toutefois l'interprétation. Le choix de la longueur des blocs doit faire l'objet d'une analyse de sensibilité.
+
+Un intervalle bootstrap n'est pas une garantie de validité. Il ne corrige ni une mauvaise mesure, ni une fuite temporelle, ni un biais de sélection, ni une source non représentative. Le seuil logiciel minimal de dix origines distinctes utilisé dans le prototype est un garde-fou opérationnel pour éviter de produire un intervalle manifestement fragile ; il ne constitue pas un seuil statistique universel et ne garantit pas la précision.
+
+Les résultats doivent donc distinguer trois niveaux : score descriptif, incertitude estimée sous hypothèses explicites et validation prédictive indépendante. Même une différence prédictive robuste ne démontre pas un effet causal des variables psychologiques. Elle indique seulement une contribution prédictive additionnelle dans la population, la période, les horizons et le protocole effectivement étudiés.
 
 ## Chapitre 23 — Réplications indépendantes et validation externe
 

@@ -49,3 +49,16 @@ Les analyses confirmatoires WPIV françaises disponibles ne soutiennent pas H1 n
 
 - Chapitre 7 : premier brouillon rédigé dans `chapters/07_prevision_falsification_modeles_concurrents.md`. Il distingue prédiction et causalité, formalise les hypothèses concurrentes, les références naïves, la validation temporelle, les scores et les règles d'abandon.
 - Chapitre 7 : références méthodologiques ajoutées au registre commun ; métadonnées contrôlées, lecture intégrale à poursuivre avant édition finale.
+
+
+## Enrichissement éditorial — 17 décembre 2026
+
+- Le chapitre 14 du manuscrit intégral a été enrichi avec une définition de la prévision prédictive, une formalisation probabiliste, les horizons court/moyen/long terme, la distinction entre prévision, projection conditionnelle et prospective par scénarios, ainsi que les exigences de validation propres à chaque horizon.
+- Le Lot 5 a été complété par les sections 22.5 à 22.7 afin de documenter les conventions temporelles et d'éviter qu'une performance à court terme soit extrapolée sans preuve au long terme.
+- Convention de travail : 1–3 ans = moyen terme ; au-delà de 3 ans = long terme, sous réserve d'adapter ces catégories au phénomène et à la fréquence des données.
+- Ces ajouts clarifient le programme de recherche ; ils ne constituent pas une validation empirique de prévisions à long terme.
+
+- Le chapitre 22 du manuscrit et du Lot 5 intègre désormais la faisabilité des horizons 12/24/36/60 mois au regard des sources togolaises, les limites des coupes transversales et vagues irrégulières, ainsi que les exigences de disponibilité historique et de millésime. Les sections 22.5 à 22.10 sont replacées dans l'ordre du chapitre.
+- Le contrôle logiciel de disponibilité temporelle est documenté comme un garde-fou de métadonnées, sans prétendre authentifier les sources ou valider les prévisions.
+
+- Le chapitre 22 et le Lot 5 ont été enrichis des sections 22.11–22.12 : métriques MAE/RMSE/biais, score de compétence relatif aux références, comparaison appariée et bootstrap temporel par blocs. Le manuscrit précise que les intervalles restent dépendants d'hypothèses et que le seuil de dix origines est un garde-fou logiciel, pas une règle statistique universelle. Aucun résultat empirique nouveau n'est revendiqué.
