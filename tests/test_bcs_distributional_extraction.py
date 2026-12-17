@@ -74,3 +74,9 @@ def test_extracts_two_questions_for_eu_and_ea(tmp_path):
     assert len(shares) == 48
     assert features["date"].min() == "2000-01-31"
     assert features["date"].max() == "2000-02-29"
+
+def test_rounding_tolerance_is_normalised_before_feature_calculation():
+    result = distributional_features(np.array([10.0, 20.0, 30.0, 20.0, 10.0, 9.4]))
+    assert result["share_sum_pct"] == pytest.approx(99.4)
+    assert result["balance_pp"] == pytest.approx(0.0)
+    assert 0.0 <= result["entropy_six_normalized"] <= 1.0
