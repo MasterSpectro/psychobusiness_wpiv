@@ -9,6 +9,10 @@
 - Catalogue: https://microdata.worldbank.org/catalog/6279
 - Baseline cohort catalogue (EHCVM 2018–2019, Version 03): https://microdata.worldbank.org/catalog/4298
 - Baseline DDI JSON: https://microdata.worldbank.org/metadata/export/4298/json
+- UEMOA/PHMECV EHCVM2 questionnaire resources (Wave 1 and Wave 2): https://phmecv.uemoa.int/nada/index.php/catalog/66/related-materials
+- Wave 1 questionnaire download: https://phmecv.uemoa.int/nada/index.php/catalog/66/download/431
+- Wave 2 questionnaire download: https://phmecv.uemoa.int/nada/index.php/catalog/66/download/432
+- IHSN mirror also lists both household questionnaires and the Basic Information Document: https://datacatalog.ihsn.org/catalog/12271/related-materials
 - DDI JSON: https://microdata.worldbank.org/metadata/export/6279/json
 - Survey reference: `TGO_2021_EHCVM-2_v02_M`
 - Producer / primary investigator: INSEED, Government of Togo.
