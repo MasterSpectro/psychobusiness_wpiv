@@ -182,7 +182,26 @@ Un programme de recherche ne progresse pas seulement par confirmation. Les résu
 
 La reproductibilité ne garantit pas la validité, mais sans reproductibilité, la validité ne peut pas être évaluée sérieusement.
 
-### 30.4. Conclusion générale
+### 30.4. Le logiciel comme instrument scientifique
+
+Le logiciel Psychobusiness doit être conçu comme un instrument de mesure, d'analyse, de validation et de reproductibilité. Il ne constitue ni la discipline elle-même ni une preuve de la validité de ses hypothèses. Sa fonction est de rendre les méthodes explicites, contrôlables et accessibles, puis de permettre à d'autres chercheurs de reproduire les traitements et les comparaisons.
+
+Son architecture doit séparer au minimum :
+- l'importation, la description et la provenance des données ;
+- la définition des variables, unités d'analyse, poids et règles de qualité ;
+- la construction et le contrôle des mesures psychologiques et sociales ;
+- l'analyse descriptive des distributions et de leur hétérogénéité ;
+- l'estimation des modèles économiques de référence et des modèles enrichis ;
+- la validation hors échantillon, la calibration et l'analyse de l'incertitude ;
+- la génération de rapports avec versions, paramètres, empreintes et limites.
+
+Chaque fonction doit être reliée à une définition opérationnelle, à un protocole et à des tests. Les fonctions exploratoires doivent être identifiées comme telles. Une métrique non validée ne doit pas être affichée comme un indicateur psychologique établi ; un modèle non évalué sur des données futures ne doit pas être présenté comme un outil prédictif validé.
+
+Un prototype local peut faciliter l'exploration de fichiers et le calcul de statistiques descriptives. Cette première couche ne doit pas être confondue avec les modules avancés de mesure, d'inférence sur plan d'enquête, de prévision ou de causalité, qui exigent des validations spécifiques. Le traitement local réduit certains risques de transfert, mais ne remplace pas les règles de confidentialité, de minimisation et de contrôle des données.
+
+Le logiciel doit ainsi suivre la science : les méthodes validées deviennent des fonctions stables ; les méthodes encore expérimentales restent isolées et clairement étiquetées ; les fonctions dont les hypothèses échouent sont corrigées, limitées ou retirées. Le développement ne doit jamais imposer à la recherche un score global, une typologie ou une prévision simplement parce qu'ils sont faciles à programmer.
+
+### 30.5. Conclusion générale
 
 Psychobusiness propose d'étudier de manière intégrée les relations entre perceptions, connaissances, confiance, incertitude, anticipations et décisions économiques. Son ambition est interdisciplinaire, mais ses propositions doivent rester précises et testables.
 
