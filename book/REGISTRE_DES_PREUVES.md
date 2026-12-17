@@ -3,6 +3,27 @@
 **Version : 1.0 — 15 décembre 2026**  
 **Usage :** registre de contrôle du livre et du programme de recherche. Les statuts doivent être actualisés à partir d'artefacts ou de rapports vérifiables, jamais à partir d'une impression générale.
 
+## Tableau de statut courant — 17 décembre 2026
+
+Ce tableau prévaut pour l'état présent du programme. Les sections historiques ci-dessous sont conservées pour la traçabilité et doivent être lues selon leur date de rédaction.
+
+| Domaine / porte | Statut courant | Preuve vérifiée | Limite restante |
+|---|---|---|---|
+| G0 — Gouvernance | En place, contrôle continu | Branches et PR dédiées, PR maintenues en brouillon, aucun merge automatique | Revue humaine et ordre des PR empilées |
+| G1 — Fondements | En cours | Cadre interdisciplinaire et hypothèses réfutables présents | Revue de littérature systématique et avis externes |
+| G2 — Mathématiques | En cours | Définitions et formalisation PPM V2, contre-exemples et DGP | Revue indépendante des preuves et domaines de validité |
+| G3 — Logiciel | Avancé | Runs 49941042049 et 49941294289 réussis ; contrats EHCVM/Global Findex et validateur de cohorte testés | Tests logiciels ne démontrent pas les hypothèses scientifiques |
+| G4 — Simulations | Avancé, non clos | Benchmark PPM 30 graines et Monte-Carlo 100 graines exécutés dans le run 49941042049 | Validité externe des DGP et scénarios adversariaux à examiner |
+| G5 — Empirique indépendant | Non satisfait | Afrobarometer R10 audité descriptivement ; EHCVM et Global Findex documentés | Pas encore d'analyse prédictive longitudinale réelle indépendante |
+| G6 — Afrobarometer design-based | Bloqué | CSV/SAV audités, LPI reproduit | PSU/strates/variance authentifiées manquantes dans les exports |
+| G7 — Synthèse et revue externe | Non satisfait | Manuscrit structurellement assemblé et audit de preuves disponible | Réplication indépendante, relecture scientifique, droits et édition |
+
+### Mise à jour des sources EHCVM
+
+Le DDI officiel EHCVM 2021/22 Version 02 documente `PanelHH` (4 377 ménages panel et 2 085 non-panel dans le fichier de couverture), `s00q07d`, `s00q07f1` et `s00q07f2`. Le rapport INSEED décrit une cohorte entre les éditions 2018/19 et 2021/22. Le baseline 2018/19 Version 03 (catalogue 4298) et le suivi 2021/22 Version 02 (catalogue 6279) sont désormais inscrits au registre. Cette structure rend une analyse longitudinale possible à tester, mais aucun appariement réel, attrition, harmonisation ou poids de panel n'a encore été validé sur les microdonnées. Le lien catalogue 6521 est un World Bank Group Country Survey 2024, pas une source EHCVM.
+
+**Règle d'interprétation :** les deux vagues saisonnières à l'intérieur d'une édition ne sont pas des réinterviews de cohorte. La dimension panel concerne le suivi entre les éditions 2018/19 et 2021/22.
+
 ## 1. Ce que les données soutiennent actuellement
 
 | Proposition / résultat | État documenté | Interprétation autorisée |
