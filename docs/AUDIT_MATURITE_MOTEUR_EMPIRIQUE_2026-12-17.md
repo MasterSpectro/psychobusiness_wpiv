@@ -44,7 +44,7 @@ Les tests unitaires couvrent désormais les cas limites numériques, les agréga
 
 ## 4. Intégration continue
 
-Un workflow GitHub Actions `.github/workflows/wpiv-tests.yml` a été ajouté pour exécuter :
+Un workflow GitHub Actions `.github/workflows/wpiv-tests.yml` exécute :
 
 ```bash
 python -m unittest discover -s tests -v
@@ -56,7 +56,7 @@ L'ajout du workflow ne prouve pas que les tests ont passé. Le statut doit être
 
 Les étapes suivantes sont bloquantes :
 1. Vérifier l'exécution CI et corriger les échecs.
-2. Implémenter l'ingestion structurée des fichiers CES, avec contrôle des versions, des identifiants, des poids, des valeurs spéciales et des vagues.
+2. Implémenter et vérifier l'ingestion structurée des fichiers CES, avec contrôle des versions, des identifiants, des poids, des valeurs et des vagues.
 3. Construire un panel ou des agrégats temporels dont l'unité et la fréquence sont cohérentes ; documenter explicitement les limites d'un panel non équilibré.
 4. Définir l'issue économique (Y_{t+h}), son horizon, sa fréquence et sa source, sans la choisir en fonction des résultats observés.
 5. Calculer les caractéristiques individuelles et agrégées uniquement après validation du questionnaire et des règles de recodage.
@@ -68,21 +68,22 @@ Les étapes suivantes sont bloquantes :
 
 Aucun chiffre de simulation, test unitaire, audit de fichiers ou exemple synthétique ne doit être présenté comme un résultat empirique sur la population. Le premier résultat empirique ne sera communiqué qu'après exécution sur les microdonnées autorisées, validation des variables et reproduction de l'analyse à partir d'un manifeste complet.
 
-
 ## 7. Ingestion CES — lot du 17 décembre 2026
 
 Le dépôt contient des fichiers mensuels CES 2022 à 2026, un fichier trimestriel 2026, un fichier de données de contexte et des classeurs de métadonnées. Le fichier mensuel 2026 a été inspecté au niveau de son en-tête : les champs observés comprennent `a0010`, `a0020`, `a0030`, `wgt` et les dix colonnes `c1152_1` à `c1152_10`. L'ordre physique des colonnes n'est pas l'ordre numérique des classes ; le mapping explicite les ordonne de 1 à 10.
 
-Le module `wpiv/ingest.py` ajoute une ingestion CSV stricte :
+Le module `wpiv/ingest.py` fournit une ingestion CSV stricte :
 - mapping approuvé et déclaré explicitement ; C1152 seulement ;
 - vérification de l'existence des colonnes et de l'empreinte SHA-256 ;
 - vérification du pays, de l'identifiant, de la vague et des doublons répondant-vague ;
-- exclusion documentée des codes spéciaux, des valeurs non numériques/non finies, des probabilités hors plage, des sommes incohérentes et des poids non positifs ;
+- rejet des valeurs non numériques/non finies, des probabilités hors plage, des sommes incohérentes et des poids non positifs ;
 - conservation de la ligne source, des exclusions et de la provenance ;
-- aucune conversion d'un code spécial en zéro.
+- aucun code générique de valeur spéciale n'est présumé pour C1152 ; les cellules vides sont des valeurs manquantes, et les nombres hors de [0,100] sont rejetés.
 
-Les configurations `config/ces_ingestion.json` (machine) et `config/ces_ingestion.yml` (lecture humaine) documentent le mapping mensuel France, vague 31 et suivantes. L'existence du mapping technique ne valide pas à elle seule le construit psychométrique ni les dates historiques de publication des variables. Le classeur de dictionnaire et l'inventaire officiel des vagues doivent encore être confrontés avant l'assemblage définitif du panel.
+Le guide officiel ECB CES Microdata Guide 2026, **version 9 du 23 octobre 2026**, définit C1152 comme un module probabiliste mensuel à dix classes, avec valeurs valides de 0 à 100, totalisant 100 points, introduit en vague 31 (juillet 2022) en remplacement de C1150. Le mapping machine et humain retient donc la version 9, la vague minimale 31 et une liste de codes spéciaux déclarés vide. Il ne fusionne pas C1150 et C1152.
 
-Les tests `tests/test_ingest.py` couvrent notamment les mappings non approuvés, le périmètre C1152, les colonnes absentes, les codes spéciaux, les doublons et les sommes invalides. Une exécution GitHub Actions associée au lot est observable en échec ; ses journaux ne sont pas accessibles par l'interface GitHub connectée. **Aucun succès CI n'est revendiqué.** La cause de cet échec reste donc à diagnostiquer.
+Les tests `tests/test_ingest.py` vérifient notamment qu'une valeur C1152 de -1 est rejetée comme hors plage, qu'une cellule vide n'est pas convertie en zéro, que les mappings non approuvés échouent, et que les doublons et sommes invalides sont exclus.
 
-**Statut scientifique inchangé :** les fichiers sources sont présents dans le dépôt, mais l'ingestion intégrale des microdonnées, l'assemblage des observations France, les caractéristiques de vague, les modèles M0-M3 et l'évaluation hors échantillon n'ont pas encore été exécutés. Aucun résultat empirique n'est revendiqué.
+L'existence du mapping technique ne valide pas à elle seule le construit psychométrique ni les dates historiques de publication des variables. Le classeur de dictionnaire et l'inventaire officiel des vagues doivent encore être confrontés avant l'assemblage définitif du panel. Les journaux de la dernière exécution CI n'ont pas été accessibles lors du dernier audit ; **aucun succès CI n'est revendiqué** tant qu'une exécution verte n'est pas observable.
+
+**Statut scientifique inchangé :** l'ingestion intégrale des microdonnées, l'assemblage des observations France, les caractéristiques de vague, les modèles M0-M3 et l'évaluation hors échantillon n'ont pas encore été exécutés. Aucun résultat empirique n'est revendiqué.
