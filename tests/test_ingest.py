@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from wpiv.ingest import IngestionError, ingest_ces_csv
+from wpiv.ingest import IngestionError, ingest_ces_csv, load_ingestion_config
 
 
 class CesIngestionTests(unittest.TestCase):
@@ -60,6 +60,15 @@ class CesIngestionTests(unittest.TestCase):
         )
         self.assertEqual(len(result["audit"]["source_sha256"]), 64)
         self.assertFalse(result["audit"]["empirical_estimation_performed"])
+
+    def test_repository_json_config_is_loadable_and_explicit(self):
+        config_path = pathlib.Path(__file__).resolve().parents[1] / "config" / "ces_ingestion.json"
+        config = load_ingestion_config(config_path)
+        self.assertTrue(config["mapping"]["approved"])
+        self.assertEqual(config["mapping"]["instrument_id"], "C1152")
+        self.assertEqual(config["mapping"]["probability_columns"][0], "c1152_1")
+        self.assertEqual(config["mapping"]["probability_columns"][-1], "c1152_10")
+        self.assertEqual(config["study"]["country_value"], "FR")
 
     def test_unapproved_mapping_fails_closed(self):
         path = self.write_csv([self.row()])
