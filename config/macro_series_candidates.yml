@@ -6,7 +6,9 @@
 study:
   frequency: monthly
   countries_candidate: [AT, BE, DE, EL, ES, FI, FR, IE, IT, NL, PT]
-  status: blocked_pending_data_and_vintage_audit
+  aggregates_candidate: [EU27_2020]
+  primary_aggregate_for_bcs_distribution_test: EU27_2020
+  status: discovery_only_pending_aggregate_and_vintage_audit
 
 outcome:
   dataset: sts_trtu_m
