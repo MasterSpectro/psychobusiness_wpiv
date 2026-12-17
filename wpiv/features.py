@@ -103,10 +103,11 @@ def build_wave_features(
             })
             continue
 
-        valid_rows = [item[0] for item in accepted]
         weights = [item[2] for item in accepted]
         probabilities = [item[1] for item in accepted]
-        total_weight = sum(weights)
+        weight_scale = max(weights)
+        scaled_weights = [weight / weight_scale for weight in weights]
+        total_weight = sum(scaled_weights)
         if not math.isfinite(total_weight) or total_weight <= 0:
             output.append({
                 **base,
@@ -118,12 +119,12 @@ def build_wave_features(
 
         # Pass validated rows into the shared scientific routines.
         distribution = [
-            sum(w * p[i] / 100.0 for w, p in zip(weights, probabilities)) / total_weight
+            sum(w * p[i] / 100.0 for w, p in zip(scaled_weights, probabilities)) / total_weight
             for i in range(len(probability_columns))
         ]
         individual_entropy = sum(
             w * normalized_entropy([p / 100.0 for p in values])
-            for w, values in zip(weights, probabilities)
+            for w, values in zip(scaled_weights, probabilities)
         ) / total_weight
         aggregate_entropy = normalized_entropy(distribution)
         gap = aggregate_entropy - individual_entropy
