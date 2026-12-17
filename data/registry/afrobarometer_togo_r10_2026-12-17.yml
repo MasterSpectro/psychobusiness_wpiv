@@ -1,0 +1,156 @@
+study_id: PBM-TOGO-R10-2026
+title: "Afrobarometer Togo Round 10 — empirical pilot"
+status: "documentary_crosswalk_complete_raw_microdata_pending"
+country: "Togo"
+round: 10
+fieldwork:
+  start: "2024-11-14"
+  end: "2024-11-30"
+  sample_size_codebook: 1200
+  target_population: "Citizens of Togo aged 18 years and older"
+  sampling_frame: "RGPH5, November 2022"
+design:
+  type: "national stratified multistage cluster probability sample"
+  strata_description: ["region", "urban_rural"]
+  psu_selection: "probability proportional to population size"
+  nominal_cluster_size_households: 8
+  respondent_selection: "alternating gender quota; eligible persons listed; computer random selection"
+  psu_variable: null
+  stratum_variable: null
+  status: "must be authenticated from raw data metadata or producer documentation"
+weights:
+  national:
+    - name: "withinwt_ea"
+      documented_definition: "national selection-probability weight accounting for enumeration-area population"
+      verified_in_raw_file: false
+    - name: "withinwt_hh"
+      documented_definition: "national selection-probability weight accounting for enumeration-area and household population"
+      verified_in_raw_file: false
+  cross_country:
+    - "combinwt_ea"
+    - "combinwt_hh"
+  use_rule: "Do not choose a weight until the estimand and official producer guidance are documented."
+sources:
+  data_page:
+    url: "https://www.afrobarometer.org/survey-resource/togo-round-10-data-2024/"
+    publisher: "Afrobarometer"
+    publication_date: "2026-02-27"
+    status: "official page confirms SAV and CSV downloads"
+  csv:
+    url: "https://www.afrobarometer.org/wp-content/uploads/2025/12/TOG_R10.Data_11Dec24.wtd_.final_.release_updated.13Feb25-1.csv"
+    format: "csv"
+    status: "official link verified; download not completed in this execution environment"
+  sav:
+    url: "https://www.afrobarometer.org/wp-content/uploads/2025/12/TOG_R10.Data_11Dec24.wtd_.final_.release_updated.13Feb25-1.sav"
+    format: "sav"
+    status: "official link verified; download not completed in this execution environment"
+  codebook:
+    url: "https://www.afrobarometer.org/wp-content/uploads/2025/12/TOG_R10.Codebook_11Jul25.final_-1.pdf"
+    version: "Prepared July 2025; official resource page dated 2026-02-27"
+    status: "inspected"
+  questionnaire:
+    filename: "TOG_R10_questionnaire-Fr-complet_13Nov24_FINAL"
+    status: "local library copy inspected"
+variables:
+  - name: "Q3"
+    role: "contextual predictor"
+    scale: "binary categorical"
+    substantive_values: [1, 2]
+    special_values: [-1, 8, 9]
+    status: "codebook-questionnaire matched"
+  - name: "Q4A"
+    role: "candidate predictor"
+    construct: "current national economic assessment"
+    scale: "ordinal"
+    substantive_values: [1, 2, 3, 4, 5]
+    direction: "higher_is_more_favourable"
+    special_values: [-1, 8, 9]
+    status: "codebook-questionnaire matched"
+  - name: "Q4B"
+    role: "candidate predictor"
+    construct: "current personal living conditions assessment"
+    scale: "ordinal"
+    substantive_values: [1, 2, 3, 4, 5]
+    direction: "higher_is_more_favourable"
+    special_values: [-1, 8, 9]
+    status: "codebook-questionnaire matched"
+  - name: "Q5A"
+    role: "candidate predictor"
+    construct: "retrospective national economic change over 12 months"
+    scale: "ordinal"
+    substantive_values: [1, 2, 3, 4, 5]
+    direction: "higher_is_more_favourable"
+    special_values: [-1, 8, 9]
+    status: "codebook-questionnaire matched"
+  - name: "Q5B"
+    role: "candidate predictor"
+    construct: "retrospective personal living-conditions change over 12 months"
+    scale: "ordinal"
+    substantive_values: [1, 2, 3, 4, 5]
+    direction: "higher_is_more_favourable"
+    special_values: [-1, 8, 9]
+    status: "codebook-questionnaire matched"
+  - name: "Q6"
+    role: "primary_candidate_outcome"
+    construct: "subjective national economic expectation at 12 months"
+    scale: "ordinal"
+    substantive_values: [1, 2, 3, 4, 5]
+    direction: "higher_is_more_optimistic"
+    special_values: [-1, 8, 9]
+    limitation: "cross-sectional subjective expectation; not realised macroeconomic performance"
+    status: "codebook-questionnaire matched"
+  - name: "Q7A"
+    role: "material_experience"
+    construct: "frequency of food deprivation"
+    scale: "ordinal"
+    substantive_values: [0, 1, 2, 3, 4]
+    direction: "higher_is_more_deprivation"
+    special_values: [-1, 8, 9]
+    status: "codebook-questionnaire matched"
+  - name: "Q7B"
+    role: "material_experience"
+    construct: "frequency of drinking-water deprivation"
+    scale: "ordinal"
+    substantive_values: [0, 1, 2, 3, 4]
+    direction: "higher_is_more_deprivation"
+    special_values: [-1, 8, 9]
+    status: "codebook-questionnaire matched"
+  - name: "Q7C"
+    role: "material_experience"
+    construct: "frequency of medical-care deprivation"
+    scale: "ordinal"
+    substantive_values: [0, 1, 2, 3, 4]
+    direction: "higher_is_more_deprivation"
+    special_values: [-1, 8, 9]
+    status: "codebook-questionnaire matched"
+  - name: "Q7D"
+    role: "material_experience"
+    construct: "frequency of cooking-fuel deprivation"
+    scale: "ordinal"
+    substantive_values: [0, 1, 2, 3, 4]
+    direction: "higher_is_more_deprivation"
+    special_values: [-1, 8, 9]
+    status: "codebook-questionnaire matched"
+  - name: "Q7E"
+    role: "material_experience"
+    construct: "frequency of cash-income deprivation"
+    scale: "ordinal"
+    substantive_values: [0, 1, 2, 3, 4]
+    direction: "higher_is_more_deprivation"
+    special_values: [-1, 8, 9]
+    status: "codebook-questionnaire matched"
+  - name: "LivedPoverty"
+    role: "official_computed_indicator"
+    construct: "Afrobarometer Lived Poverty Index"
+    definition: "mean of Q7A-Q7E after official recoding"
+    status: "must reproduce and verify against released computed variable"
+  - name: "LivedPoverty_CAT"
+    role: "official_computed_indicator"
+    construct: "categorical Lived Poverty Index"
+    status: "must verify against released computed variable"
+integrity:
+  raw_data_present_in_library: false
+  raw_data_downloaded_to_execution_environment: false
+  no_microdata_committed: true
+  no_psu_inferred_from_geography: true
+  no_confirmatory_analysis_before_raw_data_audit: true
