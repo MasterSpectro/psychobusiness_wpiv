@@ -57,3 +57,6 @@ Les analyses confirmatoires WPIV françaises disponibles ne soutiennent pas H1 n
 - Le Lot 5 a été complété par les sections 22.5 à 22.7 afin de documenter les conventions temporelles et d'éviter qu'une performance à court terme soit extrapolée sans preuve au long terme.
 - Convention de travail : 1–3 ans = moyen terme ; au-delà de 3 ans = long terme, sous réserve d'adapter ces catégories au phénomène et à la fréquence des données.
 - Ces ajouts clarifient le programme de recherche ; ils ne constituent pas une validation empirique de prévisions à long terme.
+
+- Le chapitre 22 du manuscrit et du Lot 5 intègre désormais la faisabilité des horizons 12/24/36/60 mois au regard des sources togolaises, les limites des coupes transversales et vagues irrégulières, ainsi que les exigences de disponibilité historique et de millésime. Les sections 22.5 à 22.10 sont replacées dans l'ordre du chapitre.
+- Le contrôle logiciel de disponibilité temporelle est documenté comme un garde-fou de métadonnées, sans prétendre authentifier les sources ou valider les prévisions.
