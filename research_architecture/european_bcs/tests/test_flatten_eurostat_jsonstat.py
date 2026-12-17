@@ -71,6 +71,19 @@ class TestEurostatJsonStatFlatten(unittest.TestCase):
         self.assertEqual(series["last_observation"], "1985-04-30T00:00:00")
         self.assertEqual(series["missing_periods_between_observations"], 1)
 
+
+    def test_quarterly_inflation_estimate_headers(self):
+        frame = pd.DataFrame({
+            "Unnamed: 0": ["2004Q1", "2004Q2", "2004Q3"],
+            "Mean": [17.4, 15.5, 13.8],
+            "Median": [13.8, 12.2, 10.5],
+        })
+        result = series_coverage(frame)
+        self.assertEqual(result["time_column"], "Unnamed: 0")
+        self.assertEqual({item["frequency"] for item in result["series"]}, {"Q"})
+        self.assertEqual(result["series"][0]["first_observation"], "2004-01-01T00:00:00")
+        self.assertEqual(result["series"][0]["last_observation"], "2004-07-01T00:00:00")
+
     def test_sparse_values_and_missing_cells(self):
         payload = {
             "id": ["geo", "time"],
