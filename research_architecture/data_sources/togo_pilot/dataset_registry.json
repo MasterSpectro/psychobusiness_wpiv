@@ -173,7 +173,23 @@
         ],
         "cross_edition_longitudinal_linkage_verified": false
       },
-      "metadata_review_status": "official_DDI_v02_and_INSEED_IPM_report_panel_design_reviewed_2026-12-17"
+      "metadata_review_status": "official_DDI_v02_and_INSEED_IPM_report_panel_design_reviewed_2026-12-17",
+      "panel_linkage": {
+        "baseline_dataset_id": "ehcvm_togo_2018_2019_v03",
+        "panel_flag": "PanelHH",
+        "followup_previous_interview_indicator": "s00q07d",
+        "followup_baseline_cluster_id": "s00q07f1",
+        "followup_baseline_household_id": "s00q07f2",
+        "baseline_key": [
+          "grappe",
+          "menage"
+        ],
+        "panel_households_DDI": 4377,
+        "non_panel_households_DDI": 2085,
+        "yes_no_code_mapping_verified": false,
+        "cross_edition_longitudinal_linkage_verified": false,
+        "linkage_status": "metadata_documented_not_yet_validated_on_microdata"
+      }
     },
     {
       "dataset_id": "global_findex_togo_2024",
