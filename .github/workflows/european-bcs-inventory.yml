@@ -1,6 +1,11 @@
 name: European Commission BCS source inventory
 
 on:
+  push:
+    branches:
+      - research/eu-bcs-longitudinal-psychology-v1
+    paths:
+      - '.github/workflows/european-bcs-inventory.yml'
   workflow_dispatch:
   schedule:
     - cron: "30 5 2 * *"
