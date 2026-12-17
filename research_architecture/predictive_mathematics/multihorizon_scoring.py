@@ -139,18 +139,24 @@ def score_multihorizon_comparison(
         }
 
     cases_by_id = {str(case["case_id"]): case for case in cases}
+    # The public input contract is a list of forecast records per model. The
+    # audit validates that contract and the common sample; scoring then uses
+    # an explicit case_id index so lookup semantics match the audited records.
+    indexed_model_runs = {
+        model: {str(item["case_id"]): item for item in model_runs[model]}
+        for model in model_names
+    }
     outputs = {}
     for horizon in horizons:
         case_ids = [
             str(case["case_id"]) for case in cases
             if case["horizon_months"] == horizon
         ]
-        actual = [model_runs[model_names[0]][case_id]["actual"] for case_id in case_ids]
         scores = {}
         for model in model_names:
             errors = [
-                model_runs[model][case_id]["prediction"]
-                - model_runs[model][case_id]["actual"]
+                indexed_model_runs[model][case_id]["prediction"]
+                - indexed_model_runs[model][case_id]["actual"]
                 for case_id in case_ids
             ]
             scores[model] = {
@@ -173,7 +179,7 @@ def score_multihorizon_comparison(
                     else 1.0 - candidate_score / baseline_score
                 )
                 groups = _origin_groups(
-                    case_ids, cases_by_id, model_runs, model, reference, metric
+                    case_ids, cases_by_id, indexed_model_runs, model, reference, metric
                 )
                 point_difference = candidate_score - baseline_score
                 interval = _moving_block_interval(

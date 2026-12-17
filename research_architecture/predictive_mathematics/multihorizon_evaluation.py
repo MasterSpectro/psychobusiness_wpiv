@@ -159,16 +159,24 @@ def audit_multihorizon_comparison(
             *(set(run_by_model.get(model, {})) for model in required_models)
         ) if required_models else set()
         expected = {item["case_id"] for item in horizon_cases}
-        common_sample_counts[str(horizon)] = len(common_ids & expected)
-        if common_ids != expected:
+        # Model runs contain cases for every requested horizon. Compare each
+        # horizon only with its own expected IDs; comparing the global ID set
+        # to one horizon incorrectly rejects every genuinely multi-horizon run.
+        common_horizon_ids = common_ids & expected
+        common_sample_counts[str(horizon)] = len(common_horizon_ids)
+        if common_horizon_ids != expected:
             sample_mismatches.append({
                 "horizon_months": horizon,
                 "missing_or_extra_by_model": {
-                    model: sorted(expected.symmetric_difference(set(run_by_model[model])))
+                    model: sorted(
+                        expected.symmetric_difference(
+                            set(run_by_model[model]) & expected
+                        )
+                    )
                     for model in required_models
                 },
             })
-        for case_id in expected & common_ids:
+        for case_id in common_horizon_ids:
             actual_values = {run_by_model[model][case_id]["actual"] for model in required_models}
             if len(actual_values) != 1:
                 actual_mismatches.append({"case_id": case_id, "models": sorted(required_models)})
