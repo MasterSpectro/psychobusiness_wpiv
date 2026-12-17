@@ -14,6 +14,7 @@
 - SHA-256 codebook : `499753917b67a22c5e76bb55901929ef4fb16eef017782a9c165ffcc185ace35`
 - Structure : 1 200 répondants × 373 colonnes
 - Terrain : 14–30 novembre 2024
+- Ressources officielles : https://www.afrobarometer.org/survey-resource/togo-round-10-codebook-2024/ ; https://www.afrobarometer.org/survey-resource/togo-round-10-questionnaire-2025/ ; https://www.afrobarometer.org/data/
 
 Le codebook documente un échantillon national stratifié, en grappes et à plusieurs degrés, stratifié par région et milieu urbain/rural, avec sélection des PSU proportionnelle à la taille et huit ménages par PSU. Il décrit les poids `withinwt_ea` (population de l'aire d'énumération) et `withinwt_hh` (population de l'aire et taille du ménage).
 
