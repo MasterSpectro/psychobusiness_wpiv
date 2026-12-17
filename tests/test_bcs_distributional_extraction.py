@@ -63,8 +63,20 @@ def test_extracts_two_questions_for_eu_and_ea(tmp_path):
             _synthetic_workbook_bytes(),
         )
 
+    uncertainty_path = tmp_path / "synthetic_uncertainty.zip"
+    uncertainty_frame = pd.DataFrame({
+        "date": ["2019-04-30", "2019-05-31"],
+        "CONS.EU.TOT.UNC.B.M": [-19.7, -18.8],
+        "CONS.EA.TOT.UNC.B.M": [-9.5, -8.2],
+    })
+    uncertainty_buffer = io.BytesIO()
+    with pd.ExcelWriter(uncertainty_buffer, engine="openpyxl") as writer:
+        uncertainty_frame.to_excel(writer, sheet_name="CONSUMER", index=False)
+    with zipfile.ZipFile(uncertainty_path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("surveys_uncertainty_nsa_nace2.xlsx", uncertainty_buffer.getvalue())
+
     output_dir = tmp_path / "derived"
-    manifest = extract_archive(archive_path, output_dir)
+    manifest = extract_archive(archive_path, output_dir, uncertainty_path)
 
     features = pd.read_csv(output_dir / "bcs_consumer_distributional_features.csv")
     shares = pd.read_csv(output_dir / "bcs_consumer_response_shares_long.csv")
@@ -75,6 +87,9 @@ def test_extracts_two_questions_for_eu_and_ea(tmp_path):
     assert len(shares) == 48
     assert features["date"].min() == "2000-01-31"
     assert features["date"].max() == "2000-02-29"
+    assert manifest["official_uncertainty_benchmark"]["rows"] == 4
+    assert "bcs_consumer_uncertainty_balance.csv" in manifest["outputs"]
+    assert (output_dir / "bcs_consumer_uncertainty_balance.csv").exists()
 
 def test_rounding_tolerance_is_normalised_before_feature_calculation():
     result = distributional_features(np.array([10.0, 20.0, 30.0, 20.0, 10.0, 9.4]))
