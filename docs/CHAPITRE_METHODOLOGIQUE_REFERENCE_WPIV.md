@@ -232,3 +232,35 @@ Aucun niveau ne doit être déclaré atteint sur la base de simulations seules. 
 Ce WP IV constitue un test empirique circonscrit de l'information contenue dans les distributions d'anticipations. Il ne suffit pas, à lui seul, à établir Psychobusiness comme discipline scientifique générale. Une telle ambition exige plusieurs études empiriques, des construits psychologiques validés, des comparaisons avec les théories économiques de référence, des réplications dans des contextes distincts et une délimitation explicite des domaines où l'approche apporte une valeur explicative ou prédictive.
 
 La contribution de ce papier doit donc être formulée modestement : tester si des caractéristiques distributionnelles mesurées dans une enquête déterminée apportent une information prédictive supplémentaire, dans un cadre temporel et populationnel précisément défini.
+
+
+## 9. Précision de l'issue primaire et de l'inférence
+
+### 9.1 Alignement de l'horizon HICP
+
+L'issue primaire est le taux annuel d'inflation HICP « all-items » de la France au mois calendaire situé douze mois après la vague CES. À la date cible (t+12), le taux annuel compare l'indice des prix de (t+12) à celui de (t). Cette définition correspond à une variation cumulée du niveau général des prix sur douze mois et doit être distinguée d'un taux mensuel ou d'une variation annuelle observée à la date de l'enquête.
+
+L'alignement ne doit pas être réalisé à partir du seul numéro A0030. Il faut d'abord relier chaque vague à son intervalle effectif de terrain et à son mois de référence, puis établir une table de correspondance versionnée vers le mois HICP cible. Les vagues dont l'issue à (t+12) n'est pas encore publiée à la date de gel sont censurées pour l'évaluation principale ; elles ne sont ni imputées ni remplacées par une observation ultérieure.
+
+### 9.2 Unité statistique et taille d'échantillon effective
+
+Pour l'issue HICP agrégée, l'unité d'analyse et d'évaluation est le mois/la vague, et non le répondant. Le nombre de répondants contribue à la précision des caractéristiques distributionnelles estimées à chaque vague, mais ne transforme pas une série d'environ quelques dizaines de vagues en plusieurs milliers d'observations macroéconomiques indépendantes. Toute présentation de la taille de l'échantillon doit distinguer :
+- le nombre de répondants admissibles par vague ;
+- la taille effective de l'échantillon d'enquête par vague ;
+- le nombre de vagues disposant de toutes les variables explicatives et de l'issue HICP observée.
+
+La période C1152 postérieure à la vague 31 et le décalage de douze mois réduisent nécessairement le nombre d'origines de prévision évaluables. Le nombre exact d'observations doit être calculé à partir du calendrier de terrain et des dates de publication effectivement vérifiés, et non supposé à partir du nombre de lignes individuelles.
+
+### 9.3 Dépendance temporelle et inférence
+
+Les issues HICP à douze mois calculées pour des origines mensuelles successives se chevauchent fortement. Les erreurs de prévision peuvent donc être autocorrélées. Pour l'issue agrégée, le regroupement des erreurs par répondant n'est pas une correction pertinente : le répondant n'est pas l'unité d'observation de l'issue macroéconomique.
+
+L'inférence sur les modèles agrégés doit prendre en compte la dépendance temporelle, par exemple avec des erreurs HAC/Newey–West et un choix de retard justifié par l'horizon chevauchant, ainsi qu'une analyse de sensibilité par bootstrap en blocs temporels. Compte tenu du faible nombre potentiel d'origines, les approximations asymptotiques doivent être présentées avec prudence et complétées par des résultats descriptifs origine par origine. Les comparaisons de pertes prédictives M3–M2 doivent utiliser les mêmes origines de test et une méthode de comparaison robuste à la dépendance temporelle.
+
+Le regroupement par répondant peut rester pertinent pour une issue secondaire individuelle (par exemple une anticipation déclarée à la vague suivante), sous réserve de la structure réelle du panel et de l'attrition. Il ne doit pas être appliqué automatiquement à l'issue HICP agrégée.
+
+### 9.4 Conséquence sur la complexité des modèles
+
+Le faible nombre de vagues temporelles disponibles impose une parcimonie stricte. Le nombre de paramètres doit être limité et fixé avant l'évaluation ; les caractéristiques distributionnelles candidates ne doivent pas être introduites simultanément sans justification. Les modèles réguliers ou pénalisés ne peuvent être retenus que si leur réglage est réalisé à l'intérieur des fenêtres d'entraînement, sans accès aux origines de test. La validation croisée aléatoire est exclue comme preuve principale de généralisation temporelle.
+
+Si le nombre d'origines indépendantes est insuffisant pour distinguer de façon crédible M2 et M3, le résultat doit être qualifié d'exploratoire ou d'indéterminé. Il vaut mieux conclure à une puissance empirique insuffisante que produire une estimation instable présentée comme une validation de Psychobusiness.
