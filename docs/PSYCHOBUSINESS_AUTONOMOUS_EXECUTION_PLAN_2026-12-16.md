@@ -483,3 +483,17 @@ Le transfert ne consiste jamais à appliquer mécaniquement au Togo les coeffici
 - Aucun modèle confirmatoire WPIV/CES n'a été modifié.
 - Les workflows de validation technique ne sont pas des validations scientifiques.
 
+
+
+### Vérification finale du lot livre — 17 décembre 2026
+
+Le workflow #50015103610 a assemblé le manuscrit après l'intégration de la description factuelle du prototype logiciel :
+- 6 parties, 30 chapitres, 2 annexes ;
+- 18 601 mots ;
+- aucun placeholder éditorial détecté ;
+- aucun ancien lien de dépôt ;
+- ordre des chapitres et rattachement des sous-sections validés ;
+- audit `passed_structural_only`.
+
+La revue scientifique indépendante, la vérification de tous les chiffres, la lecture bibliographique intégrale et les droits de publication restent explicitement en attente. Le contrôle structurel ne certifie pas la validité scientifique ni l'exactitude factuelle.
+
