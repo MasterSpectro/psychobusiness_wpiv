@@ -248,6 +248,87 @@
       "user_supplied_files_audited": false,
       "metadata_review_status": "official_catalogue_dictionary_and_methodology_table_reviewed_2026-12-16",
       "design_based_inference_status": "blocked_missing_public_PSU_and_stratum_identifiers"
+    },
+    {
+      "dataset_id": "ehcvm_togo_2018_2019_v03",
+      "title": "Enquête Harmonisée sur les Conditions de Vie des Ménages, Togo 2018-2019",
+      "producer": "INSEED Togo; WAEMU Commission; World Bank Group",
+      "reference_id": "TGO_2018_EHCVM_v03_M",
+      "country": "Togo",
+      "reference_period": "2018-09 to 2019-06; two seasonal waves",
+      "units": [
+        "household",
+        "individual",
+        "community"
+      ],
+      "formats_advertised": [
+        "Stata"
+      ],
+      "metadata_url": "https://microdata.worldbank.org/catalog/4298",
+      "ddi_json_url": "https://microdata.worldbank.org/metadata/export/4298/json",
+      "candidate_domains": [
+        "subjective_poverty",
+        "consumption",
+        "saving",
+        "credit",
+        "employment",
+        "food_security",
+        "shocks",
+        "assets"
+      ],
+      "candidate_variables": {
+        "subjective_perceptions": [
+          "s20q01",
+          "s20q02",
+          "s20q03",
+          "s20q04",
+          "s20q05",
+          "s20q06"
+        ],
+        "household_link_key": [
+          "grappe",
+          "menage"
+        ],
+        "welfare": [
+          "pcexp",
+          "dtot",
+          "zref"
+        ],
+        "candidate_household_weight": [
+          "hhweight"
+        ]
+      },
+      "panel_linkage": {
+        "paired_followup_dataset": "ehcvm_togo_2021_2022_v02",
+        "followup_panel_flag": "PanelHH",
+        "followup_previous_interview_indicator": "s00q07d",
+        "followup_baseline_cluster_id": "s00q07f1",
+        "followup_baseline_household_id": "s00q07f2",
+        "baseline_key": [
+          "grappe",
+          "menage"
+        ],
+        "linkage_status": "metadata_documented_not_yet_validated_on_microdata"
+      },
+      "sampling_design": {
+        "enumeration_areas": 540,
+        "households_per_ea_initial_design": 12,
+        "seasonal_waves": 2,
+        "wave1_period": "2018-09 to 2018-12",
+        "wave2_period": "2019-04 to 2019-06",
+        "sample_households_DDI": 6171,
+        "exact_variance_metadata_verified": false
+      },
+      "limitations": [
+        "Two seasonal waves within 2018/19 were split sample halves and should not be treated as repeat interviews of the same household.",
+        "The cross-edition cohort panel is documented in the official INSEED report and 2021/22 DDI, but household linkage, attrition, nonresponse, and weight adjustments have not yet been checked on the raw files.",
+        "Harmonization of subjective measures and welfare aggregates across 2018/19 and 2021/22 must be validated before temporal comparisons.",
+        "No causal identification is established by repeated observation alone."
+      ],
+      "access_status": "public_use_files_subject_to_confidentiality_terms",
+      "raw_data_downloaded": false,
+      "user_supplied_files_audited": false,
+      "metadata_review_status": "official_DDI_v03_and_2021_22_panel_link_fields_reviewed_2026-12-17"
     }
   ]
 }
