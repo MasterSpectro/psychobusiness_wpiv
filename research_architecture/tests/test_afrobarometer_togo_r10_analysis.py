@@ -31,6 +31,7 @@ class AfrobarometerTogoR10ExploratoryAnalysisTests(unittest.TestCase):
     def test_nonresponse_is_a_missing_category_not_an_ordinal_score(self):
         self.assertEqual(clean_category("Ne sait pas"), "Missing")
         self.assertEqual(clean_category("Refuse de répondre"), "Missing")
+        self.assertEqual(clean_category("N’en a jamais entendu parler"), "Missing")
         self.assertEqual(clean_category("Meilleures"), "Meilleures")
 
     def test_primary_models_never_use_lpi_components_as_predictors(self):
