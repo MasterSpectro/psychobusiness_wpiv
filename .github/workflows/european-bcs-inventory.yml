@@ -1,0 +1,51 @@
+name: European Commission BCS source inventory
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 5 2 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check pandas openpyxl xlrd
+      - name: Download official consumer packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/bcs_raw
+          declare -A URLS=(
+            [consumer_total_sa]="https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_total_sa_nace2.zip"
+            [consumer_total_nsa]="https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_total_nsa_nace2.zip"
+            [consumer_categories]="https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_subsectors_nace2.zip"
+            [consumer_inflation]="https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/consumer_inflation_nace2.zip"
+            [consumer_answer_shares_nsa]="https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/series/nace2_ecfin_2611/datashares_nsa_m_nace2.zip"
+          )
+          for name in "${!URLS[@]}"; do
+            curl --fail --location --retry 5 --retry-all-errors --retry-delay 3 \
+              --user-agent "Psychobusiness research reproducibility inventory" \
+              "${URLS[$name]}" -o "artifacts/bcs_raw/${name}.zip"
+            unzip -t "artifacts/bcs_raw/${name}.zip"
+          done
+      - name: Inventory archives and tables
+        run: |
+          python research_architecture/european_bcs/inventory_bcs_archives.py \
+            --raw-dir artifacts/bcs_raw \
+            --output artifacts/bcs_inventory.json
+      - name: Upload inventory report
+        uses: actions/upload-artifact@v4
+        with:
+          name: european-bcs-inventory-${{ github.run_id }}
+          path: artifacts/bcs_inventory.json
+          if-no-files-found: error
+          retention-days: 90
