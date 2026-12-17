@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Inventory official European Commission BCS ZIP packages without modifying source files."""
+from __future__ import annotations
+import argparse, hashlib, json, re, zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+import pandas as pd
+
+SUPPORTED={".xlsx",".xls",".xlsm",".csv",".tsv"}
+DATE_RE=re.compile(r"^(19|20)\\d{2}[-/]?(0[1-9]|1[0-2])?$")
+
+def sha256(path):
+    h=hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda:f.read(1024*1024),b""): h.update(chunk)
+    return h.hexdigest()
+
+def safe(v):
+    if pd.isna(v): return None
+    if isinstance(v,(pd.Timestamp,datetime)): return v.isoformat()
+    return str(v)[:250]
+
+def date_candidates(df):
+    out={}
+    for col in df.columns:
+        vals=df[col].dropna().astype(str).head(500)
+        parsed=pd.to_datetime(vals,errors="coerce",yearfirst=True)
+        valid=parsed.dropna()
+        if len(valid)>=3 and len(valid)/max(len(vals),1)>=0.5:
+            out[str(col)]={"n_parseable_sample":int(len(valid)),"sample_min":valid.min().isoformat(),"sample_max":valid.max().isoformat()}
+    header=[str(c).strip() for c in df.columns if DATE_RE.match(str(c).strip())]
+    if header: out["_date_like_column_headers"]=header[:500]
+    return out
+
+def inspect(path,member):
+    ext=Path(member).suffix.lower()
+    rows=[]
+    try:
+        if ext in {".xlsx",".xls",".xlsm"}:
+            book=pd.ExcelFile(path)
+            for sheet in book.sheet_names:
+                df=pd.read_excel(book,sheet_name=sheet,nrows=1000)
+                rows.append({"member":member,"sheet":sheet,"rows_inspected_max":int(len(df)),"columns":[str(c) for c in df.columns[:150]],"date_candidates":date_candidates(df),"sample":[[safe(v) for v in row] for row in df.head(3).itertuples(index=False,name=None)]})
+        elif ext in {".csv",".tsv"}:
+            df=pd.read_csv(path,sep="\\t" if ext==".tsv" else None,engine="python",nrows=1000,encoding_errors="replace")
+            rows.append({"member":member,"sheet":None,"rows_inspected_max":int(len(df)),"columns":[str(c) for c in df.columns[:150]],"date_candidates":date_candidates(df),"sample":[[safe(v) for v in row] for row in df.head(3).itertuples(index=False,name=None)]})
+    except Exception as exc:
+        rows.append({"member":member,"inspection_error":f"{type(exc).__name__}: {exc}"})
+    return rows
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--raw-dir",type=Path,required=True)
+    p.add_argument("--output",type=Path,required=True)
+    a=p.parse_args()
+    packages=[]
+    for archive in sorted(a.raw_dir.glob("*.zip")):
+        rec={"package":archive.stem,"archive":archive.name,"bytes":archive.stat().st_size,"sha256":sha256(archive),"members":[],"tables":[]}
+        with zipfile.ZipFile(archive) as zf:
+            for info in zf.infolist():
+                if info.is_dir(): continue
+                rec["members"].append({"name":info.filename,"bytes":info.file_size})
+                if Path(info.filename).suffix.lower() in SUPPORTED:
+                    target=a.raw_dir/"_inspection"/archive.stem/Path(info.filename).name
+                    target.parent.mkdir(parents=True,exist_ok=True)
+                    with zf.open(info) as src,target.open("wb") as dst: dst.write(src.read())
+                    rec["tables"].extend(inspect(target,info.filename))
+        packages.append(rec)
+    report={"generated_at_utc":datetime.now(timezone.utc).isoformat(),"source_program":"European Commission Joint Harmonised EU Business and Consumer Surveys","source_page":"https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/download-business-and-consumer-survey-data/time-series_en","packages":packages,"limitations":["Structural inventory only; not a validated analytical dataset.","Date candidates are heuristic and require review against official metadata.","No values are transformed, balanced, seasonally adjusted or imputed.","Observed coverage must be determined from the downloaded source files."]}
+    a.output.parent.mkdir(parents=True,exist_ok=True)
+    a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+    print(json.dumps({"packages":len(packages),"table_objects":sum(len(x["tables"]) for x in packages),"output":str(a.output)}))
+
+if __name__=="__main__": main()
