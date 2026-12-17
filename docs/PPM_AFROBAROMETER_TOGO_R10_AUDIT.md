@@ -2,7 +2,7 @@
 
 **Audit documentaire :** 16 décembre 2026  
 **Données individuelles :** CSV officiel fourni par l'utilisateur et audité localement ; aucune microdonnée stockée dans GitHub.  
-**Statut :** questionnaire et codebook officiels consultés ; les noms des identifiants de grappe/strates et le dictionnaire du fichier brut restent à contrôler avant import.
+**Statut :** le codebook technique officiel confirme les dimensions de stratification, la sélection des PSU et les poids ; les identifiants opérationnels PSU/strates restent absents des exports CSV/SAV audités.
 
 ## 1. Métadonnées vérifiées
 
@@ -10,8 +10,13 @@
 - Taille d'échantillon : 1 200 répondants.
 - Terrain : du 14 au 30 novembre 2024.
 - Plan : échantillon probabiliste national, stratifié et à plusieurs degrés ; stratification annoncée par région et milieu urbain/rural ; PSU sélectionnées avec probabilité proportionnelle à la taille ; huit ménages par PSU.
-- Pondérations nationales documentées : `withinwt_ea` et `withinwt_hh`. Le guide indique que `withinwt_hh` tient également compte de la taille du ménage ; le choix doit être justifié selon l'estimand.
+- Pondérations nationales documentées : `withinwt_ea` et `withinwt_hh`. Le codebook précise que les deux corrigent le sur/sous-échantillonnage national ; `withinwt_ea` tient compte de la taille de la population de l'aire d'énumération, tandis que `withinwt_hh` tient compte de cette population et de la taille du ménage. Pour un estimand au niveau du répondant individuel, `withinwt_hh` est le candidat principal et `withinwt_ea` une analyse de sensibilité, sous réserve de vérifier la correspondance CSV/SAV.
 - Date d'entretien présente dans le codebook sous `DATEINTR`.
+- Cadre d'échantillonnage : 5e Recensement général de la population et de l'habitat (RGPH5), novembre 2022.
+- Taux de réponse publié : 56,34 % ; taux de contact : 80,33 % ; taux de coopération : 70,13 % ; taux de refus : 12,07 %.
+- Taux de substitution des aires d'énumération : 0,6 %.
+- Sélection des répondants : quota de genre alterné, liste des personnes du genre requis, puis sélection aléatoire par ordinateur.
+- Sélection des ménages : points de départ aléatoires et parcours avec intervalle 5/10.
 - Le codebook signale les codes spéciaux : refus, ne sait pas, non applicable, non demandé et valeurs manquantes. Ils ne doivent jamais être traités comme des réponses numériques ordinaires.
 
 Sources officielles :
@@ -86,3 +91,20 @@ Le rapport détaillé, contenant uniquement des statistiques agrégées et l'emp
 ## 7. Vérification du fichier SPSS reçu
 
 Le dictionnaire SPSS annonce 1 200 cas et 376 variables. Il comprend `WITHINWT` (« Facteur de pondération nationale ») et `V373_A` (« Facteur de pondération nationale (nouveau) »), mais l'en-tête indique un index de pondération actif égal à zéro. Le CSV audité auparavant comporte 373 colonnes et les noms `withinwt_ea` et `withinwt_hh`. L'équivalence des poids et l'identité stricte des deux exports ne sont pas démontrées. Aucun champ PSU/cluster/strate explicite n'a été trouvé dans le dictionnaire SPSS non plus. Voir le rapport de fichier détaillé pour les contrôles et limites.
+
+
+## 11. Complément de lecture du codebook technique officiel — 16 décembre 2026
+
+Le PDF officiel préparé en juillet 2025 précise :
+- échantillon national probabiliste, stratifié, en grappes et à plusieurs degrés ;
+- stratification par région et milieu urbain/rural ;
+- PSU sélectionnées avec probabilité proportionnelle à la taille ;
+- huit ménages par PSU ; sélection individuelle par quota de genre puis tirage aléatoire parmi les personnes éligibles ;
+- poids `withinwt_ea` et `withinwt_hh`, qui corrigent le sur/sous-échantillonnage ; le second intègre également la taille du ménage ;
+- marge d'erreur publiée de ±3 points à 95 %, qui ne remplace pas les informations de variance nécessaires à une estimation personnalisée ;
+- code de non-réponse standardisé : manquant -1 ; ne sait pas 9/99/999/9999 ; refus 8/98/9998 ; non applicable 7/97/997/9997 ; pas de réponse supplémentaire 96/996/9996 ; non posé dans le pays 9994 ;
+- syntaxe officielle LPI : recoder Q7A–Q7E en 0–4, toute autre valeur en manquant système, calculer la moyenne des cinq items et appliquer les seuils catégoriels publiés.
+
+Le codebook confirme les dimensions de stratification, mais ne fournit pas dans les exports audités les identifiants opérationnels des PSU ni un identifiant de strate. Les variables `REGION` et `URBRUR` sont disponibles, mais leur produit cartésien ne sera pas transformé en champ de strate sans confirmation explicite du nombre et de la définition des strates. Le codebook ne fournit pas non plus de méthode de variance détaillée ou de poids de réplication.
+
+**Conséquence :** les métadonnées de plan sont désormais mieux documentées, mais le blocage reste réel : sans clé PSU dans les 1 200 lignes, ni identifiant de strate confirmé, la validation groupée par PSU et les erreurs-types design-based ne sont pas calculables. La seule mention « 8 ménages par PSU » ne permet jamais de reconstruire les PSU à partir de l'ordre des lignes.

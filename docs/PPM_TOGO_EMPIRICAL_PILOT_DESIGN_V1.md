@@ -9,7 +9,11 @@
 
 La page officielle présente le jeu Togo Round 10, daté du 27 février 2026, avec téléchargements SAV et CSV. Afrobarometer met également à disposition des jeux fusionnés, codebooks et une politique d'accès/usage. Les thèmes couvrent notamment les attitudes citoyennes, l'économie, la gouvernance et les expériences de vie.
 
-**Usage possible :** indicateurs d'expérience économique vécue, de perception, de confiance et d'évaluation de la situation, à confirmer dans le questionnaire et le codebook. Les variables exactes ne doivent pas être supposées avant inspection des libellés, modalités, dates et filtres.
+**Usage possible :** indicateurs d'expérience économique vécue, de perception, de confiance et d'évaluation de la situation, à confirmer dans le questionnaire et le codebook.
+
+**Plan de sondage désormais confirmé par le codebook officiel Togo R10 :** stratification par région et milieu urbain/rural ; PSU tirées avec probabilité proportionnelle à la taille ; huit ménages par PSU ; sélection individuelle par quota de genre puis tirage aléatoire ; cadre RGPH5 de novembre 2022. Taux de réponse publié : 56,34 % ; substitution des aires d'énumération : 0,6 %. Les poids nationaux sont withinwt_ea (taille de population de l'EA) et withinwt_hh (taille de population de l'EA et taille du ménage). Pour un estimand individuel, withinwt_hh est le candidat principal, withinwt_ea restant une sensibilité.
+
+**Blocage technique maintenu :** les exports CSV/SAV fournis ne contiennent pas de champ PSU/EA ni de champ stratum explicite. REGION et URBRUR sont documentés comme dimensions de stratification, mais leur combinaison ne sera pas transformée en identifiant de strate sans confirmation du nombre et de la définition exacts des strates. La méthode de variance/poids de réplication n'est pas documentée dans les fichiers. Les variables exactes ne doivent pas être supposées avant inspection des libellés, modalités, dates et filtres.
 
 **Limite :** une enquête transversale ne permet pas de prédire directement un comportement individuel futur. Elle permet d'abord une prédiction concurrente sur répondants tenus à l'écart, ou une validation temporelle entre vagues si les items sont harmonisables.
 
@@ -93,7 +97,7 @@ Les modèles complexes ne sont introduits qu'après établissement de la perform
 - Analyses de sensibilité aux valeurs manquantes, aux définitions de cible, aux pondérations et aux changements de questionnaire.
 - Rapport explicite des résultats nuls, des sous-groupes où le modèle se dégrade et des différences de calibration.
 
-La performance prédictive et l'inférence de plan d'enquête sont deux objets distincts. Les poids de cas seuls ne justifient pas des erreurs-types de plan complexe. Le codebook doit identifier poids finaux, strates, PSU/grappes et éventuels poids répliqués avant tout intervalle de confiance.
+La performance prédictive et l'inférence de plan d'enquête sont deux objets distincts. Les poids de cas seuls ne justifient pas des erreurs-types de plan complexe. Le codebook confirme désormais les dimensions de stratification, le tirage PPPS des PSU, la taille de grappe et les poids withinwt_ea/withinwt_hh. Il manque encore dans les exports la clé PSU et le champ de strate opérationnel, ainsi qu'une méthode de variance ou des poids répliqués ; aucun intervalle de confiance design-based ne doit être calculé avant réception de ces éléments.
 
 ## 7. Gouvernance et confidentialité
 

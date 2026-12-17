@@ -24,22 +24,30 @@
         "trust",
         "attitudes"
       ],
-      "candidate_outcomes": [],
+      "candidate_outcomes": [
+        "LivedPoverty (official Q7A-E formula reproduced)",
+        "LivedPoverty_CAT",
+        "Q7E (cash-income deprivation, secondary)"
+      ],
       "survey_design_fields_to_verify": [
+        "exact_PSU_variable_name",
+        "exact_stratum_id_variable",
+        "variance_method_or_replicate_weights",
         "withinwt_ea",
         "withinwt_hh",
-        "exact_PSU_variable_name",
-        "exact_stratum_variable_name",
-        "enumeration_area_identifier",
-        "region",
-        "urban_rural"
+        "REGION",
+        "URBRUR"
       ],
       "limitations": [
         "Cross-sectional respondent sample; not an individual panel.",
         "Fieldwork spans 14-30 November 2024 (17 days), not a national time series.",
-        "Q7A-Q7E are retrospective deprivation items; if used to construct the lived-poverty target, exclude all five from predictors.",
+        "Official codebook confirms region and urban-rural stratification, PPPS PSU selection, eight households per PSU, and national weights; exact PSU and stratum ID fields are absent from the user-supplied CSV/SAV exports audited.",
+        "Do not infer PSU IDs from RESPNo, row order, prefecture, EA service characteristics, or blocks of eight records.",
+        "Do not create a stratum ID from REGION x URBRUR until the exact number and official definition of strata are confirmed.",
+        "No detailed variance estimator or replicate-weight documentation was found; design-based standard errors remain blocked.",
+        "Q7A-Q7E are retrospective deprivation items; if used to construct LivedPoverty, exclude all five from predictors.",
         "Q6 is a stated expectation, not a subsequently realized economic outcome.",
-        "Exact PSU, stratum and enumeration-area variable names must be verified in the raw file before grouped validation.",
+        "withinwt_hh accounts for EA population and household size; withinwt_ea accounts for EA population. Verify CSV/SAV equivalence before choosing the estimand weight.",
         "Codebook special missing/refusal/don't-know/not-applicable codes must be handled per item."
       ],
       "access_status": "public_download_subject_to_data_usage_policy",
@@ -92,7 +100,23 @@
           "Q8C"
         ]
       },
-      "metadata_review_status": "official_questionnaire_and_codebook_reviewed_2026-12-16"
+      "metadata_review_status": "official_questionnaire_codebook_and_user_supplied_csv_sav_audited_2026-12-16",
+      "sampling_design": {
+        "stratification_dimensions": [
+          "REGION",
+          "URBRUR"
+        ],
+        "psu_selection": "probability_proportionate_to_population_size",
+        "cluster_size_households": 8,
+        "sampling_frame": "RGPH5 November 2022",
+        "response_rate_percent": 56.34,
+        "ea_substitution_rate_percent": 0.6,
+        "official_psu_id_in_audited_exports": false,
+        "official_stratum_id_in_audited_exports": false,
+        "detailed_variance_method_documented": false
+      },
+      "user_supplied_files_audited": true,
+      "lpi_reproduced_from_official_syntax": true
     },
     {
       "dataset_id": "ehcvm_togo_2021_2022_v02",
