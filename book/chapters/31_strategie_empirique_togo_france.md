@@ -156,3 +156,24 @@ Les références suivantes étayent les caractéristiques institutionnelles et m
 - INSEED / World Bank Microdata Library. *EHCVM 2021–2022 — fichier de couverture et identifiants de liaison* : https://microdata.worldbank.org/catalog/6279/data-dictionary/F1
 - INSEED / World Bank Microdata Library. *EHCVM 2021–2022 — dictionnaire des pondérations* : https://microdata.worldbank.org/catalog/6279/data-dictionary/F55
 - INSEED / World Bank Microdata Library. *EHCVM Togo 2018–2019*, catalogue et documentation : https://microdata.worldbank.org/catalog/4298
+
+
+## Complément méthodologique — statut du panel EHCVM Togo
+
+Une lecture plus fine des métadonnées EHCVM 2021/22 impose de préciser le statut du suivi des ménages. Le dictionnaire version 02 classe explicitement 4 377 lignes comme « ménage panel » (`PanelHH=1`) et 2 085 comme « ménage non-panel » (`PanelHH=0`). Ces effectifs sont des comptages du fichier public et ne doivent pas être interprétés comme des estimations de population ni comme un nombre de liaisons exactes déjà vérifiées.
+
+Une divergence documentaire doit être résolue avant toute analyse longitudinale : les pages de détail consultées pour les variables de rappel de l'édition 2021/22 (version 01 du dictionnaire) affichent 1 941 valeurs renseignées pour les anciens identifiants de grappe et de ménage (`s00q07f1`, `s00q07f2`) et 2 077 réponses valides pour la question sur l'occupation du même logement (`s00q07e)). Ces effectifs ne coïncident pas avec les 4 377 observations classées panel dans la version 02. Il faut donc vérifier la définition de `PanelHH`, les versions des fichiers et les règles de collecte avant de fixer l'échantillon longitudinal.
+
+Le protocole empirique doit en conséquence distinguer trois objets :
+1. le flag administratif/de classification `PanelHH` ;
+2. la déclaration d'interview en 2018/19 et les identifiants historiques rappelés ;
+3. l'appariement exact, univoque et contrôlé entre les deux éditions.
+
+Le nombre de ménages appariés ne sera annoncé qu'après l'audit des fichiers autorisés, des clés anciennes, des doublons et des éventuelles scissions/recompositions. La continuité du logement ne suffit pas à établir la continuité du ménage ou du répondant.
+
+Enfin, les deux passages saisonniers 2021/22 couvrent deux moitiés de l'échantillon : ils ne constituent pas des observations répétées des mêmes ménages au sein de l'année. Le panel potentiel est inter-édition (2018/19–2021/22), pas saisonnier intra-annuel. Cette distinction conditionne la définition des transitions et des poids.
+
+Références complémentaires :
+- World Bank Microdata Library, EHCVM Togo 2021/22, modalités `PanelHH` : https://microdata.worldbank.org/catalog/6279/variable/F1/V4?name=PanelHH
+- World Bank Microdata Library, `s00q07e` : https://microdata.worldbank.org/catalog/6279/variable/V15
+- World Bank Microdata Library, `s00q07f1` et `s00q07f2` : https://microdata.worldbank.org/catalog/6279/data-dictionary/F1
