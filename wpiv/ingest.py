@@ -60,21 +60,16 @@ def ingest_ces_csv(
     country_value,
     source_id,
     source_version,
-    special_values=("-1", "-2", "-3", "-8", "-9"),
+    special_values=(),
     minimum_wave=None,
     expected_sha256=None,
     reject_duplicate_respondent_wave=True,
 ):
-    """Read a CES CSV using an explicitly approved, instrument-specific mapping.
+    """Read CES CSV using an explicitly approved, instrument-specific mapping.
 
-    mapping must contain:
-      approved: true
-      instrument_id: C1152
-      respondent_id, country, wave, weight: source column names
-      probability_columns: ordered list of source column names
-
-    Returns normalized valid rows, an exclusion journal, and a provenance
-    manifest. Special values are excluded, never converted to zero.
+    C1152 valid probability values are 0..100. No undocumented special-value
+    codes are assumed: blanks/non-numeric values are missing; numeric values
+    outside 0..100 are rejected as out of range.
     """
     if not isinstance(mapping, dict) or mapping.get("approved") is not True:
         raise IngestionError("an explicitly approved mapping is required")
@@ -97,6 +92,7 @@ def ingest_ces_csv(
     source_columns = list(columns.values()) + probability_columns
     if len(set(source_columns)) != len(source_columns):
         raise IngestionError("mapping contains duplicate source columns")
+    special_value_set = {str(value).strip() for value in special_values if str(value).strip()}
 
     source_path = Path(path)
     if not source_path.is_file():
@@ -128,6 +124,9 @@ def ingest_ces_csv(
 
         for line_number, raw in enumerate(reader, start=2):
             n_input += 1
+            if None in raw:
+                reject("extra_csv_fields")
+                continue
             respondent = str(raw.get(columns["respondent_id"], "")).strip()
             country = str(raw.get(columns["country"], "")).strip()
             wave_raw = str(raw.get(columns["wave"], "")).strip()
@@ -152,8 +151,8 @@ def ingest_ces_csv(
 
             raw_values = [str(raw.get(column, "")).strip() for column in probability_columns]
             weight_raw = str(raw.get(columns["weight"], "")).strip()
-            if any(value in set(map(str, special_values)) for value in raw_values + [weight_raw]):
-                reject("special_missing_or_inapplicable_code")
+            if any(value in special_value_set for value in raw_values + [weight_raw]):
+                reject("declared_special_value")
                 continue
             try:
                 probabilities = [_finite_number(value, "probability") for value in raw_values]
@@ -198,15 +197,13 @@ def ingest_ces_csv(
             "instrument_id": "C1152",
             "country_value": str(country_value),
             "mapping_approved": True,
-            "mapping": {
-                **columns,
-                "probability_columns": probability_columns,
-            },
+            "mapping": {**columns, "probability_columns": probability_columns},
             "n_input_rows": n_input,
             "n_valid_rows": len(valid_rows),
             "n_excluded_rows": n_input - len(valid_rows),
             "exclusions": dict(sorted(exclusions.items())),
             "minimum_wave": minimum_wave,
+            "declared_special_values": sorted(special_value_set),
             "duplicate_policy": "reject_later_duplicate_respondent_wave"
                 if reject_duplicate_respondent_wave else "allow",
             "empirical_estimation_performed": False,
