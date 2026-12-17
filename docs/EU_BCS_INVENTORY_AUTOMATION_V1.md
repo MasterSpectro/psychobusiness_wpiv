@@ -1,13 +1,13 @@
 # BCS inventory automation — execution protocol
 
-This workflow downloads five official DG ECFIN consumer ZIP packages, verifies ZIP integrity, computes SHA-256 hashes and inventories archive members and spreadsheet/CSV structures. It uploads the JSON inventory as a GitHub Actions artifact; raw archives are not committed to Git.
+This workflow downloads the Eurostat monthly (ei_bsco_m) and quarterly (ei_bsco_q) datasets through the official Statistics API, converts their JSON-stat 2.0 payloads into labelled long CSVs, then downloads five official DG ECFIN consumer ZIP packages, verifies ZIP integrity, computes SHA-256 hashes and inventories archive members and spreadsheet/CSV structures. It uploads the Eurostat raw/API exports and JSON inventory as a GitHub Actions artifact; source ZIP archives are not committed to Git.
 
 ## Trigger
 - Manual: GitHub Actions → European Commission BCS source inventory → Run workflow.
 - Scheduled refresh: monthly on day 2 at 05:30 UTC.
 
 ## Outputs
-The bcs_inventory.json report records retrieval timestamp, archive name, byte size and SHA-256, every archive member, workbook sheets, inspected dimensions, column labels, sample rows, heuristic date candidates and parsing errors.
+The Eurostat exports include raw JSON-stat, long CSV and dimension metadata JSON. The BCS bcs_inventory.json report records retrieval timestamp, archive name, byte size and SHA-256, every archive member, workbook sheets, inspected dimensions, column labels, sample rows, heuristic date candidates and parsing errors. The JSON-stat converter is unit-tested for dense and sparse observations.
 
 The script does not infer a verified coverage interval from arbitrary date-like columns. A human-reviewed country × question × category coverage matrix and break register must follow.
 
