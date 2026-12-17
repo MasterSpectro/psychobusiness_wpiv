@@ -452,3 +452,34 @@ Le transfert ne consiste jamais à appliquer mécaniquement au Togo les coeffici
 6. Conserver le Togo comme terrain de transfert prioritaire, sans inférence design-based avant authentification des éléments de plan de sondage et sans publication de microdonnées.
 
 **Règle de clôture :** aucun lot n'est considéré comme terminé sur la seule base d'un commit ou d'un workflow vert. Il faut une revue du code, de la méthode, des artefacts et de la portée exacte des conclusions.
+
+
+## Journal d'exécution complémentaire — 17 décembre 2026
+
+### BCS agrégé UE — acquisition et mesure distributionnelle
+
+**Workflow réussi :** run #50014509819 ; artefact `european-bcs-empirical-inputs-50014509819`, ID `17097137057`.
+
+- Archivage automatisé des réponses BCS, du benchmark d'incertitude et des données Eurostat, avec structures SDMX, métadonnées et empreintes SHA-256.
+- Extraction automatique de Q2 et Q9 pour les agrégats UE et zone euro : 503 mois par question et agrégat, de janvier 1985 à novembre 2026 ; 2 012 lignes de caractéristiques et 12 072 lignes de parts de réponses.
+- Extraction de `CONS_UNC` : 92 mois par agrégat, avril 2019–novembre 2026.
+- Contrôle des parts : aucune valeur manquante/non numérique dans les six catégories ; sommes mensuelles entre 99,4 % et 100,2 %, maximum d'écart 0,6 point avant normalisation.
+- Eurostat `EU27_2020` : retail G47 322 mois (2000-01–2026-10), HICP 311 mois (2000-12–2026-10), chômage 322 mois (2000-01–2026-10), CCI 383 mois (1995-01–2026-11). Fenêtre commune initiale : 311 mois.
+- Le classeur détaillé Q2/Q9 ne fournit que les agrégats UE/EA, pas les séries par pays. Le test est donc un test de série temporelle agrégée, pas un panel pays-mois.
+- Création du plan d'analyse préalable `preregistration/BCS_EU_AGGREGATE_DISTRIBUTIONAL_PREANALYSIS_V0_1.md` (non enregistré, exploratoire) et du rapport `docs/BCS_EU_AGGREGATE_DISTRIBUTION_AUDIT_2026-12-17.md`.
+- Mise à jour du programme scientifique pour distinguer les soldes BCS pays disponibles des parts Q2/Q9 détaillées disponibles uniquement UE/EA.
+
+**Décision scientifique :** la porte d'acquisition, d'extraction et de couverture est franchie. Aucun modèle M0–M2 n'a été estimé. Il reste à auditer les ruptures de composition, les dates de publication et les retards admissibles avant de geler la spécification prédictive.
+
+### Livre — intégration du prototype logiciel
+
+- Mise à jour du lot 06 pour décrire factuellement Psychobusiness Research Studio 0.1 : import CSV, statistiques descriptives pondérées, quantiles, asymétrie, entropie, groupes, diagnostics et exports.
+- Les limites sont explicites : pas d'inférence complète sur plan complexe, pas de modèle prédictif ou causal, pas d'indice global.
+- Workflow d'assemblage du livre relancé ; attendre le rapport structurel avant de clore ce lot.
+
+### Gouvernance
+
+- PR #4 (livre), PR #48 (recherche), PR #49 (logiciel) restent des brouillons ouverts et non fusionnés.
+- Aucun modèle confirmatoire WPIV/CES n'a été modifié.
+- Les workflows de validation technique ne sont pas des validations scientifiques.
+
