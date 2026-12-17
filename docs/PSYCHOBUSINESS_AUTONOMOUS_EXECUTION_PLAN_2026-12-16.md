@@ -385,3 +385,154 @@ Rapport détaillé : `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md`. Re
 **Validation :** aucun statut CI disponible pour le dernier commit de cette branche au moment du journal. Les tests synthétiques précédemment réussis sur PR #46 ne valident pas les modifications de ce lot. La suite automatisée doit être vérifiée avant de déclarer le lot logiciel validé.
 
 **Limite scientifique :** la classification administrative `PanelHH`, les diagnostics simulés et les tests de code restent distincts d'un appariement validé et d'une estimation sur microdonnées. La validation empirique de PBM-TOGO-001 demeure en attente des microdonnées EHCVM autorisées, de la documentation du plan de sondage et de la validation technique de `pcexp`.
+
+
+## Orientation stratégique — Togo comme terrain de transfert et de prévision
+
+Le ralentissement du volet empirique togolais ne signifie pas que le Togo est secondaire ou scientifiquement inadapté. Il résulte de contraintes documentées de disponibilité et d'accès aux données : microdonnées dont l'accès autorisé reste à obtenir, documentation incomplète de certains éléments de plan de sondage, définitions et modalités à authentifier, identifiants et appariements non encore vérifiés, ainsi que manque de séries longitudinales harmonisées suffisamment continues pour certaines questions.
+
+La stratégie de travail est donc séquencée :
+
+1. **Consolider Psychobusiness sur des terrains mieux documentés.** BCS sert à étudier les relations agrégées de long terme et la prévision au niveau pays-mois. ECB CES sert à tester les mécanismes et dynamiques au niveau individuel. Les deux niveaux ne doivent pas être confondus.
+2. **Établir la valeur scientifique par comparaison.** Toute valeur ajoutée doit être démontrée face à des références économiques et naïves, sur des données de test hors échantillon, plusieurs horizons et origines temporelles, avec calibration, incertitude, robustesse et résultats négatifs publiés.
+3. **Préparer le transfert.** Stabiliser les définitions des construits, les variables requises, les règles de mesure, les paramètres transportables et ceux qui dépendent du contexte institutionnel.
+4. **Reprendre le terrain togolais dès que les conditions de données le permettent.** Obtenir les microdonnées et autorisations nécessaires, compléter la documentation de sondage, vérifier les identifiants et les modalités, puis réaliser une adaptation et une calibration locales.
+5. **Établir une capacité prédictive propre au Togo.** Évaluer les modèles sur un holdout temporel togolais non utilisé pendant la sélection, face à des références locales. Les prévisions opérationnelles ne seront autorisées qu'après preuve de gain prédictif local et quantification de l'incertitude.
+
+Le transfert ne consiste jamais à appliquer mécaniquement au Togo les coefficients estimés en Europe. Les différences de populations, de mesure, d'institutions, d'informalité, de structures de revenus et d'exposition aux chocs imposent des tests de comparabilité et une recalibration. Si un construit n'est pas mesuré de manière équivalente, il faut le redéfinir ou renoncer à son transfert.
+
+**Principe directeur :** l'Europe est un terrain de référence pour établir et éprouver scientifiquement l'architecture Psychobusiness ; le Togo est un terrain prioritaire de validation externe, d'adaptation contextuelle et de prévision prospective. Cet ordre répond à la maturité des données disponibles, non à l'importance des terrains. Un échec de transfert doit être documenté comme résultat scientifique.
+
+
+
+## Journal d'exécution — 17 décembre 2026, intégration science–logiciel–livre
+
+### Logiciel — premier prototype autonome
+
+**Branche :** `software/psychobusiness-standalone-html-v1`  
+**PR :** #49, brouillon, non fusionnée ; base `research/psychobusiness-science-book-v1`.
+
+- Création de `software/psychobusiness_research_studio.html`, application autonome en français, sans dépendance distante ni serveur.
+- Fonctions présentes : import CSV (virgule, point-virgule, tabulation), aperçu, choix de la variable quantitative, groupe, poids et variable catégorielle ; moyenne, variance descriptive pondérée, écart-type, coefficient de variation, asymétrie, quantiles, effectif effectif, entropie de Shannon, tableaux de groupes, histogramme, diagnostics et exports agrégés JSON/CSV.
+- Les données restent dans la mémoire de la page ; aucun réseau ni stockage persistant n'est utilisé.
+- Les limites sont affichées dans l'application et documentées : pas de correction de plan de sondage complexe, pas de modèle prédictif, pas de causalité, pas d'indice global, pas de mesure de polarisation.
+- Ajout de tests automatisés : syntaxe, absence de réseau et de stockage persistant, propriétés numériques, jeu synthétique, import CSV avec guillemets et décimales françaises, comparaison descriptive par groupes.
+- Les premiers runs CI du prototype ont réussi : `50011282847` et `50011317546`. Le run déclenché après extension du test CSV est à vérifier avant clôture du lot.
+
+**Portée :** premier instrument descriptif local ; il ne constitue pas un moteur prédictif validé et ne prouve aucune hypothèse empirique de Psychobusiness.
+
+### Livre — correction de structure et intégration du logiciel
+
+**Branche :** `research/psychobusiness-science-book-v1`  
+**PR :** #4, brouillon, non fusionnée.
+
+- Correction de la section « 18.6. Sensibilité aux panels dynamiques », qui était placée après le chapitre 20 dans le lot source ; elle est désormais replacée sous le chapitre 18.
+- Renforcement de l'audit éditorial : les sous-sections numérotées doivent désormais appartenir au chapitre courant et respecter leur ordre.
+- Le rapport d'audit distingue explicitement réussite structurelle et validation scientifique : `passed_structural_only`; revue scientifique, lecture intégrale bibliographique et droits de publication restent en attente.
+- Ajout au chapitre 30 d'une section sur le logiciel comme instrument scientifique, avec séparation entre méthodes descriptives, exploratoires et fonctions validées.
+- Harmonisation du titre du manuscrit avec l'architecture éditoriale et actualisation du README.
+- Le workflow d'assemblage `50011619924` a réussi. Le manuscrit assemblé compte 18 484 mots, 6 parties, 30 chapitres et 2 annexes. L'ordre des chapitres et sous-sections est contrôlé.
+
+**Portée :** correction éditoriale et audit structurel ; cela ne vaut pas relecture scientifique indépendante, vérification de tous les chiffres, validation bibliographique intégrale ou autorisation de publication.
+
+### Gouvernance des branches
+
+- PR #4 : livre, brouillon, non fusionnée.
+- PR #48 : qualification BCS, brouillon, non fusionnée.
+- PR #49 : logiciel, brouillon, non fusionnée et empilée sur la branche du livre.
+- Aucun push direct sur `main`, aucune fusion automatique, aucune modification du protocole confirmatoire WPIV/CES gelé.
+
+### Prochaines tâches automatiques
+
+1. Vérifier le run CI du test CSV étendu pour la PR #49 ; corriger uniquement si l'échec est reproductible.
+2. Faire un audit fonctionnel et scientifique du prototype : import de fichiers irréguliers, valeurs manquantes, poids invalides, catégories rares, cohérence des quantiles et exactitude des libellés.
+3. Ajouter des tests unitaires plus complets avant d'introduire de nouvelles métriques ; ne pas coder la polarisation tant que l'estimand et la mesure ne sont pas fixés.
+4. Poursuivre l'audit du livre : cohérence des valeurs numériques avec les rapports sources, références, notations, droits ECB/NY Fed, et correspondance entre les six lots et le manuscrit compilé.
+5. Reprendre la démonstration empirique indépendante selon les portes G1–G5, en donnant priorité aux comparaisons contre des références fortes et aux données réellement admissibles.
+6. Conserver le Togo comme terrain de transfert prioritaire, sans inférence design-based avant authentification des éléments de plan de sondage et sans publication de microdonnées.
+
+**Règle de clôture :** aucun lot n'est considéré comme terminé sur la seule base d'un commit ou d'un workflow vert. Il faut une revue du code, de la méthode, des artefacts et de la portée exacte des conclusions.
+
+
+## Journal d'exécution complémentaire — 17 décembre 2026
+
+### BCS agrégé UE — acquisition et mesure distributionnelle
+
+**Workflow réussi :** run #50014509819 ; artefact `european-bcs-empirical-inputs-50014509819`, ID `17097137057`.
+
+- Archivage automatisé des réponses BCS, du benchmark d'incertitude et des données Eurostat, avec structures SDMX, métadonnées et empreintes SHA-256.
+- Extraction automatique de Q2 et Q9 pour les agrégats UE et zone euro : 503 mois par question et agrégat, de janvier 1985 à novembre 2026 ; 2 012 lignes de caractéristiques et 12 072 lignes de parts de réponses.
+- Extraction de `CONS_UNC` : 92 mois par agrégat, avril 2019–novembre 2026.
+- Contrôle des parts : aucune valeur manquante/non numérique dans les six catégories ; sommes mensuelles entre 99,4 % et 100,2 %, maximum d'écart 0,6 point avant normalisation.
+- Eurostat `EU27_2020` : retail G47 322 mois (2000-01–2026-10), HICP 311 mois (2000-12–2026-10), chômage 322 mois (2000-01–2026-10), CCI 383 mois (1995-01–2026-11). Fenêtre commune initiale : 311 mois.
+- Le classeur détaillé Q2/Q9 ne fournit que les agrégats UE/EA, pas les séries par pays. Le test est donc un test de série temporelle agrégée, pas un panel pays-mois.
+- Création du plan d'analyse préalable `preregistration/BCS_EU_AGGREGATE_DISTRIBUTIONAL_PREANALYSIS_V0_1.md` (non enregistré, exploratoire) et du rapport `docs/BCS_EU_AGGREGATE_DISTRIBUTION_AUDIT_2026-12-17.md`.
+- Mise à jour du programme scientifique pour distinguer les soldes BCS pays disponibles des parts Q2/Q9 détaillées disponibles uniquement UE/EA.
+
+**Décision scientifique :** la porte d'acquisition, d'extraction et de couverture est franchie. Aucun modèle M0–M2 n'a été estimé. Il reste à auditer les ruptures de composition, les dates de publication et les retards admissibles avant de geler la spécification prédictive.
+
+### Livre — intégration du prototype logiciel
+
+- Mise à jour du lot 06 pour décrire factuellement Psychobusiness Research Studio 0.1 : import CSV, statistiques descriptives pondérées, quantiles, asymétrie, entropie, groupes, diagnostics et exports.
+- Les limites sont explicites : pas d'inférence complète sur plan complexe, pas de modèle prédictif ou causal, pas d'indice global.
+- Workflow d'assemblage du livre relancé ; attendre le rapport structurel avant de clore ce lot.
+
+### Gouvernance
+
+- PR #4 (livre), PR #48 (recherche), PR #49 (logiciel) restent des brouillons ouverts et non fusionnés.
+- Aucun modèle confirmatoire WPIV/CES n'a été modifié.
+- Les workflows de validation technique ne sont pas des validations scientifiques.
+
+
+
+### Vérification finale du lot livre — 17 décembre 2026
+
+Le workflow #50015103610 a assemblé le manuscrit après l'intégration de la description factuelle du prototype logiciel :
+- 6 parties, 30 chapitres, 2 annexes ;
+- 18 601 mots ;
+- aucun placeholder éditorial détecté ;
+- aucun ancien lien de dépôt ;
+- ordre des chapitres et rattachement des sous-sections validés ;
+- audit `passed_structural_only`.
+
+La revue scientifique indépendante, la vérification de tous les chiffres, la lecture bibliographique intégrale et les droits de publication restent explicitement en attente. Le contrôle structurel ne certifie pas la validité scientifique ni l'exactitude factuelle.
+
+
+
+### Mise à jour du livre après intégration BCS — 17 décembre 2026
+
+Le chapitre 19 du livre distingue maintenant explicitement CES microdonnées et BCS distributions agrégées UE/EA, décrit les limites du niveau d'analyse et présente le test distributionnel comme une étude en préparation, sans résultat prédictif revendiqué. Les références méthodologiques officielles BCS ont été ajoutées.
+
+Workflow #50015767616 : succès. Le manuscrit assemblé compte désormais 19 108 mots, 6 parties, 30 chapitres et 2 annexes. L'audit reste `passed_structural_only` ; la revue scientifique, la vérification factuelle complète, les droits et la relecture bibliographique demeurent en attente.
+
+
+
+### Découverte critique — comparabilité des distributions BCS (17 décembre 2026)
+
+L'examen des feuilles INFO officielles a identifié des ruptures qui touchent directement les parts détaillées Q2/Q9 : Allemagne/Finlande (mai 2019), Suède (novembre 2020), Roumanie (avril 2024), Espagne (mai 2025), Estonie (mai 2026) et rupture potentielle des parts polonaises en janvier 2018. Des changements de mode liés au COVID-19 et des révisions de pondérations s'ajoutent à ces événements. Dans plusieurs cas, les soldes agrégés ont été corrigés mais pas les parts détaillées.
+
+- Création du registre : `docs/BCS_EU_Q2_Q9_BREAK_REGISTER_2026-12-17.md`.
+- Mise à jour du rapport d'audit et du plan d'analyse BCS.
+- La série de 503 mois est techniquement complète, mais sa comparabilité distributionnelle n'est pas établie.
+- **Décision :** le test prédictif confirmatoire BCS M0–M2 est suspendu. Une variable muette ne suffit pas à corriger les changements de distribution.
+- Les données originales pré-restauration et périodes de chevauchement sont annoncées disponibles sur demande auprès de ECFIN-BCS-MAIL@ec.europa.eu. Aucune demande n'a été envoyée ; une approbation de l'auteur est nécessaire avant toute communication en son nom.
+- Cette limite concerne la source BCS et non l'ensemble de Psychobusiness. Les travaux CES, le logiciel et le livre continuent.
+
+
+
+### Panel BCS–Eurostat aligné et verrou de rupture — 17 décembre 2026
+
+- Le constructeur de panel EU27 a été ajouté et validé par tests automatisés.
+- Workflow de données #50017427432 : succès ; artefact ID 17097184959.
+- Panel aligné : 503 mois ; échantillon complet cœur : 311 mois (2000-12–2026-10) ; sous-échantillon avec CONS_UNC : 91 mois (2019-04–2026-10).
+- Le panel inclut des drapeaux de rupture mensuels et un statut d'admissibilité exploratoire. Le manifeste fixe explicitement `confirmatory_distributional_model_admissible=false`.
+- Aucune variable de retard n'est calculée et aucun modèle n'est estimé.
+- Le registre des ruptures et le rapport d'audit ont été actualisés. Le test BCS demeure bloqué jusqu'à obtention des séries originales/pré-restauration ou d'une correction validée.
+
+### CCA — grille ridge complète
+
+- Workflow #50017701910 : succès ; six pénalités évaluées sur les trois partitions externes sans sélection sur le test.
+- Le rapport `docs/CCA_RIDGE_GRID_OUTER_TEST_SENSITIVITY_2026-12-17.md` a été créé et le tableau correspondant ajouté au working paper v1.2.
+- Les deux premières composantes restent positives et relativement stables sur la grille ; la troisième reste faible.
+- Le point « scores externes absents pour les pénalités candidates » est clos ; la sensibilité aux catégories rares reste ouverte.
+

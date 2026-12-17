@@ -17,6 +17,8 @@ from urllib.request import Request, urlopen
 
 API = "https://ec.europa.eu/eurostat/api"
 COUNTRIES = ["AT", "BE", "DE", "EL", "ES", "FI", "FR", "IE", "IT", "NL", "PT"]
+AGGREGATES = ["EU27_2020"]
+GEOGRAPHIES = COUNTRIES + AGGREGATES
 SINCE = "2020-04"
 SERIES = {
     "retail_volume": {"dataset": "sts_trtu_m", "filters": {
@@ -48,7 +50,7 @@ def build_data_url(dataset: str, filters: dict[str, list[str]], since: str = SIN
     params: list[tuple[str, str]] = [("format", "JSON"), ("lang", "EN")]
     for dimension, values in filters.items():
         params.extend((dimension, value) for value in values)
-    params.extend(("geo", country) for country in COUNTRIES)
+    params.extend(("geo", geography) for geography in GEOGRAPHIES)
     params.append(("sinceTimePeriod", since))
     return f"{API}/dissemination/statistics/1.0/data/{dataset}?{urlencode(params)}"
 
@@ -60,7 +62,7 @@ def validate_jsonstat(decoded: dict, dataset: str, filters: dict[str, list[str]]
     if decoded.get("class") != "dataset" or "id" not in decoded or "value" not in decoded:
         raise RuntimeError(f"{dataset}: response does not have the expected JSON-stat dataset shape")
     dimensions = decoded.get("dimension", {})
-    for dimension, expected_codes in {**filters, "geo": COUNTRIES}.items():
+    for dimension, expected_codes in {**filters, "geo": GEOGRAPHIES}.items():
         if dimension not in decoded["id"] or dimension not in dimensions:
             raise RuntimeError(f"{dataset}: requested dimension {dimension!r} absent from response")
         available = dimensions[dimension].get("category", {}).get("index", {})
@@ -71,7 +73,7 @@ def validate_jsonstat(decoded: dict, dataset: str, filters: dict[str, list[str]]
 def archive(output_dir: Path, since: str = SINCE) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
     manifest = {"retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
-        "since_time_period": since, "countries": COUNTRIES, "api": API,
+        "since_time_period": since, "countries": COUNTRIES, "aggregates": AGGREGATES, "geographies": GEOGRAPHIES, "api": API,
         "series": {}, "warning": "Latest revised Eurostat values; not historical vintages."}
     for name, spec in SERIES.items():
         dataset, filters = spec["dataset"], spec["filters"]

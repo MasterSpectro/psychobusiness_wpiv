@@ -1,0 +1,51 @@
+name: Psychobusiness pending CES reviewer sensitivities
+
+on:
+  push:
+    branches: ["research/**"]
+    paths:
+      - "scripts/run_pending_reviewer_sensitivities.py"
+      - "scripts/run_wpiv.py"
+      - "scripts/run_cross_country.py"
+      - "scripts/audit_cross_country.py"
+      - "data/raw/ecb.CES_data_background.en.csv"
+      - "data/raw/ecb.CES_data_2026_monthly.en.csv"
+      - ".github/workflows/psychobusiness-pending-reviewer-sensitivities.yml"
+      - "requirements.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: psychobusiness-pending-reviewer-sensitivities-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pending-sensitivities:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install research dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Compile pending sensitivity runner
+        run: python -m py_compile scripts/run_pending_reviewer_sensitivities.py
+      - name: Run exact pooled leave-France-out and French endpoint sensitivities
+        run: python scripts/run_pending_reviewer_sensitivities.py
+      - name: Upload aggregate-only reviewer sensitivity outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-pending-reviewer-sensitivities
+          path: |
+            outputs/pending_reviewer_sensitivities.json
+            outputs/cross_country_comparability.json
+          if-no-files-found: error
+          retention-days: 30

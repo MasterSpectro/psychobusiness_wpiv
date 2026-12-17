@@ -32,6 +32,7 @@ Les niveaux ne sont pas automatiquement cumulatifs : un modèle peut avoir de bo
 | PB-06 | Le group lasso multi-sorties identifie de façon stable des groupes pertinents entre outcomes distincts. | Stress-test DGP, KKT, comparateur indépendant, fréquence de sélection, Jaccard, stabilité sous bruit/colinéarité. | Simulations PPM V2 | T2/T3 ; aucun résultat populationnel |
 | PB-07 | Les relations observées reflètent des mécanismes causaux psychologiques. | Essai randomisé, quasi-expérience crédible ou stratégie d'identification causale préspécifiée. | Aucune source actuelle suffisante | Non démontré ; aucune revendication autorisée |
 | PB-08 | Il existe un construit latent général « Psychobusiness » mesurable de façon invariance entre domaines. | Théorie de mesure, CFA/IRT, validité convergente/discriminante, invariance inter-enquêtes et inter-pays. | EHCVM, Afrobarometer, Findex | Non défini/validé ; ne pas créer d'index global |
+| PB-09 | Les distributions agrégées BCS des réponses Q2/Q9 ajoutent une information prédictive sur le volume des ventes au détail au-delà des fondamentaux et des soldes moyens. | Comparaison M0 macroéconomique, M1 + soldes Q2/Q9, M2 + entropies ; validation temporelle hors échantillon, après résolution des ruptures de mesure. | BCS EU/EA + Eurostat EU27_2020 | Bloqué : extraction réussie, mais plusieurs ruptures non corrigées au niveau des parts détaillées ; aucun modèle estimé. |
 
 ## 3. Résultats négatifs qui réfuteraient les hypothèses
 
@@ -43,6 +44,7 @@ Les niveaux ne sont pas automatiquement cumulatifs : un modèle peut avoir de bo
 - PB-06 est non soutenue si les sélections sont instables, si le KKT échoue, ou si un comparateur indépendant montre une performance inférieure.
 - PB-07 reste non démontrée en l'absence d'un plan d'identification causale.
 - PB-08 est non soutenue si la structure factorielle ou l'invariance échoue.
+- PB-09 reste non testée tant que les ruptures documentées des parts Q2/Q9 ne sont pas résolues ; après correction, elle sera non soutenue si M2 n'améliore pas les prévisions hors échantillon par rapport à M1.
 
 Les résultats nuls, négatifs et contradictoires doivent être publiés et conservés dans les artefacts de recherche.
 
