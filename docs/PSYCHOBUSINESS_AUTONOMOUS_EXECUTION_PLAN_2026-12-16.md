@@ -182,3 +182,12 @@ Pour Togo R10, les comparaisons TG-A à TG-E déclinent les hypothèses enregist
 Le protocole sépare explicitement contribution explicative transversale et prédiction prospective. Cette dernière exige une cible ultérieure observable, une séparation temporelle, un jeu de test non consulté, la prévention des fuites et une réplication indépendante. Aucun seuil universel de taille d'échantillon ou d'amélioration n'est imposé sans justification liée à l'usage.
 
 Commits : `daf1468` (protocole méthodologique) et `f057f9d` (registre machine-readable). Ces spécifications ne sont pas des résultats empiriques.
+
+
+## Comparaison équitable et contrat logiciel — 17 décembre 2026
+
+Le protocole `docs/PSYCHOBUSINESS_FAIR_BENCHMARK_COMPARISON_PROTOCOL_2026-12-17.md` et son registre machine-readable `data/registry/psychobusiness_benchmark_comparisons_v0_1.yml` définissent la comparaison entre B0, B1 et les blocs augmentés P1/P2/P3. Ils séparent association transversale, contribution explicative incrémentale et prédiction prospective. Le protocole impose un échantillon commun pour les comparaisons d'ajustement, une information identique au moment de prédiction, des traitements confinés aux plis d'entraînement et une interprétation calibrée au niveau de preuve.
+
+Le contrat logiciel `docs/PSYCHOBUSINESS_SOFTWARE_COMPARISON_ENGINE_CONTRACT_2026-12-17.md` définit les entrées, contrôles bloquants, sorties JSON agrégées, interface CLI cible et tests d'acceptation du futur moteur de comparaison. Il s'agit d'une spécification, non d'une fonctionnalité déclarée implémentée. La prochaine étape de développement est l'inventaire du code réellement présent, puis l'implémentation du contrat de comparabilité et des tests synthétiques, sans dupliquer le script d'audit Togo existant.
+
+Commits : `d74c400` (protocole), `d5b27dc` (registre des comparaisons), `ebacbc7` (contrat logiciel). Aucun résultat empirique ni succès CI n'est revendiqué.
