@@ -1,0 +1,163 @@
+# Psychobusiness — European Commission BCS research design (V1)
+
+**Status:** source qualification and preregistration-ready design; no BCS microdata or time-series file has yet been downloaded or analysed.  
+**Branch:** `research/eu-bcs-longitudinal-psychology-v1`  
+**Parent:** EHCVM documentary work, PR #47 (not merged).
+
+## 1. Source identity: do not confuse the two CES programmes
+
+This workstream concerns the **European Commission Joint Harmonised EU Programme of Business and Consumer Surveys (BCS)**, specifically its consumer survey. It is distinct from the **ECB Consumer Expectations Survey (ECB CES)**.
+
+The BCS programme was launched in 1961; the consumer component was introduced in 1972. The current programme covers 27 EU Member States and five candidate countries (Albania, Montenegro, North Macedonia, Serbia and Türkiye). Five harmonised surveys are conducted monthly, including the consumer survey. The Commission's March 2026 User Guide reports a nominal EU consumer sample of about 32,810 respondents per month. These programme dates do **not** imply that every country-question series is continuously available since 1972. Actual start dates, gaps, breaks and category availability must be audited per country and variable.
+
+The ECB CES, by contrast, is an individual-level monthly panel launched in 2020. It remains the appropriate source for linked individual expectations and within-person dynamics. The BCS provides the long-run European historical dimension.
+
+## 2. Access levels and critical limitation
+
+Three data layers must be kept distinct:
+
+1. **Public BCS time series:** country/month/indicator or response-category aggregates, including balances, confidence indicators, uncertainty indicators and demographic breakdowns. This is the default reproducible public-data route.
+2. **National/category detail:** some detailed response distributions and breakdowns by income, occupation, working regime, education, age and sex are published. These are still aggregate cells, not respondent-level records.
+3. **Respondent-level consumer records:** DG ECFIN states that it receives anonymised individual-level consumer survey results. This statement does not establish that researchers can freely download or reuse those records. The BCS User Guide also says data collected remain the property of national institutes, while the Commission acquires a parallel right of free use. Access conditions must therefore be confirmed with DG ECFIN and/or the relevant national partner institutes before any microdata design is promised.
+
+**Hard rule:** do not label public BCS aggregate series as individual microdata, and do not infer respondent-level transitions or individual psychological traits from country-level balances.
+
+## 3. Candidate psychological/economic constructs in the harmonised consumer questionnaire
+
+The March 2026 User Guide identifies the following harmonised monthly items:
+
+| Item | Construct / question domain | Psychobusiness use | Main caution |
+|---|---|---|---|
+| Q1 | Retrospective household financial situation, past 12 months | Perceived financial trajectory | Ordinal perception, not actual income |
+| Q2 | Expected household financial situation, next 12 months | Household financial expectations / optimism | Expectation, not realised outcome |
+| Q3 | Retrospective general economic situation | Macro perception | Aggregate context, not personal welfare |
+| Q4 | Expected general economic situation | Macro expectations | May be influenced by common news |
+| Q5 / Q51 | Perceived consumer-price change; numeric estimate where routed | Inflation perception and possible perception error | Questionnaire routing and units require exact data dictionary |
+| Q6 / Q61 | Expected consumer-price development; numeric estimate where routed | Inflation expectations | Qualitative and numeric versions are not interchangeable |
+| Q7 | Expected unemployment development | Labour-market expectations / insecurity | Country-level labour outcomes needed for validation |
+| Q8 | Whether it is a good time for major purchases | Purchase climate / confidence | Normative judgement |
+| Q9 | Expected spending on major purchases | Consumption intentions | Intention is not expenditure |
+| Q10 | Whether it is a good moment to save | Saving climate | Question marked suppressed since July 2024 |
+| Q11 | Likelihood of saving in next 12 months | Saving intention | Intention is not realised saving |
+| Q12 | Current household financial position (saving, making ends meet, drawing savings, debt) | Financial strain / buffer position | Ordinal categorical indicator, not a validated latent scale |
+| Q21 | Ease/difficulty of predicting future household financial situation | Subjective uncertainty / perceived predictability | Directly useful but not equivalent to probabilistic variance |
+
+Quarterly questions include Q13 (car purchase likelihood; suppressed since July 2024), Q14 (home purchase/build intention), and Q15 (home improvement/renovation spending intention).
+
+The questionnaire also includes respondent/household categories: household income quartile, occupation, working regime, education, age bands and sex. Their exact historical consistency and availability must be audited by country and period.
+
+## 4. Proposed scientific questions
+
+**RQ1 — Explanatory association.** Do household financial expectations (Q2), macroeconomic expectations (Q4), inflation perceptions/expectations (Q5/Q51/Q6/Q61), unemployment expectations (Q7), saving conditions (Q10–Q12) and subjective uncertainty (Q21) co-move with subsequent changes in household consumption intentions (Q8/Q9) and saving intentions (Q11), conditional on macroeconomic controls?
+
+**RQ2 — Incremental prediction.** Do psychological/perceptual variables improve genuine out-of-sample forecasts of future aggregate consumer balances beyond autoregressive and macroeconomic reference models?
+
+**RQ3 — Heterogeneity.** Are the associations and predictive contributions different across published income, age, education, occupation and sex categories, where those series are available and sufficiently comparable?
+
+**RQ4 — Uncertainty and disagreement.** Does Q21-based aggregate uncertainty provide information beyond the level of optimism/pessimism? Can cross-category dispersion be measured from published category balances? This is between-group/category dispersion, not individual-level disagreement. Individual uncertainty and individual disagreement require microdata.
+
+**RQ5 — Long-run regime sensitivity.** Are relationships stable across inflationary episodes, recessions, policy regimes and major survey/methodology changes? Breaks must be modelled or excluded, not silently bridged.
+
+## 5. Estimands and levels of inference
+
+The public BCS analysis is a **country-month aggregate panel/time-series design**. Its unit is country × month × published category (where applicable), not respondent.
+
+- **Explanatory estimand:** conditional association between lagged/current expectation or uncertainty balances and a future target balance, with country and calendar controls where identified.
+- **Predictive estimand:** paired difference in out-of-sample forecast loss between a pre-specified reference model and an augmented Psychobusiness model, evaluated on identical country-month forecast origins.
+- **Heterogeneity estimand:** difference in predictive/explanatory patterns across published demographic aggregates; ecological interpretation only.
+- **Not identified from aggregates:** individual-level causal mechanisms, individual fixed effects, respondent transitions, individual subjective uncertainty distributions, or the claim that a person's expectation caused their spending.
+
+No causal language is permitted without a separate identification strategy and defensible exogenous variation.
+
+## 6. Baseline and augmented model ladder
+
+For each target series (initial candidates: Q9 purchase-spending intention, Q11 saving likelihood, Q2 household financial expectations):
+
+- **M0 — Naive:** last observation / seasonal naive comparator.
+- **M1 — Dynamic baseline:** autoregressive lags of the target, country-specific where the history permits.
+- **M2 — Macro baseline:** M1 plus pre-specified objective macro controls (HICP inflation, unemployment, real consumption/retail sales, income or GDP where appropriate and available).
+- **M3 — Psychobusiness:** M2 plus harmonised subjective expectations/perceptions and Q21 uncertainty.
+- **M4 — Robustness:** parsimonious variants, alternative lags, alternative seasonal treatment and country-specific specifications.
+
+The same forecast origins, target observations, horizons and evaluation metrics must be used across models. Primary metrics: MAE; secondary: RMSE and directional accuracy. Report country-level and pooled results; do not let large countries silently dominate. Pooling weights must be pre-specified (equal country weight as a transparent primary summary; population/sample weights as sensitivity analyses).
+
+## 7. Temporal validation and structural breaks
+
+Random train/test splits are invalid for the principal forecasting exercise. Use expanding-window or rolling-origin evaluation, with a minimum training history established before seeing test results. Forecast horizons should be 1, 3, 6 and 12 months where data support them.
+
+Before estimation:
+- audit first/last non-missing month for every country-question-category series;
+- enumerate missing months, duplicate keys, revisions and publication vintages where available;
+- identify questionnaire wording changes, suppressed questions, country entry/exit, national sampling changes, mode changes, weighting changes and seasonal-adjustment revisions;
+- create a break register and country-specific continuity flags;
+- distinguish seasonally adjusted (SA) and not seasonally adjusted (NSA) series; never mix them in one model without an explicit transformation;
+- preserve original published series and derived transformations separately.
+
+The programme's 1961 start and the consumer survey's 1972 start are historical programme facts, not a guarantee of comparable 1961/1972-to-present data for every variable/country. The actual analysis window is the intersection (or explicitly modelled unbalanced panel) of verified series.
+
+## 8. Country and sample comparability
+
+The Commission harmonises questionnaires and timing, but national partner institutes retain responsibility for sampling frames and fieldwork methods. The User Guide notes that some national consumer surveys use quota sampling; in those cases, population inference is not justified in the same way as for probability samples. Each country requires a metadata audit covering sampling method, sample size, response mode, weighting, population coverage, questionnaire language and changes over time.
+
+Primary cross-country set should be selected only after the metadata and continuity audit. A balanced panel is useful for comparability but may discard substantial history; therefore report both:
+- a pre-specified balanced-country robustness panel; and
+- the widest defensible unbalanced panel, with explicit country-period coverage.
+
+## 9. Data acquisition and reproducibility plan
+
+Official sources:
+- BCS time series and new data browser: https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/download-business-and-consumer-survey-data/time-series_en
+- BCS methodology, national questionnaires and partner-institute metadata: https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys/methodology-business-and-consumer-surveys_en
+- March 2026 User Guide: https://economy-finance.ec.europa.eu/document/download/426aefda-4888-42e7-ac02-1ac85f979b3d_en?filename=bcs_user_guide_Mar_26.pdf
+- Eurostat BCS metadata: https://ec.europa.eu/eurostat/cache/metadata/EN/ei_bcs_esms.htm
+
+The new browser advertises XLSX, TSV, SDMX-CSV, structural SDMX metadata and API access; it is described as being in a testing phase while the existing ZIP/Excel dissemination remains operational. The implementation should prefer documented machine-readable downloads and preserve the exact retrieval date, query, metadata version and raw file checksum.
+
+**First acquisition batch:** all-country monthly public consumer time series, both SA and NSA where supplied, with raw answer-category shares/balances and all published category breakdowns for Q1–Q12 and Q21. Do not initially download all business-sector series unless a pre-specified research question requires them.
+
+## 10. Psychobusiness construct discipline
+
+Do not combine Q1–Q12 and Q21 into one generic “psychological score” by default. They cover distinct constructs:
+- subjective financial assessment;
+- macroeconomic perception;
+- expectations;
+- inflation perception/expectations;
+- purchase and saving intentions;
+- current financial coping position;
+- perceived predictability/uncertainty.
+
+A composite latent construct requires a theory of measurement, item-level covariance data, reliability and measurement-invariance evidence. Published balances alone are insufficient for respondent-level factor analysis. At aggregate level, build transparent, separately named indices only where the aggregation is substantively justified and tested against the original components.
+
+## 11. Relationship with ECB CES and Togo workstream
+
+| Workstream | Best use | Unit | Main limitation |
+|---|---|---|---|
+| European Commission BCS | Long-run European consumer sentiment, expectations, uncertainty and aggregate forecasting | Country-month and category aggregates (public) | Ecological inference; variable start dates and methodological breaks |
+| ECB CES | Individual expectations, subjective probability distributions, panel transitions and micro-level heterogeneity | Respondent-wave | Shorter history, launched 2020; access/usage conditions |
+| Togo EHCVM / Afrobarometer / Global Findex | External-domain validation and African/Togo applicability, only when data/design are admissible | Survey-specific | Different constructs, waves and sampling designs |
+
+Do not pool these sources into one respondent-level file. Use them for triangulation and external validity, with construct mappings stated explicitly. The Togo workstream remains valuable but is not forced into the European long-run design.
+
+## 12. Pre-analysis gates
+
+No empirical result may be reported until all gates pass:
+
+1. Official source and licence/access conditions recorded.
+2. Raw public files downloaded and checksummed; no invented or manually reconstructed values.
+3. Country-question-category coverage matrix produced.
+4. Data dictionary and response direction verified.
+5. Questionnaire and metadata changes documented.
+6. Country-specific sampling/weighting and representativeness caveats recorded.
+7. SA/NSA and revision treatment fixed.
+8. Outcomes, predictors, lags, horizons, forecast origins and metrics preregistered.
+9. Temporal leakage tests and benchmark tests pass.
+10. Results include negative/zero predictive gains and uncertainty intervals.
+
+**Current evidence status:** documentary source qualification only. No empirical validation, predictive gain, causal effect or psychological construct validity is claimed.
+
+## 13. Official methodological references
+
+- European Commission, DG ECFIN. *The Joint Harmonised EU Programme of Business and Consumer Surveys — User Guide*, updated March 2026.
+- European Commission, DG ECFIN. *Methodological Concepts* (BCS programme, sampling, confidentiality, balances and composite indicators).
+- Eurostat. *Business and consumer surveys (ei_bcs)*, metadata and quality documentation.
+
