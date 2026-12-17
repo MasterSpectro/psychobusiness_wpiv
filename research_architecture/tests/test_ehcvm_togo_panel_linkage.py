@@ -26,6 +26,8 @@ class EHCVMPanelLinkageTests(unittest.TestCase):
             followup_households=followup,
             previously_interviewed_yes_code=1,
             previously_interviewed_no_code=2,
+            panel_household_code=1,
+            non_panel_household_code=0,
         )
 
     def test_valid_panel_links_are_matched_without_exposing_ids(self):
