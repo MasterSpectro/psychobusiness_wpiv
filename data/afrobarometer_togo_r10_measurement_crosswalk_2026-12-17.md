@@ -163,3 +163,12 @@ Après l'audit initial, la page officielle Afrobarometer du jeu Togo Round 10 a 
 Le lien direct est donc connu et la donnée est publiée en accès téléchargeable par Afrobarometer. Toutefois, le téléchargement automatisé depuis cet environnement a échoué (limitation réseau/exécution), et le fichier brut n'est pas présent dans la bibliothèque. Ce n'est pas une restriction d'accès scientifique déduite du site : il s'agit d'une impossibilité technique de récupération dans cette session.
 
 Le registre machine-readable est conservé dans `data/registry/afrobarometer_togo_r10_2026-12-17.yml`. Il versionne les sources, les variables principales, leurs domaines de valeurs et les champs de plan qui restent à authentifier. Aucun microdata n'est ajouté au dépôt.
+
+## 11. Automatisation de l'audit microdonnées
+
+Le dépôt contient désormais :
+- `scripts/afrobarometer_togo_r10_audit.py` : audit des domaines de réponse, non-réponses, poids et champs candidats au niveau agrégé uniquement ;
+- `tests/test_afrobarometer_togo_r10_audit.py` : tests ciblant notamment les domaines distincts Q6 (1–5) et Q7A–Q7E (0–4), les codes spéciaux, les poids non positifs et la non-confusion entre variables EA descriptives et PSU ;
+- `.github/workflows/afrobarometer-togo-r10-audit.yml` : workflow qui tente de récupérer le CSV public officiel dans un stockage temporaire du runner, exécute les tests et ne publie qu'un rapport agrégé. Le fichier microdonnées est supprimé du runner après l'audit et n'est jamais ajouté au dépôt ni à l'artifact.
+
+**Statut au moment de cette version :** code et workflow enregistrés ; aucune exécution CI concluante n'a encore été observée. Ne pas présenter les tests ou le téléchargement comme réussis avant confirmation d'un workflow terminé avec succès.
