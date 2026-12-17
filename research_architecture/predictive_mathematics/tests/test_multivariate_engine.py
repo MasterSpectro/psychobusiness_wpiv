@@ -143,6 +143,35 @@ class MultivariateEngineTests(unittest.TestCase):
         bad_beta = [[0.0, 0.0], [0.0, 0.0]]
         self.assertGreater(_group_lasso_kkt_residual(x, y, bad_beta, lam), 0.1)
 
+    def test_group_lasso_rejects_invalid_penalty_ratios(self):
+        rows = generate_multivariate_panel(n=90, seed=620, scenario="null")
+        features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
+        targets = ("outcome_economic", "outcome_financial")
+        for invalid in (-0.1, float("nan"), float("inf"), -float("inf"), "invalid"):
+            with self.subTest(penalty_ratio=invalid):
+                with self.assertRaises(ValueError):
+                    _fit_multitask_group_lasso(rows[:60], features, targets, invalid)
+
+    def test_group_lasso_lambda_max_boundary_and_constant_targets(self):
+        rows = generate_multivariate_panel(n=90, seed=621, scenario="null")
+        features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
+        targets = ("outcome_economic", "outcome_financial")
+        boundary = _fit_multitask_group_lasso(rows[:60], features, targets, 1.0)
+        self.assertTrue(boundary[-2])
+        self.assertLessEqual(boundary[-1], 1e-6)
+        self.assertTrue(all(abs(value) < 1e-10 for group in boundary[4] for value in group))
+
+        constant_rows = [
+            replace(row, outcome_economic=7.0, outcome_financial=-3.0)
+            for row in rows[:60]
+        ]
+        constant = _fit_multitask_group_lasso(constant_rows, features, targets, 0.3)
+        self.assertTrue(constant[-2])
+        self.assertLessEqual(constant[-1], 1e-6)
+        self.assertTrue(all(abs(value) < 1e-10 for group in constant[4] for value in group))
+        predictions = _predict_multitask(constant_rows[0], features, constant)
+        self.assertEqual(predictions, [7.0, -3.0])
+
     def test_group_lasso_reports_convergence_and_zero_signal_solution(self):
         rows = generate_multivariate_panel(n=120, seed=62, scenario="null")
         features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]

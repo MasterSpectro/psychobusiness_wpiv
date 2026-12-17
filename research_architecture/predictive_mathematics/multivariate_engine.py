@@ -213,6 +213,12 @@ def _fit_multitask_group_lasso(rows, features, targets, penalty_ratio):
     jointly across outcomes; it does not model residual covariance.
     """
     n, p, q = len(rows), len(features), len(targets)
+    try:
+        penalty_ratio = float(penalty_ratio)
+    except (TypeError, ValueError):
+        raise ValueError("penalty_ratio must be a finite non-negative number")
+    if not isfinite(penalty_ratio) or penalty_ratio < 0:
+        raise ValueError("penalty_ratio must be a finite non-negative number")
     if n < 12 or p == 0 or q == 0:
         raise ValueError("insufficient rows/features/targets for multi-task model")
     xraw = [_features(r, features) for r in rows]
