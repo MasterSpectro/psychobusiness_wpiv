@@ -191,6 +191,25 @@ The new browser advertises XLSX, TSV, SDMX-CSV, structural SDMX metadata and API
 
 **First acquisition batch:** all-country monthly public consumer time series, both SA and NSA where supplied, with raw answer-category shares/balances and all published category breakdowns for Q1–Q12 and Q21. Do not initially download all business-sector series unless a pre-specified research question requires them.
 
+## 9A. Official composite and demographic category definitions
+
+The DG ECFIN workbook INDEX sheets provide an important measurement key:
+
+- The Consumer Confidence Indicator (CCI / COF) is defined as `(Q1 + Q2 + Q4 + Q9) / 4`. It is a composite of four component balances, not an independent survey question. Do not use CCI and all four components together as if they were independent psychological predictors. A forecast of CCI from its own components is partly mechanical and must not be presented as evidence of incremental psychological prediction.
+- Q5 and Q6 qualitative price-perception/expectation items use six answer categories (including “don't know”); the published balance formula is `PP + P/2 - M/2 - MM`. Preserve the category shares and don't-know share separately when available. Do not silently assign “don't know” or the central category to a positive/negative side.
+- Q51 and Q61 are separate quantitative inflation-perception/expectation summary statistics (mean, first quartile, median, third quartile) and must not be conflated with Q5/Q6 qualitative balances.
+
+Official demographic/category dimensions in the consumer workbooks:
+- `RE1–RE4`: household income quartiles.
+- `ED1–ED3`: primary, secondary and further education.
+- `AG1–AG4`: age bands 16–29, 30–49, 50–64 and 65+.
+- `MAL/FEM`: male/female respondent categories.
+- `PR0–PR9`: older occupation breakdown, discontinued in May 2016.
+- `WO1–WO10`: replacement occupation groups from the newer occupation workbook, based on ISCO-08; WO1–WO5 are employed occupation groups, WO6 total employed, WO7 unemployed, WO8 retired/disabled/pension-related status, WO9 other occupations and WO10 total unemployed plus other occupations.
+- `WR1/WR2`: full-time / part-time work regime.
+
+The occupation categories PR and WO are not a directly interchangeable series. Do not construct a continuous occupation panel across May 2016 without an official crosswalk. The current WO occupation series begin in May 2016 monthly and July 2016 quarterly. These published category series are aggregate subgroup balances, not respondent-level microdata; all subgroup interpretations remain ecological.
+
 ## 10. Psychobusiness construct discipline
 
 Do not combine Q1–Q12 and Q21 into one generic “psychological score” by default. They cover distinct constructs:
