@@ -116,3 +116,78 @@ Le test sera considéré comme une première étude empirique locale, non comme 
 - [Dictionnaire du fichier individuel](https://microdata.worldbank.org/catalog/6279/data-dictionary/F52).
 - [Dictionnaire du fichier de bien-être](https://microdata.worldbank.org/catalog/6279/data-dictionary/F57).
 - World Bank Microdata Library / INSEED. [EHCVM Togo 2018–2019 — catalogue](https://microdata.worldbank.org/catalog/4298).
+
+
+---
+
+## 10. Amendement V0.2 — séparation stricte des estimands
+
+**Date :** 17 décembre 2026  
+**Nature :** amendement méthodologique ; ne constitue pas une analyse de données.
+
+La version initiale employait parfois l'expression « apport explicatif » pour désigner un gain de prédiction. Cette formulation est désormais corrigée. PBM-TOGO-001 comporte trois axes de résultats qui seront rapportés séparément.
+
+### 10.1. Axe A — explication statistique conditionnelle
+
+Objet : décrire les associations entre items subjectifs et bien-être conditionnellement aux fondamentaux observés. Les estimands comprennent les coefficients/contrastes ou effets marginaux, leurs intervalles, la forme fonctionnelle et la stabilité aux spécifications admissibles.
+
+Cet axe ne permet pas à lui seul de conclure qu'une perception produit un changement de consommation ou de pauvreté. Les variables sont observées dans une coupe transversale ; la simultanéité, la causalité inverse et les facteurs non observés restent des explications concurrentes.
+
+### 10.2. Axe B — contribution prédictive hors échantillon
+
+Objet : mesurer la différence de performance entre B1 et les modèles augmentés P1/P2 sur les mêmes unités tenues à l'écart.
+
+Le résultat primaire est la différence appariée de MAE (et RMSE secondaire) pondérée par le poids ménage validé. La partition principale est groupée par PSU authentifiée. L'intervalle de la différence doit respecter la dépendance intra-grappe. La calibration et la stabilité par domaines sont rapportées.
+
+Un résultat positif soutient uniquement l'utilité prédictive incrémentale dans la population, la cible, l'horizon et le protocole testés. Il ne prouve ni une explication psychologique ni une causalité.
+
+### 10.3. Axe C — interprétation psychologique / mécanismes
+
+Objet : examiner si les items représentent des dimensions psychologiques distinctes et si les relations observées sont compatibles avec des mécanismes théoriques réfutables. Il faut une validité de contenu, des modalités vérifiées, une structure de mesure défendable, des prédictions discriminantes et, pour une interprétation causale, une stratégie d'identification appropriée.
+
+Les items de pauvreté subjective ne sont pas présumés former un facteur réflexif unique. L'item de montant minimum mensuel (`s20aq06`) est analysé séparément comme seuil monétaire subjectif, et non comme une réponse ordinale équivalente aux autres items.
+
+### 10.4. Matrice de décision
+
+| Résultat empirique | Conclusion autorisée | Conclusion interdite |
+|---|---|---|
+| Association conditionnelle stable, sans gain prédictif | relation statistique documentée | utilité prédictive démontrée |
+| Gain prédictif hors échantillon, sans identification | apport prédictif incrémental | mécanisme psychologique causal |
+| Structure de mesure reproductible et relations discriminantes | preuve de validité de construit limitée à l'usage/population | psychologie universelle |
+| Association et gain prédictif simultanés | convergence de deux preuves distinctes | causalité automatique |
+| Résultats instables ou incertains | preuve insuffisante / résultat indéterminé | sélection du meilleur sous-groupe après coup |
+
+## 11. Amendement V0.2 — poids, PSU, strates et modalités
+
+L'audit documentaire séparé du 17 décembre 2026 a confirmé les éléments suivants :
+
+- Le fichier de pondérations 2021/22 `ehcvm_ponderations_tgo2021` documente `poids` (libellé « PS poids de sondage lissé pop_2022 »), `grappe`, `menage`, `panel`, région, préfecture et milieu.
+- Les fichiers individuels des deux éditions exposent `hhid`, `vague`, `grappe`, `menage`, `numind` et `hhweight`.
+- Le fichier de pondérations 2018/19 répertorié comporte 540 observations et les champs `grappe`, `hhweight`. Il ne doit pas être confondu avec les poids portés par les fichiers ménage/individu.
+- Les pages de dictionnaire consultées ne permettent pas encore d'attester le champ de strate officiel du plan ménage, ni les informations de variance/FPC. Les régions, milieux, vagues et le champ `s00q06` du fichier de prix de marché ne seront pas utilisés comme strates par inférence.
+- La clé de contrôle doit préserver `(grappe, menage, vague)`, puis vérifier `hhid), puis `(hhid, numind)). Les fichiers de pondération qui n'exposent pas `vague` exigent une règle de jointure propre, validée sur l'unicité réelle.
+- Les ensembles de codes actuellement inscrits dans certains validateurs sont des contrôles logiciels provisoires, pas des modalités validées. Aucun code ne sera interprété avant confrontation avec le DDI complet, les labels du fichier et le questionnaire de l'édition concernée.
+
+En conséquence, la pondération descriptive peut être préparée sous réserve de validation du champ exact et de son rôle ; les erreurs-types design-based et les affirmations de représentativité à précision connue restent bloquées tant que strates, PSU et méthode de variance ne sont pas tous authentifiés.
+
+Voir :
+- `EHCVM_TOGO_DESIGN_WEIGHT_STRATA_PSU_AUDIT_2026-12-17.md`
+- `EHCVM_TOGO_IDENTIFIERS_MODALITIES_DICTIONARY_AUDIT_2026-12-17.md`
+- `EHCVM_LONGITUDINAL_ATTRITION_WEIGHTING_PROTOCOL_V1.md`
+- `manuscript/PBM_TOGO_EHCVM_RESEARCH_NOTE_V1.md`
+
+## 12. Statut et portes de validation
+
+**Statut PBM-TOGO-001 :** `DOCUMENTARY_PROTOCOL_READY — MICRODATA_VALIDATION_PENDING`.
+
+Avant toute estimation, il faut :
+1. obtenir les fichiers microdonnées autorisés et conserver leurs empreintes/version ;
+2. confirmer le fichier de pondérations approprié et la relation entre `poids` et `hhweight` ;
+3. obtenir la documentation officielle des strates et de la variance ;
+4. vérifier les clés et modalités sur les fichiers réels ;
+5. reproduire la cible `pcexp` ou obtenir sa formule technique ;
+6. arrêter les variables B1 pour exclure toute fuite de construction ;
+7. préspécifier les estimands A/B/C, la validation, les métriques et seuils ;
+8. exécuter les tests sur microdonnées en environnement local et ne publier que des agrégats contrôlés.
+
+Les tests synthétiques du dépôt, les classifications documentaires et les simulations informatiques restent des preuves de catégories différentes. Aucun d'eux ne remplace les microdonnées réelles.
