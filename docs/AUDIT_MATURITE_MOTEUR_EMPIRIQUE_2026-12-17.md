@@ -87,3 +87,19 @@ Les tests `tests/test_ingest.py` vérifient notamment qu'une valeur C1152 de -1 
 L'existence du mapping technique ne valide pas à elle seule le construit psychométrique ni les dates historiques de publication des variables. Le classeur de dictionnaire et l'inventaire officiel des vagues doivent encore être confrontés avant l'assemblage définitif du panel. Les journaux de la dernière exécution CI n'ont pas été accessibles lors du dernier audit ; **aucun succès CI n'est revendiqué** tant qu'une exécution verte n'est pas observable.
 
 **Statut scientifique inchangé :** l'ingestion intégrale des microdonnées, l'assemblage des observations France, les caractéristiques de vague, les modèles M0-M3 et l'évaluation hors échantillon n'ont pas encore été exécutés. Aucun résultat empirique n'est revendiqué.
+
+## 8. Ordonnancement des vagues et périmètre des fichiers — lot complémentaire
+
+Une revue du code a révélé que `wpiv/features.py` triait les identifiants de vague comme des chaînes. Ce tri lexicographique ne garantit pas l'ordre numérique (par exemple, la vague 100 pourrait précéder la vague 31). Le module trie désormais les vagues comme des entiers, conserve les identifiants mal formés dans un compteur d'exclusion et expose les identifiants de vague numériques dans les enregistrements de sortie. Un test spécifique couvre les vagues 4, 31 et 100 ainsi qu'une valeur mal formée.
+
+Le CLI distingue désormais les fichiers mensuels, trimestriels, de contexte et de données de fond à partir de leur nom de fichier. Seuls les fichiers mensuels alimentent le contrôle de périmètre C1152 à partir de la vague 31. Les fichiers trimestriels et de contexte restent inventoriés et hachés, mais ne sont pas mélangés au pool mensuel C1152. L'audit mensuel distingue les vecteurs absents, partiels, non numériques, hors plage et dont la somme n'est pas égale à 100.
+
+La configuration générale `config/variables.yml` ne porte plus de liste globale de codes spéciaux génériques. Les règles de valeurs manquantes doivent être définies au niveau de chaque variable et de son dictionnaire. Cela évite d'appliquer par inadvertance des codes génériques à C1152.
+
+## 9. État CI observé après les corrections
+
+Les exécutions Actions récentes ont le statut `failure`, mais la réponse GitHub des jobs présente une liste `steps` vide, aucun runner assigné (`runner_id: 0)) et aucun journal téléchargeable. Il n'est donc pas possible de conclure que les tests Python eux-mêmes ont échoué : l'exécution semble s'être interrompue avant l'exécution des étapes, mais la cause exacte n'est pas documentée. Les tests ne sont pas déclarés passants. Une exécution avec étapes et journaux consultables est nécessaire avant de lever ce blocage.
+
+## 10. Limite actuelle de l'audit des microdonnées
+
+Les changements ci-dessus améliorent les contrôles programmés, mais le CLI n'a pas encore été exécuté avec succès sur les fichiers complets dans un environnement de calcul. Les compteurs produits par `audit_csv` sont des sorties attendues de l'exécution, pas des résultats déjà observés. Aucun effectif France, taux d'exclusion, ESS ou profil distributionnel ne doit être communiqué avant obtention et archivage du manifeste réel.
