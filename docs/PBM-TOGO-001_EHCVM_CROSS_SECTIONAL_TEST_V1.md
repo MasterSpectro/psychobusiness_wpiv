@@ -11,6 +11,16 @@ Les évaluations subjectives du niveau de vie, de la pauvreté et de la position
 
 Ce test constitue une première mise à l'épreuve limitée de Psychobusiness. Il n'évalue ni une causalité psychologique ni une prévision future. Il examine si des mesures subjectives ajoutent une information hors échantillon dans une coupe transversale nationale.
 
+## 1A. Place de ce test dans la stratégie générale de Psychobusiness
+
+Le volet togolais n'a pas été écarté : son avancement empirique est temporairement limité par l'accès incomplet aux microdonnées autorisées et à certains éléments techniques indispensables (plan de sondage, modalités exactes, clés de liaison et documentation de construction des variables). Le présent protocole conserve donc le Togo comme terrain prioritaire, sans prétendre que les informations actuellement accessibles suffisent déjà à une estimation valide.
+
+Cette étude EHCVM est un **pilote transversal de faisabilité et de valeur informationnelle**, non une prévision temporelle. Les deux passages saisonniers de l'EHCVM 2021/22 couvrent des sous-échantillons distincts ; ils ne constituent pas un panel des mêmes ménages. Une éventuelle amélioration de prédiction hors échantillon au sein de cette coupe ne permettrait donc pas, à elle seule, de prévoir l'évolution future du Togo.
+
+Dans la trajectoire globale, les données européennes BCS et ECB CES offrent des terrains de référence pour établir et éprouver les composantes agrégées et individuelles de Psychobusiness. Lorsque les conditions d'accès et de documentation togolaises seront réunies, les construits et méthodes retenus seront transférés et adaptés localement, puis évalués sur des données togolaises appropriées. Les coefficients européens ne seront pas appliqués directement au Togo sans test de comparabilité, recalibration et validation temporelle locale.
+
+**Rôle de PBM-TOGO-001 :** préserver une première hypothèse empirique togolaise testable et préparer les exigences de données pour la future phase de transfert. Ce protocole ne constitue ni une validation nationale de Psychobusiness, ni une prévision du Togo, ni une preuve de causalité.
+
 ## 2. Structure de données et population
 
 Le catalogue EHCVM 2021/22 décrit une enquête nationale représentative d'environ 6 100 ménages, avec unités ménage, individu et communauté. Le fichier de couverture et plusieurs fichiers agrégés affichent 6 462 ménages. Le terrain a été réalisé en deux passages saisonniers : octobre 2021–janvier 2022 et avril–juillet 2022. Chaque passage couvre une moitié distincte de l'échantillon. Les passages saisonniers ne sont donc pas deux observations répétées des mêmes ménages.
