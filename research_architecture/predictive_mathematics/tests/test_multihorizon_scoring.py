@@ -11,16 +11,17 @@ from multihorizon_scoring import score_multihorizon_comparison
 def feature(feature_id):
     return {
         "feature_id": feature_id, "source_id": "fixture",
-        "source_version": "v1", "reference_period_end": "2020-01-31",
-        "availability_date": "2020-02-15", "date_quality": "exact",
+        "source_version": "v1", "reference_period_end": "2019-12-31",
+        "availability_date": "2020-01-15", "date_quality": "exact",
     }
 
 
 def build_fixture(n=12):
     cases = []
-    for horizon, end_year in ((12, 2021), (24, 2022)):
+    for horizon in (12, 24):
         for i in range(n):
             year = 2020 + i
+            end_year = year + horizon // 12
             cases.append({
                 "case_id": f"h{horizon}-c{i}",
                 "origin_date": f"{year:04d}-02-01",
