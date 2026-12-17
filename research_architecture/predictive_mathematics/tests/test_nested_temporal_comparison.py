@@ -48,6 +48,30 @@ class NestedTemporalComparisonTests(unittest.TestCase):
             self.assertTrue(fold["test_times"])
             self.assertGreaterEqual(fold["group_lasso_kkt_residual"], 0.0)
 
+    def test_rejects_overlapping_outer_and_inner_validation_windows(self):
+        rows = generate_multivariate_panel(n=90, seed=1403, scenario="null")
+        kwargs = dict(
+            features=BASE_FEATURES["M0_MACRO"],
+            targets=("outcome_economic",),
+            outer_min_train=50,
+            inner_min_train=12,
+        )
+        with self.assertRaisesRegex(ValueError, "outer_step"):
+            evaluate_nested_temporal_estimators(
+                rows, outer_validation_size=5, outer_step=2, **kwargs
+            )
+        with self.assertRaisesRegex(ValueError, "inner_step"):
+            evaluate_nested_temporal_estimators(
+                rows, outer_validation_size=5, outer_step=5,
+                inner_validation_size=4, inner_step=2, **kwargs
+            )
+
+    def test_candidate_search_budgets_are_equal(self):
+        from nested_temporal_comparison import RIDGE_RATIO_GRID
+        from multivariate_engine import MULTITASK_RATIO_GRID
+        self.assertEqual(len(RIDGE_RATIO_GRID), len(MULTITASK_RATIO_GRID))
+        self.assertEqual(len(RIDGE_RATIO_GRID), 5)
+
     def test_rejects_unsorted_or_nonfinite_data(self):
         rows = generate_multivariate_panel(n=90, seed=1402, scenario="null")
         kwargs = dict(

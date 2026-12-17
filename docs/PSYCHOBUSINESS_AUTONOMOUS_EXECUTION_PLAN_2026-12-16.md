@@ -385,3 +385,32 @@ Rapport détaillé : `docs/PPM_V2_SELECTION_STABILITY_RESULTS_2026-12-16.md`. Re
 **Validation :** aucun statut CI disponible pour le dernier commit de cette branche au moment du journal. Les tests synthétiques précédemment réussis sur PR #46 ne valident pas les modifications de ce lot. La suite automatisée doit être vérifiée avant de déclarer le lot logiciel validé.
 
 **Limite scientifique :** la classification administrative `PanelHH`, les diagnostics simulés et les tests de code restent distincts d'un appariement validé et d'une estimation sur microdonnées. La validation empirique de PBM-TOGO-001 demeure en attente des microdonnées EHCVM autorisées, de la documentation du plan de sondage et de la validation technique de `pcexp`.
+
+
+## Journal d'exécution — 17 décembre 2026, durcissement de la comparaison temporelle PPM
+
+**Branche :** `research/ppm-comparison-overlap-budget-guards-v1` ; **PR #58** ouverte en brouillon, empilée sur la PR #57, non fusionnée.
+
+- L'audit PR #57 a été suivi d'une vérification du comparateur temporel imbriqué déjà présent dans le dépôt : group lasso multi-sorties, Ridge indépendant et moyenne d'entraînement utilisent des plis externes communs et des plis internes communs.
+- Correction de protocole : les fenêtres de validation qui se chevauchent sont désormais rejetées pour éviter le double comptage dans les pertes agrégées.
+- Nombre de candidats de réglage harmonisé à cinq pour Ridge et group lasso ; ce rapprochement porte sur le nombre d'essais, pas sur l'équivalence de leurs espaces de recherche.
+- Ajout de tests pour les chevauchements, le budget candidat et le partage des observations test ; ajout des étapes correspondantes dans le workflow PPM.
+- La sélection demeure optimisée sur une perte conjointe normalisée. Lasso indépendant n'est pas inclus dans ce comparateur particulier ; le module de sélection distinct dispose d'autres comparaisons, qui ne doivent pas être confondues avec cette évaluation prédictive.
+
+**CI :** workflows PPM multivarié `50050999834` et contrats Psychobusiness `50050999951` déclenchés pour la PR #58. Leur statut était encore `in_progress` lors de la dernière vérification ; aucun succès n'est revendiqué à ce stade.
+
+**Portée :** durcissement logiciel sur architecture temporelle et scénarios synthétiques. Pas de résultat empirique réel, pas de preuve causale et pas de validation générale de Psychobusiness. L'évaluation EHCVM PBM-TOGO-001 reste transversale et doit conserver une validation groupée par PSU lorsque le plan de sondage sera authentifié.
+
+
+## Journal d'exécution complémentaire — 17 décembre 2026, incertitude de mesure
+
+**Branche :** `research/ppm-comparison-overlap-budget-guards-v1` ; **PR #58** reste ouverte, brouillon et non fusionnée.
+
+- Audit du module `measurement_uncertainty.py` et de son benchmark : le logiciel propose soit des covariances 3×3 indépendantes entre périodes, soit une covariance jointe 3T×3T qui peut conserver des dépendances temporelles.
+- Formalisation des hypothèses : approximation gaussienne, covariance fournie par l'appelant, borne inférieure de 0,05 pour l'écart-type psychométrique, recalcul des variables dérivées.
+- Limite identifiée et documentée : la reconstruction des retards traite une séquence homogène unique ; elle ne segmente pas automatiquement plusieurs individus/ménages ni les ruptures de séquence. Ne pas appliquer tel quel à un panel multi-unités.
+- La covariance doit être estimée à partir d'une source de fiabilité/mesure défendable (répétitions, test-retest, modèle de mesure, réplicats ou méthode d'enquête). Une covariance arbitraire ne devient pas une mesure de l'erreur réelle.
+- Le workflow PPM a été étendu pour exécuter `test_measurement_uncertainty`. Deux nouveaux workflows associés à la tête de PR #58 ont été déclenchés : PPM multivarié `50053372566` et contrats Psychobusiness `50053372733`.
+- Lors du dernier contrôle, les deux workflows étaient encore en cours. Le workflow PPM avait commencé ses tests unitaires ; le workflow contractuel était à la validation des schémas. Aucun succès final n'est revendiqué.
+
+**Portée scientifique :** le module est un stress-test conditionnel de sensibilité à l'incertitude de mesure, pas un modèle psychométrique validé, pas une estimation de fiabilité sur EHCVM et pas une preuve d'un construit Psychobusiness. La prochaine étape empirique reste l'obtention légale et l'audit des microdonnées, puis l'estimation documentée des propriétés de mesure.

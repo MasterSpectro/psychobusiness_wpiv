@@ -10,7 +10,7 @@ empirical evidence for Psychobusiness.
 """
 from math import isfinite, sqrt
 
-RIDGE_RATIO_GRID = (1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0)
+RIDGE_RATIO_GRID = (1e-3, 1e-2, 1e-1, 1.0, 10.0)  # five candidates, matching the group-lasso search budget
 
 try:
     from .multivariate_engine import (
@@ -142,6 +142,15 @@ def evaluate_nested_temporal_estimators(
                 raise ValueError("all feature and target values must be finite")
     if any(float(rows[i].time) >= float(rows[i + 1].time) for i in range(len(rows) - 1)):
         raise ValueError("rows must be strictly ordered by unique increasing time")
+    # Overlapping validation windows duplicate test observations and silently
+    # change their effective weight in pooled metrics. This evaluator therefore
+    # requires non-overlapping outer and inner validation blocks.
+    effective_outer_step = outer_validation_size if outer_step is None else outer_step
+    effective_inner_step = inner_validation_size if inner_step is None else inner_step
+    if effective_outer_step < outer_validation_size:
+        raise ValueError("outer_step must be >= outer_validation_size; overlapping test windows are not allowed")
+    if effective_inner_step < inner_validation_size:
+        raise ValueError("inner_step must be >= inner_validation_size; overlapping validation windows are not allowed")
 
     folds = make_nested_expanding_window_splits(
         len(rows),
@@ -216,13 +225,14 @@ def evaluate_nested_temporal_estimators(
         "selection": {
             "group_lasso": "common inner temporal folds; minimum mean target-wise MSE normalized by each inner training target SD",
             "independent_ridge": "same inner folds and loss; normalized lambda grid; alpha = lambda * n_train because the ridge solver uses unnormalized SSE",
+            "candidate_budget": {"group_lasso": len(MULTITASK_RATIO_GRID), "independent_ridge": len(RIDGE_RATIO_GRID)},
             "tie_break": "stronger penalty selected on exact loss ties",
         },
         "limitations": [
             "no independent lasso estimator is implemented or compared",
             "no historical feature-availability or data-vintage reconstruction",
             "no survey design, weights, strata, PSU or replicate-weight inference",
-            "overlapping outer validation blocks can duplicate test observations when outer_step is smaller than outer_validation_size",
+            "overlapping outer and inner validation blocks are rejected to prevent duplicated scoring/validation observations",
             "software and synthetic tests are not empirical validation or causal evidence",
         ],
     }
