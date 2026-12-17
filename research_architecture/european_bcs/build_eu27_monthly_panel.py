@@ -103,7 +103,7 @@ def build_panel(features_path: Path, uncertainty_path: Path, macro_dir: Path, ou
     features = features.loc[features["geography"] == "EU"].copy()
     if features.empty:
         raise ValueError("No EU aggregate response-distribution features found.")
-    features["month"] = pd.PeriodIndex(pd.to_datetime(features["date"]).dt.to_period("M"), freq="M").astype(str)
+    features["month"] = pd.to_datetime(features["date"]).dt.to_period("M").astype(str)
     if features.duplicated(["month", "question"]).any():
         raise ValueError("Duplicate EU question-month feature rows.")
     metric_columns = [
@@ -135,7 +135,7 @@ def build_panel(features_path: Path, uncertainty_path: Path, macro_dir: Path, ou
     uncertainty = uncertainty.loc[uncertainty["geography"] == "EU"].copy()
     if uncertainty.empty:
         raise ValueError("No EU official consumer uncertainty balance found.")
-    uncertainty["month"] = pd.PeriodIndex(pd.to_datetime(uncertainty["date"]).dt.to_period("M"), freq="M").astype(str)
+    uncertainty["month"] = pd.to_datetime(uncertainty["date"]).dt.to_period("M").astype(str)
     if uncertainty["month"].duplicated().any():
         raise ValueError("Duplicate EU uncertainty months.")
     uncertainty["uncertainty_balance_raw"] = pd.to_numeric(
