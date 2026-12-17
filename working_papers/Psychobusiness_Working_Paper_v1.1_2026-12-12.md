@@ -1,11 +1,11 @@
 # Psychobusiness : structures multidimensionnelles des attitudes et anticipations économiques des ménages — une étude exploratoire sur la Consumer Expectations Survey de la BCE
 
-**Working paper — version 1.2, 17 décembre 2026**  
-**Statut :** working paper exploratoire, non prêt pour soumission. Les résultats multivariés présentés sont ceux des artefacts vérifiés disponibles au 12 décembre 2026. La grille de pénalités CCA dispose désormais de scores externes de sensibilité pour chaque valeur préspécifiée, sans sélection sur le test ; le bootstrap SCE des moyennes est en cours de recalcul automatisé. Aucune échelle psychométrique générale ni aucun indice global Psychobusiness n'est revendiqué.
+**Working paper — version 1.1, 12 décembre 2026**  
+**Statut :** working paper exploratoire, non prêt pour soumission. Les résultats multivariés présentés sont ceux des artefacts vérifiés disponibles au 12 décembre 2026. La grille de pénalités CCA n'est documentée que par ses scores de validation interne et les intervalles bootstrap du score moyen SCE ont été ajoutés au script mais ne sont pas encore calculés sur les microdonnées. Aucune échelle psychométrique générale ni aucun indice global Psychobusiness n'est revendiqué.
 
 **Mots-clés :** Consumer Expectations Survey; Psychobusiness; analyses multivariées; incertitude subjective; anticipations économiques; confiance institutionnelle.
 
-> **Note de version et de reproductibilité (17 décembre 2026).** Le manuscrit conserve une interprétation exploratoire et relationnelle. La grille CCA complète a été évaluée sur les trois partitions externes ; les scores sont rapportés comme sensibilité et n'ont pas servi à sélectionner la pénalité. Le bootstrap SCE des moyennes est en cours d'exécution automatisée ; la vérification finale des libellés officiels et des filtres de complétude reste ouverte. Les résultats ne démontrent ni une structure psychologique universelle ni une causalité. Voir le [statut des analyses](../docs/EMPIRICAL_ANALYSES_STATUS_2026-12-12.md) et l'[audit de préparation à la soumission](../docs/PUBLICATION_READINESS_TWO_ARTICLES.md).
+> **Note de version et de reproductibilité (12 décembre 2026).** Le manuscrit conserve une interprétation exploratoire et relationnelle. Les analyses déjà disponibles sont décrites avec leurs limites : la grille CCA ne dispose pas encore des scores de test externes pour chaque pénalité candidate ; le bootstrap des moyennes SCE est implémenté mais non exécuté ; la vérification finale des libellés officiels et des filtres de complétude reste ouverte. Les résultats ne démontrent ni une structure psychologique universelle ni une causalité. Voir le [statut des analyses](../docs/EMPIRICAL_ANALYSES_STATUS_2026-12-12.md) et l'[audit de préparation à la soumission](../docs/PUBLICATION_READINESS_TWO_ARTICLES.md).
 
 ## Résumé
 
@@ -229,19 +229,6 @@ Les associations entre les blocs Background et Monthly ont été estimées par C
 | Non pondéré | 0,282 [0,272 ; 0,290] | 0,185 [0,178 ; 0,185] | 0,006 / 0,006 / 0,006 pour chaque composante |
 
 Les pénalités ridge retenues dans les trois partitions sont respectivement 3 ; 0,01 ; 1 en pondéré et 0,3 ; 0,01 ; 0,1 en non pondéré. Les deux premières composantes passent donc la correction de Holm dans chacune des trois partitions de référence.
-
-Une analyse complémentaire a évalué les six pénalités préspécifiées sur chacun des mêmes échantillons de test externes. Cette grille complète est rapportée uniquement comme analyse de sensibilité : la sélection primaire de la pénalité reste exclusivement fondée sur la validation interne.
-
-| Ridge λ | Pondéré C1 | Pondéré C2 | Non pondéré C1 | Non pondéré C2 |
-|---:|---:|---:|---:|---:|
-| 0,01 | 0,2594 | 0,1764 | 0,2812 | 0,1847 |
-| 0,03 | 0,2596 | 0,1770 | 0,2816 | 0,1857 |
-| 0,10 | 0,2596 | 0,1770 | 0,2825 | 0,1859 |
-| 0,30 | 0,2582 | 0,1760 | 0,2829 | 0,1831 |
-| 1,00 | 0,2530 | 0,1752 | 0,2803 | 0,1792 |
-| 3,00 | 0,2455 | 0,1736 | 0,2748 | 0,1762 |
-
-Les médianes des deux premières composantes restent positives sur toute la grille et varient relativement peu. Les pénalités plus fortes réduisent graduellement la première corrélation, surtout en pondéré. La troisième composante demeure faible et n'est pas interprétée. Les étendues par partition sont archivées dans le [rapport de sensibilité de la grille ridge](../docs/CCA_RIDGE_GRID_OUTER_TEST_SENSITIVITY_2026-12-17.md).
 
 Un bootstrap stratifié par pays (199 réplications par vague et par régime de pondération) a été conduit séparément sur une partition externe 70/30 de référence (graine de partition 20261233 ; graine de rééchantillonnage 20261210). Le tableau suivant rapporte la corrélation de test de cette partition de référence et son intervalle percentile bootstrap ; ces valeurs ne remplacent pas les médianes des trois partitions principales. Dans cette partition bootstrap, la pénalité ridge de base est λ = 0,3 en pondéré et en non pondéré ; les fréquences de sélection de λ parmi les 199 réplications figurent dans le supplément.
 
