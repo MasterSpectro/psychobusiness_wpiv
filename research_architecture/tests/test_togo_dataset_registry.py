@@ -71,6 +71,7 @@ class TogoDatasetRegistryTests(unittest.TestCase):
             followup["household_level_weight"]["field"], "poids"
         )
         self.assertFalse(followup["panel_weight_adjustment_verified"])
+        self.assertEqual(followup["panel_flag_in_weight_file"], "panel")
 
     def test_global_findex_is_separate_from_ehcvm(self):
         item = self.by_id["global_findex_togo_2024"]
