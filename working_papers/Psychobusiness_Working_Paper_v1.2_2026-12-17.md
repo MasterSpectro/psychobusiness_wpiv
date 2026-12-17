@@ -1,11 +1,11 @@
 # Psychobusiness : structures multidimensionnelles des attitudes et anticipations économiques des ménages — une étude exploratoire sur la Consumer Expectations Survey de la BCE
 
 **Working paper — version 1.2, 17 décembre 2026**  
-**Statut :** working paper exploratoire, non prêt pour soumission. Les résultats multivariés présentés sont ceux des artefacts vérifiés disponibles au 12 décembre 2026. La grille de pénalités CCA dispose désormais de scores externes de sensibilité pour chaque valeur préspécifiée, sans sélection sur le test ; le bootstrap SCE des moyennes est en cours de recalcul automatisé. Aucune échelle psychométrique générale ni aucun indice global Psychobusiness n'est revendiqué.
+**Statut :** working paper exploratoire, non prêt pour soumission. Les résultats multivariés présentés sont ceux des artefacts vérifiés disponibles au 12 décembre 2026. La grille de pénalités CCA dispose désormais de scores externes de sensibilité pour chaque valeur préspécifiée, sans sélection sur le test ; le bootstrap SCE des corrélations et des moyennes a été exécuté avec 999 réplications répondant, avec une réserve explicite sur le caractère non design-based des intervalles. Aucune échelle psychométrique générale ni aucun indice global Psychobusiness n'est revendiqué.
 
 **Mots-clés :** Consumer Expectations Survey; Psychobusiness; analyses multivariées; incertitude subjective; anticipations économiques; confiance institutionnelle.
 
-> **Note de version et de reproductibilité (17 décembre 2026).** Le manuscrit conserve une interprétation exploratoire et relationnelle. La grille CCA complète a été évaluée sur les trois partitions externes ; les scores sont rapportés comme sensibilité et n'ont pas servi à sélectionner la pénalité. Le bootstrap SCE des moyennes est en cours d'exécution automatisée ; la vérification finale des libellés officiels et des filtres de complétude reste ouverte. Les résultats ne démontrent ni une structure psychologique universelle ni une causalité. Voir le [statut des analyses](../docs/EMPIRICAL_ANALYSES_STATUS_2026-12-12.md) et l'[audit de préparation à la soumission](../docs/PUBLICATION_READINESS_TWO_ARTICLES.md).
+> **Note de version et de reproductibilité (17 décembre 2026).** Le manuscrit conserve une interprétation exploratoire et relationnelle. La grille CCA complète a été évaluée sur les trois partitions externes ; les scores sont rapportés comme sensibilité et n'ont pas servi à sélectionner la pénalité. Le bootstrap SCE des corrélations et des moyennes a été exécuté avec 999 réplications répondant ; la vérification finale des libellés officiels et des filtres de complétude reste ouverte. Les résultats ne démontrent ni une structure psychologique universelle ni une causalité. Voir le [statut des analyses](../docs/EMPIRICAL_ANALYSES_STATUS_2026-12-12.md) et l'[audit de préparation à la soumission](../docs/PUBLICATION_READINESS_TWO_ARTICLES.md).
 
 ## Résumé
 
@@ -285,18 +285,64 @@ Ces résultats autorisent à conserver deux **ponts statistiques interblocs** : 
 
 ### 4.12 Validation externe partielle du pont connaissances–incertitude
 
-Une analyse indépendante a été conduite sur les microdonnées publiques du *Survey of Consumer Expectations* (SCE) de la Federal Reserve Bank of New York. Les items QNUM de numératie et de littératie financière ne sont posés qu'aux nouveaux entrants ; une première observation complète par répondant est conservée. La dispersion de la distribution subjective d'inflation à un an est mesurée par Q9_iqr (écart interquartile) et, en sensibilité, par Q9_var (variance). Ces mesures sont des analogues conceptuels de dispersion, non des équivalents exacts de l'ERPS CES.
+Une analyse externe a été conduite sur les microdonnées publiques du *Survey of Consumer Expectations* (SCE) de la Federal Reserve Bank of New York. Les items QNUM de numératie et de littératie financière ne sont posés qu'aux nouveaux entrants ; une première observation complète par répondant est conservée. La dispersion de la distribution subjective d'inflation à un an est mesurée par Q9_iqr (écart interquartile) et, en sensibilité, par Q9_var (variance). Ces mesures sont des analogues conceptuels de dispersion, non des équivalents exacts de l'ERPS CES.
 
-Le fichier récent couvre janvier 2025–janvier 2026 (1 551 nouveaux répondants complets ; 1 534 dans les régressions) et l'archive janvier 2020–décembre 2024 (8 184 répondants complets ; 8 083 dans les régressions). Les scores sont conservés comme profils d'items : numératie (cinq items), littératie financière (deux items) et total exploratoire (sept items), sans postuler leur unidimensionnalité.
+Le run automatisé du 17 décembre 2026 (workflow 50017870307, méthode 1.2) utilise deux archives non chevauchantes : janvier 2020–décembre 2024 (8 184 répondants complets ; 8 083 dans les régressions) et janvier 2025–janvier 2026 (1 551 répondants complets ; 1 534 dans les régressions). Les scores sont conservés comme profils d'items : numératie (cinq items), littératie financière (deux items) et total exploratoire (sept items), sans postuler leur unidimensionnalité.
 
-Les corrélations de Spearman pondérées entre les scores et Q9_iqr sont négatives dans les deux périodes ; les intervalles de confiance percentile à 95 % sont obtenus par 499 réplications bootstrap. Pour la numératie, elles sont de −0,443 (IC bootstrap 95 % [−0,489 ; −0,383]) en 2025–2026 et −0,377 ([−0,403 ; −0,351]) en 2020–2024. Pour la littératie financière, elles sont de −0,341 ([−0,398 ; −0,282]) et −0,307 ([−0,335 ; −0,281]). Les six intervalles du rapport SCE, incluant le score total exploratoire, excluent zéro.
+### Corrélations pondérées et intervalles bootstrap
 
-Les régressions pondérées contrôlant l'âge, l'éducation, le revenu, la région et la médiane anticipée d'inflation Q9_cent50 conservent les associations négatives. Pour Q9_iqr, les coefficients de numératie sont −1,784 (SE HC3 = 0,163 ; p = 8,0×10⁻²⁸) en 2025–2026 et −1,624 (SE = 0,093 ; p = 1,9×10⁻⁶⁸) en 2020–2024. Les coefficients de littératie financière sont respectivement −2,605 (SE = 0,466 ; p = 2,2×10⁻⁸) et −2,580 (SE = 0,220 ; p = 1,1×10⁻³¹).
+Les corrélations de Spearman pondérées entre les scores et Q9_iqr sont négatives dans les deux périodes. Les intervalles percentiles à 95 % reposent sur 999 rééchantillonnages non paramétriques de répondants, en conservant WGT au sein de chaque rééchantillon.
 
-Une sensibilité utilisant log(Q9_var) comme variable dépendante confirme le signe négatif dans les six modèles : les coefficients de numératie sont −0,410 (SE = 0,036) et −0,355 (SE = 0,018), ceux de littératie financière −0,643 (SE = 0,091) et −0,598 (SE = 0,041), respectivement pour 2025–2026 et 2020–2024 ; tous les intervalles à 95 % excluent zéro. Ces estimations sont documentées dans le rapport de validation externe NY Fed SCE et le workflow 48601282449.
+| Période | Score | Corrélation de Spearman pondérée | IC 95 % bootstrap |
+|---|---|---:|---:|
+| 2020–2024 | Numératie | −0,377 | [−0,403 ; −0,351] |
+| 2020–2024 | Littératie financière | −0,307 | [−0,335 ; −0,280] |
+| 2020–2024 | Score exploratoire 7 items | −0,406 | [−0,431 ; −0,382] |
+| 2025–2026 | Numératie | −0,443 | [−0,489 ; −0,383] |
+| 2025–2026 | Littératie financière | −0,341 | [−0,400 ; −0,277] |
+| 2025–2026 | Score exploratoire 7 items | −0,471 | [−0,515 ; −0,417] |
 
-Cette convergence entre IQR et variance apporte un soutien externe partiel au lien conceptuel entre connaissances objectives et dispersion anticipative. Elle ne réplique ni la CCA CES exacte, ni l'ERPS CES, ni le second pont interblocs. Le SCE est américain ; les scores QNUM ne sont pas les items Background CES ; les erreurs-types HC3 ne reproduisent pas l'ensemble du plan de sondage. Les résultats ne démontrent ni causalité, ni validité d'un score psychologique général.
-## 5. Discussion
+Les six intervalles sont entièrement négatifs. Le signe de l'association connaissances–dispersion est reproduit dans les deux périodes ; l'association observée est plus forte dans l'échantillon 2025–2026. Ces résultats constituent une réplication temporelle dans deux archives de la même enquête, et non une réplication indépendante par une autre institution.
+
+### Moyennes pondérées des scores
+
+Les intervalles suivants portent sur les moyennes pondérées des scores, avec 999 rééchantillonnages non paramétriques de répondants.
+
+| Période | Score | Moyenne pondérée | IC 95 % bootstrap |
+|---|---|---:|---:|
+| 2020–2024 | Numératie | 3,634 | [3,595 ; 3,673] |
+| 2020–2024 | Littératie financière | 1,699 | [1,682 ; 1,718] |
+| 2020–2024 | Score exploratoire 7 items | 5,334 | [5,288 ; 5,379] |
+| 2025–2026 | Numératie | 3,635 | [3,545 ; 3,723] |
+| 2025–2026 | Littératie financière | 1,716 | [1,679 ; 1,749] |
+| 2025–2026 | Score exploratoire 7 items | 5,350 | [5,241 ; 5,455] |
+
+Ces intervalles sont des intervalles bootstrap de répondants, et non des variances de sondage SCE pleinement fondées sur le plan complexe.
+
+### Régressions pondérées et sensibilité à la variance
+
+Les régressions pondérées contrôlent la médiane anticipée d'inflation Q9_cent50 ; les erreurs-types sont HC3. Aucun contrôle d'âge, d'éducation, de revenu ou de région n'est inclus dans cette spécification.
+
+| Période | Score | Coefficient Q9_iqr | SE HC3 | IC 95 % |
+|---|---|---:|---:|---:|
+| 2020–2024 | Numératie | −1,624 | 0,093 | [−1,806 ; −1,442] |
+| 2020–2024 | Littératie financière | −2,580 | 0,220 | [−3,012 ; −2,148] |
+| 2020–2024 | Score exploratoire 7 items | −1,443 | 0,075 | [−1,590 ; −1,296] |
+| 2025–2026 | Numératie | −1,784 | 0,163 | [−2,104 ; −1,464] |
+| 2025–2026 | Littératie financière | −2,605 | 0,466 | [−3,518 ; −1,692] |
+| 2025–2026 | Score exploratoire 7 items | −1,555 | 0,144 | [−1,838 ; −1,273] |
+
+Une sensibilité utilisant log(Q9_var) comme variable dépendante conserve le signe négatif dans les six modèles. Les coefficients de numératie sont −0,355 (SE = 0,018) en 2020–2024 et −0,410 (SE = 0,036) en 2025–2026 ; ceux de littératie financière sont −0,598 (SE = 0,041) et −0,643 (SE = 0,091) ; ceux du score exploratoire 7 items sont −0,320 (SE = 0,015) et −0,363 (SE = 0,031). Tous les intervalles HC3 à 95 % excluent zéro.
+
+Cette convergence entre Q9_iqr et log(Q9_var) apporte un soutien externe partiel au lien conceptuel entre connaissances objectives et dispersion anticipative. Elle ne réplique ni la CCA CES exacte, ni l'ERPS CES, ni le second pont interblocs.
+
+### Limites
+
+Le bootstrap utilise 999 rééchantillonnages non paramétriques de répondants et conserve WGT dans chaque rééchantillon. Il ne tient pas compte intégralement du recrutement du panel, de la calibration, de la stratification ou des poids de réplication SCE ; il ne doit donc pas être décrit comme un intervalle de variance fondé sur le plan complexe.
+
+La SCE est américaine ; les scores QNUM ne sont pas les items Background CES ; les questions QNUM sont posées aux nouveaux entrants et l'analyse conserve une seule première observation complète par répondant. Q9_iqr n'est pas la mesure CES d'entropie des anticipations. Les régressions sont associatives et ne contrôlent ici que la médiane d'inflation anticipée. Les résultats ne démontrent ni causalité, ni validité d'un score psychologique général.
+
+Les fichiers sources, empreintes, intervalles bootstrap et résultats complets sont documentés dans le [rapport du run NY Fed SCE du 17 décembre 2026](../docs/NYFED_SCE_EXTERNAL_BRIDGE_RUN_50017870307.md).## 5. Discussion
 
 Les résultats soutiennent une architecture empirique multidimensionnelle et relationnelle plutôt qu'une échelle psychologique générale. Deux ponts statistiques Background–Monthly résistent aux partitions hors échantillon, aux vagues 73/76/81, au retrait d'un pays et au bootstrap répondant. Le premier pont, reliant profils de connaissances et dispersion des anticipations, reçoit en outre un soutien externe partiel dans le SCE américain. Le second pont, qui associe attitudes/confiance/connaissance à des contrastes d'anticipations entre domaines, reste pour l'instant validé uniquement à l'intérieur du panel CES.
 
