@@ -1,0 +1,123 @@
+# Chapitre 31 — Construire une stratégie empirique : du Togo à la France
+
+**Lot de travail — 17 décembre 2026**  
+**Statut :** chapitre méthodologique en cours ; protocole de faisabilité, non résultat empirique.
+
+## 31.1. Une discipline se construit par des tests, pas par des affirmations
+
+L'ambition de Psychobusiness est d'étudier les mécanismes psychologiques et sociaux qui interviennent dans les comportements économiques, puis de mesurer leur contribution explicative et prédictive. La prévision financière n'en constitue qu'une application possible. Le programme scientifique doit d'abord répondre à une question plus fondamentale : les perceptions, croyances, attentes, normes, réseaux et formes de confiance apportent-ils une information qui n'est pas déjà contenue dans les ressources, les prix, les revenus, les contraintes institutionnelles et les caractéristiques démographiques ?
+
+Cette question comporte plusieurs dimensions. Une variable subjective peut être associée à un comportement sans améliorer sa prévision. Elle peut améliorer une prédiction sans identifier un mécanisme causal. Elle peut être utile dans un pays et peu informative dans un autre. Elle peut contribuer à court terme et perdre son apport à des horizons plus éloignés. Il faut donc séparer les hypothèses plutôt que rechercher une validation globale et indifférenciée.
+
+## 31.2. Trois structures de données, trois portées d'inférence
+
+### 31.2.1. Coupe transversale : expliquer des différences entre unités
+
+Une coupe transversale observe plusieurs individus ou ménages à une période donnée. Elle peut permettre d'étudier les associations entre perceptions et comportements, de comparer des profils et de tester si des variables subjectives améliorent la prédiction pour des répondants exclus de l'ajustement.
+
+Elle ne permet pas, à elle seule, de reconstituer l'évolution d'une même personne ni de démontrer que la perception précède le comportement. La causalité inverse est plausible : une situation financière difficile peut dégrader la perception de l'économie, autant qu'une perception pessimiste peut accompagner certaines décisions.
+
+Les analyses doivent respecter le plan de sondage : pondérations, strates, grappes, non-réponse et éventuelles corrections de population. Une séparation aléatoire des individus peut être insuffisante si les observations sont regroupées par ménage, village, région ou unité primaire. La validation doit retenir des groupes cohérents avec la population cible et le plan d'échantillonnage.
+
+### 31.2.2. Panel : étudier des transitions intra-individuelles
+
+Un panel suit des personnes ou ménages identifiables à plusieurs vagues. Il peut éclairer les transitions : entrée ou sortie de pauvreté, changement de statut d'emploi, évolution de l'épargne, modification des privations ou variation du bien-être.
+
+La présence de plusieurs vagues ne garantit pas un panel exploitable. Il faut vérifier les identifiants longitudinaux, les règles de suivi, les ménages scindés ou recomposés, l'attrition, les poids longitudinaux, les périodes de référence et les changements de questionnaire. Les analyses doivent distinguer les variations au sein d'une même personne des différences entre personnes. Les effets fixes contrôlent les caractéristiques individuelles constantes non observées, mais n'éliminent pas les facteurs de confusion variant dans le temps et ne permettent pas d'estimer directement l'effet des variables strictement invariantes.
+
+Un panel de quatre années permet d'étudier certaines transitions à l'intérieur de cette fenêtre. Il ne démontre pas une prévision individuelle à cinq ans. De même, deux vagues espacées de trois ans ne forment pas une série de prévisions mensuelles ou annuelles.
+
+### 31.2.3. Série temporelle agrégée : prévoir des indicateurs collectifs
+
+Une série temporelle agrégée observe un indicateur à intervalles réguliers : mensuels, trimestriels ou annuels. Elle peut permettre de tester si les perceptions collectives améliorent la prévision d'un résultat agrégé, sous réserve d'une profondeur historique suffisante, d'une définition stable et d'informations disponibles à chaque origine.
+
+Une série agrégée ne décrit pas directement les mécanismes individuels. Un indice national de confiance n'est pas l'état psychologique d'un ménage moyen. L'inférence doit rester au niveau de l'indicateur collectif, afin d'éviter l'erreur écologique.
+
+Les séries corrigées des variations saisonnières peuvent être révisées. Pour une véritable simulation en temps réel, chaque origine doit utiliser le millésime qui était alors disponible. Si les archives de millésimes ne sont pas accessibles, une politique de délai conservatrice peut réduire le risque de fuite, mais ne reconstitue pas intégralement l'information historique réellement connue.
+
+## 31.3. Pourquoi Togo et France ne doivent pas être traités symétriquement
+
+La recherche comparative ne consiste pas à imposer le même modèle et les mêmes horizons à deux pays dont les sources statistiques diffèrent.
+
+Au Togo, l'EHCVM fournit une base importante pour les conditions de vie, la consommation, l'emploi, la pauvreté, l'épargne, les chocs et la sécurité alimentaire. Les deux passages saisonniers de l'EHCVM 2021/22 ne doivent pas être confondus avec deux vagues annuelles d'un panel. Le sous-ensemble de ménages réinterrogés doit être identifié et audité avant toute analyse longitudinale. Afrobarometer R10 permet des analyses transversales de perceptions et de confiance ; sa date de diffusion publique, postérieure au terrain de novembre 2024, doit être respectée dans toute simulation temporelle. Global Findex constitue une suite de coupes répétées irrégulières, non un panel individuel. Les séries BCEAO et INSEED peuvent être étudiées indicateur par indicateur, après audit de fréquence, de profondeur, de publication et de révision.
+
+En France, SRCV/EU-SILC offre une combinaison de coupes annuelles et de suivi individuel. Depuis la refonte de 2020, le panel suit les unités pendant quatre ans ; les anciennes éditions avaient une architecture de panel plus longue. La rupture de 2020 impose de séparer les périodes avant de prétendre les harmoniser. CAMME est une candidate pour la série temporelle agrégée mensuelle : elle mesure les opinions et attentes économiques des ménages et ses résultats publics sont disponibles sur une longue période. Son panel rotatif de répondants sur trois mois ne doit pas être assimilé au panel pluriannuel SRCV.
+
+Cette asymétrie est scientifiquement utile. Elle permet de choisir la source selon la question et d'éviter de fabriquer artificiellement des observations qui n'existent pas.
+
+## 31.4. Cinq hypothèses distinctes
+
+Le programme comparatif doit préenregistrer au moins cinq hypothèses :
+
+- **H-EXPLAIN — contribution explicative :** les variables psychologiques et sociales apportent une contribution mesurable à l'explication des différences de comportement, au-delà des variables économiques et démographiques.
+- **H-PREDICT — valeur prédictive :** leur ajout améliore les performances hors échantillon face à des modèles de référence conventionnels.
+- **H-STABILITY — stabilité :** la contribution garde un signe et un ordre de grandeur suffisamment stables entre vagues, périodes ou sous-populations admissibles.
+- **H-TRANSPORT — transportabilité :** certains résultats se répliquent entre pays ou sources, après audit de la comparabilité des concepts et mesures.
+- **H-HORIZON — dépendance à l'horizon :** l'apport additionnel varie selon la distance temporelle et peut s'atténuer lorsque l'incertitude structurelle augmente.
+
+Une hypothèse peut être soutenue et une autre non. Une relation explicative ne prouve pas un gain prédictif. Un gain prédictif ne prouve pas la causalité. Une réplication partielle ne valide pas un facteur psychologique universel.
+
+## 31.5. Construire des modèles concurrents équitables
+
+Pour chaque cible, les comparaisons doivent être réalisées sur les mêmes unités, les mêmes périodes, les mêmes origines et les mêmes fenêtres de cible.
+
+- **B0 — référence naïve :** persistance, moyenne historique, référence saisonnière ou autre règle simple adaptée à la cible.
+- **B1 — référence économique :** variables économiques et démographiques conventionnelles disponibles à l'origine.
+- **P1 — apport psychologique minimal :** B1 augmenté d'un ensemble préspécifié de mesures subjectives.
+- **P2 — enrichissement mesuré :** P1 augmenté de dimensions de dispersion, de désaccord ou de mesures sociales définies à l'avance.
+- **P3 — interactions et non-linéarités :** modèle plus flexible dont le réglage est intégralement effectué à l'intérieur des fenêtres d'entraînement.
+
+Les modèles doivent partager les mêmes cibles observées et les mêmes cas. Les transformations, imputations, sélections de variables, calibrations et réglages sont appris uniquement dans les données d'entraînement. Les références naïves ne sont jamais supprimées parce qu'un modèle plus complexe semble plus séduisant.
+
+Les scores doivent être adaptés à la cible : MAE et RMSE pour les erreurs numériques, log-loss ou Brier pour les probabilités, métriques de calibration lorsque les probabilités sont émises. Les différences appariées, l'incertitude et la dépendance entre origines doivent être rapportées. Un score de compétence positif n'a de sens que par rapport à une référence explicitement définie.
+
+## 31.6. Définir les horizons avant l'estimation
+
+Les conventions de travail sont :
+- court terme : 3 à 12 mois ;
+- moyen terme : 1 à 3 ans ;
+- long terme : au-delà de 3 ans.
+
+Les horizons opérationnels H12, H24, H36 et H60 peuvent être utilisés lorsque les données le permettent. Ils ne sont pas automatiquement valides pour toutes les sources. Une coupe transversale isolée ne permet pas de valider un horizon temporel. Un panel de quatre vagues annuelles ne suffit pas à démontrer une prévision H60 individuelle. Une série agrégée mensuelle longue peut autoriser un test H60, mais seulement si les origines, les cibles, les millésimes et la profondeur historique sont disponibles.
+
+Il faut distinguer la durée de l'horizon de la période d'apprentissage. Une prévision à cinq ans peut être évaluée à partir d'une longue histoire mensuelle, mais elle exige plusieurs origines historiques indépendantes et une inférence tenant compte des fenêtres cibles qui se chevauchent.
+
+## 31.7. La comparabilité internationale est une hypothèse
+
+Deux questionnaires qui utilisent les mots « confiance », « situation financière » ou « avenir » ne mesurent pas nécessairement le même construit. La correspondance doit être établie au niveau des items : formulation exacte, langue, traduction, modalités, population, unité, période de rappel, mode de collecte, plan de sondage et méthode de construction.
+
+L'invariance de mesure et le fonctionnement différentiel des items doivent être testés lorsque les instruments et les effectifs le permettent. En cas d'échec ou d'information insuffisante, les analyses nationales doivent être conduites séparément et comparées avec prudence. Il est préférable de conclure que deux mesures ne sont pas directement comparables plutôt que de fabriquer un score commun artificiel.
+
+## 31.8. Le calendrier de disponibilité est une propriété de la variable
+
+Une donnée est caractérisée non seulement par sa valeur et sa période de référence, mais aussi par la date à laquelle elle devient accessible. Une enquête peut mesurer une situation en novembre et ne diffuser ses microdonnées que l'année suivante. Une série macroéconomique peut être publiée avec retard puis révisée. Une donnée administrative peut être disponible dans un millésime différent de sa période de référence.
+
+Pour chaque prédicteur, le protocole enregistre la date de terrain, la période de référence, la date de première publication, la version utilisée, les révisions et la disponibilité à chaque origine. Si ces informations sont inconnues, le prédicteur est exclu d'une revendication de prévision en temps réel. Les données publiées après l'origine ne sont pas rétroactivement considérées comme connues.
+
+## 31.9. Résultats possibles et règles de conclusion
+
+Le protocole doit accepter quatre issues :
+1. **Contribution soutenue :** gain ou association compatible avec les critères préenregistrés, robuste et suffisamment précis.
+2. **Contribution faible ou non pertinente :** effet détectable mais inférieur au seuil d'importance pratique.
+3. **Contribution non soutenue :** résultats nuls, défavorables ou instables dans les conditions testées.
+4. **Résultat indéterminé :** données, puissance, qualité de mesure ou accès insuffisants pour conclure.
+
+Le résultat indéterminé n'est pas un succès. Un résultat négatif n'est pas un échec du programme : il réduit l'espace des mécanismes plausibles et protège contre les affirmations excessives. Le livre doit présenter les quatre issues avec la même rigueur.
+
+## 31.10. Programme de travail prioritaire
+
+La séquence la plus réaliste est la suivante :
+
+1. Finaliser les registres de sources, questionnaires, dictionnaires, plans de sondage, accès et droits.
+2. Cartographier les variables exactes et vérifier les périodes de référence, les codes de non-réponse et les pondérations.
+3. Réaliser une première étude transversale Togo–France, mais estimer d'abord les modèles nationaux séparément.
+4. Vérifier le suivi SRCV post-2020 et le sous-panel EHCVM avant les modèles de transition.
+5. Construire une étude temporelle agrégée à partir de CAMME, avec B0/B1/P1/P2/P3 et un audit des millésimes.
+6. Répliquer les analyses et publier les résultats nuls, négatifs ou instables.
+7. N'assembler le manuscrit complet qu'après vérification des références, des résultats et de la cohérence des chapitres.
+
+## 31.11. Conclusion
+
+La construction scientifique de Psychobusiness ne dépend pas de la quantité de variables psychologiques ajoutées à un modèle, mais de la capacité à démontrer ce qu'elles apportent, dans quelles conditions, pour quelles populations, à quel niveau d'analyse et avec quelle incertitude. Les données transversales, les panels et les séries temporelles répondent à des questions différentes. Leur distinction n'est pas une contrainte administrative : elle détermine la nature même des conclusions possibles.
+
+L'ambition est donc de construire une science empirique cumulative, capable de montrer aussi bien quand les facteurs psychologiques et sociaux améliorent l'explication ou la prévision que lorsqu'ils n'apportent rien de mesurable. C'est cette capacité de réfutation, de réplication et de limitation des conclusions qui pourra progressivement donner une assise scientifique au programme.
