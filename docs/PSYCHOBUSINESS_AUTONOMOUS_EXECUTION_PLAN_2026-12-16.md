@@ -204,3 +204,18 @@ La BCE interdit l'utilisation commerciale des microdonnées CES et toute tentati
 EHCVM Togo 2018/19 et 2021/22 restent des sources potentielles de réplication, mais la présence de deux vagues saisonnières et de grappes communes ne démontre pas le suivi des mêmes ménages entre éditions. L'identifiant de panel et les transitions doivent être authentifiés dans les fichiers et documents techniques. Afrobarometer R10 reste transversal et exploratoire, donc inadéquat pour tester H05 prospectivement.
 
 **Décision :** passer à l'audit des microdonnées CES uniquement après obtention licite des fichiers et vérification des restrictions d'usage. Vérifier identifiants, continuité des répondants, attrition, effectifs de transition, périodes de référence, poids longitudinaux éventuels et fréquence de la cible. Si ces conditions échouent, déclarer la cible non testable dans ce jeu de données. Aucun résultat prédictif n'est revendiqué.
+
+
+## Clôture de la vérification documentaire des hypothèses — 18 décembre 2026
+
+La phase de vérification conceptuelle et bibliographique des hypothèses actuellement recensées est clôturée par la synthèse `docs/PSYCHOBUSINESS_HYPOTHESIS_VERIFICATION_CLOSURE_2026-12-18.md`.
+
+Décisions :
+- H01, H02 et H04 restent des analyses transversales exploratoires, sans prétention causale ou d'originalité.
+- H03 est fusionnée à H02 comme test d'information incrémentale.
+- H05 reste la question centrale de valeur prédictive ajoutée, mais n'est ni testée ni validée.
+- Aucune des propositions PH-09 à PH-96 ne justifie actuellement le statut d'hypothèse originale autonome ; les dix pistes provisoires ont été réaffectées à des modules conditionnels, variables candidates, benchmarks ou règles de méthode.
+- Cette élimination est documentaire/conceptuelle et ne doit jamais être présentée comme réfutation empirique des propositions non testées.
+- Aucun nouvel élargissement du registre n'est autorisé sans construit distinct, indicateur valide, prédiction discriminante, données adaptées et protocole réfutable.
+
+**Ordre de travail :** ne pas engager l'audit technique CES avant la clôture documentaire des hypothèses (désormais accomplie). La prochaine étape est un protocole empirique H05, précédé de la vérification licite de l'accès aux données ; aucune simulation ne pourra remplacer la preuve empirique.
