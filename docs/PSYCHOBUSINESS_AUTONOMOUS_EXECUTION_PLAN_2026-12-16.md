@@ -191,3 +191,16 @@ Le protocole `docs/PSYCHOBUSINESS_FAIR_BENCHMARK_COMPARISON_PROTOCOL_2026-12-17.
 Le contrat logiciel `docs/PSYCHOBUSINESS_SOFTWARE_COMPARISON_ENGINE_CONTRACT_2026-12-17.md` définit les entrées, contrôles bloquants, sorties JSON agrégées, interface CLI cible et tests d'acceptation du futur moteur de comparaison. Il s'agit d'une spécification, non d'une fonctionnalité déclarée implémentée. La prochaine étape de développement est l'inventaire du code réellement présent, puis l'implémentation du contrat de comparabilité et des tests synthétiques, sans dupliquer le script d'audit Togo existant.
 
 Commits : `d74c400` (protocole), `d5b27dc` (registre des comparaisons), `ebacbc7` (contrat logiciel). Aucun résultat empirique ni succès CI n'est revendiqué.
+
+
+## Audit de faisabilité H05 et sélection du CES — 18 décembre 2026
+
+L'audit documentaire est versionné dans `docs/PSYCHOBUSINESS_H05_DATASET_FEASIBILITY_AUDIT_2026-12-18.md`. Il identifie le Consumer Expectations Survey de la BCE comme meilleur candidat actuel à la première phase de faisabilité prospective : les microdonnées sont organisées en modules de fond, mensuel et trimestriel ; l'identifiant individuel A0010 et l'identifiant de vague A0030 permettent le chaînage ; les variables de fond B4020 (horizon de planification), B4050 (attitudes face au risque) et B4100 (confiance généralisée) sont documentées ; Q4011 mesure les demandes de crédit déclarées sur les trois mois précédents dans le module trimestriel.
+
+Cette conclusion est une faisabilité documentaire, non une validation empirique. Le protocole candidat consiste à tester si les items psychosociaux de fond améliorent la prédiction d'une demande de crédit ultérieure au-delà d'un benchmark économique comprenant ressources, emploi, dette/liquidité, comportement antérieur et contexte. Les items restent séparés ; aucun score latent n'est présumé valide. La demande de crédit est un comportement autodéclaré, pas une preuve d'obtention de prêt ou de bien-être.
+
+La BCE interdit l'utilisation commerciale des microdonnées CES et toute tentative de désanonymisation. Toute diffusion commerciale de résultats dérivés dans un logiciel ou livre payant nécessite une clarification/autorisation écrite préalable ; aucune microdonnée ne doit être ajoutée au dépôt.
+
+EHCVM Togo 2018/19 et 2021/22 restent des sources potentielles de réplication, mais la présence de deux vagues saisonnières et de grappes communes ne démontre pas le suivi des mêmes ménages entre éditions. L'identifiant de panel et les transitions doivent être authentifiés dans les fichiers et documents techniques. Afrobarometer R10 reste transversal et exploratoire, donc inadéquat pour tester H05 prospectivement.
+
+**Décision :** passer à l'audit des microdonnées CES uniquement après obtention licite des fichiers et vérification des restrictions d'usage. Vérifier identifiants, continuité des répondants, attrition, effectifs de transition, périodes de référence, poids longitudinaux éventuels et fréquence de la cible. Si ces conditions échouent, déclarer la cible non testable dans ce jeu de données. Aucun résultat prédictif n'est revendiqué.
