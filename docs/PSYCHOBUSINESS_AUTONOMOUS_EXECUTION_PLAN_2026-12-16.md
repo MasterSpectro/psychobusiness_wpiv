@@ -281,3 +281,16 @@ La règle de sélection est liée à la question, à l'unité, au plan de donné
 Pour H05, l'inférence principale reste prédictive : comparer sur les mêmes observations et origines temporelles le benchmark économique/démographique et le modèle augmenté, avec différences appariées de log loss/Brier, calibration et incertitude, sous validation temporelle/groupée sans fuite. Les méthodes bayésiennes, bootstrap et de sensibilité sont candidates en analyses complémentaires, après franchissement des portes G0.1–G0.7 et vérification des droits d'accès. Les méthodes causales ne sont pas substituées à cette question prédictive.
 
 Ce lot est documentaire : aucune microdonnée, aucun code PPM, aucune analyse empirique ou analyse confirmatoire WPIV/CES n'a été modifié. Aucun résultat de validation ni aucune nouveauté statistique n'est revendiqué.
+
+
+## Protocole — dynamiques collectives, événements rares, ruptures et prévisions réflexives — 19 décembre 2026
+
+Le protocole dédié est consigné dans `docs/PSYCHOBUSINESS_COLLECTIVE_DYNAMICS_RARE_EVENTS_REFLEXIVE_FORECASTS_2026-12-19.md`. Il distingue quatre modules qui ne doivent pas être fusionnés prématurément : (A) interactions sociales/réseaux/diffusion ; (B) événements rares, atypie et queues de distribution ; (C) ruptures et changements de régime ; (D) prévisions réflexives et rétroaction de la diffusion sur les comportements.
+
+Le cadrage élimine plusieurs confusions : similarité entre pairs ≠ influence ; atypie ≠ pouvoir d'influence ; détection statistique d'une rupture ≠ explication historique ; prévision connue par la population ≠ déviation automatique du modèle. Il formalise les données minimales, les problèmes d'identification (notamment réflexion de Manski et endogénéité des réseaux), les méthodes candidates, les métriques et les critères de réduction/abandon des modules.
+
+Pour les prévisions réflexives, il propose un double registre : prévision scellée et horodatée avant diffusion, puis version diffusée, exposition/réception, décisions et résultat observé. La prévision scellée permet d'évaluer ce qui était annoncé avant exposition, mais ne fournit pas le contrefactuel sans diffusion ; celui-ci nécessite un groupe de comparaison ou un dessin causal crédible.
+
+Conséquences : H05/CES ne valide pas les réseaux ni la réflexivité en l'absence de mesures correspondantes ; Afrobarometer R10 reste transversal/exploratoire ; EHCVM exige l'authentification du panel ; le PPM V2 inspecté n'est pas un moteur multi-unités ou réseau. Aucun module n'est ajouté au code à ce stade.
+
+Ce lot est documentaire et ciblé. Aucune microdonnée, aucun code PPM, aucune analyse empirique ni analyse confirmatoire WPIV/CES n'a été modifié. Les références citées identifient des travaux antérieurs et ne fondent aucune revendication d'originalité.
