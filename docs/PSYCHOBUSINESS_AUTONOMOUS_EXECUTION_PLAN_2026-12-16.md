@@ -241,3 +241,14 @@ Décision : économie comportementale, psychologie économique, apprentissage so
 Le positionnement prudent reste celui d'un programme de recherche interdisciplinaire en construction. L'éventuelle contribution originale devra être définie après un test comparatif prospectif H05, une validation hors échantillon et une réplication indépendante. Cette revue est ciblée, non systématique ; les références dont seul le résumé/métadonnée a été examiné ne sont pas présentées comme lecture intégrale.
 
 Aucun code, aucune microdonnée et aucune analyse confirmatoire WPIV/CES n'ont été modifiés. Aucun test logiciel n'est revendiqué pour ce lot documentaire. La revue scientifique externe demeure requise.
+
+
+## Audit d'originalité du PPM V2 — 19 décembre 2026
+
+Rapport : `docs/PSYCHOBUSINESS_PPM_ORIGINALITY_AUDIT_2026-12-19.md`. L'inspection croisée des PR #54–#58, du code `multivariate_engine.py` et du comparateur temporel établit une conclusion négative importante : aucune nouveauté algorithmique propre au PPM V2 n'est démontrée. Ridge, group lasso multi-sorties, sélection de variables, validation temporelle imbriquée et propagation Monte-Carlo conditionnelle sont des méthodes/outils existants. Les propriétés mathématiques de #55 établissent la cohérence de l'estimateur sous hypothèses, non une nouvelle méthode.
+
+Limite d'architecture : `PanelRow` et le comparateur imposent une séquence de temps strictement croissants et uniques ; le moteur inspecté n'est donc pas un panel multi-unités ni un modèle multiniveau. Le group lasso partage le support des prédicteurs mais ne modélise pas la covariance résiduelle et n'identifie pas de facteur latent commun. Les noms de variables psychologiques dans les DGP ne constituent pas une validation de construits réels.
+
+Vérification CI des commits existants : PR #55 (run 50047853528) succès ; PR #56 (runs 50048435245 et 50048435270) succès ; PR #58 (runs 50053494161 et 50053494194) succès. Ces workflows couvrent tests logiciels et simulations synthétiques, pas validation empirique. PR #54 et #57 n'ont pas retourné de workflow associé à leur tête lors de cette vérification. Aucun nouveau test logiciel n'a été exécuté par ce lot documentaire.
+
+Décision de suite : fixer d'abord l'unité et l'estimand (série agrégée, panel ménage/individu, panel entreprise ou multi-niveau), puis choisir des benchmarks pertinents, vérifier les construits et tester H05 sur données autorisées. L'audit CES reste documentaire et la restriction non commerciale nécessite clarification écrite avant usage des résultats dérivés dans un produit payant. Aucune microdonnée, aucune analyse confirmatoire WPIV/CES et aucun code PPM n'ont été modifiés.
