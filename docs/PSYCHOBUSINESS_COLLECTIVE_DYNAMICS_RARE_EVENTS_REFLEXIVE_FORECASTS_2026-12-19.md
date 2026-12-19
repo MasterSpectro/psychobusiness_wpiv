@@ -230,8 +230,8 @@ Cette bibliographie est ciblée, non systématique. Elle sert à identifier des 
 - Goodwin, P. & Wright, G. (2010). “The Limits of Forecasting Methods in Anticipating Rare Events.” *Technological Forecasting and Social Change*, 77(3), 355–368. https://doi.org/10.1016/j.techfore.2009.10.008
 - Clements, M. P. & Hendry, D. F. (2006). “Forecasting with Breaks.” *Handbook of Economic Forecasting*, 1, 605–657. https://doi.org/10.1016/S1574-0706(05)01012-8
 - Castle, J. L., Clements, M. P. & Hendry, D. F. (2016). “An Overview of Forecasting Facing Breaks.” *Journal of Business Cycle Research*, 12, 3–23. https://doi.org/10.1007/s41549-016-0005-2
-- Grunberg, E. & Modigliani, F. (1993 [1954]). “The Predictability of Social Events.” In *The Political Economy of Growth*. (Référence historique à vérifier dans une édition bibliographique avant citation finale.)
-- Buck, R. C. (2022). “Reflexive Predictions.” *Philosophy of Science*. https://doi.org/10.1017/psa.2021.30
+- Grünberg, E. & Modigliani, F. (1954). “The Predictability of Social Events.” *Journal of Political Economy*, 62. (Référence signalée dans la bibliographie de Buck ; compléter les pages à partir de la notice éditoriale avant publication.)
+- Buck, R. C. (1963). “Reflexive Predictions.” *Philosophy of Science*, 30(4), 359–369. https://doi.org/10.1086/287955
 - “Self-fulfilling Prophecy in Practical and Automated Prediction” (2022). *Ethical Theory and Moral Practice*. https://doi.org/10.1007/s10677-022-10359-9
 
 ## 10. Conclusion
