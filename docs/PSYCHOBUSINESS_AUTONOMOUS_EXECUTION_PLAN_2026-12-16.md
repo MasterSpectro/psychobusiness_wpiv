@@ -261,3 +261,12 @@ Spécification : `docs/PSYCHOBUSINESS_H05_UNIT_AND_ESTIMAND_CONTRACT_2026-12-19.
 Le document traite explicitement l'ambiguïté entre identifiant de répondant et résultat déclaré au niveau du ménage, les dates de référence, l'attrition, les poids, les restrictions BCE, les benchmarks binaires, la calibration et les portes G0.1–G0.7. Le moteur PPM V2 actuel n'est pas réutilisé tel quel : il ne prend pas en charge un panel multi-unités ni une cible binaire. Un module séparé ne sera développé qu'après admissibilité des données et clarification écrite des usages permis.
 
 Aucune microdonnée n'a été accédée ni téléversée ; aucun code, aucun test logiciel ni aucune analyse confirmatoire WPIV/CES n'a été modifié. Ce lot est une spécification, non une validation empirique.
+
+
+## Standard de reporting — tailles d'effet et IC — 19 décembre 2026
+
+Document : `docs/PSYCHOBUSINESS_EFFECT_SIZE_AND_CI_REPORTING_STANDARD_2026-12-19.md`. Décision méthodologique proposée : placer les tailles d'effet et leurs intervalles de confiance (généralement 95 %) au premier plan, plutôt que d'utiliser la valeur p comme filtre de vérité ou critère principal. Les valeurs p peuvent rester complémentaires ; elles ne quantifient ni l'ampleur ni l'importance pratique d'un résultat.
+
+Le standard exige de rapporter l'estimand, l'unité, l'effet dans une échelle interprétable, l'IC et sa méthode, l'effectif analysé, les données manquantes, les ajustements/pondérations, les diagnostics et la pertinence substantielle. Il distingue les IC de paramètres, les IC de performance moyenne et les intervalles de prédiction. Il prévoit des tailles d'effet adaptées aux variables continues, binaires, ordinales et aux interactions ; pour les comparaisons prédictives, il privilégie les différences appariées de scores hors échantillon (Brier/log loss, notamment) avec une incertitude calculée en respectant dépendance temporelle, grappes et plan d'enquête.
+
+La règle interdit d'interpréter mécaniquement l'exclusion ou l'inclusion de zéro, demande de préspécifier les seuils d'intérêt et les analyses principales, et de traiter la multiplicité. Elle ne transforme pas des IC étroits en preuve de validité de mesure ou de causalité. H05 reste soumis aux portes G0.1–G0.7 ; aucune microdonnée, analyse empirique ou analyse confirmatoire WPIV/CES n'a été touchée par ce lot documentaire.
