@@ -252,3 +252,12 @@ Limite d'architecture : `PanelRow` et le comparateur imposent une séquence de t
 Vérification CI des commits existants : PR #55 (run 50047853528) succès ; PR #56 (runs 50048435245 et 50048435270) succès ; PR #58 (runs 50053494161 et 50053494194) succès. Ces workflows couvrent tests logiciels et simulations synthétiques, pas validation empirique. PR #54 et #57 n'ont pas retourné de workflow associé à leur tête lors de cette vérification. Aucun nouveau test logiciel n'a été exécuté par ce lot documentaire.
 
 Décision de suite : fixer d'abord l'unité et l'estimand (série agrégée, panel ménage/individu, panel entreprise ou multi-niveau), puis choisir des benchmarks pertinents, vérifier les construits et tester H05 sur données autorisées. L'audit CES reste documentaire et la restriction non commerciale nécessite clarification écrite avant usage des résultats dérivés dans un produit payant. Aucune microdonnée, aucune analyse confirmatoire WPIV/CES et aucun code PPM n'ont été modifiés.
+
+
+## Contrat G0 — unité d'analyse et estimand H05 — 19 décembre 2026
+
+Spécification : `docs/PSYCHOBUSINESS_H05_UNIT_AND_ESTIMAND_CONTRACT_2026-12-19.md`. Décision méthodologique : séparer le prototype de prévision d'une séquence agrégée du moteur nécessaire à une prévision d'événement individuel/ménage. L'estimand H05 candidat est une probabilité de demande de crédit autodéclarée à la vague trimestrielle suivante, conditionnelle aux informations disponibles à l'origine, uniquement si l'identifiant CES suit réellement la même unité et si les fenêtres de référence ne se chevauchent pas.
+
+Le document traite explicitement l'ambiguïté entre identifiant de répondant et résultat déclaré au niveau du ménage, les dates de référence, l'attrition, les poids, les restrictions BCE, les benchmarks binaires, la calibration et les portes G0.1–G0.7. Le moteur PPM V2 actuel n'est pas réutilisé tel quel : il ne prend pas en charge un panel multi-unités ni une cible binaire. Un module séparé ne sera développé qu'après admissibilité des données et clarification écrite des usages permis.
+
+Aucune microdonnée n'a été accédée ni téléversée ; aucun code, aucun test logiciel ni aucune analyse confirmatoire WPIV/CES n'a été modifié. Ce lot est une spécification, non une validation empirique.
