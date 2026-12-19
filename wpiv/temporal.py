@@ -18,8 +18,13 @@ def _as_date(value: Any, field: str) -> date:
         return value.date()
     if isinstance(value, date):
         return value
+    raw = str(value).strip()
     try:
-        return date.fromisoformat(str(value)[:10])
+        if len(raw) == 10:
+            return date.fromisoformat(raw)
+        # Accept full ISO-8601 datetimes, but never silently truncate arbitrary
+        # suffixes after a valid date (which could conceal malformed metadata).
+        return datetime.fromisoformat(raw.replace("Z", "+00:00")).date()
     except (TypeError, ValueError):
         raise TemporalLeakageError(f"invalid ISO date for {field}: {value!r}")
 
