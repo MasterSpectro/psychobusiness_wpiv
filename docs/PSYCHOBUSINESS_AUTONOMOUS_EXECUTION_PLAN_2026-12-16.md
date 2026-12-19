@@ -219,3 +219,14 @@ Décisions :
 - Aucun nouvel élargissement du registre n'est autorisé sans construit distinct, indicateur valide, prédiction discriminante, données adaptées et protocole réfutable.
 
 **Ordre de travail :** ne pas engager l'audit technique CES avant la clôture documentaire des hypothèses (désormais accomplie). La prochaine étape est un protocole empirique H05, précédé de la vérification licite de l'accès aux données ; aucune simulation ne pourra remplacer la preuve empirique.
+
+
+## Intégration de la dimension historique, socio-économique et culturelle — 19 décembre 2026
+
+Le cadre dédié est versionné dans `docs/PSYCHOBUSINESS_HISTORICAL_SOCIOECONOMIC_CULTURAL_DYNAMICS_2026-12-19.md`. Il organise les trajectoires historiques, les structures socio-économiques, les normes et pratiques culturelles, les mécanismes psychologiques, les comportements observés et les transformations collectives. Il distingue transmission, persistance, adaptation, rétroaction institutionnelle, chocs, ruptures et hétérogénéité.
+
+Cette extension est un cadre de recherche et de mesure, non une nouvelle hypothèse fondamentale ni une preuve d'originalité. Les littératures de l'histoire économique, de la transmission culturelle et du changement institutionnel montrent que ces mécanismes sont déjà étudiés. Les comparaisons doivent tenir compte de la comparabilité temporelle, de l'invariance des mesures, des niveaux d'observation, de l'endogénéité et du problème âge-période-cohorte.
+
+Le PPM devra comparer les blocs historiques/culturels à un benchmark économique et démographique sur une information disponible à la date de prédiction, avec validation temporelle, évaluation par sous-groupe et réplication indépendante. Les données transversales répétées ne seront pas qualifiées de panel individuel. Le CES peut éclairer des séquences prospectives limitées mais ne suffit pas à mesurer une évolution culturelle intergénérationnelle de longue durée. Afrobarometer R10 demeure transversal/exploratoire ; le suivi interédition EHCVM reste à authentifier.
+
+Aucun code PPM ni aucune analyse confirmatoire WPIV/CES n'a été modifié dans ce lot. Aucune microdonnée n'a été consultée ou téléversée. Aucun test logiciel n'est revendiqué pour ce changement documentaire. La prochaine étape est l'inventaire des documents et registres existants pour éviter les doublons, puis une matrice bibliographique et un dictionnaire de mesures avec provenance, temporalité et niveau d'observation.
