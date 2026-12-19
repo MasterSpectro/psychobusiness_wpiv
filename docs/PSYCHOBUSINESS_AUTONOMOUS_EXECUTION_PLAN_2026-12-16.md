@@ -230,3 +230,14 @@ Cette extension est un cadre de recherche et de mesure, non une nouvelle hypoth�
 Le PPM devra comparer les blocs historiques/culturels à un benchmark économique et démographique sur une information disponible à la date de prédiction, avec validation temporelle, évaluation par sous-groupe et réplication indépendante. Les données transversales répétées ne seront pas qualifiées de panel individuel. Le CES peut éclairer des séquences prospectives limitées mais ne suffit pas à mesurer une évolution culturelle intergénérationnelle de longue durée. Afrobarometer R10 demeure transversal/exploratoire ; le suivi interédition EHCVM reste à authentifier.
 
 Aucun code PPM ni aucune analyse confirmatoire WPIV/CES n'a été modifié dans ce lot. Aucune microdonnée n'a été consultée ou téléversée. Aucun test logiciel n'est revendiqué pour ce changement documentaire. La prochaine étape est l'inventaire des documents et registres existants pour éviter les doublons, puis une matrice bibliographique et un dictionnaire de mesures avec provenance, temporalité et niveau d'observation.
+
+
+## Élimination des chevauchements théoriques — 19 décembre 2026
+
+La cartographie critique des disciplines voisines et les prétentions éliminées sont consignées dans `docs/PSYCHOBUSINESS_THEORY_OVERLAP_ELIMINATION_2026-12-19.md`. Elle s'appuie sur les travaux déjà versionnés dans PR #60 et #61 : elle ne rouvre pas les hypothèses H01–H05, ne crée pas de nouvelle hypothèse fondamentale et ne duplique pas le cadre historique/culturel.
+
+Décision : économie comportementale, psychologie économique, apprentissage social, transmission culturelle, histoire économique, sociologie économique, économétrie, psychométrie et systèmes complexes sont traités comme des littératures et méthodes établies à emprunter. Sont éliminées les prétentions selon lesquelles leur simple assemblage créerait une discipline nouvelle, le PPM serait déterministement prédictif, les variables psychosociales amélioreraient nécessairement les modèles, une prédiction établirait la causalité ou une simulation validerait une théorie.
+
+Le positionnement prudent reste celui d'un programme de recherche interdisciplinaire en construction. L'éventuelle contribution originale devra être définie après un test comparatif prospectif H05, une validation hors échantillon et une réplication indépendante. Cette revue est ciblée, non systématique ; les références dont seul le résumé/métadonnée a été examiné ne sont pas présentées comme lecture intégrale.
+
+Aucun code, aucune microdonnée et aucune analyse confirmatoire WPIV/CES n'ont été modifiés. Aucun test logiciel n'est revendiqué pour ce lot documentaire. La revue scientifique externe demeure requise.
