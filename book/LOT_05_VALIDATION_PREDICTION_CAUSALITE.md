@@ -5,6 +5,19 @@
 
 ## Chapitre 21 — Comparer les prévisions aux références économiques
 
+### Développement pédagogique — comprendre le mécanisme
+
+Une comparaison équitable impose que les modèles utilisent la même cible, les mêmes observations, les mêmes origines de prévision et des budgets de réglage comparables. Il faut inclure des références simples et compétitives. Le modèle le plus complexe n'est pas automatiquement le meilleur.
+
+### Exemple concret
+
+Pour prévoir une anticipation de dépense, comparons d'abord la dernière valeur connue, une moyenne historique et un modèle économique avec revenu, emploi et prix. Ensuite, ajoutons les perceptions et l'incertitude. Si l'ajout ne réduit pas l'erreur hors échantillon de façon stable, la complexité supplémentaire n'est pas justifiée.
+
+### Ce que cet exemple ne prouve pas
+
+Un modèle Psychobusiness doit gagner contre des concurrents sérieux, pas seulement produire des coefficients intéressants.
+
+
 ### 21.1. Une revendication prédictive doit être comparative
 
 Un modèle ne prédit pas utilement parce qu'il produit une valeur future. Il prédit utilement s'il fait mieux que des méthodes concurrentes, sur des données qui n'ont pas servi à le construire, selon des métriques définies à l'avance.
@@ -47,6 +60,19 @@ Psychobusiness ne doit pas revendiquer une performance macroéconomique à parti
 
 ## Chapitre 22 — Prévoir hors échantillon sans fuite d'information
 
+### Développement pédagogique — comprendre le mécanisme
+
+Un test temporel simule la situation réelle : à une date donnée, seules les informations déjà disponibles peuvent être utilisées pour prévoir la suite. La fuite d'information survient lorsqu'une variable, une transformation ou une décision de modèle utilise indirectement des données futures.
+
+### Exemple concret
+
+Pour prévoir les anticipations de juin à partir de mai, il serait incorrect d'utiliser une variable publiée en juillet, même si elle décrit économiquement le mois de mai. Le modèle réel de mai ne pouvait pas connaître cette publication. Il faut donc conserver la date de disponibilité, pas seulement la période à laquelle la variable se rapporte.
+
+### Ce que cet exemple ne prouve pas
+
+Une prévision rétrospective doit respecter l'information qui était réellement accessible à l'époque.
+
+
 ### 22.1. Le principe du holdout temporel
 
 Dans un holdout temporel, le modèle est entraîné sur une période passée et évalué sur une période future. Toutes les étapes de préparation — sélection des variables, imputation, standardisation, réglage des hyperparamètres et choix du modèle — doivent être réalisées sans consulter les résultats du test.
@@ -85,6 +111,19 @@ Ce résultat constitue une preuve de transport géographique interne au disposit
 
 ## Chapitre 23 — Réplications indépendantes et validation externe
 
+### Développement pédagogique — comprendre le mécanisme
+
+Une validation externe teste le modèle dans un environnement qui diffère réellement de celui où il a été construit. Une autre enquête peut utiliser des questions, des populations ou des calendriers différents. Il faut donc comparer les concepts, pas seulement les noms de variables.
+
+### Exemple concret
+
+Un modèle d'anticipations entraîné sur CES peut être confronté à la Survey of Consumer Expectations de la Federal Reserve de New York. Si les questions et les populations diffèrent, le test doit être décrit comme un pont externe partiel, et non comme une réplication identique.
+
+### Ce que cet exemple ne prouve pas
+
+La validation externe porte aussi sur la comparabilité des mesures et la définition des résultats.
+
+
 ### 23.1. Les degrés de réplication
 
 Une répétition d'analyse sur le même échantillon avec une autre formule constitue une sensibilité interne. Une nouvelle vague de la même enquête constitue une réplication temporelle, mais peut conserver une partie des mêmes répondants, instruments et biais. Un pays laissé de côté teste le transport géographique au sein du dispositif. Une enquête indépendante ou une collecte nouvelle offre une validation externe plus forte.
@@ -112,6 +151,19 @@ Une association qui se répète dans deux enquêtes augmente la plausibilité d'
 Il faut donc publier les convergences et les divergences, et ne pas agréger les coefficients comme s'ils provenaient d'un protocole identique.
 
 ## Chapitre 24 — Expériences et stratégies d'identification causale
+
+### Développement pédagogique — comprendre le mécanisme
+
+Pour établir un effet causal, il faut identifier une variation du facteur étudié qui ne soit pas confondue avec d'autres changements. Une expérience d'information peut être utile si l'assignation est éthique, transparente et suffisamment contrôlée. Les effets doivent être mesurés sur des comportements ou résultats définis.
+
+### Exemple concret
+
+Des ménages sont répartis aléatoirement entre deux groupes. Le premier reçoit une fiche expliquant l'inflation et les taux d'intérêt ; le second reçoit une information neutre de longueur comparable. On mesure ensuite leur compréhension et leurs choix déclarés ou observés. La différence entre groupes peut estimer l'effet de l'information, sous réserve du respect du protocole.
+
+### Ce que cet exemple ne prouve pas
+
+Un changement de réponse après information ne prouve pas automatiquement un changement durable de comportement.
+
 
 ### 24.1. Pourquoi les associations ne suffisent pas
 
@@ -147,6 +199,19 @@ Les réponses d'enquête doivent, lorsque c'est possible, être reliées à des 
 Les anticipations et les comportements sont deux objets distincts. Une personne peut déclarer vouloir épargner sans pouvoir le faire ; l'écart entre intention et réalisation est lui-même une question de recherche.
 
 ## Chapitre 25 — Critères de succès, critères d'échec et statut scientifique
+
+### Développement pédagogique — comprendre le mécanisme
+
+Un programme scientifique progresse lorsqu'il définit à l'avance ce qui compterait comme un succès, un échec ou un résultat indéterminé. Les critères peuvent porter sur la validité des mesures, la reproductibilité, la calibration, la valeur prédictive ajoutée et la généralisation. Il faut éviter de modifier le critère après avoir vu les résultats.
+
+### Exemple concret
+
+Avant un test, l'équipe décide qu'un modèle ne sera considéré comme amélioré que si son score prédictif dépasse un benchmark défini, avec un gain d'une ampleur jugée utile et stable dans plusieurs origines temporelles. Si le gain disparaît dans les tests, le critère n'est pas atteint.
+
+### Ce que cet exemple ne prouve pas
+
+Le statut scientifique doit être révisable ; il ne se décrète pas par l'ambition ou le nombre de chapitres.
+
 
 ### 25.1. Une discipline se construit par cumul de preuves
 
