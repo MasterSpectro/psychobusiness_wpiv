@@ -8,9 +8,15 @@ Sous-titre : **Fondements théoriques, méthodes empiriques et programme de vali
 
 ## Positionnement scientifique
 
-L'ouvrage présente Psychobusiness comme un programme interdisciplinaire de recherche empirique en construction. Il étudie les relations entre connaissances économiques et financières, croyances, perceptions, attitudes, confiance, incertitude subjective, anticipations, comportements et résultats économiques, en tenant compte des ressources, des institutions et des contraintes matérielles.
+L'ouvrage présente Psychobusiness comme un programme interdisciplinaire de recherche empirique en construction. Sa définition de référence porte sur les relations entre perceptions, croyances, connaissances, confiance, incertitude, anticipations et interactions sociales des agents économiques, en lien avec leurs ressources, contraintes et institutions, et leurs décisions ou résultats économiques observables. Le noyau empirique initial porte sur les anticipations des ménages dans des enquêtes répétées, notamment la CES ; les dynamiques collectives, historiques et institutionnelles constituent des extensions à tester séparément.
 
 Le livre ne présuppose ni un construit psychologique général, ni une typologie universelle, ni un indice global. Il expose les propositions testables, les méthodes, les résultats disponibles et les limites. Il distingue systématiquement théorie, mesure, association, prédiction, causalité et utilité.
+
+## Définition de référence et périmètre empirique
+
+Psychobusiness est un programme interdisciplinaire de recherche empirique qui étudie comment les perceptions, croyances, connaissances, confiance, incertitude, anticipations et interactions sociales des agents économiques, en relation avec leurs ressources, contraintes et institutions, sont associées à leurs décisions et aux résultats économiques observables. Il construit et évalue des mesures et des modèles descriptifs, explicatifs ou prédictifs, en les comparant aux références économiques pertinentes et en délimitant leur validité selon les populations, périodes et contextes étudiés.
+
+Le noyau initial est volontairement plus étroit : distributions d'anticipations économiques des ménages, incertitude subjective, désaccord entre répondants et information contextuelle mesurée dans les enquêtes répétées. Une anticipation déclarée ne doit pas être confondue avec un comportement réalisé. Les projections historiques sur plusieurs décennies ou siècles restent des scénarios conditionnels et non une capacité prédictive démontrée.
 
 ## Publics visés
 
@@ -50,7 +56,8 @@ Chaque chapitre doit comporter, selon son objet :
 - les résultats documentés, y compris nuls ou défavorables ;
 - les limites, incertitudes et explications alternatives ;
 - les implications et questions ouvertes ;
-- des références dont le niveau de vérification est déclaré.
+- des références dont le niveau de vérification est déclaré ;
+- une explication progressive et au moins un exemple concret compréhensible, avec une indication explicite de ce que l'exemple ne démontre pas.
 
 ## Portes de validation avant publication
 
