@@ -24,9 +24,13 @@ Ce dossier accueille l'ouvrage de synthèse du programme de recherche Psychobusi
 - `references/` : registres de vérification bibliographique.
 - `FINAL_PUBLICATION_CHECKLIST.md` : conditions de publication.
 
-## État éditorial au 17 décembre 2026
+## Concordance scientifique et enrichissement pédagogique
 
-Le manuscrit de travail comprend six parties, trente chapitres, deux annexes et environ 18 000 mots. L'audit structurel antérieur a réussi, mais il ne certifie ni la validité scientifique, ni l'exactitude de chaque chiffre, ni les droits de publication.
+`../docs/PSYCHOBUSINESS_MANUSCRIPT_ARCHITECTURE_H1_H6_CONCORDANCE_2026-12-21.md` fixe la définition de référence, distingue le noyau empirique CES des extensions et relie les trente chapitres aux hypothèses H1–H6. Les six lots ont été enrichis par une explication pédagogique, un exemple concret et une limite d'interprétation pour chacun des trente chapitres. Les lots restent les sources canoniques ; le manuscrit complet doit être régénéré par le script d'assemblage.
+
+## État éditorial au 21 décembre 2026
+
+Le manuscrit de travail comprend six parties, trente chapitres, deux annexes et environ 20 000 mots avant enrichissement pédagogique. L'audit structurel antérieur a réussi, mais il ne certifie ni la validité scientifique, ni l'exactitude de chaque chiffre, ni les droits de publication.
 
 Les résultats empiriques doivent conserver leur statut réel :
 - les hypothèses confirmatoires WPIV françaises H1 et H2 ne sont pas soutenues dans la spécification pondérée gelée ;
