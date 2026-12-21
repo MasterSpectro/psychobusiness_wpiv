@@ -373,6 +373,18 @@ Psychobusiness ne sera crédible que si le programme accepte trois issues : conf
 
 Le succès du programme ne se mesurera pas au nombre de coefficients significatifs, mais à sa capacité à produire des connaissances cumulatives, reproductibles, utiles et correctement limitées.
 
+
+
+
+## Références de base à vérifier et compléter dans la bibliographie finale
+
+- Kahneman, D., & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. *Econometrica*, 47(2), 263–291.
+- Manski, C. F. (2004). Measuring Expectations. *Econometrica*, 72(5), 1329–1376.
+- Shannon, C. E. (1948). A Mathematical Theory of Communication. *Bell System Technical Journal*, 27, 379–423, 623–656.
+- Le Roux, B., & Rouanet, H. (2010). *Multiple Correspondence Analysis*. SAGE.
+- Greenacre, M. (2017). *Correspondence Analysis in Practice* (3rd ed.). CRC Press.
+- Les documents et dictionnaires officiels de la BCE relatifs à la Consumer Expectations Survey devront être cités avec leur version et leur date exactes dans les chapitres empiriques.
+
 ## Références de base à vérifier et compléter dans la bibliographie finale
 
 - Kahneman, D., & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. *Econometrica*, 47(2), 263–291.
