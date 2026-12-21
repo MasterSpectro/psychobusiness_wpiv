@@ -4,19 +4,19 @@
 
 **Auteur : Tété Etonam Kondo (T.E. KONDO)**
 
-**Manuscrit de travail — consolidation des six lots**
+**Manuscrit de travail — version pédagogique enrichie, 21 décembre 2026**
 
 ## Résumé
 
-Psychobusiness est proposé comme un programme de recherche empirique interdisciplinaire consacré aux relations entre perceptions économiques, croyances, connaissances financières, confiance, incertitude subjective et anticipations. L'ouvrage construit un cadre conceptuel modulaire, définit des règles de mesure et examine des données d'enquête, notamment l'ECB Consumer Expectations Survey et, à titre de pont externe partiel, la New York Fed Survey of Consumer Expectations.
+Psychobusiness est un programme interdisciplinaire de recherche empirique qui étudie comment les perceptions, croyances, connaissances, confiance, incertitude, anticipations et interactions sociales des agents économiques, en relation avec leurs ressources, contraintes et institutions, sont associées à leurs décisions et aux résultats économiques observables. Le noyau empirique initial porte sur les anticipations économiques des ménages mesurées dans des enquêtes répétées, notamment l'ECB Consumer Expectations Survey (CES). Il examine si les distributions d'anticipations, l'incertitude subjective, le désaccord et les informations contextuelles apportent une information descriptive ou prédictive supplémentaire par rapport à des références économiques et démographiques.
 
-Les résultats actuels soutiennent deux relations canoniques interblocs reproductibles sur trois vagues CES et une valeur prédictive partielle de certaines caractéristiques Background pour des anticipations Monthly. Ils ne soutiennent pas les deux hypothèses WPIV confirmatoires françaises dans la spécification pondérée gelée, ne démontrent pas de gain prédictif matériel du modèle WPIV M3 et n'établissent aucun effet causal. Les mesures de connaissance financière et de confiance ne justifient pas encore un score latent global. L'ouvrage défend ainsi une architecture testable et réfutable, tout en séparant clairement les résultats soutenus, les résultats exploratoires et les hypothèses non confirmées.
+Les résultats disponibles sont circonscrits à des protocoles précis : certaines structures et relations entre blocs de réponses CES sont descriptivement reproductibles ; les deux hypothèses confirmatoires françaises WPIV ne sont pas soutenues dans la spécification pondérée gelée ; le modèle WPIV M3 n'a pas démontré de gain prédictif matériel sur M0 dans le test rapporté ; aucun effet causal général n'est établi. Les anticipations déclarées ne sont pas assimilées aux dépenses réalisées. Les dynamiques collectives, historiques et institutionnelles, les réseaux et les horizons de plusieurs décennies ou siècles sont des extensions théoriques à tester séparément, non des capacités prédictives déjà démontrées.
 
 **Mots-clés :** anticipations économiques, croyances, incertitude subjective, enquêtes, psychométrie, analyse multivariée, prévision, validation externe, causalité.
 
 ## Positionnement scientifique
 
-Ce manuscrit ne prétend pas qu'une discipline universelle ou une théorie causale appelée Psychobusiness est déjà validée. Il expose un programme de recherche en construction, ses résultats reproductibles, ses limites, ses conditions de réfutation et les expériences nécessaires à une validation indépendante.
+Ce manuscrit présente Psychobusiness comme un programme de recherche en construction. Il distingue les connaissances déjà établies dans les disciplines voisines, le noyau empirique initial, les résultats observés et les extensions théoriques à tester. Il ne revendique ni une théorie universelle validée, ni un score global, ni une capacité prédictive sur plusieurs siècles.
 
 ---
 
@@ -60,9 +60,7 @@ Ce manuscrit ne prétend pas qu'une discipline universelle ou une théorie causa
 
 ## Note éditoriale
 
-Ce document consolide les six lots de rédaction. Il demeure un manuscrit de travail soumis à relecture scientifique, vérification bibliographique, contrôle des droits d'utilisation des sources et édition finale. Les résultats sont présentés selon leur niveau de preuve ; les associations ne sont pas assimilées à des effets causaux.
-
----
+Cette version enrichit chacun des trente chapitres par une explication pédagogique, un exemple concret et une limite d'interprétation. Les exemples sont illustratifs ; ils ne constituent pas des résultats empiriques locaux. Le manuscrit demeure soumis à revue scientifique indépendante, vérification des chiffres et références, contrôle des droits d'utilisation des sources et édition finale.
 
 # Partie I — Fonder le champ Psychobusiness
 
@@ -70,6 +68,8 @@ Ce document consolide les six lots de rédaction. Il demeure un manuscrit de tra
 **Auteur : Tété Etonam Kondo**
 
 ## Chapitre 1 — Pourquoi étudier ensemble psychologie et économie ?
+
+
 
 ### 1.1. L'économie est aussi une science des représentations
 
@@ -150,11 +150,30 @@ Pour chaque étude, il faudra identifier au moins quatre éléments :
 
 Une enquête transversale peut documenter une association, mais ne permet généralement pas d'établir le sens causal. Un panel permet d'étudier les évolutions au sein des personnes, sans éliminer automatiquement les facteurs de confusion variant dans le temps. Une expérience peut renforcer l'identification causale, à condition que le traitement, l'assignation et les résultats soient correctement définis.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Une même variation économique ne produit pas nécessairement une même réaction. Pour comprendre une décision, il faut examiner simultanément les ressources disponibles, l'information reçue, l'interprétation de cette information et les contraintes qui limitent l'action. Cette approche évite deux erreurs symétriques : expliquer toute décision par la psychologie, ou supposer que les prix et les revenus suffisent à expliquer toutes les différences de comportement.
+
+### Exemple concret
+
+Deux ménages togolais apprennent que le prix du maïs augmente. Le premier dispose d'un stock, d'un revenu régulier et pense que la hausse sera passagère. Le second achète au jour le jour, dépend d'un revenu saisonnier et craint une hausse durable. Ils ne réagissent pas de la même manière, non parce que l'un serait nécessairement plus rationnel, mais parce que leurs informations, anticipations et marges de manœuvre diffèrent.
+
+### Ce que cet exemple ne prouve pas
+
+Une différence de réaction n'identifie pas encore un mécanisme psychologique : les ressources et les contraintes doivent être mesurées.
 ## Chapitre 2 — Définir Psychobusiness : objet, concepts et frontières
+
+
 
 ### 2.1. Définition de travail
 
-**Psychobusiness est un programme interdisciplinaire de recherche sur les relations entre les processus psychologiques et sociaux des agents économiques, leurs anticipations, leurs décisions et les résultats économiques observables, dans leurs contextes matériels et institutionnels.**
+**Définition de référence v1.1 — Psychobusiness est un programme interdisciplinaire de recherche empirique qui étudie comment les perceptions, croyances, connaissances, confiance, incertitude, anticipations et interactions sociales des agents économiques, en relation avec leurs ressources, contraintes et institutions, sont associées à leurs décisions et aux résultats économiques observables. Il construit et évalue des mesures et des modèles descriptifs, explicatifs ou prédictifs, en les comparant aux références économiques pertinentes et en délimitant leur validité selon les populations, périodes et contextes étudiés.**
+
+
+
+**Noyau empirique initial.** Le premier terrain de démonstration porte sur les anticipations économiques des ménages mesurées par enquêtes répétées, notamment la CES : distributions probabilistes d'anticipations, incertitude subjective, désaccord entre répondants et informations de contexte (connaissances, perceptions, confiance). La question prioritaire est de savoir si ces informations améliorent la description ou la prévision d'anticipations ultérieures par rapport à des références économiques et démographiques. Les résultats actuels ne démontrent pas encore une capacité générale à prévoir les dépenses effectivement réalisées, les comportements de toutes les populations ou les trajectoires macroéconomiques.
+
+**Extensions de recherche.** Les dynamiques collectives, les institutions, les réseaux, les ruptures, les transmissions historiques et les horizons de plusieurs décennies ou siècles appartiennent au programme élargi. Ils exigent des données, des unités et des validations spécifiques ; ils ne sont pas inclus dans le noyau empirique déjà testé.
 
 Le terme désigne à la fois :
 - un domaine de questions ;
@@ -204,7 +223,20 @@ Psychobusiness entretient des relations avec l'économie comportementale, la psy
 
 La nouveauté d'un champ ne se démontre pas par son nom. Elle se démontre par des questions distinctives, des méthodes rigoureuses, des résultats reproductibles et une contribution qui améliore l'état des connaissances.
 
+### Développement pédagogique — comprendre le mécanisme
+
+La définition doit préciser ce que le programme étudie et ce qu'il ne prétend pas faire. Psychobusiness n'est ni une méthode pour lire la personnalité financière d'une personne, ni un indice universel, ni un modèle qui prédit toutes les décisions. C'est un programme de recherche qui relie des mesures subjectives et sociales à des résultats économiques observables, en les comparant aux explications économiques conventionnelles. Son unité peut être l'individu, le ménage, le groupe ou une population, mais chaque étude doit en choisir une explicitement.
+
+### Exemple concret
+
+Une étude peut examiner si les anticipations d'inflation déclarées par un ménage aident à prévoir ses anticipations de dépenses le mois suivant. Une autre peut étudier l'évolution du désaccord entre ménages d'un pays. Les deux relèvent du programme, mais leurs unités, leurs données et leurs conclusions ne sont pas interchangeables.
+
+### Ce que cet exemple ne prouve pas
+
+Une définition large organise un programme ; elle ne démontre pas que tous ses objets peuvent être réunis dans une seule théorie.
 ## Chapitre 3 — De l'intuition à l'hypothèse falsifiable
+
+
 
 ### 3.1. Une intuition n'est pas encore une hypothèse
 
@@ -257,7 +289,20 @@ Le programme utilisera une hiérarchie pratique :
 
 Cette hiérarchie n'est pas une échelle universelle de qualité, mais un garde-fou contre les glissements de langage. Une analyse peut être excellente au niveau descriptif sans apporter de preuve causale.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Pour devenir scientifique, une intuition doit être transformée en proposition qui pourrait être contredite par les données. Il faut nommer le prédicteur, la cible, la population, la période, l'horizon, les variables de contrôle, le modèle de référence et le résultat qui conduirait à rejeter ou limiter la proposition. Plus la formulation est précise, moins le chercheur peut réinterpréter après coup un résultat défavorable comme une confirmation.
+
+### Exemple concret
+
+Formulation vague : « l'incertitude influence les dépenses ». Formulation testable : « chez les répondants CES observés à deux vagues consécutives, l'incertitude subjective mesurée à la vague t améliore-t-elle la prévision de l'anticipation de dépenses à t+1, au-delà de l'anticipation initiale et des variables de référence ? » Si le modèle enrichi ne fait pas mieux, la valeur prédictive ajoutée n'est pas établie dans ce test.
+
+### Ce que cet exemple ne prouve pas
+
+Une hypothèse bien formulée peut être rejetée. La possibilité d'un résultat négatif est une force du protocole, pas un défaut.
 ## Chapitre 4 — Ce que les premières recherches CES permettent de dire
+
+
 
 ### 4.1. Pourquoi utiliser la Consumer Expectations Survey ?
 
@@ -289,8 +334,20 @@ Les analyses multivariées du programme CES documentent des structures descripti
 
 La conclusion raisonnable est donc celle d'un programme empirique prometteur mais encore en validation, et non celle d'une science déjà démontrée dans toutes ses dimensions.
 
+### Développement pédagogique — comprendre le mécanisme
 
+Les premiers travaux fournissent un état des lieux circonscrit, pas un certificat de validation de l'ensemble du programme. Il faut distinguer les résultats descriptifs, les associations entre blocs, les tests confirmatoires et les tests prédictifs. Un résultat observé dans une enquête européenne ne s'étend pas automatiquement à d'autres pays, à des comportements réalisés ou à des horizons très longs.
+
+### Exemple concret
+
+Supposons qu'une analyse trouve une association reproductible entre un bloc de réponses sur les connaissances financières et un bloc d'anticipations. Cela montre que les deux blocs covarient dans les données et selon le protocole utilisé. Cela ne prouve ni que les connaissances causent les anticipations, ni que le même lien existe au Togo, ni qu'il améliore une prévision future.
+
+### Ce que cet exemple ne prouve pas
+
+La conclusion doit rester exactement à la hauteur de la question et du dispositif effectivement testés.
 ## Chapitre 5 — Ce qui compte comme preuve scientifique
+
+
 
 ### 5.1. Une affirmation doit être reliée à une observation
 
@@ -389,6 +446,8 @@ Le succès du programme ne se mesurera pas au nombre de coefficients significati
 
 ## Chapitre 6 — Perceptions, croyances et anticipations économiques
 
+
+
 ### 6.1. Des notions proches, mais distinctes
 
 Une perception est une appréciation subjective d'une situation présente ou passée. Une croyance est une représentation qu'un individu tient pour plausible, avec un degré de certitude qui peut varier. Une anticipation porte sur un événement ou une variable future. Une attente déclarée dans une enquête est une mesure de cette anticipation, et non une observation directe de l'avenir.
@@ -413,7 +472,20 @@ Les réponses peuvent être affectées par la compréhension de la question, les
 
 Un protocole sérieux doit documenter les règles de validation, les valeurs manquantes, les réponses impossibles, les filtres de population et les éventuelles ruptures de questionnaire. Une distribution de réponses ne devient pas une mesure psychologique valide du seul fait qu'elle est numérique.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Il faut séparer ce qu'une personne observe, ce qu'elle croit et ce qu'elle attend. La perception porte sur une situation interprétée ; la croyance représente ce que la personne tient pour probable ou vrai ; l'anticipation concerne un résultat futur. Les enquêtes mesurent des réponses à des questions, qui sont des indicateurs imparfaits de ces états subjectifs.
+
+### Exemple concret
+
+Une commerçante constate que le prix du transport a augmenté (perception). Elle pense que cette hausse va durer (croyance). Elle prévoit alors que ses coûts du mois prochain seront plus élevés de 10 % (anticipation). Le mois suivant, le coût réel peut augmenter de 4 %, de 10 % ou diminuer. La réponse initiale ne devient pas un fait simplement parce qu'elle est chiffrée.
+
+### Ce que cet exemple ne prouve pas
+
+Une anticipation déclarée est une donnée sur une attente, pas une observation de l'avenir.
 ## Chapitre 7 — Incertitude subjective, désaccord et distributions de croyances
+
+
 
 ### 7.1. Incertitude individuelle
 
@@ -471,7 +543,20 @@ Cette procédure réduit la contamination mécanique, mais ne résout pas les pr
 
 L'incertitude individuelle porte sur la distribution de croyances d'une personne. Le désaccord porte sur les différences entre personnes. Les deux peuvent évoluer indépendamment. Il faut donc les mesurer séparément, les inclure séparément dans les modèles et éviter de les fusionner dans un score sans justification théorique et empirique.
 
+### Développement pédagogique — comprendre le mécanisme
+
+L'incertitude d'une personne et le désaccord entre plusieurs personnes sont deux objets distincts. Une personne peut être très incertaine tout en ayant une moyenne identique à celle des autres. À l'inverse, chaque personne peut être sûre de sa réponse, mais les réponses peuvent être très différentes entre personnes. Les moyennes seules masquent ces configurations.
+
+### Exemple concret
+
+Dix ménages prévoient tous une inflation de 5 %. Certains attribuent presque toute leur probabilité à 5 % ; d'autres répartissent leurs probabilités entre 0 %, 5 % et 10 %. La moyenne peut être identique, mais l'incertitude individuelle diffère. Dans un autre groupe, chacun est certain de sa prévision, mais cinq prévoient 2 % et cinq 8 % : l'incertitude individuelle est faible, le désaccord collectif élevé.
+
+### Ce que cet exemple ne prouve pas
+
+La dispersion des réponses ne doit pas être interprétée automatiquement comme une mesure de peur, de confusion ou d'irrationalité.
 ## Chapitre 8 — Connaissances financières, confiance, risque et horizon temporel
+
+
 
 ### 8.1. Connaissance objective et connaissance subjective
 
@@ -497,7 +582,20 @@ L'horizon temporel concerne la période sur laquelle une personne pense et organ
 
 Les mesures d'horizon doivent donc être interprétées avec les contraintes matérielles et les événements de vie.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Les connaissances objectives, la confiance déclarée et la tolérance au risque doivent être mesurées séparément. Une personne peut connaître la différence entre taux nominal et taux réel sans se sentir capable de gérer un placement. Une autre peut avoir confiance en elle tout en donnant des réponses incorrectes. L'horizon de planification dépend aussi des revenus, de la stabilité de l'emploi et des obligations familiales.
+
+### Exemple concret
+
+Un questionnaire demande si 100 000 FCFA placés à 5 % d'intérêt annuel deviennent plus ou moins que 105 000 FCFA après un an, en supposant l'absence de frais. La réponse teste une connaissance définie. Une question « êtes-vous à l'aise pour prendre une décision d'épargne ? » mesure une confiance subjective. Les deux réponses peuvent diverger.
+
+### Ce que cet exemple ne prouve pas
+
+Il serait erroné de transformer automatiquement une faible confiance en manque de compétence ou une confiance élevée en compétence réelle.
 ## Chapitre 9 — Mesures latentes, indicateurs observés et indices composites
+
+
 
 ### 9.1. La tentation du score global
 
@@ -527,7 +625,20 @@ Pour les construits latents, les tests d'invariance de mesure sont souvent néce
 
 À ce stade du programme Psychobusiness, les analyses multivariées CES ont permis de documenter des structures statistiques et des associations exploratoires. Les documents d'architecture du dépôt précisent qu'aucune dimension latente générale ni aucun indice composite global n'est validé. Le livre conservera cette distinction jusqu'à l'obtention d'une validation indépendante.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Un construit latent est une dimension théorique qui n'est pas observée directement. Un indice composite est une combinaison calculée d'indicateurs ; il peut être utile sans représenter un trait psychologique unique. Avant d'additionner plusieurs réponses, il faut préciser si elles sont censées refléter une même dimension ou former conventionnellement un indicateur.
+
+### Exemple concret
+
+On pourrait vouloir créer un « score de comportement économique » en additionnant connaissance financière, confiance, tolérance au risque et planification. Mais une personne peut être très instruite financièrement, peu confiante et très prudente. Un score moyen pourrait cacher ces profils différents. Il est parfois plus juste de présenter quatre dimensions séparées.
+
+### Ce que cet exemple ne prouve pas
+
+Un score unique facilite la communication, mais peut détruire de l'information et créer une validité fictive.
 ## Chapitre 10 — Erreurs de mesure, non-réponse, pondérations et comparabilité
+
+
 
 ### 10.1. La qualité des données précède le modèle
 
@@ -578,6 +689,8 @@ L'audit des instruments C1150 et C1152 du programme WPIV illustre cette exigence
 
 ## Chapitre 11 — Enquêtes longitudinales et données répétées
 
+
+
 ### 11.1. Coupe transversale, panel et enquête répétée
 
 Une enquête transversale observe plusieurs personnes à une période donnée. Elle permet de décrire une population et d'étudier des associations entre variables, mais elle ne renseigne pas directement sur les changements individuels.
@@ -602,7 +715,20 @@ Si les personnes qui quittent l'enquête diffèrent systématiquement de celles 
 
 Les effectifs et caractéristiques des populations successivement retenues doivent être publiés. Les auteurs doivent distinguer l'attrition permanente, l'absence à une vague, la non-réponse à un item et l'exclusion due à une règle de qualité.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Une enquête transversale, un panel et des coupes répétées répondent à des questions différentes. Une coupe transversale décrit des personnes à un moment donné. Un panel suit les mêmes unités. Des coupes répétées décrivent une population à plusieurs moments, mais pas nécessairement les trajectoires des mêmes personnes.
+
+### Exemple concret
+
+En 2020, une enquête interroge 1 000 ménages ; en 2021, elle en interroge 1 000 autres. Si la proportion de ménages épargnant augmente, on peut dire que la proportion mesurée dans la population a changé, sous réserve de comparabilité. On ne peut pas dire que les mêmes ménages ont commencé à épargner davantage sans identifiants longitudinaux.
+
+### Ce que cet exemple ne prouve pas
+
+Une évolution agrégée ne doit pas être racontée comme une évolution individuelle si les répondants ne sont pas les mêmes.
 ## Chapitre 12 — Modèles de panel, effets fixes et inférence
+
+
 
 ### 12.1. Une équation ne constitue pas une stratégie d'identification
 
@@ -642,7 +768,20 @@ L'absence de significativité ne signifie pas nécessairement absence d'effet. E
 
 Les analyses de robustesse doivent répondre à des menaces identifiées : pondération, définition des variables, choix des échantillons, covariance, valeurs extrêmes, attrition et calendrier. Multiplier les spécifications jusqu'à obtenir un résultat favorable accroît le risque de sélection analytique.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Les effets fixes permettent de contrôler certaines caractéristiques invariantes des individus ou des périodes, mais ne règlent pas tous les problèmes de causalité. Les variables qui changent dans le temps, les erreurs de mesure et les chocs simultanés peuvent encore biaiser une estimation. Un coefficient doit être interprété dans l'unité et le modèle où il a été estimé.
+
+### Exemple concret
+
+Si une personne devient plus inquiète au moment où son revenu diminue, et réduit simultanément ses dépenses prévues, un modèle peut associer inquiétude et dépenses. Mais la baisse du revenu peut expliquer les deux. Le fait de suivre la même personne aide à contrôler certaines différences permanentes, pas le choc de revenu qui varie dans le temps.
+
+### Ce que cet exemple ne prouve pas
+
+Un modèle de panel n'est pas, à lui seul, une preuve que la variable explicative cause le résultat.
 ## Chapitre 13 — Méthodes multivariées adaptées aux mesures
+
+
 
 ### 13.1. Une méthode par type de variable
 
@@ -670,7 +809,20 @@ Le bootstrap permet d'étudier la variabilité d'une statistique par rééchanti
 
 Le bootstrap ne corrige pas un biais systématique et ne crée pas une validation externe. Il quantifie la variabilité sous le mécanisme de rééchantillonnage retenu.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Le choix d'une méthode doit suivre le type de variable et la question. Une analyse de correspondances convient à des variables catégorielles ; une régression adaptée à une cible continue ou binaire répond à une autre question ; une analyse factorielle examine une structure latente sous des hypothèses spécifiques. Une méthode graphique n'établit pas automatiquement une structure psychologique.
+
+### Exemple concret
+
+Pour étudier les réponses « oui / non / ne sait pas » à plusieurs questions, une méthode pour variables catégorielles peut révéler des associations. Pour prédire un montant de dépense, il faut une méthode conçue pour une variable quantitative et vérifier ses erreurs. Utiliser une ACM pour représenter des profils ne suffit pas à prévoir un montant futur.
+
+### Ce que cet exemple ne prouve pas
+
+La sophistication d'une méthode ne remplace ni la bonne définition de la cible ni la validation de ses hypothèses.
 ## Chapitre 14 — Prévision, holdout temporel et valeur ajoutée
+
+
 
 ### 14.1. Prédire n'est pas expliquer
 
@@ -707,7 +859,20 @@ Le holdout temporel disponible comporte 12 825 observations de test. Le modèle 
 
 Cette comparaison ne démontre pas de gain prédictif matériel. Elle fournit une information importante : l'ajout des mesures de dispersion n'a pas, dans ce test précis, amélioré de façon convaincante la prévision de l'anticipation de dépenses. Une évaluation plus complète doit utiliser des fenêtres rolling-origin, des références fortes et des intervalles d'incertitude.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Expliquer et prédire sont deux objectifs différents. Une variable peut aider à anticiper un résultat sans en être la cause. Une explication causale plausible peut aussi ne pas améliorer la prévision. La valeur prédictive se mesure sur des observations qui n'ont pas servi à ajuster le modèle, avec des comparateurs crédibles.
+
+### Exemple concret
+
+Une enquête indique que les ménages qui s'attendent à une hausse des prix prévoient aussi une hausse de leurs dépenses. Cette association peut aider à prévoir les réponses futures. Elle ne prouve pas que l'anticipation de prix provoque la dépense : les deux peuvent répondre à une même information sur le marché.
+
+### Ce que cet exemple ne prouve pas
+
+La bonne question prédictive est : le modèle enrichi fait-il mieux que le meilleur modèle de référence, sur le même test ?
 ## Chapitre 15 — Réplication, transportabilité et validation externe
+
+
 
 ### 15.1. Réplication interne et réplication indépendante
 
@@ -753,6 +918,8 @@ Une revendication forte sur Psychobusiness doit être soutenue par une réplicat
 
 ## Chapitre 16 — La Consumer Expectations Survey : instruments, population et limites
 
+
+
 ### 16.1. Une enquête conçue pour mesurer les anticipations des ménages
 
 La Consumer Expectations Survey (CES) de la Banque centrale européenne est une enquête en ligne auprès de consommateurs de la zone euro. Elle recueille des perceptions, des anticipations et des informations sur les comportements économiques et financiers. Les domaines couverts comprennent notamment l'inflation, la consommation, les revenus, le logement, le marché du travail, le crédit et les conditions financières.
@@ -794,7 +961,20 @@ La BCE et son prestataire appliquent des procédures d'anonymisation. L'utilisat
 
 La page officielle de la BCE sur les données et la méthodologie indique que toute recherche utilisant les microdonnées doit citer la source « ECB Consumer Expectations Survey », inclure la mention d'utilisation des données et transmettre une copie des recherches au projet CES. Le disclaimer autorise les usages scientifiques ou certains usages d'appui à des mesures ou décisions concernant une entité, mais interdit l'emploi ou la divulgation des données à des fins commerciales. **Avant toute commercialisation du présent livre ou d'un produit fondé sur des analyses de microdonnées CES, l'auteur doit obtenir une clarification écrite de la BCE sur les droits applicables aux publications et aux résultats dérivés.** La publication scientifique, la vente d'un ouvrage et la commercialisation d'un service ne doivent pas être considérées comme juridiquement équivalentes sans confirmation de la source.
 
+### Développement pédagogique — comprendre le mécanisme
+
+La CES est une enquête auprès de consommateurs de la zone euro ; elle offre des réponses répétées et des informations sur les anticipations. Elle n'est ni un recensement, ni une enquête universelle sur toutes les dimensions psychologiques, ni une mesure directe de tous les comportements réalisés. Ses vagues, pays, questions et poids définissent ce qu'il est possible d'estimer.
+
+### Exemple concret
+
+Si un chercheur utilise la CES pour étudier les anticipations d'inflation, il doit préciser les pays et les vagues, vérifier les répondants suivis, respecter les poids et distinguer l'inflation anticipée de l'inflation réellement observée. Il ne peut pas conclure directement sur les habitudes d'épargne de tous les Européens si cette issue n'est pas mesurée.
+
+### Ce que cet exemple ne prouve pas
+
+La base de données détermine le périmètre des conclusions ; le nom d'une enquête ne garantit pas une couverture totale.
 ## Chapitre 17 — Le programme WPIV : incertitude individuelle et désaccord collectif
+
+
 
 ### 17.1. Question de recherche
 
@@ -834,7 +1014,20 @@ La comparaison entre modèles teste une information incrémentale conditionnelle
 
 La spécification française confirmatoire est gelée. Les analyses exploratoires internationales, les diagnostics d'identification, les modèles alternatifs et les analyses multivariées ne doivent pas servir à modifier rétroactivement le protocole confirmatoire. Cette séparation protège contre la sélection analytique.
 
+### Développement pédagogique — comprendre le mécanisme
+
+WPIV constitue un test précis : il examine si une mesure de l'incertitude individuelle et une mesure du désaccord collectif apportent une information sur l'anticipation de dépenses ultérieure. Il ne teste pas toutes les dimensions de Psychobusiness et ne doit pas être utilisé pour confirmer rétrospectivement les six hypothèses générales.
+
+### Exemple concret
+
+Imaginez deux vagues d'enquête. À la première, on calcule pour chaque répondant la dispersion de ses probabilités d'inflation et, pour son groupe, le désaccord moyen des autres répondants. À la seconde, on observe son anticipation de dépenses. Le protocole teste si les deux mesures antérieures ajoutent quelque chose aux variables de référence.
+
+### Ce que cet exemple ne prouve pas
+
+Un test WPIV négatif limite cette spécification et cette population ; il ne réfute pas toutes les relations psychosociales possibles.
 ## Chapitre 18 — Résultats français : ce que les estimations soutiennent et ne soutiennent pas
+
+
 
 ### 18.1. Audit de données
 
@@ -874,7 +1067,20 @@ Quatre des cinq spécifications GMM échouent au test AR(2) ou au test de Hansen
 
 La sensibilité dynamique ne renverse donc pas la conclusion française : H1 et H2 ne sont pas soutenues dans les estimations pondérées gelées, et aucune causalité n'est identifiée. Le rapport complet est `docs/WPIV_DYNAMIC_PANEL_BIAS_RUN_49724872292.md`.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Un résultat non significatif ne démontre pas que l'effet est exactement nul. Il indique que les données et la méthode utilisées ne fournissent pas suffisamment d'éléments pour écarter l'hypothèse nulle au seuil retenu. Il faut regarder la taille de l'effet, son intervalle d'incertitude, la puissance et la stabilité entre spécifications.
+
+### Exemple concret
+
+Si l'estimation donne un coefficient positif mais un intervalle très large qui inclut zéro, on ne peut pas affirmer que l'effet positif est établi. On ne doit pas non plus conclure que l'effet est impossible. La conclusion correcte est que le test n'apporte pas de soutien suffisamment précis à l'effet dans cette spécification.
+
+### Ce que cet exemple ne prouve pas
+
+Les résultats défavorables doivent être conservés ; ils empêchent de transformer le projet en récit de confirmation.
 ## Chapitre 19 — Comparaisons internationales : couverture, harmonisation et hétérogénéité
+
+
 
 ### 19.1. Cohortes de pays
 
@@ -916,7 +1122,20 @@ Au 17 décembre 2026, l'acquisition et l'extraction des données sont automatis�
 
 En conséquence, la série est techniquement complète mais sa comparabilité distributionnelle n'est pas établie. Aucun modèle prédictif confirmatoire BCS ne doit être estimé sur la période complète avant l'obtention des données originales pré-restauration, des périodes de chevauchement ou d'une méthode de correction validée. La Commission indique que certaines données sont disponibles sur demande à ECFIN-BCS-MAIL@ec.europa.eu ; aucune demande n'a été envoyée. Faute de millésimes historiques, toute validation ultérieure restera pseudo-réaliste. Aucun effet individuel ou causal ne peut être inféré de ce test agrégé.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Les comparaisons entre pays nécessitent une définition commune des variables, des populations et des périodes. Une même question peut être comprise différemment selon les langues, les institutions et les conditions économiques. Les agrégats peuvent aussi masquer des différences de composition.
+
+### Exemple concret
+
+Un taux de confiance de 60 % dans un pays et de 45 % dans un autre ne prouve pas à lui seul une différence culturelle. Les échantillons peuvent différer en âge, revenu, emploi ou méthode de collecte ; le sens de la question peut aussi varier. Il faut harmoniser, documenter et tester l'invariance avant d'interpréter les écarts.
+
+### Ce que cet exemple ne prouve pas
+
+Une différence entre pays est une observation à expliquer, pas une explication culturelle en elle-même.
 ## Chapitre 20 — Analyses multivariées : structures descriptives et limites psychométriques
+
+
 
 ### 20.1. Background : attitudes, connaissances et décisions
 
@@ -996,6 +1215,8 @@ Le rapport complet et les limites figurent dans `docs/NYFED_SCE_EXTERNAL_BRIDGE_
 
 ## Chapitre 21 — Comparer les prévisions aux références économiques
 
+
+
 ### 21.1. Une revendication prédictive doit être comparative
 
 Un modèle ne prédit pas utilement parce qu'il produit une valeur future. Il prédit utilement s'il fait mieux que des méthodes concurrentes, sur des données qui n'ont pas servi à le construire, selon des métriques définies à l'avance.
@@ -1036,7 +1257,20 @@ Une prévision individuelle de dépense, une prévision de l'incertitude moyenne
 
 Psychobusiness ne doit pas revendiquer une performance macroéconomique à partir d'un test qui prédit uniquement des réponses individuelles d'enquête. Le passage de l'individu à l'agrégat exige une validation distincte.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Une comparaison équitable impose que les modèles utilisent la même cible, les mêmes observations, les mêmes origines de prévision et des budgets de réglage comparables. Il faut inclure des références simples et compétitives. Le modèle le plus complexe n'est pas automatiquement le meilleur.
+
+### Exemple concret
+
+Pour prévoir une anticipation de dépense, comparons d'abord la dernière valeur connue, une moyenne historique et un modèle économique avec revenu, emploi et prix. Ensuite, ajoutons les perceptions et l'incertitude. Si l'ajout ne réduit pas l'erreur hors échantillon de façon stable, la complexité supplémentaire n'est pas justifiée.
+
+### Ce que cet exemple ne prouve pas
+
+Un modèle Psychobusiness doit gagner contre des concurrents sérieux, pas seulement produire des coefficients intéressants.
 ## Chapitre 22 — Prévoir hors échantillon sans fuite d'information
+
+
 
 ### 22.1. Le principe du holdout temporel
 
@@ -1074,7 +1308,20 @@ Le run 49725489963 a exécuté cette comparaison sur 19 272 cas complets de la v
 
 Ce résultat constitue une preuve de transport géographique interne au dispositif CES pour certaines issues, au-delà des caractéristiques démographiques. Il n'est pas une validation indépendante, les différences de performance n'ont pas encore d'intervalles d'incertitude, et les MAM restent des approximations. Il ne valide pas directement les mesures WPIV (U_{it}) et (D_{gt}).
 
+### Développement pédagogique — comprendre le mécanisme
+
+Un test temporel simule la situation réelle : à une date donnée, seules les informations déjà disponibles peuvent être utilisées pour prévoir la suite. La fuite d'information survient lorsqu'une variable, une transformation ou une décision de modèle utilise indirectement des données futures.
+
+### Exemple concret
+
+Pour prévoir les anticipations de juin à partir de mai, il serait incorrect d'utiliser une variable publiée en juillet, même si elle décrit économiquement le mois de mai. Le modèle réel de mai ne pouvait pas connaître cette publication. Il faut donc conserver la date de disponibilité, pas seulement la période à laquelle la variable se rapporte.
+
+### Ce que cet exemple ne prouve pas
+
+Une prévision rétrospective doit respecter l'information qui était réellement accessible à l'époque.
 ## Chapitre 23 — Réplications indépendantes et validation externe
+
+
 
 ### 23.1. Les degrés de réplication
 
@@ -1102,7 +1349,20 @@ Une association qui se répète dans deux enquêtes augmente la plausibilité d'
 
 Il faut donc publier les convergences et les divergences, et ne pas agréger les coefficients comme s'ils provenaient d'un protocole identique.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Une validation externe teste le modèle dans un environnement qui diffère réellement de celui où il a été construit. Une autre enquête peut utiliser des questions, des populations ou des calendriers différents. Il faut donc comparer les concepts, pas seulement les noms de variables.
+
+### Exemple concret
+
+Un modèle d'anticipations entraîné sur CES peut être confronté à la Survey of Consumer Expectations de la Federal Reserve de New York. Si les questions et les populations diffèrent, le test doit être décrit comme un pont externe partiel, et non comme une réplication identique.
+
+### Ce que cet exemple ne prouve pas
+
+La validation externe porte aussi sur la comparabilité des mesures et la définition des résultats.
 ## Chapitre 24 — Expériences et stratégies d'identification causale
+
+
 
 ### 24.1. Pourquoi les associations ne suffisent pas
 
@@ -1137,7 +1397,20 @@ Les réponses d'enquête doivent, lorsque c'est possible, être reliées à des 
 
 Les anticipations et les comportements sont deux objets distincts. Une personne peut déclarer vouloir épargner sans pouvoir le faire ; l'écart entre intention et réalisation est lui-même une question de recherche.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Pour établir un effet causal, il faut identifier une variation du facteur étudié qui ne soit pas confondue avec d'autres changements. Une expérience d'information peut être utile si l'assignation est éthique, transparente et suffisamment contrôlée. Les effets doivent être mesurés sur des comportements ou résultats définis.
+
+### Exemple concret
+
+Des ménages sont répartis aléatoirement entre deux groupes. Le premier reçoit une fiche expliquant l'inflation et les taux d'intérêt ; le second reçoit une information neutre de longueur comparable. On mesure ensuite leur compréhension et leurs choix déclarés ou observés. La différence entre groupes peut estimer l'effet de l'information, sous réserve du respect du protocole.
+
+### Ce que cet exemple ne prouve pas
+
+Un changement de réponse après information ne prouve pas automatiquement un changement durable de comportement.
 ## Chapitre 25 — Critères de succès, critères d'échec et statut scientifique
+
+
 
 ### 25.1. Une discipline se construit par cumul de preuves
 
@@ -1190,6 +1463,18 @@ Le progrès ne consiste pas à accumuler des coefficients significatifs. Il cons
 
 La crédibilité future de Psychobusiness dépendra de sa capacité à publier ses résultats nuls, à corriger ses erreurs et à laisser les données contredire ses intuitions initiales.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Un programme scientifique progresse lorsqu'il définit à l'avance ce qui compterait comme un succès, un échec ou un résultat indéterminé. Les critères peuvent porter sur la validité des mesures, la reproductibilité, la calibration, la valeur prédictive ajoutée et la généralisation. Il faut éviter de modifier le critère après avoir vu les résultats.
+
+### Exemple concret
+
+Avant un test, l'équipe décide qu'un modèle ne sera considéré comme amélioré que si son score prédictif dépasse un benchmark défini, avec un gain d'une ampleur jugée utile et stable dans plusieurs origines temporelles. Si le gain disparaît dans les tests, le critère n'est pas atteint.
+
+### Ce que cet exemple ne prouve pas
+
+Le statut scientifique doit être révisable ; il ne se décrète pas par l'ambition ou le nombre de chapitres.
+
 ---
 
 # Partie VI — Applications, Afrique de l'Ouest et avenir du programme
@@ -1198,6 +1483,8 @@ La crédibilité future de Psychobusiness dépendra de sa capacité à publier s
 **Auteur : Tété Etonam Kondo**
 
 ## Chapitre 26 — Applications possibles : ménages, entreprises et politiques publiques
+
+
 
 ### 26.1. Des applications comme hypothèses, non comme promesses
 
@@ -1235,7 +1522,20 @@ Les autorités peuvent étudier comment les ménages comprennent les messages é
 
 Les résultats agrégés peuvent aider à identifier des besoins de pédagogie économique. Ils ne doivent pas servir à manipuler les perceptions ni à cibler les individus sur la base de profils psychologiques non validés.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Les applications doivent être proportionnées au niveau de preuve. Les analyses descriptives peuvent éclairer la pédagogie économique ; les modèles prédictifs peuvent soutenir une planification s'ils sont calibrés ; les décisions individuelles à fort impact exigent une validation et une gouvernance beaucoup plus strictes.
+
+### Exemple concret
+
+Une institution de microfinance pourrait utiliser une enquête pour identifier les sujets de formation que les clients comprennent le moins : taux effectif, échéancier ou coût total du crédit. C'est une application pédagogique. Utiliser un score psychologique non validé pour refuser un prêt serait un usage beaucoup plus risqué et injustifié.
+
+### Ce que cet exemple ne prouve pas
+
+Une application utile ne transforme pas automatiquement un indicateur exploratoire en outil de décision individuelle.
 ## Chapitre 27 — Pourquoi l'Afrique de l'Ouest exige une recherche propre
+
+
 
 ### 27.1. Ne pas importer les coefficients européens
 
@@ -1269,7 +1569,20 @@ Les résultats doivent être étudiés selon le milieu urbain ou rural, le nivea
 
 Une différence entre groupes peut refléter une différence d'exposition aux chocs ou de possibilités matérielles, et non une différence de rationalité.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Les concepts et les mesures doivent être adaptés aux réalités locales. Les revenus peuvent être saisonniers ou informels ; les dépenses dépendent des marchés locaux, des transferts familiaux, du climat, de la mobilité et des réseaux d'entraide. Les traductions littérales de questionnaires peuvent changer le sens des réponses.
+
+### Exemple concret
+
+Un ménage agricole peut prévoir des dépenses élevées avant la rentrée scolaire ou la récolte, puis des revenus irréguliers après la vente. Une enquête mensuelle conçue pour des salariés européens peut mal représenter cette temporalité. Il faut adapter le calendrier, prétester les questions et observer les flux pertinents.
+
+### Ce que cet exemple ne prouve pas
+
+L'adaptation locale ne consiste pas à supposer une psychologie africaine unique ; elle consiste à mesurer des contextes divers avec rigueur.
 ## Chapitre 28 — Construire une enquête Psychobusiness en Afrique de l'Ouest
+
+
 
 ### 28.1. Définir la population et l'estimand
 
@@ -1320,7 +1633,20 @@ Le rapprochement avec des données de banque, de téléphonie, de fiscalité ou 
 
 L'absence de liaison administrative n'interdit pas la recherche : des journaux de dépenses, des suivis volontaires et des mesures répétées peuvent être utilisés si leurs limites sont clairement exposées.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Une enquête doit partir d'une population et d'une question, pas d'une liste de questions séduisantes. Il faut définir l'unité, le plan d'échantillonnage, les strates, les grappes, les poids, le calendrier, les règles de suivi et la stratégie de non-réponse. Un pilote cognitif vérifie que les répondants comprennent réellement les items.
+
+### Exemple concret
+
+Pour une enquête nationale sur les anticipations des ménages au Togo, on peut stratifier l'échantillon par région et milieu urbain/rural, sélectionner des grappes puis des ménages selon un protocole probabiliste. Un sous-échantillon peut être recontacté pour former un panel, avec consentement et suivi de l'attrition.
+
+### Ce que cet exemple ne prouve pas
+
+Un questionnaire bien écrit ne suffit pas : la représentativité et le suivi dépendent du plan de collecte.
 ## Chapitre 29 — Éthique, confidentialité, équité et intelligence artificielle
+
+
 
 ### 29.1. Consentement et minimisation
 
@@ -1350,7 +1676,20 @@ Les modèles prédictifs doivent être auditables : variables d'entrée, version
 
 Avant tout déploiement, il faut un registre des modèles, un responsable scientifique, une version contrôlée, un protocole de surveillance et une procédure de retrait. Les usages à fort impact doivent faire l'objet d'une évaluation spécifique et ne peuvent être justifiés par la seule performance moyenne.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Les données subjectives et économiques peuvent être sensibles. La confidentialité, la minimisation, le consentement et la sécurité doivent être conçus avant la collecte. Les modèles peuvent reproduire des inégalités si les données reflètent des exclusions ou des pratiques historiques. Les usages doivent être limités à des finalités justifiées.
+
+### Exemple concret
+
+Si un modèle estime qu'un quartier a une forte probabilité de défaut de remboursement parce que les données historiques y montrent peu d'accès au crédit, il peut reproduire une exclusion passée. Il faut tester les erreurs entre groupes, documenter les variables utilisées et éviter les décisions automatiques non contrôlées.
+
+### Ce que cet exemple ne prouve pas
+
+La précision moyenne d'un modèle ne garantit ni l'équité ni la légitimité de son usage.
 ## Chapitre 30 — Vers un programme de recherche cumulatif
+
+
 
 ### 30.1. Une architecture scientifique plutôt qu'un score universel
 
@@ -1444,6 +1783,18 @@ Avant l'ouverture des données confirmatoires, le protocole devrait préciser :
 - **Validation externe :** évaluation dans une source indépendante, selon des critères définis.
 - **Causalité :** effet identifié sous des hypothèses et un design crédibles.
 - **Utilité :** amélioration réelle d'une décision ou d'un résultat, avec bénéfices, coûts et risques évalués.
+
+### Développement pédagogique — comprendre le mécanisme
+
+Psychobusiness doit avancer par modules cumulables : définitions, mesures, tests empiriques, comparaisons, réplications et extensions. Les hypothèses H1–H6 organisent les phénomènes à étudier, mais leur formulation générale est déjà couverte par des littératures établies. La contribution originale devra venir de questions précises et de résultats reproductibles. Les systèmes dynamiques, la physique statistique, les réseaux et la cliodynamique sont des extensions méthodologiques conditionnelles, non des preuves de prévision séculaire.
+
+### Exemple concret
+
+On peut commencer par tester si les anticipations d'inflation d'un ménage apportent une information sur ses anticipations de dépenses le mois suivant. Si ce test est robuste, on peut étudier d'autres pays et d'autres résultats. Beaucoup plus tard, avec des séries historiques comparables et des mécanismes documentés, on pourra explorer des scénarios de transformations collectives sur plusieurs décennies. Cela ne permet pas de prédire avec certitude la société en 2200.
+
+### Ce que cet exemple ne prouve pas
+
+La cohérence du programme se construit en reliant des études vérifiables, pas en affirmant d'emblée une théorie universelle.
 
 ---
 
