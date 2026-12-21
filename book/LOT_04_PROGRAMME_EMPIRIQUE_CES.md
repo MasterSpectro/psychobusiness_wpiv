@@ -5,17 +5,6 @@
 
 ## Chapitre 16 — La Consumer Expectations Survey : instruments, population et limites
 
-### Développement pédagogique — comprendre le mécanisme
-
-La CES est une enquête auprès de consommateurs de la zone euro ; elle offre des réponses répétées et des informations sur les anticipations. Elle n'est ni un recensement, ni une enquête universelle sur toutes les dimensions psychologiques, ni une mesure directe de tous les comportements réalisés. Ses vagues, pays, questions et poids définissent ce qu'il est possible d'estimer.
-
-### Exemple concret
-
-Si un chercheur utilise la CES pour étudier les anticipations d'inflation, il doit préciser les pays et les vagues, vérifier les répondants suivis, respecter les poids et distinguer l'inflation anticipée de l'inflation réellement observée. Il ne peut pas conclure directement sur les habitudes d'épargne de tous les Européens si cette issue n'est pas mesurée.
-
-### Ce que cet exemple ne prouve pas
-
-La base de données détermine le périmètre des conclusions ; le nom d'une enquête ne garantit pas une couverture totale.
 
 
 ### 16.1. Une enquête conçue pour mesurer les anticipations des ménages
@@ -59,19 +48,19 @@ La BCE et son prestataire appliquent des procédures d'anonymisation. L'utilisat
 
 La page officielle de la BCE sur les données et la méthodologie indique que toute recherche utilisant les microdonnées doit citer la source « ECB Consumer Expectations Survey », inclure la mention d'utilisation des données et transmettre une copie des recherches au projet CES. Le disclaimer autorise les usages scientifiques ou certains usages d'appui à des mesures ou décisions concernant une entité, mais interdit l'emploi ou la divulgation des données à des fins commerciales. **Avant toute commercialisation du présent livre ou d'un produit fondé sur des analyses de microdonnées CES, l'auteur doit obtenir une clarification écrite de la BCE sur les droits applicables aux publications et aux résultats dérivés.** La publication scientifique, la vente d'un ouvrage et la commercialisation d'un service ne doivent pas être considérées comme juridiquement équivalentes sans confirmation de la source.
 
-## Chapitre 17 — Le programme WPIV : incertitude individuelle et désaccord collectif
-
 ### Développement pédagogique — comprendre le mécanisme
 
-WPIV constitue un test précis : il examine si une mesure de l'incertitude individuelle et une mesure du désaccord collectif apportent une information sur l'anticipation de dépenses ultérieure. Il ne teste pas toutes les dimensions de Psychobusiness et ne doit pas être utilisé pour confirmer rétrospectivement les six hypothèses générales.
+La CES est une enquête auprès de consommateurs de la zone euro ; elle offre des réponses répétées et des informations sur les anticipations. Elle n'est ni un recensement, ni une enquête universelle sur toutes les dimensions psychologiques, ni une mesure directe de tous les comportements réalisés. Ses vagues, pays, questions et poids définissent ce qu'il est possible d'estimer.
 
 ### Exemple concret
 
-Imaginez deux vagues d'enquête. À la première, on calcule pour chaque répondant la dispersion de ses probabilités d'inflation et, pour son groupe, le désaccord moyen des autres répondants. À la seconde, on observe son anticipation de dépenses. Le protocole teste si les deux mesures antérieures ajoutent quelque chose aux variables de référence.
+Si un chercheur utilise la CES pour étudier les anticipations d'inflation, il doit préciser les pays et les vagues, vérifier les répondants suivis, respecter les poids et distinguer l'inflation anticipée de l'inflation réellement observée. Il ne peut pas conclure directement sur les habitudes d'épargne de tous les Européens si cette issue n'est pas mesurée.
 
 ### Ce que cet exemple ne prouve pas
 
-Un test WPIV négatif limite cette spécification et cette population ; il ne réfute pas toutes les relations psychosociales possibles.
+La base de données détermine le périmètre des conclusions ; le nom d'une enquête ne garantit pas une couverture totale.
+## Chapitre 17 — Le programme WPIV : incertitude individuelle et désaccord collectif
+
 
 
 ### 17.1. Question de recherche
@@ -112,19 +101,19 @@ La comparaison entre modèles teste une information incrémentale conditionnelle
 
 La spécification française confirmatoire est gelée. Les analyses exploratoires internationales, les diagnostics d'identification, les modèles alternatifs et les analyses multivariées ne doivent pas servir à modifier rétroactivement le protocole confirmatoire. Cette séparation protège contre la sélection analytique.
 
-## Chapitre 18 — Résultats français : ce que les estimations soutiennent et ne soutiennent pas
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Un résultat non significatif ne démontre pas que l'effet est exactement nul. Il indique que les données et la méthode utilisées ne fournissent pas suffisamment d'éléments pour écarter l'hypothèse nulle au seuil retenu. Il faut regarder la taille de l'effet, son intervalle d'incertitude, la puissance et la stabilité entre spécifications.
+WPIV constitue un test précis : il examine si une mesure de l'incertitude individuelle et une mesure du désaccord collectif apportent une information sur l'anticipation de dépenses ultérieure. Il ne teste pas toutes les dimensions de Psychobusiness et ne doit pas être utilisé pour confirmer rétrospectivement les six hypothèses générales.
 
 ### Exemple concret
 
-Si l'estimation donne un coefficient positif mais un intervalle très large qui inclut zéro, on ne peut pas affirmer que l'effet positif est établi. On ne doit pas non plus conclure que l'effet est impossible. La conclusion correcte est que le test n'apporte pas de soutien suffisamment précis à l'effet dans cette spécification.
+Imaginez deux vagues d'enquête. À la première, on calcule pour chaque répondant la dispersion de ses probabilités d'inflation et, pour son groupe, le désaccord moyen des autres répondants. À la seconde, on observe son anticipation de dépenses. Le protocole teste si les deux mesures antérieures ajoutent quelque chose aux variables de référence.
 
 ### Ce que cet exemple ne prouve pas
 
-Les résultats défavorables doivent être conservés ; ils empêchent de transformer le projet en récit de confirmation.
+Un test WPIV négatif limite cette spécification et cette population ; il ne réfute pas toutes les relations psychosociales possibles.
+## Chapitre 18 — Résultats français : ce que les estimations soutiennent et ne soutiennent pas
+
 
 
 ### 18.1. Audit de données
@@ -165,19 +154,19 @@ Quatre des cinq spécifications GMM échouent au test AR(2) ou au test de Hansen
 
 La sensibilité dynamique ne renverse donc pas la conclusion française : H1 et H2 ne sont pas soutenues dans les estimations pondérées gelées, et aucune causalité n'est identifiée. Le rapport complet est `docs/WPIV_DYNAMIC_PANEL_BIAS_RUN_49724872292.md`.
 
-## Chapitre 19 — Comparaisons internationales : couverture, harmonisation et hétérogénéité
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Les comparaisons entre pays nécessitent une définition commune des variables, des populations et des périodes. Une même question peut être comprise différemment selon les langues, les institutions et les conditions économiques. Les agrégats peuvent aussi masquer des différences de composition.
+Un résultat non significatif ne démontre pas que l'effet est exactement nul. Il indique que les données et la méthode utilisées ne fournissent pas suffisamment d'éléments pour écarter l'hypothèse nulle au seuil retenu. Il faut regarder la taille de l'effet, son intervalle d'incertitude, la puissance et la stabilité entre spécifications.
 
 ### Exemple concret
 
-Un taux de confiance de 60 % dans un pays et de 45 % dans un autre ne prouve pas à lui seul une différence culturelle. Les échantillons peuvent différer en âge, revenu, emploi ou méthode de collecte ; le sens de la question peut aussi varier. Il faut harmoniser, documenter et tester l'invariance avant d'interpréter les écarts.
+Si l'estimation donne un coefficient positif mais un intervalle très large qui inclut zéro, on ne peut pas affirmer que l'effet positif est établi. On ne doit pas non plus conclure que l'effet est impossible. La conclusion correcte est que le test n'apporte pas de soutien suffisamment précis à l'effet dans cette spécification.
 
 ### Ce que cet exemple ne prouve pas
 
-Une différence entre pays est une observation à expliquer, pas une explication culturelle en elle-même.
+Les résultats défavorables doivent être conservés ; ils empêchent de transformer le projet en récit de confirmation.
+## Chapitre 19 — Comparaisons internationales : couverture, harmonisation et hétérogénéité
+
 
 
 ### 19.1. Cohortes de pays
@@ -220,19 +209,19 @@ Au 17 décembre 2026, l'acquisition et l'extraction des données sont automatis�
 
 En conséquence, la série est techniquement complète mais sa comparabilité distributionnelle n'est pas établie. Aucun modèle prédictif confirmatoire BCS ne doit être estimé sur la période complète avant l'obtention des données originales pré-restauration, des périodes de chevauchement ou d'une méthode de correction validée. La Commission indique que certaines données sont disponibles sur demande à ECFIN-BCS-MAIL@ec.europa.eu ; aucune demande n'a été envoyée. Faute de millésimes historiques, toute validation ultérieure restera pseudo-réaliste. Aucun effet individuel ou causal ne peut être inféré de ce test agrégé.
 
-## Chapitre 20 — Analyses multivariées : structures descriptives et limites psychométriques
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Les méthodes multivariées permettent d'examiner les relations entre plusieurs blocs de variables. Elles peuvent révéler des structures descriptives reproductibles, mais ces structures ne sont pas automatiquement des facteurs psychologiques universels. Une corrélation canonique ou un axe factoriel résume une relation statistique selon un échantillon et une spécification.
+Les comparaisons entre pays nécessitent une définition commune des variables, des populations et des périodes. Une même question peut être comprise différemment selon les langues, les institutions et les conditions économiques. Les agrégats peuvent aussi masquer des différences de composition.
 
 ### Exemple concret
 
-Une analyse peut trouver que les personnes qui répondent correctement à certaines questions financières déclarent aussi des anticipations particulières. Cela indique un pont statistique entre blocs. Pour en faire une échelle de « compétence économique », il faudrait une théorie de mesure, des tests de validité, une stabilité et une comparaison entre groupes.
+Un taux de confiance de 60 % dans un pays et de 45 % dans un autre ne prouve pas à lui seul une différence culturelle. Les échantillons peuvent différer en âge, revenu, emploi ou méthode de collecte ; le sens de la question peut aussi varier. Il faut harmoniser, documenter et tester l'invariance avant d'interpréter les écarts.
 
 ### Ce que cet exemple ne prouve pas
 
-Une structure statistique stable n'est pas nécessairement un construit latent valide.
+Une différence entre pays est une observation à expliquer, pas une explication culturelle en elle-même.
+## Chapitre 20 — Analyses multivariées : structures descriptives et limites psychométriques
+
 
 
 ### 20.1. Background : attitudes, connaissances et décisions
@@ -320,3 +309,15 @@ Le rapport complet et les limites figurent dans `docs/NYFED_SCE_EXTERNAL_BRIDGE_
 - Eurostat. *Business and consumer surveys (ei_bcs) — metadata*. https://ec.europa.eu/eurostat/cache/metadata/en/ei_bcs_esms.htm
 - European Commission. (2019). *A revised Consumer Confidence Indicator*. https://economy-finance.ec.europa.eu/system/files/2022-12/new_cci_en.pdf
 - European Commission. (2021). *European Economic Forecast — Autumn 2021*, Box 1.2.1: consumer uncertainty indicator. https://economy-finance.ec.europa.eu/system/files/2021-11/ecfin_forecast_autumn_2021_box-1-2-1_en.pdf
+
+### Développement pédagogique — comprendre le mécanisme
+
+Les méthodes multivariées permettent d'examiner les relations entre plusieurs blocs de variables. Elles peuvent révéler des structures descriptives reproductibles, mais ces structures ne sont pas automatiquement des facteurs psychologiques universels. Une corrélation canonique ou un axe factoriel résume une relation statistique selon un échantillon et une spécification.
+
+### Exemple concret
+
+Une analyse peut trouver que les personnes qui répondent correctement à certaines questions financières déclarent aussi des anticipations particulières. Cela indique un pont statistique entre blocs. Pour en faire une échelle de « compétence économique », il faudrait une théorie de mesure, des tests de validité, une stabilité et une comparaison entre groupes.
+
+### Ce que cet exemple ne prouve pas
+
+Une structure statistique stable n'est pas nécessairement un construit latent valide.
