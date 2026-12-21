@@ -376,6 +376,19 @@ Le succès du programme ne se mesurera pas au nombre de coefficients significati
 
 
 
+
+### Développement pédagogique — comprendre le mécanisme
+
+Une preuve se construit par une chaîne traçable : question, définition, mesure, données, protocole, analyse, incertitude, réplication et interprétation. Une valeur p isolée ou un graphique convaincant ne suffit pas. Il faut aussi conserver les résultats qui ne vont pas dans le sens attendu et expliquer les limites de chaque étape.
+
+### Exemple concret
+
+Une simulation peut montrer qu'un algorithme retrouve un signal lorsqu'on lui donne des données artificielles où ce signal a été programmé. Elle vérifie le comportement du code dans ce scénario. Elle ne prouve pas que le signal existe chez les ménages réels. Pour cela, il faut des observations réelles, des mesures valides et une validation indépendante.
+
+### Ce que cet exemple ne prouve pas
+
+Un test logiciel vérifie le calcul ; une simulation vérifie un comportement sous hypothèses ; une analyse empirique teste des observations. Ces niveaux ne doivent pas être confondus.
+
 ## Références de base à vérifier et compléter dans la bibliographie finale
 
 - Kahneman, D., & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. *Econometrica*, 47(2), 263–291.
