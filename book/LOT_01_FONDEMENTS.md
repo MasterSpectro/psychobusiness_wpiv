@@ -86,20 +86,6 @@ Pour chaque étude, il faudra identifier au moins quatre éléments :
 
 Une enquête transversale peut documenter une association, mais ne permet généralement pas d'établir le sens causal. Un panel permet d'étudier les évolutions au sein des personnes, sans éliminer automatiquement les facteurs de confusion variant dans le temps. Une expérience peut renforcer l'identification causale, à condition que le traitement, l'assignation et les résultats soient correctement définis.
 
-### 3.6. Les six hypothèses comme carte de recherche
-
-Les six hypothèses structurantes du programme décrivent des propriétés générales des systèmes économiques et sociaux. Elles ne constituent pas six découvertes originales : leurs phénomènes sont déjà étudiés dans les sciences sociales, l'économie, l'histoire quantitative et les sciences des systèmes. Psychobusiness doit donc réutiliser ces connaissances et formuler des tests précis dans des domaines où une lacune empirique est démontrable.
-
-| Hypothèse structurante | Question en langage simple | Exemple de question testable |
-|---|---|---|
-| H1 — Régularités collectives | Une population peut-elle présenter des régularités sans que chaque personne soit prévisible ? | Une statistique agrégée d'anticipations reste-t-elle stable et prédit-elle une cible définie ? |
-| H2 — Hétérogénéité | Les personnes réagissent-elles différemment à une même situation ? | Les différences de réaction persistent-elles après contrôle de la composition et des erreurs de mesure ? |
-| H3 — Dépendance historique et culturelle | Le passé et les normes transmises peuvent-ils peser sur les décisions présentes ? | Une exposition historique ou un mécanisme de transmission mesuré apporte-t-il une information au-delà des conditions actuelles ? |
-| H4 — Adaptation et changement | Les comportements évoluent-ils lorsque l'environnement change ? | Les paramètres ou distributions changent-ils après un choc daté, au-delà d'un artefact de mesure ? |
-| H5 — Ruptures et événements atypiques | Un choc rare ou un acteur influent peut-il modifier une trajectoire collective ? | Une propagation mesurable est-elle observée au-delà du bruit et des facteurs communs ? |
-| H6 — Réflexivité | Une prévision connue peut-elle modifier ce qu'elle annonce ? | L'exposition à une prévision modifie-t-elle les croyances ou les décisions par rapport à un groupe de comparaison ? |
-
-Ces six hypothèses ne sont pas les hypothèses confirmatoires du seul programme WPIV. En particulier, les labels « H1 » et « H2 » employés dans le protocole WPIV désignent deux propositions spécifiques à cette étude. Il faut toujours préciser le niveau et le protocole auxquels une hypothèse appartient.
 
 ### Développement pédagogique — comprendre le mécanisme
 
@@ -239,6 +225,21 @@ Le programme utilisera une hiérarchie pratique :
 - **Niveau E — causal :** effet identifié par un dispositif causal crédible.
 
 Cette hiérarchie n'est pas une échelle universelle de qualité, mais un garde-fou contre les glissements de langage. Une analyse peut être excellente au niveau descriptif sans apporter de preuve causale.
+
+### 3.6. Les six hypothèses comme carte de recherche
+
+Les six hypothèses structurantes du programme décrivent des propriétés générales des systèmes économiques et sociaux. Elles ne constituent pas six découvertes originales : leurs phénomènes sont déjà étudiés dans les sciences sociales, l'économie, l'histoire quantitative et les sciences des systèmes. Psychobusiness doit donc réutiliser ces connaissances et formuler des tests précis dans des domaines où une lacune empirique est démontrable.
+
+| Hypothèse structurante | Question en langage simple | Exemple de question testable |
+|---|---|---|
+| H1 — Régularités collectives | Une population peut-elle présenter des régularités sans que chaque personne soit prévisible ? | Une statistique agrégée d'anticipations reste-t-elle stable et prédit-elle une cible définie ? |
+| H2 — Hétérogénéité | Les personnes réagissent-elles différemment à une même situation ? | Les différences de réaction persistent-elles après contrôle de la composition et des erreurs de mesure ? |
+| H3 — Dépendance historique et culturelle | Le passé et les normes transmises peuvent-ils peser sur les décisions présentes ? | Une exposition historique ou un mécanisme de transmission mesuré apporte-t-il une information au-delà des conditions actuelles ? |
+| H4 — Adaptation et changement | Les comportements évoluent-ils lorsque l'environnement change ? | Les paramètres ou distributions changent-ils après un choc daté, au-delà d'un artefact de mesure ? |
+| H5 — Ruptures et événements atypiques | Un choc rare ou un acteur influent peut-il modifier une trajectoire collective ? | Une propagation mesurable est-elle observée au-delà du bruit et des facteurs communs ? |
+| H6 — Réflexivité | Une prévision connue peut-elle modifier ce qu'elle annonce ? | L'exposition à une prévision modifie-t-elle les croyances ou les décisions par rapport à un groupe de comparaison ? |
+
+Ces six hypothèses ne sont pas les hypothèses confirmatoires du seul programme WPIV. En particulier, les labels « H1 » et « H2 » employés dans le protocole WPIV désignent deux propositions spécifiques à cette étude. Il faut toujours préciser le niveau et le protocole auxquels une hypothèse appartient.
 
 ### Développement pédagogique — comprendre le mécanisme
 
