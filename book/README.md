@@ -31,7 +31,7 @@ Ce dossier accueille l'ouvrage de synthèse du programme de recherche Psychobusi
 
 ## État éditorial au 21 décembre 2026
 
-Le manuscrit de travail comprend six parties, trente chapitres, deux annexes et 23 863 mots après enrichissement pédagogique ; 30 chapitres avec exemples. L'audit structurel antérieur a réussi, mais il ne certifie ni la validité scientifique, ni l'exactitude de chaque chiffre, ni les droits de publication.
+Le manuscrit de travail comprend six parties, trente chapitres, deux annexes et 24 260 mots après enrichissement pédagogique ; 30 chapitres avec exemples. L'audit structurel antérieur a réussi, mais il ne certifie ni la validité scientifique, ni l'exactitude de chaque chiffre, ni les droits de publication.
 
 Les résultats empiriques doivent conserver leur statut réel :
 - les hypothèses confirmatoires WPIV françaises H1 et H2 ne sont pas soutenues dans la spécification pondérée gelée ;
