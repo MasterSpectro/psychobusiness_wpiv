@@ -19,11 +19,20 @@ Ce dossier accueille l'ouvrage de synthèse du programme de recherche Psychobusi
 - `LOT_01_FONDEMENTS.md` à `LOT_06_APPLICATIONS_AFRIQUE_ETHIQUE.md` : sources éditoriales canoniques.
 - `PSYCHOBUSINESS_MANUSCRIPT_DRAFT.md` : compilation des six lots, générée par script.
 - `PSYCHOBUSINESS_MANUSCRIPT_COMPLETE_2026-12-21.md` : instantané daté du manuscrit pédagogique enrichi.
-- `BIBLIOGRAPHIE_GENERALE.md` : bibliographie consolidée.
+- `BIBLIOGRAPHIE_GENERALE.md` : bibliographie de travail consolidée, références restant à vérifier.
 - `REGISTRE_DES_PREUVES.md` : statut des affirmations et résultats.
 - `chapters/` : premiers fichiers de chapitres autonomes, conservés comme documents de travail et non comme source de compilation.
 - `references/` : registres de vérification bibliographique.
 - `FINAL_PUBLICATION_CHECKLIST.md` : conditions de publication.
+
+## Registres de provenance et droits des données
+
+- `../docs/PSYCHOBUSINESS_EVIDENCE_PROVENANCE_AUDIT_2026-12-21.md` : audit des exécutions et chiffres des chapitres 18, 19, 22 et 23.
+- `../docs/WPIV_DYNAMIC_PANEL_BIAS_RUN_49724872292.md` : rapport de sensibilité dynamique.
+- `../docs/PSYCHOBUSINESS_TEMPORAL_HOLDOUT_RUN_49741050072.md` : holdout temporel Background–Monthly.
+- `../docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md` : validation leave-one-country-out.
+- `../docs/psychobusiness_nyfed_sce_external_bridge_validation.md` : pont externe NY Fed SCE.
+- `../docs/ECB_CES_PUBLICATION_RIGHTS_REQUEST_DRAFT.md` : demande de clarification à envoyer à la BCE.
 
 ## Concordance scientifique et enrichissement pédagogique
 
