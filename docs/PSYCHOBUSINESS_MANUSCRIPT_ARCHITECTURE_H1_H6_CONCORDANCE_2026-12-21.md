@@ -148,3 +148,15 @@ Les exemples togolais ou ouest-africains sont illustratifs et ne doivent pas êt
 Le manuscrit conserve son titre et son axe empirique centré sur les connaissances, perceptions et anticipations économiques. L'architecture générale de Psychobusiness peut être plus large que ce premier livre, mais le livre ne doit pas faire croire que toutes les extensions sont déjà testées.
 
 **Conclusion :** le noyau initial de Psychobusiness est un programme de recherche empirique sur les anticipations économiques et les informations subjectives qui leur sont associées. H1–H6 fournissent une carte de phénomènes à étudier, non six découvertes nouvelles. Les dynamiques historiques longues sont un programme d'extension soumis à des exigences de données et de validation distinctes.
+
+
+## 9. Documents sources intégrés à cette branche
+
+La confrontation s'appuie sur les documents de référence suivants, présents dans cette branche afin que la revue soit vérifiable sans dépendre de branches distinctes :
+
+- `docs/PSYCHOBUSINESS_METHODOLOGICAL_ARCHITECTURE_V1.md` — architecture méthodologique générale, fondements disciplinaires, niveaux M0–M2, modèles, horizons et règles de validation.
+- `docs/PSYCHOBUSINESS_SIX_CORE_HYPOTHESES_OPERATIONALIZATION_2026-12-19.md` — formulations de référence H1–H6 et critères empiriques de test.
+- `docs/PSYCHOBUSINESS_SIX_HYPOTHESES_MATHEMATICAL_CONTRACT_2026-12-20.md` — traduction mathématique candidate et conditions d'opérationnalisation.
+- `docs/PSYCHOBUSINESS_H1_H6_LITERATURE_REUSE_MATRIX_2026-12-21.md` — état de la littérature et phénomènes généraux à réutiliser plutôt qu'à revendiquer comme nouveautés.
+
+La revue de littérature reste ciblée et non systématique ; les textes intégraux doivent être vérifiés avant publication. La présence de ces documents permet la traçabilité de la comparaison, mais ne vaut ni approbation scientifique indépendante ni fusion des PR sources.
