@@ -5,6 +5,19 @@
 
 ## Chapitre 1 — Pourquoi étudier ensemble psychologie et économie ?
 
+### Développement pédagogique — comprendre le mécanisme
+
+Une même variation économique ne produit pas nécessairement une même réaction. Pour comprendre une décision, il faut examiner simultanément les ressources disponibles, l'information reçue, l'interprétation de cette information et les contraintes qui limitent l'action. Cette approche évite deux erreurs symétriques : expliquer toute décision par la psychologie, ou supposer que les prix et les revenus suffisent à expliquer toutes les différences de comportement.
+
+### Exemple concret
+
+Deux ménages togolais apprennent que le prix du maïs augmente. Le premier dispose d'un stock, d'un revenu régulier et pense que la hausse sera passagère. Le second achète au jour le jour, dépend d'un revenu saisonnier et craint une hausse durable. Ils ne réagissent pas de la même manière, non parce que l'un serait nécessairement plus rationnel, mais parce que leurs informations, anticipations et marges de manœuvre diffèrent.
+
+### Ce que cet exemple ne prouve pas
+
+Une différence de réaction n'identifie pas encore un mécanisme psychologique : les ressources et les contraintes doivent être mesurées.
+
+
 ### 1.1. L'économie est aussi une science des représentations
 
 Les décisions économiques se déroulent dans un environnement matériel : revenus, prix, emploi, accès au crédit, patrimoine, institutions et contraintes de temps. Mais les individus ne répondent pas mécaniquement à cet environnement. Ils agissent à partir d'informations incomplètes, d'expériences passées, de croyances, d'anticipations et d'interprétations.
@@ -86,6 +99,19 @@ Une enquête transversale peut documenter une association, mais ne permet géné
 
 ## Chapitre 2 — Définir Psychobusiness : objet, concepts et frontières
 
+### Développement pédagogique — comprendre le mécanisme
+
+La définition doit préciser ce que le programme étudie et ce qu'il ne prétend pas faire. Psychobusiness n'est ni une méthode pour lire la personnalité financière d'une personne, ni un indice universel, ni un modèle qui prédit toutes les décisions. C'est un programme de recherche qui relie des mesures subjectives et sociales à des résultats économiques observables, en les comparant aux explications économiques conventionnelles. Son unité peut être l'individu, le ménage, le groupe ou une population, mais chaque étude doit en choisir une explicitement.
+
+### Exemple concret
+
+Une étude peut examiner si les anticipations d'inflation déclarées par un ménage aident à prévoir ses anticipations de dépenses le mois suivant. Une autre peut étudier l'évolution du désaccord entre ménages d'un pays. Les deux relèvent du programme, mais leurs unités, leurs données et leurs conclusions ne sont pas interchangeables.
+
+### Ce que cet exemple ne prouve pas
+
+Une définition large organise un programme ; elle ne démontre pas que tous ses objets peuvent être réunis dans une seule théorie.
+
+
 ### 2.1. Définition de travail
 
 **Psychobusiness est un programme interdisciplinaire de recherche sur les relations entre les processus psychologiques et sociaux des agents économiques, leurs anticipations, leurs décisions et les résultats économiques observables, dans leurs contextes matériels et institutionnels.**
@@ -140,6 +166,19 @@ La nouveauté d'un champ ne se démontre pas par son nom. Elle se démontre par 
 
 ## Chapitre 3 — De l'intuition à l'hypothèse falsifiable
 
+### Développement pédagogique — comprendre le mécanisme
+
+Pour devenir scientifique, une intuition doit être transformée en proposition qui pourrait être contredite par les données. Il faut nommer le prédicteur, la cible, la population, la période, l'horizon, les variables de contrôle, le modèle de référence et le résultat qui conduirait à rejeter ou limiter la proposition. Plus la formulation est précise, moins le chercheur peut réinterpréter après coup un résultat défavorable comme une confirmation.
+
+### Exemple concret
+
+Formulation vague : « l'incertitude influence les dépenses ». Formulation testable : « chez les répondants CES observés à deux vagues consécutives, l'incertitude subjective mesurée à la vague t améliore-t-elle la prévision de l'anticipation de dépenses à t+1, au-delà de l'anticipation initiale et des variables de référence ? » Si le modèle enrichi ne fait pas mieux, la valeur prédictive ajoutée n'est pas établie dans ce test.
+
+### Ce que cet exemple ne prouve pas
+
+Une hypothèse bien formulée peut être rejetée. La possibilité d'un résultat négatif est une force du protocole, pas un défaut.
+
+
 ### 3.1. Une intuition n'est pas encore une hypothèse
 
 « Les perceptions influencent l'économie » est une intuition générale. Pour devenir une hypothèse scientifique, elle doit préciser :
@@ -193,6 +232,19 @@ Cette hiérarchie n'est pas une échelle universelle de qualité, mais un garde-
 
 ## Chapitre 4 — Ce que les premières recherches CES permettent de dire
 
+### Développement pédagogique — comprendre le mécanisme
+
+Les premiers travaux fournissent un état des lieux circonscrit, pas un certificat de validation de l'ensemble du programme. Il faut distinguer les résultats descriptifs, les associations entre blocs, les tests confirmatoires et les tests prédictifs. Un résultat observé dans une enquête européenne ne s'étend pas automatiquement à d'autres pays, à des comportements réalisés ou à des horizons très longs.
+
+### Exemple concret
+
+Supposons qu'une analyse trouve une association reproductible entre un bloc de réponses sur les connaissances financières et un bloc d'anticipations. Cela montre que les deux blocs covarient dans les données et selon le protocole utilisé. Cela ne prouve ni que les connaissances causent les anticipations, ni que le même lien existe au Togo, ni qu'il améliore une prévision future.
+
+### Ce que cet exemple ne prouve pas
+
+La conclusion doit rester exactement à la hauteur de la question et du dispositif effectivement testés.
+
+
 ### 4.1. Pourquoi utiliser la Consumer Expectations Survey ?
 
 La Consumer Expectations Survey de la Banque centrale européenne fournit des réponses répétées sur les anticipations et perceptions économiques des ménages. Elle permet d'étudier des dimensions individuelles et collectives, et d'examiner certaines évolutions dans le temps et entre pays.
@@ -225,6 +277,19 @@ La conclusion raisonnable est donc celle d'un programme empirique prometteur mai
 
 
 ## Chapitre 5 — Ce qui compte comme preuve scientifique
+
+### Développement pédagogique — comprendre le mécanisme
+
+Une preuve se construit par une chaîne traçable : question, définition, mesure, données, protocole, analyse, incertitude, réplication et interprétation. Une valeur p isolée ou un graphique convaincant ne suffit pas. Il faut aussi conserver les résultats qui ne vont pas dans le sens attendu et expliquer les limites de chaque étape.
+
+### Exemple concret
+
+Une simulation peut montrer qu'un algorithme retrouve un signal lorsqu'on lui donne des données artificielles où ce signal a été programmé. Elle vérifie le comportement du code dans ce scénario. Elle ne prouve pas que le signal existe chez les ménages réels. Pour cela, il faut des observations réelles, des mesures valides et une validation indépendante.
+
+### Ce que cet exemple ne prouve pas
+
+Un test logiciel vérifie le calcul ; une simulation vérifie un comportement sous hypothèses ; une analyse empirique teste des observations. Ces niveaux ne doivent pas être confondus.
+
 
 ### 5.1. Une affirmation doit être reliée à une observation
 
