@@ -29,7 +29,9 @@ Les anciens noms M0–M3 utilisés dans certains prototypes doivent être interp
 ## 3. Décisions scientifiques consolidées
 
 1. Psychobusiness n'est pas uniquement un outil de prévision financière.
-2. Les six fondements disciplinaires sont la psychologie économique, l'économie comportementale, l'économétrie, la statistique/psychométrie, la science des données et la prévision/prospective.
+2. Les six fondements disciplinaires et méthodologiques de référence sont la psychologie économique, l'économie comportementale, l'économétrie, la statistique/psychométrie, la science des données et la prévision/prospective.
+   - Les systèmes dynamiques, la théorie du chaos, la physique statistique, les réseaux et la cliodynamique sont des cadres théoriques ou familles d'outils complémentaires ; ils ne sont ni des lois universelles du comportement humain ni des composants obligatoires de chaque modèle.
+   - Les horizons historiques de plusieurs décennies ou siècles relèvent de scénarios conditionnels et probabilistes, non de prévisions déterministes validées par extrapolation.
 3. Les trois niveaux M0–M2 distinguent description, explication/identification et prédiction.
 4. Les six familles de modèles sont des familles de méthodes, sélectionnées selon les données et la question.
 5. La prospective stratégique est transversale et peut couvrir plusieurs horizons.
