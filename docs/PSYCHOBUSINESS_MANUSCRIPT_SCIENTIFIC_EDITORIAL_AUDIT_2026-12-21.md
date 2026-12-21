@@ -119,3 +119,14 @@ Le contrôle structurel rapporté est utile, mais il ne doit pas être décrit c
 - Federal Reserve Bank of New York, *Terms of Use*, https://www.newyorkfed.org/privacy/termsofuse.html
 
 **Décision de revue :** conserver la PR en brouillon. Le manuscrit est une base de travail sérieuse et mieux délimitée scientifiquement, mais il ne doit pas être considéré comme prêt à publier tant que les droits CES, les citations internes et la traçabilité des résultats ne sont pas résolus.
+
+
+## Suivi documentaire du 21 décembre 2026
+
+Un audit de provenance complémentaire a été effectué après la première passe. Les exécutions WPIV France (49599603940), sensibilité dynamique (49724872292), holdout temporel (49741050072), leave-one-country-out (49725489963) et pont externe NY Fed SCE (50017870307) ont été rapprochées de leurs artefacts, commits, scripts et métriques. Les rapports correspondants sont référencés dans `docs/PSYCHOBUSINESS_EVIDENCE_PROVENANCE_AUDIT_2026-12-21.md`.
+
+La correction numérique du chapitre 22.2 est appliquée : le gain de R² sur l'ensemble du test est de 0,27 à 3,66 points ; 4,09 points concernent uniquement les nouveaux répondants pour l'anticipation des prix. Les chapitres 18, 19 (WPIV), 22.2, 22.4 et 23 comportent désormais des notes de traçabilité. La bibliographie a été requalifiée comme bibliographie de travail et les sources institutionnelles CES/SCE ont été ajoutées.
+
+Le manuscrit synchronisé compte maintenant 25 047 mots, 30 chapitres, 6 parties et 2 annexes. Les 30 chapitres conservent un développement pédagogique, un exemple et une limite d'interprétation. Les fichiers assemblés sont identiques. Aucun workflow CI n'est revendiqué pour cette mise à jour.
+
+Les réserves majeures demeurent : clarification écrite de la BCE avant commercialisation ; empreintes des fichiers CES d'entrée manquantes dans les artefacts temporel et LOCO ; audit de provenance distinct de la sous-section BCS/Eurostat ; citations auteur-date à compléter dans l'ensemble du manuscrit ; revue scientifique indépendante et mise en page finale. Le présent suivi ne transforme donc pas le manuscrit en ouvrage prêt à publier.
