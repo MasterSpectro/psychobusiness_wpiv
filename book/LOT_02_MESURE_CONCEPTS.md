@@ -242,6 +242,19 @@ L'audit des instruments C1150 et C1152 du programme WPIV illustre cette exigence
 
 
 
+
+### Développement pédagogique — comprendre le mécanisme
+
+La qualité d'une estimation dépend de la manière dont les observations ont été recueillies. Les pondérations corrigent certains déséquilibres de représentation ; elles ne corrigent pas automatiquement toutes les erreurs de mesure ou de couverture. Les non-réponses, les données manquantes et les changements de questionnaire peuvent modifier les résultats.
+
+### Exemple concret
+
+Si une enquête interroge beaucoup plus de ménages urbains que leur part réelle dans la population, une moyenne calculée sans pondération peut surestimer les caractéristiques urbaines. Mais appliquer un poids ne résout pas le fait que les ménages les plus pauvres ou les moins connectés aient été absents du cadre d'enquête.
+
+### Ce que cet exemple ne prouve pas
+
+Un grand échantillon n'est pas nécessairement représentatif ; il faut auditer le plan et la non-réponse.
+
 ## Références de base à vérifier et compléter dans la bibliographie finale
 
 - Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. *Psychometrika*, 16, 297–334.
