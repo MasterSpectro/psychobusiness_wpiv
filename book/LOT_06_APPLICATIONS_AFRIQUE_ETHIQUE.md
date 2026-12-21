@@ -5,17 +5,6 @@
 
 ## Chapitre 26 — Applications possibles : ménages, entreprises et politiques publiques
 
-### Développement pédagogique — comprendre le mécanisme
-
-Les applications doivent être proportionnées au niveau de preuve. Les analyses descriptives peuvent éclairer la pédagogie économique ; les modèles prédictifs peuvent soutenir une planification s'ils sont calibrés ; les décisions individuelles à fort impact exigent une validation et une gouvernance beaucoup plus strictes.
-
-### Exemple concret
-
-Une institution de microfinance pourrait utiliser une enquête pour identifier les sujets de formation que les clients comprennent le moins : taux effectif, échéancier ou coût total du crédit. C'est une application pédagogique. Utiliser un score psychologique non validé pour refuser un prêt serait un usage beaucoup plus risqué et injustifié.
-
-### Ce que cet exemple ne prouve pas
-
-Une application utile ne transforme pas automatiquement un indicateur exploratoire en outil de décision individuelle.
 
 
 ### 26.1. Des applications comme hypothèses, non comme promesses
@@ -54,19 +43,19 @@ Les autorités peuvent étudier comment les ménages comprennent les messages é
 
 Les résultats agrégés peuvent aider à identifier des besoins de pédagogie économique. Ils ne doivent pas servir à manipuler les perceptions ni à cibler les individus sur la base de profils psychologiques non validés.
 
-## Chapitre 27 — Pourquoi l'Afrique de l'Ouest exige une recherche propre
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Les concepts et les mesures doivent être adaptés aux réalités locales. Les revenus peuvent être saisonniers ou informels ; les dépenses dépendent des marchés locaux, des transferts familiaux, du climat, de la mobilité et des réseaux d'entraide. Les traductions littérales de questionnaires peuvent changer le sens des réponses.
+Les applications doivent être proportionnées au niveau de preuve. Les analyses descriptives peuvent éclairer la pédagogie économique ; les modèles prédictifs peuvent soutenir une planification s'ils sont calibrés ; les décisions individuelles à fort impact exigent une validation et une gouvernance beaucoup plus strictes.
 
 ### Exemple concret
 
-Un ménage agricole peut prévoir des dépenses élevées avant la rentrée scolaire ou la récolte, puis des revenus irréguliers après la vente. Une enquête mensuelle conçue pour des salariés européens peut mal représenter cette temporalité. Il faut adapter le calendrier, prétester les questions et observer les flux pertinents.
+Une institution de microfinance pourrait utiliser une enquête pour identifier les sujets de formation que les clients comprennent le moins : taux effectif, échéancier ou coût total du crédit. C'est une application pédagogique. Utiliser un score psychologique non validé pour refuser un prêt serait un usage beaucoup plus risqué et injustifié.
 
 ### Ce que cet exemple ne prouve pas
 
-L'adaptation locale ne consiste pas à supposer une psychologie africaine unique ; elle consiste à mesurer des contextes divers avec rigueur.
+Une application utile ne transforme pas automatiquement un indicateur exploratoire en outil de décision individuelle.
+## Chapitre 27 — Pourquoi l'Afrique de l'Ouest exige une recherche propre
+
 
 
 ### 27.1. Ne pas importer les coefficients européens
@@ -101,19 +90,19 @@ Les résultats doivent être étudiés selon le milieu urbain ou rural, le nivea
 
 Une différence entre groupes peut refléter une différence d'exposition aux chocs ou de possibilités matérielles, et non une différence de rationalité.
 
-## Chapitre 28 — Construire une enquête Psychobusiness en Afrique de l'Ouest
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Une enquête doit partir d'une population et d'une question, pas d'une liste de questions séduisantes. Il faut définir l'unité, le plan d'échantillonnage, les strates, les grappes, les poids, le calendrier, les règles de suivi et la stratégie de non-réponse. Un pilote cognitif vérifie que les répondants comprennent réellement les items.
+Les concepts et les mesures doivent être adaptés aux réalités locales. Les revenus peuvent être saisonniers ou informels ; les dépenses dépendent des marchés locaux, des transferts familiaux, du climat, de la mobilité et des réseaux d'entraide. Les traductions littérales de questionnaires peuvent changer le sens des réponses.
 
 ### Exemple concret
 
-Pour une enquête nationale sur les anticipations des ménages au Togo, on peut stratifier l'échantillon par région et milieu urbain/rural, sélectionner des grappes puis des ménages selon un protocole probabiliste. Un sous-échantillon peut être recontacté pour former un panel, avec consentement et suivi de l'attrition.
+Un ménage agricole peut prévoir des dépenses élevées avant la rentrée scolaire ou la récolte, puis des revenus irréguliers après la vente. Une enquête mensuelle conçue pour des salariés européens peut mal représenter cette temporalité. Il faut adapter le calendrier, prétester les questions et observer les flux pertinents.
 
 ### Ce que cet exemple ne prouve pas
 
-Un questionnaire bien écrit ne suffit pas : la représentativité et le suivi dépendent du plan de collecte.
+L'adaptation locale ne consiste pas à supposer une psychologie africaine unique ; elle consiste à mesurer des contextes divers avec rigueur.
+## Chapitre 28 — Construire une enquête Psychobusiness en Afrique de l'Ouest
+
 
 
 ### 28.1. Définir la population et l'estimand
@@ -165,19 +154,19 @@ Le rapprochement avec des données de banque, de téléphonie, de fiscalité ou 
 
 L'absence de liaison administrative n'interdit pas la recherche : des journaux de dépenses, des suivis volontaires et des mesures répétées peuvent être utilisés si leurs limites sont clairement exposées.
 
-## Chapitre 29 — Éthique, confidentialité, équité et intelligence artificielle
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Les données subjectives et économiques peuvent être sensibles. La confidentialité, la minimisation, le consentement et la sécurité doivent être conçus avant la collecte. Les modèles peuvent reproduire des inégalités si les données reflètent des exclusions ou des pratiques historiques. Les usages doivent être limités à des finalités justifiées.
+Une enquête doit partir d'une population et d'une question, pas d'une liste de questions séduisantes. Il faut définir l'unité, le plan d'échantillonnage, les strates, les grappes, les poids, le calendrier, les règles de suivi et la stratégie de non-réponse. Un pilote cognitif vérifie que les répondants comprennent réellement les items.
 
 ### Exemple concret
 
-Si un modèle estime qu'un quartier a une forte probabilité de défaut de remboursement parce que les données historiques y montrent peu d'accès au crédit, il peut reproduire une exclusion passée. Il faut tester les erreurs entre groupes, documenter les variables utilisées et éviter les décisions automatiques non contrôlées.
+Pour une enquête nationale sur les anticipations des ménages au Togo, on peut stratifier l'échantillon par région et milieu urbain/rural, sélectionner des grappes puis des ménages selon un protocole probabiliste. Un sous-échantillon peut être recontacté pour former un panel, avec consentement et suivi de l'attrition.
 
 ### Ce que cet exemple ne prouve pas
 
-La précision moyenne d'un modèle ne garantit ni l'équité ni la légitimité de son usage.
+Un questionnaire bien écrit ne suffit pas : la représentativité et le suivi dépendent du plan de collecte.
+## Chapitre 29 — Éthique, confidentialité, équité et intelligence artificielle
+
 
 
 ### 29.1. Consentement et minimisation
@@ -208,19 +197,19 @@ Les modèles prédictifs doivent être auditables : variables d'entrée, version
 
 Avant tout déploiement, il faut un registre des modèles, un responsable scientifique, une version contrôlée, un protocole de surveillance et une procédure de retrait. Les usages à fort impact doivent faire l'objet d'une évaluation spécifique et ne peuvent être justifiés par la seule performance moyenne.
 
-## Chapitre 30 — Vers un programme de recherche cumulatif
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Psychobusiness doit avancer par modules cumulables : définitions, mesures, tests empiriques, comparaisons, réplications et extensions. Les hypothèses H1–H6 organisent les phénomènes à étudier, mais leur formulation générale est déjà couverte par des littératures établies. La contribution originale devra venir de questions précises et de résultats reproductibles. Les systèmes dynamiques, la physique statistique, les réseaux et la cliodynamique sont des extensions méthodologiques conditionnelles, non des preuves de prévision séculaire.
+Les données subjectives et économiques peuvent être sensibles. La confidentialité, la minimisation, le consentement et la sécurité doivent être conçus avant la collecte. Les modèles peuvent reproduire des inégalités si les données reflètent des exclusions ou des pratiques historiques. Les usages doivent être limités à des finalités justifiées.
 
 ### Exemple concret
 
-On peut commencer par tester si les anticipations d'inflation d'un ménage apportent une information sur ses anticipations de dépenses le mois suivant. Si ce test est robuste, on peut étudier d'autres pays et d'autres résultats. Beaucoup plus tard, avec des séries historiques comparables et des mécanismes documentés, on pourra explorer des scénarios de transformations collectives sur plusieurs décennies. Cela ne permet pas de prédire avec certitude la société en 2200.
+Si un modèle estime qu'un quartier a une forte probabilité de défaut de remboursement parce que les données historiques y montrent peu d'accès au crédit, il peut reproduire une exclusion passée. Il faut tester les erreurs entre groupes, documenter les variables utilisées et éviter les décisions automatiques non contrôlées.
 
 ### Ce que cet exemple ne prouve pas
 
-La cohérence du programme se construit en reliant des études vérifiables, pas en affirmant d'emblée une théorie universelle.
+La précision moyenne d'un modèle ne garantit ni l'équité ni la légitimité de son usage.
+## Chapitre 30 — Vers un programme de recherche cumulatif
+
 
 
 ### 30.1. Une architecture scientifique plutôt qu'un score universel
@@ -315,3 +304,15 @@ Avant l'ouverture des données confirmatoires, le protocole devrait préciser :
 - **Validation externe :** évaluation dans une source indépendante, selon des critères définis.
 - **Causalité :** effet identifié sous des hypothèses et un design crédibles.
 - **Utilité :** amélioration réelle d'une décision ou d'un résultat, avec bénéfices, coûts et risques évalués.
+
+### Développement pédagogique — comprendre le mécanisme
+
+Psychobusiness doit avancer par modules cumulables : définitions, mesures, tests empiriques, comparaisons, réplications et extensions. Les hypothèses H1–H6 organisent les phénomènes à étudier, mais leur formulation générale est déjà couverte par des littératures établies. La contribution originale devra venir de questions précises et de résultats reproductibles. Les systèmes dynamiques, la physique statistique, les réseaux et la cliodynamique sont des extensions méthodologiques conditionnelles, non des preuves de prévision séculaire.
+
+### Exemple concret
+
+On peut commencer par tester si les anticipations d'inflation d'un ménage apportent une information sur ses anticipations de dépenses le mois suivant. Si ce test est robuste, on peut étudier d'autres pays et d'autres résultats. Beaucoup plus tard, avec des séries historiques comparables et des mécanismes documentés, on pourra explorer des scénarios de transformations collectives sur plusieurs décennies. Cela ne permet pas de prédire avec certitude la société en 2200.
+
+### Ce que cet exemple ne prouve pas
+
+La cohérence du programme se construit en reliant des études vérifiables, pas en affirmant d'emblée une théorie universelle.
