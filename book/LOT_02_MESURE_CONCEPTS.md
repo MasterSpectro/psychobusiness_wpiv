@@ -5,6 +5,19 @@
 
 ## Chapitre 6 — Perceptions, croyances et anticipations économiques
 
+### Développement pédagogique — comprendre le mécanisme
+
+Il faut séparer ce qu'une personne observe, ce qu'elle croit et ce qu'elle attend. La perception porte sur une situation interprétée ; la croyance représente ce que la personne tient pour probable ou vrai ; l'anticipation concerne un résultat futur. Les enquêtes mesurent des réponses à des questions, qui sont des indicateurs imparfaits de ces états subjectifs.
+
+### Exemple concret
+
+Une commerçante constate que le prix du transport a augmenté (perception). Elle pense que cette hausse va durer (croyance). Elle prévoit alors que ses coûts du mois prochain seront plus élevés de 10 % (anticipation). Le mois suivant, le coût réel peut augmenter de 4 %, de 10 % ou diminuer. La réponse initiale ne devient pas un fait simplement parce qu'elle est chiffrée.
+
+### Ce que cet exemple ne prouve pas
+
+Une anticipation déclarée est une donnée sur une attente, pas une observation de l'avenir.
+
+
 ### 6.1. Des notions proches, mais distinctes
 
 Une perception est une appréciation subjective d'une situation présente ou passée. Une croyance est une représentation qu'un individu tient pour plausible, avec un degré de certitude qui peut varier. Une anticipation porte sur un événement ou une variable future. Une attente déclarée dans une enquête est une mesure de cette anticipation, et non une observation directe de l'avenir.
@@ -30,6 +43,19 @@ Les réponses peuvent être affectées par la compréhension de la question, les
 Un protocole sérieux doit documenter les règles de validation, les valeurs manquantes, les réponses impossibles, les filtres de population et les éventuelles ruptures de questionnaire. Une distribution de réponses ne devient pas une mesure psychologique valide du seul fait qu'elle est numérique.
 
 ## Chapitre 7 — Incertitude subjective, désaccord et distributions de croyances
+
+### Développement pédagogique — comprendre le mécanisme
+
+L'incertitude d'une personne et le désaccord entre plusieurs personnes sont deux objets distincts. Une personne peut être très incertaine tout en ayant une moyenne identique à celle des autres. À l'inverse, chaque personne peut être sûre de sa réponse, mais les réponses peuvent être très différentes entre personnes. Les moyennes seules masquent ces configurations.
+
+### Exemple concret
+
+Dix ménages prévoient tous une inflation de 5 %. Certains attribuent presque toute leur probabilité à 5 % ; d'autres répartissent leurs probabilités entre 0 %, 5 % et 10 %. La moyenne peut être identique, mais l'incertitude individuelle diffère. Dans un autre groupe, chacun est certain de sa prévision, mais cinq prévoient 2 % et cinq 8 % : l'incertitude individuelle est faible, le désaccord collectif élevé.
+
+### Ce que cet exemple ne prouve pas
+
+La dispersion des réponses ne doit pas être interprétée automatiquement comme une mesure de peur, de confusion ou d'irrationalité.
+
 
 ### 7.1. Incertitude individuelle
 
@@ -89,6 +115,19 @@ L'incertitude individuelle porte sur la distribution de croyances d'une personne
 
 ## Chapitre 8 — Connaissances financières, confiance, risque et horizon temporel
 
+### Développement pédagogique — comprendre le mécanisme
+
+Les connaissances objectives, la confiance déclarée et la tolérance au risque doivent être mesurées séparément. Une personne peut connaître la différence entre taux nominal et taux réel sans se sentir capable de gérer un placement. Une autre peut avoir confiance en elle tout en donnant des réponses incorrectes. L'horizon de planification dépend aussi des revenus, de la stabilité de l'emploi et des obligations familiales.
+
+### Exemple concret
+
+Un questionnaire demande si 100 000 FCFA placés à 5 % d'intérêt annuel deviennent plus ou moins que 105 000 FCFA après un an, en supposant l'absence de frais. La réponse teste une connaissance définie. Une question « êtes-vous à l'aise pour prendre une décision d'épargne ? » mesure une confiance subjective. Les deux réponses peuvent diverger.
+
+### Ce que cet exemple ne prouve pas
+
+Il serait erroné de transformer automatiquement une faible confiance en manque de compétence ou une confiance élevée en compétence réelle.
+
+
 ### 8.1. Connaissance objective et connaissance subjective
 
 La connaissance objective est évaluée par des questions dont les réponses peuvent être correctes ou incorrectes selon un référentiel défini. La connaissance subjective est l'autoévaluation par la personne de ce qu'elle sait. Ces deux mesures ne sont pas équivalentes : un répondant peut être compétent mais peu confiant, ou se croire compétent sans maîtriser les notions évaluées.
@@ -114,6 +153,19 @@ L'horizon temporel concerne la période sur laquelle une personne pense et organ
 Les mesures d'horizon doivent donc être interprétées avec les contraintes matérielles et les événements de vie.
 
 ## Chapitre 9 — Mesures latentes, indicateurs observés et indices composites
+
+### Développement pédagogique — comprendre le mécanisme
+
+Un construit latent est une dimension théorique qui n'est pas observée directement. Un indice composite est une combinaison calculée d'indicateurs ; il peut être utile sans représenter un trait psychologique unique. Avant d'additionner plusieurs réponses, il faut préciser si elles sont censées refléter une même dimension ou former conventionnellement un indicateur.
+
+### Exemple concret
+
+On pourrait vouloir créer un « score de comportement économique » en additionnant connaissance financière, confiance, tolérance au risque et planification. Mais une personne peut être très instruite financièrement, peu confiante et très prudente. Un score moyen pourrait cacher ces profils différents. Il est parfois plus juste de présenter quatre dimensions séparées.
+
+### Ce que cet exemple ne prouve pas
+
+Un score unique facilite la communication, mais peut détruire de l'information et créer une validité fictive.
+
 
 ### 9.1. La tentation du score global
 
@@ -144,6 +196,19 @@ Pour les construits latents, les tests d'invariance de mesure sont souvent néce
 À ce stade du programme Psychobusiness, les analyses multivariées CES ont permis de documenter des structures statistiques et des associations exploratoires. Les documents d'architecture du dépôt précisent qu'aucune dimension latente générale ni aucun indice composite global n'est validé. Le livre conservera cette distinction jusqu'à l'obtention d'une validation indépendante.
 
 ## Chapitre 10 — Erreurs de mesure, non-réponse, pondérations et comparabilité
+
+### Développement pédagogique — comprendre le mécanisme
+
+La qualité d'une estimation dépend de la manière dont les observations ont été recueillies. Les pondérations corrigent certains déséquilibres de représentation ; elles ne corrigent pas automatiquement toutes les erreurs de mesure ou de couverture. Les non-réponses, les données manquantes et les changements de questionnaire peuvent modifier les résultats.
+
+### Exemple concret
+
+Si une enquête interroge beaucoup plus de ménages urbains que leur part réelle dans la population, une moyenne calculée sans pondération peut surestimer les caractéristiques urbaines. Mais appliquer un poids ne résout pas le fait que les ménages les plus pauvres ou les moins connectés aient été absents du cadre d'enquête.
+
+### Ce que cet exemple ne prouve pas
+
+Un grand échantillon n'est pas nécessairement représentatif ; il faut auditer le plan et la non-réponse.
+
 
 ### 10.1. La qualité des données précède le modèle
 
