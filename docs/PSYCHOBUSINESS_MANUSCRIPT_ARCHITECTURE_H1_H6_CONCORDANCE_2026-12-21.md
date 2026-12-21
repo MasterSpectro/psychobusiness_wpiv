@@ -107,6 +107,8 @@ La revue ciblée de littérature indique que les formulations générales H1–H
 
 **Chapitres :** 14, 22–24, 26, 29–30.
 
+**Précision de nomenclature :** les hypothèses structurantes générales H1–H6 ne doivent pas être confondues avec les hypothèses confirmatoires H1 et H2 du protocole WPIV français. Ces dernières sont des propositions propres à une étude, avec leur cible et leur spécification ; elles ne reprennent pas automatiquement les étiquettes ou le contenu des hypothèses générales.
+
 ## 5. Ce que les travaux actuels permettent de dire
 
 - Les analyses CES ont mis en évidence des structures descriptives et des relations entre certains blocs de réponses, selon des protocoles précis.
