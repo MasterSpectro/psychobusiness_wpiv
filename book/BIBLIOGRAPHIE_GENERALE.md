@@ -1,6 +1,6 @@
 # Bibliographie générale
 
-**Références vérifiées pour le manuscrit Psychobusiness — version de travail, 16 décembre 2026.**
+**Bibliographie de travail — références à vérifier avant publication. Version de travail, actualisée le 21 décembre 2026.**
 
 ## Théorie économique, attentes et décisions
 
@@ -37,11 +37,14 @@
 ## Enquêtes et sources empiriques
 
 - European Central Bank. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. Occasional Paper Series No. 287.
+- European Central Bank. (2024). *ECB Consumer Expectations Survey — Methodological information on the survey*. ECB CES website, February 2024. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html
+- European Central Bank. (2026). *Data and methodological information — Disclaimer for the use of CES microdata*. Mise à jour du 23 octobre 2026. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html
 - European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata Guide*, version 10. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
 - European Central Bank. (2026). *Consumer Expectations Survey: Guide to the Computation of Aggregate Statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
 - European Central Bank. *Consumer Expectations Survey — In depth*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/indepth/html/index.en.html
 - Georgarakos, D., & Kenny, G. (2022). Household Spending and Fiscal Support During the COVID-19 Pandemic: Insights from a New Consumer Survey. *Journal of Monetary Economics*, 129, S1–S14. https://doi.org/10.1016/j.jmoneco.2022.02.007
-- Federal Reserve Bank of New York. *Survey of Consumer Expectations — Data and Methodology*. https://www.newyorkfed.org/microeconomics/sce
+- Federal Reserve Bank of New York. *Survey of Consumer Expectations — Center for Microeconomic Data*. https://www.newyorkfed.org/microeconomics/sce
+- Federal Reserve Bank of New York. *Terms of Use*. Last updated 9 June 2023. https://www.newyorkfed.org/privacy/termsofuse
 - Federal Reserve Bank of New York. *Survey of Consumer Expectations — Frequently Asked Questions*. https://www.newyorkfed.org/microeconomics/sce/sce-faq
 
 ## Note bibliographique et éditoriale
