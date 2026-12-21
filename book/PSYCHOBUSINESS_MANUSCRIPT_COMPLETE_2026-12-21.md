@@ -437,6 +437,22 @@ Psychobusiness ne sera crédible que si le programme accepte trois issues : conf
 
 Le succès du programme ne se mesurera pas au nombre de coefficients significatifs, mais à sa capacité à produire des connaissances cumulatives, reproductibles, utiles et correctement limitées.
 
+
+
+
+
+### Développement pédagogique — comprendre le mécanisme
+
+Une preuve se construit par une chaîne traçable : question, définition, mesure, données, protocole, analyse, incertitude, réplication et interprétation. Une valeur p isolée ou un graphique convaincant ne suffit pas. Il faut aussi conserver les résultats qui ne vont pas dans le sens attendu et expliquer les limites de chaque étape.
+
+### Exemple concret
+
+Une simulation peut montrer qu'un algorithme retrouve un signal lorsqu'on lui donne des données artificielles où ce signal a été programmé. Elle vérifie le comportement du code dans ce scénario. Elle ne prouve pas que le signal existe chez les ménages réels. Pour cela, il faut des observations réelles, des mesures valides et une validation indépendante.
+
+### Ce que cet exemple ne prouve pas
+
+Un test logiciel vérifie le calcul ; une simulation vérifie un comportement sous hypothèses ; une analyse empirique teste des observations. Ces niveaux ne doivent pas être confondus.
+
 ---
 
 # Partie II — Construire les concepts et les mesures
@@ -680,6 +696,22 @@ Lorsque les questionnaires changent, les catégories peuvent être regroupées p
 
 L'audit des instruments C1150 et C1152 du programme WPIV illustre cette exigence : une harmonisation statistique doit rester subordonnée à une justification documentaire et à des tests de sensibilité. Une réussite logicielle ne tranche pas, à elle seule, la question de la validité conceptuelle.
 
+
+
+
+
+### Développement pédagogique — comprendre le mécanisme
+
+La qualité d'une estimation dépend de la manière dont les observations ont été recueillies. Les pondérations corrigent certains déséquilibres de représentation ; elles ne corrigent pas automatiquement toutes les erreurs de mesure ou de couverture. Les non-réponses, les données manquantes et les changements de questionnaire peuvent modifier les résultats.
+
+### Exemple concret
+
+Si une enquête interroge beaucoup plus de ménages urbains que leur part réelle dans la population, une moyenne calculée sans pondération peut surestimer les caractéristiques urbaines. Mais appliquer un poids ne résout pas le fait que les ménages les plus pauvres ou les moins connectés aient été absents du cadre d'enquête.
+
+### Ce que cet exemple ne prouve pas
+
+Un grand échantillon n'est pas nécessairement représentatif ; il faut auditer le plan et la non-réponse.
+
 ---
 
 # Partie III — Méthodes et infrastructure empirique
@@ -908,6 +940,22 @@ Les probabilités déclarées de trouver ou perdre un emploi ne sont pas des tra
 ### 15.5. Règle de réplication
 
 Une revendication forte sur Psychobusiness doit être soutenue par une réplication préenregistrée, sur des données nouvelles, avec une mesure comparable, une référence compétitive et des résultats complets. Les échecs de réplication et les résultats nuls doivent être publiés avec la même transparence que les résultats favorables.
+
+
+
+
+
+### Développement pédagogique — comprendre le mécanisme
+
+La réplication vérifie si un résultat résiste à un nouveau jeu de données, une autre période, une autre population ou une équipe indépendante. La transportabilité est plus exigeante qu'une simple répétition : elle demande de comprendre quelles différences de contexte peuvent modifier les relations estimées.
+
+### Exemple concret
+
+Un modèle construit sur des ménages français peut être testé sur une vague CES ultérieure : c'est une validation temporelle dans un dispositif proche. Le tester au Ghana ou au Togo exige de vérifier que les questions, les concepts, les prix, les marchés et les populations sont comparables. Les coefficients ne doivent pas être copiés d'un pays à l'autre.
+
+### Ce que cet exemple ne prouve pas
+
+Une réplication réussie dans un contexte proche ne garantit pas la validité universelle.
 
 ---
 
@@ -1205,6 +1253,23 @@ Dans l'archive 2020–2024, les corrélations de Spearman pondérées sont néga
 Cette convergence fournit une preuve externe partielle d'une relation entre capacités de traitement de l'information financière et dispersion des anticipations. Elle ne constitue pas une réplication exacte de la CES, ni de WPIV H1/H2. La SCE est américaine, Q9_iqr n'est pas l'entropie CES, les questions de connaissance sont posées aux nouveaux répondants, et les erreurs-types HC3/bootstrap ne reproduisent pas entièrement le plan de sondage. Aucun effet causal n'est identifié.
 
 Le rapport complet et les limites figurent dans `docs/NYFED_SCE_EXTERNAL_BRIDGE_RUN_49724893316.md`. Ce résultat renforce la plausibilité d'un sous-mécanisme de Psychobusiness ; il ne valide ni un construit global ni un indice composite.
+
+
+
+
+
+
+### Développement pédagogique — comprendre le mécanisme
+
+Les méthodes multivariées permettent d'examiner les relations entre plusieurs blocs de variables. Elles peuvent révéler des structures descriptives reproductibles, mais ces structures ne sont pas automatiquement des facteurs psychologiques universels. Une corrélation canonique ou un axe factoriel résume une relation statistique selon un échantillon et une spécification.
+
+### Exemple concret
+
+Une analyse peut trouver que les personnes qui répondent correctement à certaines questions financières déclarent aussi des anticipations particulières. Cela indique un pont statistique entre blocs. Pour en faire une échelle de « compétence économique », il faudrait une théorie de mesure, des tests de validité, une stabilité et une comparaison entre groupes.
+
+### Ce que cet exemple ne prouve pas
+
+Une structure statistique stable n'est pas nécessairement un construit latent valide.
 
 ---
 
