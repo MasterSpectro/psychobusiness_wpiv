@@ -228,6 +228,19 @@ Une revendication forte sur Psychobusiness doit être soutenue par une réplicat
 
 
 
+
+### Développement pédagogique — comprendre le mécanisme
+
+La réplication vérifie si un résultat résiste à un nouveau jeu de données, une autre période, une autre population ou une équipe indépendante. La transportabilité est plus exigeante qu'une simple répétition : elle demande de comprendre quelles différences de contexte peuvent modifier les relations estimées.
+
+### Exemple concret
+
+Un modèle construit sur des ménages français peut être testé sur une vague CES ultérieure : c'est une validation temporelle dans un dispositif proche. Le tester au Ghana ou au Togo exige de vérifier que les questions, les concepts, les prix, les marchés et les populations sont comparables. Les coefficients ne doivent pas être copiés d'un pays à l'autre.
+
+### Ce que cet exemple ne prouve pas
+
+Une réplication réussie dans un contexte proche ne garantit pas la validité universelle.
+
 ## Références méthodologiques à intégrer à la bibliographie générale
 
 - Angrist, J. D., & Pischke, J.-S. (2009). *Mostly Harmless Econometrics: An Empiricist's Companion*. Princeton University Press.
