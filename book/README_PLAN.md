@@ -1,4 +1,4 @@
-# Psychobusiness — projet de livre scientifique
+> **Note de mise à jour — 21 décembre 2026 :** ce document contient un plan éditorial historique. Pour la définition scientifique actuelle, le périmètre empirique, la concordance H1–H6 et l'état des trente chapitres, se référer à `00_architecture_editoriale.md` et `../docs/PSYCHOBUSINESS_MANUSCRIPT_ARCHITECTURE_H1_H6_CONCORDANCE_2026-12-21.md`. Les chapitres et intitulés ci-dessous ne prévalent pas sur le manuscrit consolidé de trente chapitres.\n\n# Psychobusiness — projet de livre scientifique
 
 **Auteur : Tété Etonam Kondo**  
 **Version de travail : 0.2 — 16 décembre 2026**  
