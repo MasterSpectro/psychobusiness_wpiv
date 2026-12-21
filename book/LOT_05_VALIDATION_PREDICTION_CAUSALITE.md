@@ -5,17 +5,6 @@
 
 ## Chapitre 21 — Comparer les prévisions aux références économiques
 
-### Développement pédagogique — comprendre le mécanisme
-
-Une comparaison équitable impose que les modèles utilisent la même cible, les mêmes observations, les mêmes origines de prévision et des budgets de réglage comparables. Il faut inclure des références simples et compétitives. Le modèle le plus complexe n'est pas automatiquement le meilleur.
-
-### Exemple concret
-
-Pour prévoir une anticipation de dépense, comparons d'abord la dernière valeur connue, une moyenne historique et un modèle économique avec revenu, emploi et prix. Ensuite, ajoutons les perceptions et l'incertitude. Si l'ajout ne réduit pas l'erreur hors échantillon de façon stable, la complexité supplémentaire n'est pas justifiée.
-
-### Ce que cet exemple ne prouve pas
-
-Un modèle Psychobusiness doit gagner contre des concurrents sérieux, pas seulement produire des coefficients intéressants.
 
 
 ### 21.1. Une revendication prédictive doit être comparative
@@ -58,19 +47,19 @@ Une prévision individuelle de dépense, une prévision de l'incertitude moyenne
 
 Psychobusiness ne doit pas revendiquer une performance macroéconomique à partir d'un test qui prédit uniquement des réponses individuelles d'enquête. Le passage de l'individu à l'agrégat exige une validation distincte.
 
-## Chapitre 22 — Prévoir hors échantillon sans fuite d'information
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Un test temporel simule la situation réelle : à une date donnée, seules les informations déjà disponibles peuvent être utilisées pour prévoir la suite. La fuite d'information survient lorsqu'une variable, une transformation ou une décision de modèle utilise indirectement des données futures.
+Une comparaison équitable impose que les modèles utilisent la même cible, les mêmes observations, les mêmes origines de prévision et des budgets de réglage comparables. Il faut inclure des références simples et compétitives. Le modèle le plus complexe n'est pas automatiquement le meilleur.
 
 ### Exemple concret
 
-Pour prévoir les anticipations de juin à partir de mai, il serait incorrect d'utiliser une variable publiée en juillet, même si elle décrit économiquement le mois de mai. Le modèle réel de mai ne pouvait pas connaître cette publication. Il faut donc conserver la date de disponibilité, pas seulement la période à laquelle la variable se rapporte.
+Pour prévoir une anticipation de dépense, comparons d'abord la dernière valeur connue, une moyenne historique et un modèle économique avec revenu, emploi et prix. Ensuite, ajoutons les perceptions et l'incertitude. Si l'ajout ne réduit pas l'erreur hors échantillon de façon stable, la complexité supplémentaire n'est pas justifiée.
 
 ### Ce que cet exemple ne prouve pas
 
-Une prévision rétrospective doit respecter l'information qui était réellement accessible à l'époque.
+Un modèle Psychobusiness doit gagner contre des concurrents sérieux, pas seulement produire des coefficients intéressants.
+## Chapitre 22 — Prévoir hors échantillon sans fuite d'information
+
 
 
 ### 22.1. Le principe du holdout temporel
@@ -109,19 +98,19 @@ Le run 49725489963 a exécuté cette comparaison sur 19 272 cas complets de la v
 
 Ce résultat constitue une preuve de transport géographique interne au dispositif CES pour certaines issues, au-delà des caractéristiques démographiques. Il n'est pas une validation indépendante, les différences de performance n'ont pas encore d'intervalles d'incertitude, et les MAM restent des approximations. Il ne valide pas directement les mesures WPIV (U_{it}) et (D_{gt}).
 
-## Chapitre 23 — Réplications indépendantes et validation externe
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Une validation externe teste le modèle dans un environnement qui diffère réellement de celui où il a été construit. Une autre enquête peut utiliser des questions, des populations ou des calendriers différents. Il faut donc comparer les concepts, pas seulement les noms de variables.
+Un test temporel simule la situation réelle : à une date donnée, seules les informations déjà disponibles peuvent être utilisées pour prévoir la suite. La fuite d'information survient lorsqu'une variable, une transformation ou une décision de modèle utilise indirectement des données futures.
 
 ### Exemple concret
 
-Un modèle d'anticipations entraîné sur CES peut être confronté à la Survey of Consumer Expectations de la Federal Reserve de New York. Si les questions et les populations diffèrent, le test doit être décrit comme un pont externe partiel, et non comme une réplication identique.
+Pour prévoir les anticipations de juin à partir de mai, il serait incorrect d'utiliser une variable publiée en juillet, même si elle décrit économiquement le mois de mai. Le modèle réel de mai ne pouvait pas connaître cette publication. Il faut donc conserver la date de disponibilité, pas seulement la période à laquelle la variable se rapporte.
 
 ### Ce que cet exemple ne prouve pas
 
-La validation externe porte aussi sur la comparabilité des mesures et la définition des résultats.
+Une prévision rétrospective doit respecter l'information qui était réellement accessible à l'époque.
+## Chapitre 23 — Réplications indépendantes et validation externe
+
 
 
 ### 23.1. Les degrés de réplication
@@ -150,19 +139,19 @@ Une association qui se répète dans deux enquêtes augmente la plausibilité d'
 
 Il faut donc publier les convergences et les divergences, et ne pas agréger les coefficients comme s'ils provenaient d'un protocole identique.
 
-## Chapitre 24 — Expériences et stratégies d'identification causale
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Pour établir un effet causal, il faut identifier une variation du facteur étudié qui ne soit pas confondue avec d'autres changements. Une expérience d'information peut être utile si l'assignation est éthique, transparente et suffisamment contrôlée. Les effets doivent être mesurés sur des comportements ou résultats définis.
+Une validation externe teste le modèle dans un environnement qui diffère réellement de celui où il a été construit. Une autre enquête peut utiliser des questions, des populations ou des calendriers différents. Il faut donc comparer les concepts, pas seulement les noms de variables.
 
 ### Exemple concret
 
-Des ménages sont répartis aléatoirement entre deux groupes. Le premier reçoit une fiche expliquant l'inflation et les taux d'intérêt ; le second reçoit une information neutre de longueur comparable. On mesure ensuite leur compréhension et leurs choix déclarés ou observés. La différence entre groupes peut estimer l'effet de l'information, sous réserve du respect du protocole.
+Un modèle d'anticipations entraîné sur CES peut être confronté à la Survey of Consumer Expectations de la Federal Reserve de New York. Si les questions et les populations diffèrent, le test doit être décrit comme un pont externe partiel, et non comme une réplication identique.
 
 ### Ce que cet exemple ne prouve pas
 
-Un changement de réponse après information ne prouve pas automatiquement un changement durable de comportement.
+La validation externe porte aussi sur la comparabilité des mesures et la définition des résultats.
+## Chapitre 24 — Expériences et stratégies d'identification causale
+
 
 
 ### 24.1. Pourquoi les associations ne suffisent pas
@@ -198,19 +187,19 @@ Les réponses d'enquête doivent, lorsque c'est possible, être reliées à des 
 
 Les anticipations et les comportements sont deux objets distincts. Une personne peut déclarer vouloir épargner sans pouvoir le faire ; l'écart entre intention et réalisation est lui-même une question de recherche.
 
-## Chapitre 25 — Critères de succès, critères d'échec et statut scientifique
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Un programme scientifique progresse lorsqu'il définit à l'avance ce qui compterait comme un succès, un échec ou un résultat indéterminé. Les critères peuvent porter sur la validité des mesures, la reproductibilité, la calibration, la valeur prédictive ajoutée et la généralisation. Il faut éviter de modifier le critère après avoir vu les résultats.
+Pour établir un effet causal, il faut identifier une variation du facteur étudié qui ne soit pas confondue avec d'autres changements. Une expérience d'information peut être utile si l'assignation est éthique, transparente et suffisamment contrôlée. Les effets doivent être mesurés sur des comportements ou résultats définis.
 
 ### Exemple concret
 
-Avant un test, l'équipe décide qu'un modèle ne sera considéré comme amélioré que si son score prédictif dépasse un benchmark défini, avec un gain d'une ampleur jugée utile et stable dans plusieurs origines temporelles. Si le gain disparaît dans les tests, le critère n'est pas atteint.
+Des ménages sont répartis aléatoirement entre deux groupes. Le premier reçoit une fiche expliquant l'inflation et les taux d'intérêt ; le second reçoit une information neutre de longueur comparable. On mesure ensuite leur compréhension et leurs choix déclarés ou observés. La différence entre groupes peut estimer l'effet de l'information, sous réserve du respect du protocole.
 
 ### Ce que cet exemple ne prouve pas
 
-Le statut scientifique doit être révisable ; il ne se décrète pas par l'ambition ou le nombre de chapitres.
+Un changement de réponse après information ne prouve pas automatiquement un changement durable de comportement.
+## Chapitre 25 — Critères de succès, critères d'échec et statut scientifique
+
 
 
 ### 25.1. Une discipline se construit par cumul de preuves
@@ -263,3 +252,15 @@ Le statut scientifique le plus exact est donc celui d'un **programme interdiscip
 Le progrès ne consiste pas à accumuler des coefficients significatifs. Il consiste à réduire l'incertitude sur les concepts, à améliorer les mesures, à obtenir des résultats qui résistent à des tests plus exigeants, à découvrir les limites de transportabilité et à identifier les mécanismes causaux lorsque les données le permettent.
 
 La crédibilité future de Psychobusiness dépendra de sa capacité à publier ses résultats nuls, à corriger ses erreurs et à laisser les données contredire ses intuitions initiales.
+
+### Développement pédagogique — comprendre le mécanisme
+
+Un programme scientifique progresse lorsqu'il définit à l'avance ce qui compterait comme un succès, un échec ou un résultat indéterminé. Les critères peuvent porter sur la validité des mesures, la reproductibilité, la calibration, la valeur prédictive ajoutée et la généralisation. Il faut éviter de modifier le critère après avoir vu les résultats.
+
+### Exemple concret
+
+Avant un test, l'équipe décide qu'un modèle ne sera considéré comme amélioré que si son score prédictif dépasse un benchmark défini, avec un gain d'une ampleur jugée utile et stable dans plusieurs origines temporelles. Si le gain disparaît dans les tests, le critère n'est pas atteint.
+
+### Ce que cet exemple ne prouve pas
+
+Le statut scientifique doit être révisable ; il ne se décrète pas par l'ambition ou le nombre de chapitres.
