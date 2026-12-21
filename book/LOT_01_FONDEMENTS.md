@@ -103,9 +103,9 @@ Une différence de réaction n'identifie pas encore un mécanisme psychologique 
 
 ### 2.1. Définition de travail
 
-**Psychobusiness est un programme interdisciplinaire de recherche sur les relations entre les processus psychologiques et sociaux des agents économiques, leurs anticipations, leurs décisions et les résultats économiques observables, dans leurs contextes matériels et institutionnels.**
+**Définition de référence v1.1 — Psychobusiness est un programme interdisciplinaire de recherche empirique qui étudie comment les perceptions, croyances, connaissances, confiance, incertitude, anticipations et interactions sociales des agents économiques, en relation avec leurs ressources, contraintes et institutions, sont associées à leurs décisions et aux résultats économiques observables. Il construit et évalue des mesures et des modèles descriptifs, explicatifs ou prédictifs, en les comparant aux références économiques pertinentes et en délimitant leur validité selon les populations, périodes et contextes étudiés.**
 
-Le terme désigne à la fois :
+\n\n**Noyau empirique initial.** Le premier terrain de démonstration porte sur les anticipations économiques des ménages mesurées par enquêtes répétées, notamment la CES : distributions probabilistes d'anticipations, incertitude subjective, désaccord entre répondants et informations de contexte (connaissances, perceptions, confiance). La question prioritaire est de savoir si ces informations améliorent la description ou la prévision d'anticipations ultérieures par rapport à des références économiques et démographiques. Les résultats actuels ne démontrent pas encore une capacité générale à prévoir les dépenses effectivement réalisées, les comportements de toutes les populations ou les trajectoires macroéconomiques.\n\n**Extensions de recherche.** Les dynamiques collectives, les institutions, les réseaux, les ruptures, les transmissions historiques et les horizons de plusieurs décennies ou siècles appartiennent au programme élargi. Ils exigent des données, des unités et des validations spécifiques ; ils ne sont pas inclus dans le noyau empirique déjà testé.\n\nLe terme désigne à la fois :
 - un domaine de questions ;
 - un vocabulaire conceptuel à stabiliser ;
 - un ensemble de méthodes empiriques ;
