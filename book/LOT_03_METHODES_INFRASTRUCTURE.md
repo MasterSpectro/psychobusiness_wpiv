@@ -5,17 +5,6 @@
 
 ## Chapitre 11 — Enquêtes longitudinales et données répétées
 
-### Développement pédagogique — comprendre le mécanisme
-
-Une enquête transversale, un panel et des coupes répétées répondent à des questions différentes. Une coupe transversale décrit des personnes à un moment donné. Un panel suit les mêmes unités. Des coupes répétées décrivent une population à plusieurs moments, mais pas nécessairement les trajectoires des mêmes personnes.
-
-### Exemple concret
-
-En 2020, une enquête interroge 1 000 ménages ; en 2021, elle en interroge 1 000 autres. Si la proportion de ménages épargnant augmente, on peut dire que la proportion mesurée dans la population a changé, sous réserve de comparabilité. On ne peut pas dire que les mêmes ménages ont commencé à épargner davantage sans identifiants longitudinaux.
-
-### Ce que cet exemple ne prouve pas
-
-Une évolution agrégée ne doit pas être racontée comme une évolution individuelle si les répondants ne sont pas les mêmes.
 
 
 ### 11.1. Coupe transversale, panel et enquête répétée
@@ -42,19 +31,19 @@ Si les personnes qui quittent l'enquête diffèrent systématiquement de celles 
 
 Les effectifs et caractéristiques des populations successivement retenues doivent être publiés. Les auteurs doivent distinguer l'attrition permanente, l'absence à une vague, la non-réponse à un item et l'exclusion due à une règle de qualité.
 
-## Chapitre 12 — Modèles de panel, effets fixes et inférence
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Les effets fixes permettent de contrôler certaines caractéristiques invariantes des individus ou des périodes, mais ne règlent pas tous les problèmes de causalité. Les variables qui changent dans le temps, les erreurs de mesure et les chocs simultanés peuvent encore biaiser une estimation. Un coefficient doit être interprété dans l'unité et le modèle où il a été estimé.
+Une enquête transversale, un panel et des coupes répétées répondent à des questions différentes. Une coupe transversale décrit des personnes à un moment donné. Un panel suit les mêmes unités. Des coupes répétées décrivent une population à plusieurs moments, mais pas nécessairement les trajectoires des mêmes personnes.
 
 ### Exemple concret
 
-Si une personne devient plus inquiète au moment où son revenu diminue, et réduit simultanément ses dépenses prévues, un modèle peut associer inquiétude et dépenses. Mais la baisse du revenu peut expliquer les deux. Le fait de suivre la même personne aide à contrôler certaines différences permanentes, pas le choc de revenu qui varie dans le temps.
+En 2020, une enquête interroge 1 000 ménages ; en 2021, elle en interroge 1 000 autres. Si la proportion de ménages épargnant augmente, on peut dire que la proportion mesurée dans la population a changé, sous réserve de comparabilité. On ne peut pas dire que les mêmes ménages ont commencé à épargner davantage sans identifiants longitudinaux.
 
 ### Ce que cet exemple ne prouve pas
 
-Un modèle de panel n'est pas, à lui seul, une preuve que la variable explicative cause le résultat.
+Une évolution agrégée ne doit pas être racontée comme une évolution individuelle si les répondants ne sont pas les mêmes.
+## Chapitre 12 — Modèles de panel, effets fixes et inférence
+
 
 
 ### 12.1. Une équation ne constitue pas une stratégie d'identification
@@ -95,19 +84,19 @@ L'absence de significativité ne signifie pas nécessairement absence d'effet. E
 
 Les analyses de robustesse doivent répondre à des menaces identifiées : pondération, définition des variables, choix des échantillons, covariance, valeurs extrêmes, attrition et calendrier. Multiplier les spécifications jusqu'à obtenir un résultat favorable accroît le risque de sélection analytique.
 
-## Chapitre 13 — Méthodes multivariées adaptées aux mesures
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Le choix d'une méthode doit suivre le type de variable et la question. Une analyse de correspondances convient à des variables catégorielles ; une régression adaptée à une cible continue ou binaire répond à une autre question ; une analyse factorielle examine une structure latente sous des hypothèses spécifiques. Une méthode graphique n'établit pas automatiquement une structure psychologique.
+Les effets fixes permettent de contrôler certaines caractéristiques invariantes des individus ou des périodes, mais ne règlent pas tous les problèmes de causalité. Les variables qui changent dans le temps, les erreurs de mesure et les chocs simultanés peuvent encore biaiser une estimation. Un coefficient doit être interprété dans l'unité et le modèle où il a été estimé.
 
 ### Exemple concret
 
-Pour étudier les réponses « oui / non / ne sait pas » à plusieurs questions, une méthode pour variables catégorielles peut révéler des associations. Pour prédire un montant de dépense, il faut une méthode conçue pour une variable quantitative et vérifier ses erreurs. Utiliser une ACM pour représenter des profils ne suffit pas à prévoir un montant futur.
+Si une personne devient plus inquiète au moment où son revenu diminue, et réduit simultanément ses dépenses prévues, un modèle peut associer inquiétude et dépenses. Mais la baisse du revenu peut expliquer les deux. Le fait de suivre la même personne aide à contrôler certaines différences permanentes, pas le choc de revenu qui varie dans le temps.
 
 ### Ce que cet exemple ne prouve pas
 
-La sophistication d'une méthode ne remplace ni la bonne définition de la cible ni la validation de ses hypothèses.
+Un modèle de panel n'est pas, à lui seul, une preuve que la variable explicative cause le résultat.
+## Chapitre 13 — Méthodes multivariées adaptées aux mesures
+
 
 
 ### 13.1. Une méthode par type de variable
@@ -136,19 +125,19 @@ Le bootstrap permet d'étudier la variabilité d'une statistique par rééchanti
 
 Le bootstrap ne corrige pas un biais systématique et ne crée pas une validation externe. Il quantifie la variabilité sous le mécanisme de rééchantillonnage retenu.
 
-## Chapitre 14 — Prévision, holdout temporel et valeur ajoutée
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Expliquer et prédire sont deux objectifs différents. Une variable peut aider à anticiper un résultat sans en être la cause. Une explication causale plausible peut aussi ne pas améliorer la prévision. La valeur prédictive se mesure sur des observations qui n'ont pas servi à ajuster le modèle, avec des comparateurs crédibles.
+Le choix d'une méthode doit suivre le type de variable et la question. Une analyse de correspondances convient à des variables catégorielles ; une régression adaptée à une cible continue ou binaire répond à une autre question ; une analyse factorielle examine une structure latente sous des hypothèses spécifiques. Une méthode graphique n'établit pas automatiquement une structure psychologique.
 
 ### Exemple concret
 
-Une enquête indique que les ménages qui s'attendent à une hausse des prix prévoient aussi une hausse de leurs dépenses. Cette association peut aider à prévoir les réponses futures. Elle ne prouve pas que l'anticipation de prix provoque la dépense : les deux peuvent répondre à une même information sur le marché.
+Pour étudier les réponses « oui / non / ne sait pas » à plusieurs questions, une méthode pour variables catégorielles peut révéler des associations. Pour prédire un montant de dépense, il faut une méthode conçue pour une variable quantitative et vérifier ses erreurs. Utiliser une ACM pour représenter des profils ne suffit pas à prévoir un montant futur.
 
 ### Ce que cet exemple ne prouve pas
 
-La bonne question prédictive est : le modèle enrichi fait-il mieux que le meilleur modèle de référence, sur le même test ?
+La sophistication d'une méthode ne remplace ni la bonne définition de la cible ni la validation de ses hypothèses.
+## Chapitre 14 — Prévision, holdout temporel et valeur ajoutée
+
 
 
 ### 14.1. Prédire n'est pas expliquer
@@ -186,19 +175,19 @@ Le holdout temporel disponible comporte 12 825 observations de test. Le modèle 
 
 Cette comparaison ne démontre pas de gain prédictif matériel. Elle fournit une information importante : l'ajout des mesures de dispersion n'a pas, dans ce test précis, amélioré de façon convaincante la prévision de l'anticipation de dépenses. Une évaluation plus complète doit utiliser des fenêtres rolling-origin, des références fortes et des intervalles d'incertitude.
 
-## Chapitre 15 — Réplication, transportabilité et validation externe
-
 ### Développement pédagogique — comprendre le mécanisme
 
-La réplication vérifie si un résultat résiste à un nouveau jeu de données, une autre période, une autre population ou une équipe indépendante. La transportabilité est plus exigeante qu'une simple répétition : elle demande de comprendre quelles différences de contexte peuvent modifier les relations estimées.
+Expliquer et prédire sont deux objectifs différents. Une variable peut aider à anticiper un résultat sans en être la cause. Une explication causale plausible peut aussi ne pas améliorer la prévision. La valeur prédictive se mesure sur des observations qui n'ont pas servi à ajuster le modèle, avec des comparateurs crédibles.
 
 ### Exemple concret
 
-Un modèle construit sur des ménages français peut être testé sur une vague CES ultérieure : c'est une validation temporelle dans un dispositif proche. Le tester au Ghana ou au Togo exige de vérifier que les questions, les concepts, les prix, les marchés et les populations sont comparables. Les coefficients ne doivent pas être copiés d'un pays à l'autre.
+Une enquête indique que les ménages qui s'attendent à une hausse des prix prévoient aussi une hausse de leurs dépenses. Cette association peut aider à prévoir les réponses futures. Elle ne prouve pas que l'anticipation de prix provoque la dépense : les deux peuvent répondre à une même information sur le marché.
 
 ### Ce que cet exemple ne prouve pas
 
-Une réplication réussie dans un contexte proche ne garantit pas la validité universelle.
+La bonne question prédictive est : le modèle enrichi fait-il mieux que le meilleur modèle de référence, sur le même test ?
+## Chapitre 15 — Réplication, transportabilité et validation externe
+
 
 
 ### 15.1. Réplication interne et réplication indépendante
@@ -248,3 +237,15 @@ Une revendication forte sur Psychobusiness doit être soutenue par une réplicat
 - Imbens, G. W., & Rubin, D. B. (2015). *Causal Inference for Statistics, Social, and Biomedical Sciences*. Cambridge University Press.
 - Roberts, D. R., et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, 40, 913–929.
 - Wooldridge, J. M. (2010). *Econometric Analysis of Cross Section and Panel Data* (2nd ed.). MIT Press.
+
+### Développement pédagogique — comprendre le mécanisme
+
+La réplication vérifie si un résultat résiste à un nouveau jeu de données, une autre période, une autre population ou une équipe indépendante. La transportabilité est plus exigeante qu'une simple répétition : elle demande de comprendre quelles différences de contexte peuvent modifier les relations estimées.
+
+### Exemple concret
+
+Un modèle construit sur des ménages français peut être testé sur une vague CES ultérieure : c'est une validation temporelle dans un dispositif proche. Le tester au Ghana ou au Togo exige de vérifier que les questions, les concepts, les prix, les marchés et les populations sont comparables. Les coefficients ne doivent pas être copiés d'un pays à l'autre.
+
+### Ce que cet exemple ne prouve pas
+
+Une réplication réussie dans un contexte proche ne garantit pas la validité universelle.
