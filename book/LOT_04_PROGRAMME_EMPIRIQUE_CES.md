@@ -69,6 +69,9 @@ Le programme WPIV étudie si les distributions probabilistes individuelles d'ant
 
 La question est volontairement limitée. Elle ne cherche pas à prouver que la psychologie « détermine » la consommation, mais à tester si deux mesures subjectives spécifiques apportent une information incrémentale après prise en compte de variables et d'effets fixes définis dans le protocole.
 
+
+**Attention à la numérotation des hypothèses.** Les hypothèses WPIV appelées H1 et H2 sont deux propositions confirmatoires propres à ce protocole français. Elles ne doivent pas être confondues avec H1 et H2 parmi les six hypothèses structurantes générales de Psychobusiness (régularités collectives et hétérogénéité comportementale). La similarité des étiquettes ne signifie ni identité théorique ni équivalence des tests.
+
 ### 17.2. Incertitude individuelle
 
 Les répondants distribuent des probabilités entre des intervalles d'inflation. Pour une distribution discrète harmonisée (q_{it1},\ldots,q_{itK}), l'entropie de Shannon normalisée est :
