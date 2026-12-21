@@ -18,6 +18,7 @@ Ce dossier accueille l'ouvrage de synthèse du programme de recherche Psychobusi
 - `00_architecture_editoriale.md` : titre, structure, public et portes de validation.
 - `LOT_01_FONDEMENTS.md` à `LOT_06_APPLICATIONS_AFRIQUE_ETHIQUE.md` : sources éditoriales canoniques.
 - `PSYCHOBUSINESS_MANUSCRIPT_DRAFT.md` : compilation des six lots, générée par script.
+- `PSYCHOBUSINESS_MANUSCRIPT_COMPLETE_2026-12-21.md` : instantané daté du manuscrit pédagogique enrichi.
 - `BIBLIOGRAPHIE_GENERALE.md` : bibliographie consolidée.
 - `REGISTRE_DES_PREUVES.md` : statut des affirmations et résultats.
 - `chapters/` : premiers fichiers de chapitres autonomes, conservés comme documents de travail et non comme source de compilation.
