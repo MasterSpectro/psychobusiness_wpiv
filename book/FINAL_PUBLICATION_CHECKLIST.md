@@ -50,7 +50,7 @@
 - [x] Bibliographie générale unique.
 - [x] Registre des preuves et tableau de bord scientifique.
 - [x] Assemblage automatisé.
-- [x] Audit structurel antérieur : 30 chapitres, deux annexes ; audit de provenance complémentaire le 21 décembre 2026. Recompter les mots après les dernières mises à jour.
+- [x] Contrôle statique actualisé : 30 chapitres en ordre, 6 parties, 2 annexes A/B, 30 exemples, 30 limites d'interprétation et 25 047 mots. Ce contrôle ne constitue pas une exécution CI ni une revue scientifique indépendante.
 - [ ] Version DOCX éditable.
 - [ ] Version PDF de lecture.
 - [ ] Version imprimable et couverture.
