@@ -239,6 +239,19 @@ Lorsque les questionnaires changent, les catégories peuvent être regroupées p
 
 L'audit des instruments C1150 et C1152 du programme WPIV illustre cette exigence : une harmonisation statistique doit rester subordonnée à une justification documentaire et à des tests de sensibilité. Une réussite logicielle ne tranche pas, à elle seule, la question de la validité conceptuelle.
 
+
+
+
+## Références de base à vérifier et compléter dans la bibliographie finale
+
+- Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. *Psychometrika*, 16, 297–334.
+- Groves, R. M., Fowler, F. J., Couper, M. P., Lepkowski, J. M., Singer, E., & Tourangeau, R. (2009). *Survey Methodology* (2nd ed.). Wiley.
+- Kish, L. (1965). *Survey Sampling*. Wiley.
+- Messick, S. (1995). Validity of psychological assessment: Validation of inferences from persons' responses and performances as scientific inquiry into score meaning. *American Psychologist*, 50(9), 741–749.
+- Shannon, C. E. (1948). A Mathematical Theory of Communication. *Bell System Technical Journal*, 27, 379–423, 623–656.
+- Vandenberg, R. J., & Lance, C. E. (2000). A review and synthesis of the measurement invariance literature. *Organizational Research Methods*, 3(1), 4–70.
+- Manski, C. F. (2004). Measuring Expectations. *Econometrica*, 72(5), 1329–1376.
+
 ## Références de base à vérifier et compléter dans la bibliographie finale
 
 - Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. *Psychometrika*, 16, 297–334.
