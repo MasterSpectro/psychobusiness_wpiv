@@ -297,6 +297,19 @@ Le rapport complet et les limites figurent dans `docs/NYFED_SCE_EXTERNAL_BRIDGE_
 
 
 
+
+### Développement pédagogique — comprendre le mécanisme
+
+Les méthodes multivariées permettent d'examiner les relations entre plusieurs blocs de variables. Elles peuvent révéler des structures descriptives reproductibles, mais ces structures ne sont pas automatiquement des facteurs psychologiques universels. Une corrélation canonique ou un axe factoriel résume une relation statistique selon un échantillon et une spécification.
+
+### Exemple concret
+
+Une analyse peut trouver que les personnes qui répondent correctement à certaines questions financières déclarent aussi des anticipations particulières. Cela indique un pont statistique entre blocs. Pour en faire une échelle de « compétence économique », il faudrait une théorie de mesure, des tests de validité, une stabilité et une comparaison entre groupes.
+
+### Ce que cet exemple ne prouve pas
+
+Une structure statistique stable n'est pas nécessairement un construit latent valide.
+
 ## Références officielles et méthodologiques
 
 - European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata guide*, 2026, version 10. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
