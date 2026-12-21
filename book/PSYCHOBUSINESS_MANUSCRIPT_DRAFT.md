@@ -1023,7 +1023,15 @@ Les chercheurs doivent consulter le guide méthodologique et le dictionnaire off
 
 La BCE et son prestataire appliquent des procédures d'anonymisation. L'utilisateur ne doit pas tenter de réidentifier les répondants ni combiner les microdonnées dans ce but. Les sorties du projet Psychobusiness doivent rester agrégées et ne jamais exposer des identifiants ou des lignes individuelles.
 
-La page officielle de la BCE sur les données et la méthodologie indique que toute recherche utilisant les microdonnées doit citer la source « ECB Consumer Expectations Survey », inclure la mention d'utilisation des données et transmettre une copie des recherches au projet CES. Le disclaimer autorise les usages scientifiques ou certains usages d'appui à des mesures ou décisions concernant une entité, mais interdit l'emploi ou la divulgation des données à des fins commerciales. **Avant toute commercialisation du présent livre ou d'un produit fondé sur des analyses de microdonnées CES, l'auteur doit obtenir une clarification écrite de la BCE sur les droits applicables aux publications et aux résultats dérivés.** La publication scientifique, la vente d'un ouvrage et la commercialisation d'un service ne doivent pas être considérées comme juridiquement équivalentes sans confirmation de la source.
+La page officielle de la BCE, mise à jour le 23 octobre 2026, précise les conditions d'utilisation des microdonnées CES. Elle exige de citer la source « ECB Consumer Expectations Survey », d'inclure la mention exacte « This paper uses data from the ECB Consumer Expectations Survey », de transmettre une copie de toute recherche fondée sur ces données à ecb-ces@ecb.europa.eu et interdit d'employer ou de divulguer les données à des fins commerciales. Elle recommande aussi le mot-clé « Consumer Expectations Survey » sur la page de titre et la référence aux travaux ECB (2021), ECB (2024) et Georgarakos et Kenny (2022) dans la présentation de la source.
+
+La formulation officielle doit être conservée même dans un ouvrage en français :
+
+> This paper uses data from the ECB Consumer Expectations Survey.
+
+**La vente de ce livre est suspendue jusqu'à l'obtention d'une clarification écrite de la BCE** sur le traitement des résultats agrégés, coefficients, tableaux et graphiques dérivés des microdonnées. Le disclaimer ne permet pas, à lui seul, de conclure si la commercialisation d'un ouvrage présentant uniquement des résultats agrégés est autorisée ou non. Il serait imprudent de supposer que la publication scientifique et la vente d'un ouvrage sont juridiquement équivalentes.
+
+La demande de clarification préparée est archivée dans `docs/ECB_CES_PUBLICATION_RIGHTS_REQUEST_DRAFT.md`. La réponse de la BCE n'est pas encore obtenue à la date du manuscrit. Les sorties Psychobusiness doivent rester agrégées : aucune microdonnée, aucun identifiant et aucune ligne individuelle ne doivent être publiés. (Banque centrale européenne, 2026, mise à jour du 23 octobre.)
 
 ### Développement pédagogique — comprendre le mécanisme
 
@@ -1102,6 +1110,8 @@ Le run 49599603940 a traité 231 240 lignes françaises, sans doublon répondant
 
 Ces nombres décrivent les fichiers et règles de cette exécution. Ils ne doivent pas être présentés comme la taille d'une population nationale ou comme la preuve de représentativité.
 
+**Traçabilité :** run WPIV 49599603940, commit `23add674dc3f086c21295d3c391522c721fb4f79`, artefact agrégé ID 16912188780. Les empreintes des sept fichiers CES mensuels 2020–2026 et du fichier Background sont consignées dans `docs/PSYCHOBUSINESS_EVIDENCE_PROVENANCE_AUDIT_2026-12-21.md`. Le rapport de provenance détaille également le modèle, l'échantillon et les résultats confirmatoires.
+
 ### 18.2. Résultats H1 et H2
 
 Dans la spécification pondérée gelée, H1 donne β = −0,2549, erreur-type = 0,1786 et p = 0,1536. Le résultat n'est pas statistiquement soutenu au seuil de 5 %. H2 donne β = +0,00750, erreur-type = 0,0299 et p = 0,8019 ; elle n'est pas soutenue non plus. Le test conjoint donne χ²(2) = 2,096 et p = 0,3507.
@@ -1161,6 +1171,8 @@ Dans le modèle groupé à six pays, l'entropie présente une association négat
 
 Ces résultats sont exploratoires. Le modèle groupé ne démontre pas que la relation est identique dans tous les pays, ni qu'elle est causale. Les coefficients nationaux sont parfois imprécis ; dans la cohorte six pays, l'association est statistiquement détectable en Allemagne mais pas dans les cinq autres pays au seuil de 5 %.
 
+**Traçabilité :** ces estimations proviennent du run 49599603940 (commit `23add674dc3f086c21295d3c391522c721fb4f79`), dans le fichier agrégé `cross_country_estimation.json`. Les spécifications, cohortes, tailles d'échantillon et résultats de sensibilité sont décrits dans `docs/PSYCHOBUSINESS_EVIDENCE_PROVENANCE_AUDIT_2026-12-21.md`.
+
 ### 19.3. Sensibilité au support des cellules
 
 Le seuil d'effectif effectif est appliqué lors de la construction initiale des statistiques de groupe. Après restriction à l'échantillon complet du modèle M3, certaines cellules ont un effectif effectif inférieur à 100. Une sensibilité stricte recalcule le support dans l'échantillon M3 exact.
@@ -1188,6 +1200,8 @@ Le test proposé est limité : déterminer si l'entropie des distributions Q2 et
 Au 17 décembre 2026, l'acquisition et l'extraction des données sont automatisées et les contrôles initiaux de sommes et de couverture ont réussi. Toutefois, le registre INFO officiel signale des ruptures qui touchent directement les parts détaillées : Allemagne/Finlande (mai 2019), Suède (novembre 2020), Roumanie (avril 2024), Espagne (mai 2025), Estonie (mai 2026) et une rupture potentielle des parts polonaises en janvier 2018. Les changements de mode liés au COVID-19 et les révisions de pondérations s'ajoutent à ces événements. Dans plusieurs cas, les soldes agrégés ont été corrigés alors que les parts détaillées n'ont pas été restaurées de manière cohérente.
 
 En conséquence, la série est techniquement complète mais sa comparabilité distributionnelle n'est pas établie. Aucun modèle prédictif confirmatoire BCS ne doit être estimé sur la période complète avant l'obtention des données originales pré-restauration, des périodes de chevauchement ou d'une méthode de correction validée. La Commission indique que certaines données sont disponibles sur demande à ECFIN-BCS-MAIL@ec.europa.eu ; aucune demande n'a été envoyée. Faute de millésimes historiques, toute validation ultérieure restera pseudo-réaliste. Aucun effet individuel ou causal ne peut être inféré de ce test agrégé.
+
+**Statut de provenance :** la section BCS/Eurostat est distincte des résultats CES microdonnées ci-dessus. Son audit des fichiers sources, versions, empreintes, scripts et exécutions n'est pas encore relié au présent registre de provenance. Les chiffres de cette sous-section doivent rester provisoires jusqu'à cet audit séparé ; ils ne sont pas couverts par le run WPIV 49599603940.
 
 ### Développement pédagogique — comprendre le mécanisme
 
@@ -1368,9 +1382,11 @@ Un test distinct du modèle WPIV a été exécuté sur les vagues CES 73 et 81. 
 
 L'échantillon comprend 19 364 observations complètes à l'entraînement et 19 272 au test. Les deux vagues partagent 8 377 répondants ; 10 895 répondants du test ne sont pas présents dans l'entraînement. Les prédicteurs Background sont reliés aux résultats Monthly.
 
-Sur l'ensemble du test, l'ajout des variables Background au modèle pays seul améliore le (R^2) pondéré pour les six issues, avec des gains de 0,27 à 4,09 points selon l'issue. Le résultat est plus nuancé parmi les 10 895 nouveaux répondants : le gain est de 4,09 points pour l'anticipation des prix, 4,72 pour l'incertitude des prix, 0,37 pour l'anticipation immobilière, 2,78 pour l'incertitude immobilière, presque nul pour l'anticipation des revenus et 3,46 pour l'incertitude des revenus.
+Sur l'ensemble du test, l'ajout des variables Background au modèle pays seul améliore le (R^2) pondéré pour les six issues, avec des gains de 0,27 à 3,66 points selon l'issue. Le résultat est plus nuancé parmi les 10 895 nouveaux répondants : le gain est de 4,09 points pour l'anticipation des prix, 4,72 pour l'incertitude des prix, 0,37 pour l'anticipation immobilière, 2,78 pour l'incertitude immobilière, presque nul pour l'anticipation des revenus et 3,46 pour l'incertitude des revenus. Le gain de 4,09 points concerne donc les nouveaux répondants pour l'anticipation des prix, et non l'ensemble du test.
 
 Cette analyse constitue une validation temporelle interne du lien entre caractéristiques Background et anticipations Monthly. Elle ne teste pas directement l'entropie WPIV ni le désaccord collectif. Les résultats MAM reposent sur des milieux de classes ; les ERPS sont des mesures ordinales de dispersion. Le holdout reste dans la même enquête et la même source de données.
+
+**Traçabilité :** run 49741050072, commit `4ea8adf8c55cb26364717980d6b0cb83183164a7`, artefact ID 16971853276. Le rapport technique `docs/PSYCHOBUSINESS_TEMPORAL_HOLDOUT_RUN_49741050072.md` conserve les métriques détaillées et l'empreinte de l'artefact. Les empreintes des fichiers CES d'entrée ne sont toutefois pas présentes dans le JSON de ce run.
 
 ### 22.3. Le contraste avec le holdout WPIV
 
@@ -1391,6 +1407,8 @@ Le protocole doit comparer un modèle démographique à un modèle ajoutant les 
 Le run 49725489963 a exécuté cette comparaison sur 19 272 cas complets de la vague 81, en laissant chaque pays entièrement hors de l'entraînement. Le modèle démographie + variables Psychobusiness améliore le (R^2) pondéré par rapport au modèle démographique seul pour quatre issues sur six : anticipation des prix (+0,0284), incertitude prix (+0,0215), incertitude immobilière (+0,0170) et incertitude revenus (+0,0166). Il ne l'améliore pas pour l'anticipation immobilière (−0,0021) ni l'anticipation de revenus (−0,0003). Les métriques MAE suivent une tendance comparable. Le rapport complet est `docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md`.
 
 Ce résultat constitue une preuve de transport géographique interne au dispositif CES pour certaines issues, au-delà des caractéristiques démographiques. Il n'est pas une validation indépendante, les différences de performance n'ont pas encore d'intervalles d'incertitude, et les MAM restent des approximations. Il ne valide pas directement les mesures WPIV (U_{it}) et (D_{gt}).
+
+**Traçabilité :** run 49725489963, commit `c729689887a710d63bcd2f796200d65f9818aef9`, artefact ID 16966286287. Le rapport `docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md` reproduit les six comparaisons groupées. Les empreintes des fichiers CES d'entrée ne sont pas consignées dans le JSON de cette exécution.
 
 ### Développement pédagogique — comprendre le mécanisme
 
@@ -1415,11 +1433,19 @@ Le vocabulaire doit refléter le niveau réellement atteint. Les mots « réplic
 
 ### 23.2. Le pont NY Fed SCE
 
-Le programme a exécuté une analyse sur la Survey of Consumer Expectations de la Federal Reserve Bank of New York. Les scores objectifs de numératie et de littératie financière sont négativement associés à l'intervalle interquartile de la distribution d'inflation à un an, dans les extractions 2020–2024 et 2025–2026.
+Le programme a exécuté une analyse sur la Survey of Consumer Expectations (SCE) de la Federal Reserve Bank of New York. Deux fichiers sont distingués : l'archive 2020-01 à 2024-12 (8 184 répondants ayant un bloc QNUM complet) et l'extraction récente 2025-01 à 2026-01 (1 551 répondants ayant un bloc QNUM complet). Les items QNUM sont administrés aux nouveaux répondants ; les régressions utilisent respectivement 8 083 et 1 534 observations complètes.
 
-Les corrélations de rang pondérées sont négatives dans les deux périodes, et les régressions ajustées sur la médiane d'inflation et des caractéristiques démographiques disponibles conservent le même signe. Ce résultat fournit une preuve externe partielle d'une relation entre connaissances financières et incertitude subjective.
+Les corrélations de Spearman pondérées entre les scores de connaissances et l'intervalle interquartile Q9_iqr de la distribution d'inflation à un an sont négatives dans les deux périodes. Pour 2020-2024, elles sont de −0,377 pour la numératie, −0,307 pour la littératie financière et −0,406 pour le score exploratoire à sept items. Pour janvier 2025 à janvier 2026, elles sont respectivement de −0,443, −0,341 et −0,471. Les régressions pondérées, avec erreurs-types HC3 et contrôle de la médiane Q9_cent50, conservent le même signe. Pour l'extraction récente, les coefficients sont −1,784 (numératie), −2,605 (littératie) et −1,555 (score à sept items). Les intervalles bootstrap reposent sur 999 rééchantillonnages de répondants ; ils ne sont pas des intervalles de variance fondés sur le plan d'enquête.
 
-Il ne s'agit pas d'une réplication exacte de la CES : Q9_iqr est une mesure différente de l'entropie et de l'ERPS, l'enquête est américaine et les poids/erreurs-types utilisés ne reproduisent pas intégralement le plan de sondage. Le résultat ne démontre pas que la littératie financière cause une réduction de l'incertitude.
+Ce résultat fournit un pont externe partiel entre connaissances financières et dispersion des anticipations. Il ne s'agit pas d'une réplication exacte de la CES : Q9_iqr est une mesure différente de l'entropie et de l'ERPS, l'enquête est américaine et les poids/erreurs-types utilisés ne reproduisent pas intégralement le plan de sondage. Le score à sept items est exploratoire et ne constitue pas une échelle unidimensionnelle validée. Le résultat ne démontre pas que la littératie financière cause une réduction de l'incertitude.
+
+**Traçabilité :** run 50017870307, commit `36d33b4ca410aef55179d5ed4ee58c3733781d10`, artefact ID 17099436623. Les fichiers SCE et leurs empreintes, les coefficients, les intervalles bootstrap et les limites sont décrits dans `docs/psychobusiness_nyfed_sce_external_bridge_validation.md`.
+
+**Attribution de la source, reprise du fichier de résultats :**
+
+> Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at newyorkfed.org and may be used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis and interpretation of SCE data.
+
+L'usage du nom et du logo de la New York Fed ne doit jamais suggérer un soutien ou un endossement de l'analyse par l'institution (Federal Reserve Bank of New York, Terms of Use, consulté le 21 décembre 2026).
 
 ### 23.3. Réplication par d'autres sources
 
