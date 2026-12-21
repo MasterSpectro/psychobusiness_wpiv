@@ -26,7 +26,7 @@ Ce dossier accueille l'ouvrage de synthèse du programme de recherche Psychobusi
 
 ## Concordance scientifique et enrichissement pédagogique
 
-`../docs/PSYCHOBUSINESS_MANUSCRIPT_ARCHITECTURE_H1_H6_CONCORDANCE_2026-12-21.md` fixe la définition de référence, distingue le noyau empirique CES des extensions et relie les trente chapitres aux hypothèses H1–H6. Les six lots ont été enrichis par une explication pédagogique, un exemple concret et une limite d'interprétation pour chacun des trente chapitres. Les lots restent les sources canoniques ; le manuscrit complet doit être régénéré par le script d'assemblage.
+`../docs/PSYCHOBUSINESS_MANUSCRIPT_ARCHITECTURE_H1_H6_CONCORDANCE_2026-12-21.md` fixe la définition de référence, distingue le noyau empirique CES des extensions et relie les trente chapitres aux hypothèses H1–H6. Les documents sources d'architecture méthodologique, d'opérationnalisation H1–H6, de formalisation mathématique et de réutilisation de la littérature sont intégrés dans `../docs/`. Les six lots ont été enrichis par une explication pédagogique, un exemple concret et une limite d'interprétation pour chacun des trente chapitres. Les lots restent les sources canoniques ; le manuscrit complet doit être régénéré par le script d'assemblage.
 
 ## État éditorial au 21 décembre 2026
 
