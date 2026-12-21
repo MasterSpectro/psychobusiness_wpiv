@@ -5,17 +5,6 @@
 
 ## Chapitre 1 — Pourquoi étudier ensemble psychologie et économie ?
 
-### Développement pédagogique — comprendre le mécanisme
-
-Une même variation économique ne produit pas nécessairement une même réaction. Pour comprendre une décision, il faut examiner simultanément les ressources disponibles, l'information reçue, l'interprétation de cette information et les contraintes qui limitent l'action. Cette approche évite deux erreurs symétriques : expliquer toute décision par la psychologie, ou supposer que les prix et les revenus suffisent à expliquer toutes les différences de comportement.
-
-### Exemple concret
-
-Deux ménages togolais apprennent que le prix du maïs augmente. Le premier dispose d'un stock, d'un revenu régulier et pense que la hausse sera passagère. Le second achète au jour le jour, dépend d'un revenu saisonnier et craint une hausse durable. Ils ne réagissent pas de la même manière, non parce que l'un serait nécessairement plus rationnel, mais parce que leurs informations, anticipations et marges de manœuvre diffèrent.
-
-### Ce que cet exemple ne prouve pas
-
-Une différence de réaction n'identifie pas encore un mécanisme psychologique : les ressources et les contraintes doivent être mesurées.
 
 
 ### 1.1. L'économie est aussi une science des représentations
@@ -97,19 +86,19 @@ Pour chaque étude, il faudra identifier au moins quatre éléments :
 
 Une enquête transversale peut documenter une association, mais ne permet généralement pas d'établir le sens causal. Un panel permet d'étudier les évolutions au sein des personnes, sans éliminer automatiquement les facteurs de confusion variant dans le temps. Une expérience peut renforcer l'identification causale, à condition que le traitement, l'assignation et les résultats soient correctement définis.
 
-## Chapitre 2 — Définir Psychobusiness : objet, concepts et frontières
-
 ### Développement pédagogique — comprendre le mécanisme
 
-La définition doit préciser ce que le programme étudie et ce qu'il ne prétend pas faire. Psychobusiness n'est ni une méthode pour lire la personnalité financière d'une personne, ni un indice universel, ni un modèle qui prédit toutes les décisions. C'est un programme de recherche qui relie des mesures subjectives et sociales à des résultats économiques observables, en les comparant aux explications économiques conventionnelles. Son unité peut être l'individu, le ménage, le groupe ou une population, mais chaque étude doit en choisir une explicitement.
+Une même variation économique ne produit pas nécessairement une même réaction. Pour comprendre une décision, il faut examiner simultanément les ressources disponibles, l'information reçue, l'interprétation de cette information et les contraintes qui limitent l'action. Cette approche évite deux erreurs symétriques : expliquer toute décision par la psychologie, ou supposer que les prix et les revenus suffisent à expliquer toutes les différences de comportement.
 
 ### Exemple concret
 
-Une étude peut examiner si les anticipations d'inflation déclarées par un ménage aident à prévoir ses anticipations de dépenses le mois suivant. Une autre peut étudier l'évolution du désaccord entre ménages d'un pays. Les deux relèvent du programme, mais leurs unités, leurs données et leurs conclusions ne sont pas interchangeables.
+Deux ménages togolais apprennent que le prix du maïs augmente. Le premier dispose d'un stock, d'un revenu régulier et pense que la hausse sera passagère. Le second achète au jour le jour, dépend d'un revenu saisonnier et craint une hausse durable. Ils ne réagissent pas de la même manière, non parce que l'un serait nécessairement plus rationnel, mais parce que leurs informations, anticipations et marges de manœuvre diffèrent.
 
 ### Ce que cet exemple ne prouve pas
 
-Une définition large organise un programme ; elle ne démontre pas que tous ses objets peuvent être réunis dans une seule théorie.
+Une différence de réaction n'identifie pas encore un mécanisme psychologique : les ressources et les contraintes doivent être mesurées.
+## Chapitre 2 — Définir Psychobusiness : objet, concepts et frontières
+
 
 
 ### 2.1. Définition de travail
@@ -164,19 +153,19 @@ Psychobusiness entretient des relations avec l'économie comportementale, la psy
 
 La nouveauté d'un champ ne se démontre pas par son nom. Elle se démontre par des questions distinctives, des méthodes rigoureuses, des résultats reproductibles et une contribution qui améliore l'état des connaissances.
 
-## Chapitre 3 — De l'intuition à l'hypothèse falsifiable
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Pour devenir scientifique, une intuition doit être transformée en proposition qui pourrait être contredite par les données. Il faut nommer le prédicteur, la cible, la population, la période, l'horizon, les variables de contrôle, le modèle de référence et le résultat qui conduirait à rejeter ou limiter la proposition. Plus la formulation est précise, moins le chercheur peut réinterpréter après coup un résultat défavorable comme une confirmation.
+La définition doit préciser ce que le programme étudie et ce qu'il ne prétend pas faire. Psychobusiness n'est ni une méthode pour lire la personnalité financière d'une personne, ni un indice universel, ni un modèle qui prédit toutes les décisions. C'est un programme de recherche qui relie des mesures subjectives et sociales à des résultats économiques observables, en les comparant aux explications économiques conventionnelles. Son unité peut être l'individu, le ménage, le groupe ou une population, mais chaque étude doit en choisir une explicitement.
 
 ### Exemple concret
 
-Formulation vague : « l'incertitude influence les dépenses ». Formulation testable : « chez les répondants CES observés à deux vagues consécutives, l'incertitude subjective mesurée à la vague t améliore-t-elle la prévision de l'anticipation de dépenses à t+1, au-delà de l'anticipation initiale et des variables de référence ? » Si le modèle enrichi ne fait pas mieux, la valeur prédictive ajoutée n'est pas établie dans ce test.
+Une étude peut examiner si les anticipations d'inflation déclarées par un ménage aident à prévoir ses anticipations de dépenses le mois suivant. Une autre peut étudier l'évolution du désaccord entre ménages d'un pays. Les deux relèvent du programme, mais leurs unités, leurs données et leurs conclusions ne sont pas interchangeables.
 
 ### Ce que cet exemple ne prouve pas
 
-Une hypothèse bien formulée peut être rejetée. La possibilité d'un résultat négatif est une force du protocole, pas un défaut.
+Une définition large organise un programme ; elle ne démontre pas que tous ses objets peuvent être réunis dans une seule théorie.
+## Chapitre 3 — De l'intuition à l'hypothèse falsifiable
+
 
 
 ### 3.1. Une intuition n'est pas encore une hypothèse
@@ -230,19 +219,19 @@ Le programme utilisera une hiérarchie pratique :
 
 Cette hiérarchie n'est pas une échelle universelle de qualité, mais un garde-fou contre les glissements de langage. Une analyse peut être excellente au niveau descriptif sans apporter de preuve causale.
 
-## Chapitre 4 — Ce que les premières recherches CES permettent de dire
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Les premiers travaux fournissent un état des lieux circonscrit, pas un certificat de validation de l'ensemble du programme. Il faut distinguer les résultats descriptifs, les associations entre blocs, les tests confirmatoires et les tests prédictifs. Un résultat observé dans une enquête européenne ne s'étend pas automatiquement à d'autres pays, à des comportements réalisés ou à des horizons très longs.
+Pour devenir scientifique, une intuition doit être transformée en proposition qui pourrait être contredite par les données. Il faut nommer le prédicteur, la cible, la population, la période, l'horizon, les variables de contrôle, le modèle de référence et le résultat qui conduirait à rejeter ou limiter la proposition. Plus la formulation est précise, moins le chercheur peut réinterpréter après coup un résultat défavorable comme une confirmation.
 
 ### Exemple concret
 
-Supposons qu'une analyse trouve une association reproductible entre un bloc de réponses sur les connaissances financières et un bloc d'anticipations. Cela montre que les deux blocs covarient dans les données et selon le protocole utilisé. Cela ne prouve ni que les connaissances causent les anticipations, ni que le même lien existe au Togo, ni qu'il améliore une prévision future.
+Formulation vague : « l'incertitude influence les dépenses ». Formulation testable : « chez les répondants CES observés à deux vagues consécutives, l'incertitude subjective mesurée à la vague t améliore-t-elle la prévision de l'anticipation de dépenses à t+1, au-delà de l'anticipation initiale et des variables de référence ? » Si le modèle enrichi ne fait pas mieux, la valeur prédictive ajoutée n'est pas établie dans ce test.
 
 ### Ce que cet exemple ne prouve pas
 
-La conclusion doit rester exactement à la hauteur de la question et du dispositif effectivement testés.
+Une hypothèse bien formulée peut être rejetée. La possibilité d'un résultat négatif est une force du protocole, pas un défaut.
+## Chapitre 4 — Ce que les premières recherches CES permettent de dire
+
 
 
 ### 4.1. Pourquoi utiliser la Consumer Expectations Survey ?
@@ -275,20 +264,19 @@ Les analyses multivariées du programme CES documentent des structures descripti
 
 La conclusion raisonnable est donc celle d'un programme empirique prometteur mais encore en validation, et non celle d'une science déjà démontrée dans toutes ses dimensions.
 
-
-## Chapitre 5 — Ce qui compte comme preuve scientifique
-
 ### Développement pédagogique — comprendre le mécanisme
 
-Une preuve se construit par une chaîne traçable : question, définition, mesure, données, protocole, analyse, incertitude, réplication et interprétation. Une valeur p isolée ou un graphique convaincant ne suffit pas. Il faut aussi conserver les résultats qui ne vont pas dans le sens attendu et expliquer les limites de chaque étape.
+Les premiers travaux fournissent un état des lieux circonscrit, pas un certificat de validation de l'ensemble du programme. Il faut distinguer les résultats descriptifs, les associations entre blocs, les tests confirmatoires et les tests prédictifs. Un résultat observé dans une enquête européenne ne s'étend pas automatiquement à d'autres pays, à des comportements réalisés ou à des horizons très longs.
 
 ### Exemple concret
 
-Une simulation peut montrer qu'un algorithme retrouve un signal lorsqu'on lui donne des données artificielles où ce signal a été programmé. Elle vérifie le comportement du code dans ce scénario. Elle ne prouve pas que le signal existe chez les ménages réels. Pour cela, il faut des observations réelles, des mesures valides et une validation indépendante.
+Supposons qu'une analyse trouve une association reproductible entre un bloc de réponses sur les connaissances financières et un bloc d'anticipations. Cela montre que les deux blocs covarient dans les données et selon le protocole utilisé. Cela ne prouve ni que les connaissances causent les anticipations, ni que le même lien existe au Togo, ni qu'il améliore une prévision future.
 
 ### Ce que cet exemple ne prouve pas
 
-Un test logiciel vérifie le calcul ; une simulation vérifie un comportement sous hypothèses ; une analyse empirique teste des observations. Ces niveaux ne doivent pas être confondus.
+La conclusion doit rester exactement à la hauteur de la question et du dispositif effectivement testés.
+## Chapitre 5 — Ce qui compte comme preuve scientifique
+
 
 
 ### 5.1. Une affirmation doit être reliée à une observation
@@ -387,3 +375,15 @@ Le succès du programme ne se mesurera pas au nombre de coefficients significati
 - Le Roux, B., & Rouanet, H. (2010). *Multiple Correspondence Analysis*. SAGE.
 - Greenacre, M. (2017). *Correspondence Analysis in Practice* (3rd ed.). CRC Press.
 - Les documents et dictionnaires officiels de la BCE relatifs à la Consumer Expectations Survey devront être cités avec leur version et leur date exactes dans les chapitres empiriques.
+
+### Développement pédagogique — comprendre le mécanisme
+
+Une preuve se construit par une chaîne traçable : question, définition, mesure, données, protocole, analyse, incertitude, réplication et interprétation. Une valeur p isolée ou un graphique convaincant ne suffit pas. Il faut aussi conserver les résultats qui ne vont pas dans le sens attendu et expliquer les limites de chaque étape.
+
+### Exemple concret
+
+Une simulation peut montrer qu'un algorithme retrouve un signal lorsqu'on lui donne des données artificielles où ce signal a été programmé. Elle vérifie le comportement du code dans ce scénario. Elle ne prouve pas que le signal existe chez les ménages réels. Pour cela, il faut des observations réelles, des mesures valides et une validation indépendante.
+
+### Ce que cet exemple ne prouve pas
+
+Un test logiciel vérifie le calcul ; une simulation vérifie un comportement sous hypothèses ; une analyse empirique teste des observations. Ces niveaux ne doivent pas être confondus.
