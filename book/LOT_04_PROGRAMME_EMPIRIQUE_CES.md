@@ -46,7 +46,15 @@ Les chercheurs doivent consulter le guide méthodologique et le dictionnaire off
 
 La BCE et son prestataire appliquent des procédures d'anonymisation. L'utilisateur ne doit pas tenter de réidentifier les répondants ni combiner les microdonnées dans ce but. Les sorties du projet Psychobusiness doivent rester agrégées et ne jamais exposer des identifiants ou des lignes individuelles.
 
-La page officielle de la BCE sur les données et la méthodologie indique que toute recherche utilisant les microdonnées doit citer la source « ECB Consumer Expectations Survey », inclure la mention d'utilisation des données et transmettre une copie des recherches au projet CES. Le disclaimer autorise les usages scientifiques ou certains usages d'appui à des mesures ou décisions concernant une entité, mais interdit l'emploi ou la divulgation des données à des fins commerciales. **Avant toute commercialisation du présent livre ou d'un produit fondé sur des analyses de microdonnées CES, l'auteur doit obtenir une clarification écrite de la BCE sur les droits applicables aux publications et aux résultats dérivés.** La publication scientifique, la vente d'un ouvrage et la commercialisation d'un service ne doivent pas être considérées comme juridiquement équivalentes sans confirmation de la source.
+La page officielle de la BCE, mise à jour le 23 octobre 2026, précise les conditions d'utilisation des microdonnées CES. Elle exige de citer la source « ECB Consumer Expectations Survey », d'inclure la mention exacte « This paper uses data from the ECB Consumer Expectations Survey », de transmettre une copie de toute recherche fondée sur ces données à ecb-ces@ecb.europa.eu et interdit d'employer ou de divulguer les données à des fins commerciales. Elle recommande aussi le mot-clé « Consumer Expectations Survey » sur la page de titre et la référence aux travaux ECB (2021), ECB (2024) et Georgarakos et Kenny (2022) dans la présentation de la source.
+
+La formulation officielle doit être conservée même dans un ouvrage en français :
+
+> This paper uses data from the ECB Consumer Expectations Survey.
+
+**La vente de ce livre est suspendue jusqu'à l'obtention d'une clarification écrite de la BCE** sur le traitement des résultats agrégés, coefficients, tableaux et graphiques dérivés des microdonnées. Le disclaimer ne permet pas, à lui seul, de conclure si la commercialisation d'un ouvrage présentant uniquement des résultats agrégés est autorisée ou non. Il serait imprudent de supposer que la publication scientifique et la vente d'un ouvrage sont juridiquement équivalentes.
+
+La demande de clarification préparée est archivée dans `docs/ECB_CES_PUBLICATION_RIGHTS_REQUEST_DRAFT.md`. La réponse de la BCE n'est pas encore obtenue à la date du manuscrit. Les sorties Psychobusiness doivent rester agrégées : aucune microdonnée, aucun identifiant et aucune ligne individuelle ne doivent être publiés. (Banque centrale européenne, 2026, mise à jour du 23 octobre.)
 
 ### Développement pédagogique — comprendre le mécanisme
 
@@ -125,6 +133,8 @@ Le run 49599603940 a traité 231 240 lignes françaises, sans doublon répondant
 
 Ces nombres décrivent les fichiers et règles de cette exécution. Ils ne doivent pas être présentés comme la taille d'une population nationale ou comme la preuve de représentativité.
 
+**Traçabilité :** run WPIV 49599603940, commit `23add674dc3f086c21295d3c391522c721fb4f79`, artefact agrégé ID 16912188780. Les empreintes des sept fichiers CES mensuels 2020–2026 et du fichier Background sont consignées dans `docs/PSYCHOBUSINESS_EVIDENCE_PROVENANCE_AUDIT_2026-12-21.md`. Le rapport de provenance détaille également le modèle, l'échantillon et les résultats confirmatoires.
+
 ### 18.2. Résultats H1 et H2
 
 Dans la spécification pondérée gelée, H1 donne β = −0,2549, erreur-type = 0,1786 et p = 0,1536. Le résultat n'est pas statistiquement soutenu au seuil de 5 %. H2 donne β = +0,00750, erreur-type = 0,0299 et p = 0,8019 ; elle n'est pas soutenue non plus. Le test conjoint donne χ²(2) = 2,096 et p = 0,3507.
@@ -184,6 +194,8 @@ Dans le modèle groupé à six pays, l'entropie présente une association négat
 
 Ces résultats sont exploratoires. Le modèle groupé ne démontre pas que la relation est identique dans tous les pays, ni qu'elle est causale. Les coefficients nationaux sont parfois imprécis ; dans la cohorte six pays, l'association est statistiquement détectable en Allemagne mais pas dans les cinq autres pays au seuil de 5 %.
 
+**Traçabilité :** ces estimations proviennent du run 49599603940 (commit `23add674dc3f086c21295d3c391522c721fb4f79`), dans le fichier agrégé `cross_country_estimation.json`. Les spécifications, cohortes, tailles d'échantillon et résultats de sensibilité sont décrits dans `docs/PSYCHOBUSINESS_EVIDENCE_PROVENANCE_AUDIT_2026-12-21.md`.
+
 ### 19.3. Sensibilité au support des cellules
 
 Le seuil d'effectif effectif est appliqué lors de la construction initiale des statistiques de groupe. Après restriction à l'échantillon complet du modèle M3, certaines cellules ont un effectif effectif inférieur à 100. Une sensibilité stricte recalcule le support dans l'échantillon M3 exact.
@@ -211,6 +223,8 @@ Le test proposé est limité : déterminer si l'entropie des distributions Q2 et
 Au 17 décembre 2026, l'acquisition et l'extraction des données sont automatisées et les contrôles initiaux de sommes et de couverture ont réussi. Toutefois, le registre INFO officiel signale des ruptures qui touchent directement les parts détaillées : Allemagne/Finlande (mai 2019), Suède (novembre 2020), Roumanie (avril 2024), Espagne (mai 2025), Estonie (mai 2026) et une rupture potentielle des parts polonaises en janvier 2018. Les changements de mode liés au COVID-19 et les révisions de pondérations s'ajoutent à ces événements. Dans plusieurs cas, les soldes agrégés ont été corrigés alors que les parts détaillées n'ont pas été restaurées de manière cohérente.
 
 En conséquence, la série est techniquement complète mais sa comparabilité distributionnelle n'est pas établie. Aucun modèle prédictif confirmatoire BCS ne doit être estimé sur la période complète avant l'obtention des données originales pré-restauration, des périodes de chevauchement ou d'une méthode de correction validée. La Commission indique que certaines données sont disponibles sur demande à ECFIN-BCS-MAIL@ec.europa.eu ; aucune demande n'a été envoyée. Faute de millésimes historiques, toute validation ultérieure restera pseudo-réaliste. Aucun effet individuel ou causal ne peut être inféré de ce test agrégé.
+
+**Statut de provenance :** la section BCS/Eurostat est distincte des résultats CES microdonnées ci-dessus. Son audit des fichiers sources, versions, empreintes, scripts et exécutions n'est pas encore relié au présent registre de provenance. Les chiffres de cette sous-section doivent rester provisoires jusqu'à cet audit séparé ; ils ne sont pas couverts par le run WPIV 49599603940.
 
 ### Développement pédagogique — comprendre le mécanisme
 
