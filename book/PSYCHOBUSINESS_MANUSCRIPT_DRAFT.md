@@ -1910,7 +1910,7 @@ La cohérence du programme se construit en reliant des études vérifiables, pas
 
 # Bibliographie générale
 
-**Références vérifiées pour le manuscrit Psychobusiness — version de travail, 16 décembre 2026.**
+**Bibliographie de travail — références à vérifier avant publication. Version de travail, actualisée le 21 décembre 2026.**
 
 ## Théorie économique, attentes et décisions
 
@@ -1947,12 +1947,25 @@ La cohérence du programme se construit en reliant des études vérifiables, pas
 ## Enquêtes et sources empiriques
 
 - European Central Bank. (2021). *ECB Consumer Expectations Survey: An Overview and First Evaluation*. Occasional Paper Series No. 287.
+- European Central Bank. (2024). *ECB Consumer Expectations Survey — Methodological information on the survey*. ECB CES website, February 2024. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html
+- European Central Bank. (2026). *Data and methodological information — Disclaimer for the use of CES microdata*. Mise à jour du 23 octobre 2026. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html
 - European Central Bank. (2026). *ECB Consumer Expectations Survey — Microdata Guide*, version 10. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
 - European Central Bank. (2026). *Consumer Expectations Survey: Guide to the Computation of Aggregate Statistics*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
 - European Central Bank. *Consumer Expectations Survey — In depth*. https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/indepth/html/index.en.html
 - Georgarakos, D., & Kenny, G. (2022). Household Spending and Fiscal Support During the COVID-19 Pandemic: Insights from a New Consumer Survey. *Journal of Monetary Economics*, 129, S1–S14. https://doi.org/10.1016/j.jmoneco.2022.02.007
-- Federal Reserve Bank of New York. *Survey of Consumer Expectations — Data and Methodology*. https://www.newyorkfed.org/microeconomics/sce
+- Federal Reserve Bank of New York. *Survey of Consumer Expectations — Center for Microeconomic Data*. https://www.newyorkfed.org/microeconomics/sce
+- Federal Reserve Bank of New York. *Terms of Use*. Last updated 9 June 2023. https://www.newyorkfed.org/privacy/termsofuse
 - Federal Reserve Bank of New York. *Survey of Consumer Expectations — Frequently Asked Questions*. https://www.newyorkfed.org/microeconomics/sce/sce-faq
+
+## Rapports techniques du programme Psychobusiness — archives internes
+
+- Kondo, T. E. (2026). *WPIV — Sensibilité aux panels dynamiques* (run GitHub Actions 49724872292, commit 6c1bf2374aa7df73eb229985570bf1f25c5c5adb). Rapport technique interne, décembre 2026. `docs/WPIV_DYNAMIC_PANEL_BIAS_RUN_49724872292.md`.
+- Kondo, T. E. (2026). *CES — Holdout temporel Background–Monthly, vague 73 vers vague 81* (run 49741050072, commit 4ea8adf8c55cb26364717980d6b0cb83183164a7). Rapport technique interne, décembre 2026. `docs/PSYCHOBUSINESS_TEMPORAL_HOLDOUT_RUN_49741050072.md`.
+- Kondo, T. E. (2026). *CES — Validation leave-one-country-out, vague 81* (run 49725489963, commit c729689887a710d63bcd2f796200d65f9818aef9). Rapport technique interne, décembre 2026. `docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md`.
+- Kondo, T. E. (2026). *Pont externe partiel NY Fed SCE* (run 50017870307, commit 36d33b4ca410aef55179d5ed4ee58c3733781d10). Rapport technique interne, décembre 2026. `docs/psychobusiness_nyfed_sce_external_bridge_validation.md`.
+- Kondo, T. E. (2026). *Audit de provenance empirique du manuscrit Psychobusiness*. Rapport interne, 21 décembre 2026. `docs/PSYCHOBUSINESS_EVIDENCE_PROVENANCE_AUDIT_2026-12-21.md`.
+
+Ces rapports sont des documents internes du dépôt privé ; ils ne constituent pas encore un supplément public de réplication.
 
 ## Note bibliographique et éditoriale
 
