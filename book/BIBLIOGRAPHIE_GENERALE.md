@@ -47,6 +47,16 @@
 - Federal Reserve Bank of New York. *Terms of Use*. Last updated 9 June 2023. https://www.newyorkfed.org/privacy/termsofuse
 - Federal Reserve Bank of New York. *Survey of Consumer Expectations — Frequently Asked Questions*. https://www.newyorkfed.org/microeconomics/sce/sce-faq
 
+## Rapports techniques du programme Psychobusiness — archives internes
+
+- Kondo, T. E. (2026). *WPIV — Sensibilité aux panels dynamiques* (run GitHub Actions 49724872292, commit 6c1bf2374aa7df73eb229985570bf1f25c5c5adb). Rapport technique interne, décembre 2026. `docs/WPIV_DYNAMIC_PANEL_BIAS_RUN_49724872292.md`.
+- Kondo, T. E. (2026). *CES — Holdout temporel Background–Monthly, vague 73 vers vague 81* (run 49741050072, commit 4ea8adf8c55cb26364717980d6b0cb83183164a7). Rapport technique interne, décembre 2026. `docs/PSYCHOBUSINESS_TEMPORAL_HOLDOUT_RUN_49741050072.md`.
+- Kondo, T. E. (2026). *CES — Validation leave-one-country-out, vague 81* (run 49725489963, commit c729689887a710d63bcd2f796200d65f9818aef9). Rapport technique interne, décembre 2026. `docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md`.
+- Kondo, T. E. (2026). *Pont externe partiel NY Fed SCE* (run 50017870307, commit 36d33b4ca410aef55179d5ed4ee58c3733781d10). Rapport technique interne, décembre 2026. `docs/psychobusiness_nyfed_sce_external_bridge_validation.md`.
+- Kondo, T. E. (2026). *Audit de provenance empirique du manuscrit Psychobusiness*. Rapport interne, 21 décembre 2026. `docs/PSYCHOBUSINESS_EVIDENCE_PROVENANCE_AUDIT_2026-12-21.md`.
+
+Ces rapports sont des documents internes du dépôt privé ; ils ne constituent pas encore un supplément public de réplication.
+
 ## Note bibliographique et éditoriale
 
 Cette liste regroupe les références utilisées dans les six lots. Les citations précises des sources de données doivent conserver la version du fichier, la date d'accès et les conditions d'utilisation applicables. Les références de livres et certains documents institutionnels doivent encore être contrôlés sur les pages de titre avant l'édition finale. Les références liées aux données CES ne confèrent aucun droit supplémentaire d'utilisation des microdonnées.
