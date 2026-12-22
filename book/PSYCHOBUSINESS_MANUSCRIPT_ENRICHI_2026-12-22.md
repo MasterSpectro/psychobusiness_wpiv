@@ -753,46 +753,6 @@ Le holdout temporel disponible comporte 12 825 observations de test. Le modèle 
 
 Cette comparaison ne démontre pas de gain prédictif matériel. Elle fournit une information importante : l'ajout des mesures de dispersion n'a pas, dans ce test précis, amélioré de façon convaincante la prévision de l'anticipation de dépenses. Une évaluation plus complète doit utiliser des fenêtres rolling-origin, des références fortes et des intervalles d'incertitude.
 
-## Chapitre 15 — Réplication, transportabilité et validation externe
-
-### 15.1. Réplication interne et réplication indépendante
-
-Une analyse répétée avec une autre spécification dans le même fichier n'est pas une réplication indépendante. Une réplication temporelle peut utiliser une nouvelle période ; une réplication géographique peut utiliser un nouveau pays ; une réplication indépendante peut utiliser une autre équipe, une autre collecte ou une autre source.
-
-Les trois types de réplication répondent à des questions différentes. Les résultats doivent préciser ce qui a été conservé et ce qui a changé : instrument, population, période, variable, méthode et protocole.
-
-### 15.2. Transportabilité entre pays
-
-La transportabilité exige que la mesure et la relation étudiées aient un sens suffisamment comparable dans les populations cibles. Des coefficients de signe similaire ne prouvent pas l'équivalence des mécanismes. Des tests d'hétérogénéité non significatifs ne prouvent pas non plus que les effets sont identiques ; ils peuvent manquer de puissance.
-
-Les différences de langue, d'institution, de structure des revenus, de mode de collecte, de calendrier et de composition des échantillons doivent être examinées. Les résultats groupés doivent être accompagnés des résultats par pays et de leurs incertitudes.
-
-### 15.3. Validation externe
-
-Une validation externe utilise une variable ou une source qui n'a pas servi à construire le prédicteur. Elle doit définir avant l'analyse :
-- le concept externe et son indicateur ;
-- la population et la période ;
-- la règle de correspondance ;
-- la direction attendue ;
-- les modèles de référence ;
-- les exclusions et données manquantes ;
-- les critères de succès et d'échec.
-
-Un rapprochement exploratoire avec une autre enquête ne devient pas une validation simplement parce que deux variables sont corrélées.
-
-### 15.4. Résultats comportementaux
-
-Les anticipations déclarées sont des variables psychologiques ou subjectives observées dans une enquête. Pour montrer leur pertinence comportementale, il faut les relier à des résultats ultérieurs observés : dépenses réalisées, épargne, recours au crédit, changement d'emploi ou autre comportement documenté.
-
-Les probabilités déclarées de trouver ou perdre un emploi ne sont pas des transitions effectivement réalisées. Elles peuvent constituer des outcomes subjectifs utiles, mais elles ne remplacent pas les observations de trajectoire professionnelle.
-
-### 15.5. Règle de réplication
-
-Une revendication forte sur Psychobusiness doit être soutenue par une réplication préenregistrée, sur des données nouvelles, avec une mesure comparable, une référence compétitive et des résultats complets. Les échecs de réplication et les résultats nuls doivent être publiés avec la même transparence que les résultats favorables.
-
----
-
-
 ### 14.6. Prévision ensembliste : apprendre de la météorologie sans assimiler économie et atmosphère
 
 La météorologie offre une leçon méthodologique utile : lorsqu'un système est complexe et que son état initial est imparfaitement connu, une trajectoire unique peut donner une impression trompeuse de certitude. Les systèmes de prévision ensemblistes produisent plusieurs simulations à partir de conditions initiales ou de formulations de modèle différentes. Leur dispersion renseigne sur une partie de l'incertitude de prévision, sous réserve que l'ensemble soit correctement construit et calibré (Leutbecher & Palmer, 2008).
@@ -841,6 +801,73 @@ Les scénarios peuvent être utiles lorsque les données sont rares, lorsque les
 Les performances doivent être rapportées séparément selon l'horizon : immédiat, court, moyen ou long terme, avec des définitions temporelles adaptées à la fréquence des données. Une relation prédictive utile à un mois peut ne plus l'être à douze mois. Les horizons longs sont particulièrement exposés aux changements institutionnels, aux innovations et aux ruptures.
 
 Psychobusiness devra donc publier des performances par horizon, par population et, lorsque les effectifs le permettent, par sous-groupe. Une moyenne globale peut masquer des échecs importants dans certaines populations.
+
+## Chapitre 15 — Réplication, transportabilité et validation externe
+
+### 15.1. Réplication interne et réplication indépendante
+
+Une analyse répétée avec une autre spécification dans le même fichier n'est pas une réplication indépendante. Une réplication temporelle peut utiliser une nouvelle période ; une réplication géographique peut utiliser un nouveau pays ; une réplication indépendante peut utiliser une autre équipe, une autre collecte ou une autre source.
+
+Les trois types de réplication répondent à des questions différentes. Les résultats doivent préciser ce qui a été conservé et ce qui a changé : instrument, population, période, variable, méthode et protocole.
+
+### 15.2. Transportabilité entre pays
+
+La transportabilité exige que la mesure et la relation étudiées aient un sens suffisamment comparable dans les populations cibles. Des coefficients de signe similaire ne prouvent pas l'équivalence des mécanismes. Des tests d'hétérogénéité non significatifs ne prouvent pas non plus que les effets sont identiques ; ils peuvent manquer de puissance.
+
+Les différences de langue, d'institution, de structure des revenus, de mode de collecte, de calendrier et de composition des échantillons doivent être examinées. Les résultats groupés doivent être accompagnés des résultats par pays et de leurs incertitudes.
+
+### 15.3. Validation externe
+
+Une validation externe utilise une variable ou une source qui n'a pas servi à construire le prédicteur. Elle doit définir avant l'analyse :
+- le concept externe et son indicateur ;
+- la population et la période ;
+- la règle de correspondance ;
+- la direction attendue ;
+- les modèles de référence ;
+- les exclusions et données manquantes ;
+- les critères de succès et d'échec.
+
+Un rapprochement exploratoire avec une autre enquête ne devient pas une validation simplement parce que deux variables sont corrélées.
+
+### 15.4. Résultats comportementaux
+
+Les anticipations déclarées sont des variables psychologiques ou subjectives observées dans une enquête. Pour montrer leur pertinence comportementale, il faut les relier à des résultats ultérieurs observés : dépenses réalisées, épargne, recours au crédit, changement d'emploi ou autre comportement documenté.
+
+Les probabilités déclarées de trouver ou perdre un emploi ne sont pas des transitions effectivement réalisées. Elles peuvent constituer des outcomes subjectifs utiles, mais elles ne remplacent pas les observations de trajectoire professionnelle.
+
+### 15.5. Règle de réplication
+
+Une revendication forte sur Psychobusiness doit être soutenue par une réplication préenregistrée, sur des données nouvelles, avec une mesure comparable, une référence compétitive et des résultats complets. Les échecs de réplication et les résultats nuls doivent être publiés avec la même transparence que les résultats favorables.
+
+---
+
+
+
+### 15.6. Instabilité des relations et ruptures structurelles
+
+Une relation estimée dans le passé n'est pas nécessairement stable dans le futur. Les paramètres peuvent changer après une crise, une réforme, une innovation technologique, une transformation institutionnelle ou une modification durable des attentes. La littérature sur la prévision en présence de ruptures montre que l'instabilité des relations peut dégrader les prévisions et que les stratégies de détection ou d'adaptation doivent être évaluées, et non appliquées mécaniquement (Castle, Clements & Hendry, 2016 ; Boot & Pick, 2020).
+
+Psychobusiness doit distinguer :
+
+- **choc temporaire :** événement qui modifie momentanément les variables sans transformer durablement les mécanismes ;
+- **rupture de niveau :** changement durable de la moyenne ou du niveau d'une variable ;
+- **rupture de paramètres :** changement des relations entre variables ;
+- **changement de régime :** transformation plus large des mécanismes économiques, institutionnels ou comportementaux ;
+- **innovation comportementale :** apparition ou diffusion de pratiques nouvelles.
+
+Les ruptures ne doivent pas être identifiées uniquement parce qu'un modèle a commis une erreur importante. Une erreur peut provenir du bruit, d'une mauvaise mesure ou d'une mauvaise spécification. Les tests doivent être préspécifiés autant que possible et comparés à des alternatives.
+
+### 15.7. Mémoire, inertie et dépendance au sentier
+
+La dépendance au sentier signifie que les choix et les expériences antérieurs peuvent influencer les possibilités et les décisions présentes. Une pratique peut persister parce qu'elle a créé des compétences, des réseaux, des infrastructures ou des attentes qui rendent son abandon coûteux. Les interactions entre culture et institutions peuvent, dans certains modèles théoriques, produire de l'hystérèse ou des trajectoires multiples (Bisin & Verdier, 2017).
+
+Cette idée est importante pour Psychobusiness, mais elle ne doit pas devenir une explication automatique. Pour établir une dépendance au sentier, il faut définir l'expérience antérieure, mesurer la persistance, identifier des mécanismes plausibles et écarter autant que possible les facteurs contemporains qui pourraient expliquer la continuité observée.
+
+### 15.8. Détection, adaptation et prudence
+
+Un système prédictif peut suivre la dérive des distributions de variables, la dégradation de ses erreurs, la stabilité des coefficients et la calibration de ses probabilités. Une alerte de dérive ne prouve cependant pas qu'un changement de régime a eu lieu. Elle déclenche un diagnostic : qualité des données, changement de questionnaire, composition de l'échantillon, contexte économique ou évolution réelle des comportements.
+
+Les fenêtres glissantes, réestimations, modèles à paramètres variables et combinaisons de modèles sont des options à comparer. Leur efficacité doit être testée sur des séquences temporelles réalistes, y compris des périodes de crise. Le modèle ne doit pas être réentraîné de manière à effacer les erreurs historiques : les anciennes prévisions et leurs résultats doivent rester archivés afin de permettre une évaluation honnête.
 
 # Partie IV — Le programme empirique CES
 
@@ -1095,31 +1122,6 @@ Le rapport complet et les limites figurent dans `docs/NYFED_SCE_EXTERNAL_BRIDGE_
 ---
 
 
-### 15.6. Instabilité des relations et ruptures structurelles
-
-Une relation estimée dans le passé n'est pas nécessairement stable dans le futur. Les paramètres peuvent changer après une crise, une réforme, une innovation technologique, une transformation institutionnelle ou une modification durable des attentes. La littérature sur la prévision en présence de ruptures montre que l'instabilité des relations peut dégrader les prévisions et que les stratégies de détection ou d'adaptation doivent être évaluées, et non appliquées mécaniquement (Castle, Clements & Hendry, 2016 ; Boot & Pick, 2020).
-
-Psychobusiness doit distinguer :
-
-- **choc temporaire :** événement qui modifie momentanément les variables sans transformer durablement les mécanismes ;
-- **rupture de niveau :** changement durable de la moyenne ou du niveau d'une variable ;
-- **rupture de paramètres :** changement des relations entre variables ;
-- **changement de régime :** transformation plus large des mécanismes économiques, institutionnels ou comportementaux ;
-- **innovation comportementale :** apparition ou diffusion de pratiques nouvelles.
-
-Les ruptures ne doivent pas être identifiées uniquement parce qu'un modèle a commis une erreur importante. Une erreur peut provenir du bruit, d'une mauvaise mesure ou d'une mauvaise spécification. Les tests doivent être préspécifiés autant que possible et comparés à des alternatives.
-
-### 15.7. Mémoire, inertie et dépendance au sentier
-
-La dépendance au sentier signifie que les choix et les expériences antérieurs peuvent influencer les possibilités et les décisions présentes. Une pratique peut persister parce qu'elle a créé des compétences, des réseaux, des infrastructures ou des attentes qui rendent son abandon coûteux. Les interactions entre culture et institutions peuvent, dans certains modèles théoriques, produire de l'hystérèse ou des trajectoires multiples (Bisin & Verdier, 2017).
-
-Cette idée est importante pour Psychobusiness, mais elle ne doit pas devenir une explication automatique. Pour établir une dépendance au sentier, il faut définir l'expérience antérieure, mesurer la persistance, identifier des mécanismes plausibles et écarter autant que possible les facteurs contemporains qui pourraient expliquer la continuité observée.
-
-### 15.8. Détection, adaptation et prudence
-
-Un système prédictif peut suivre la dérive des distributions de variables, la dégradation de ses erreurs, la stabilité des coefficients et la calibration de ses probabilités. Une alerte de dérive ne prouve cependant pas qu'un changement de régime a eu lieu. Elle déclenche un diagnostic : qualité des données, changement de questionnaire, composition de l'échantillon, contexte économique ou évolution réelle des comportements.
-
-Les fenêtres glissantes, réestimations, modèles à paramètres variables et combinaisons de modèles sont des options à comparer. Leur efficacité doit être testée sur des séquences temporelles réalistes, y compris des périodes de crise. Le modèle ne doit pas être réentraîné de manière à effacer les erreurs historiques : les anciennes prévisions et leurs résultats doivent rester archivés afin de permettre une évaluation honnête.
 
 # Partie V — Démontrer la valeur ajoutée de Psychobusiness
 
