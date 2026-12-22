@@ -4,7 +4,9 @@
 
 **Auteur : Tété Etonam Kondo (T.E. KONDO)**
 
-**Manuscrit de travail — consolidation des six lots**
+**Manuscrit de travail — révision scientifique des chapitres 2 et 3, 22 décembre 2026**
+
+**Statut :** version de révision conservant les chapitres 1 et 4–30 de la version enrichie ; les chapitres 2 et 3 ont été restructurés pour intégrer les hypothèses générales H1–H6, délimiter le noyau empirique et distinguer les hypothèses générales des tests propres à WPIV. La version enrichie antérieure reste conservée.
 
 ## Résumé
 
