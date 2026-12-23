@@ -310,7 +310,7 @@ La dépendance historique et culturelle ne doit pas devenir une explication pass
 
 - **H3a — Persistance des habitudes économiques :** certaines pratiques répétées peuvent persister malgré une modification des incitations, mais leur persistance doit être distinguée de la simple répétition. L'automaticité, la stabilité du contexte et la difficulté à interrompre la pratique sont des dimensions candidates.
 - **H3b — Croyances et normes sociales :** les croyances relatives à l'épargne, à la dette, au risque ou à la solidarité, ainsi que les attentes perçues du groupe, peuvent être associées aux décisions économiques. Les croyances personnelles, les attentes descriptives (« ce que les autres font ») et les attentes injonctives (« ce que les autres approuvent ») doivent être mesurées séparément.
-- **H3c — Transmission sociale et intergénérationnelle :** les pratiques et attitudes peuvent être transmises verticalement (parents et famille), horizontalement (pairs) ou obliquement (école, institutions, médias et autres adultes). Une enquête transversale ne suffit pas à démontrer une transmission.
+- **H3c — Transmission sociale et intergénérationnelle :** les pratiques et attitudes peuvent être transmises verticalement (parents et famille), horizontalement (pairs) ou obliquement (école, institutions, médias et autres adultes). Une enquête transversale ne suffit pas à démontrer une transmission. Des travaux empiriques sur les attitudes de risque et de confiance montrent que les attitudes parentales, l'environnement local et l'assortiment des parents peuvent contribuer à leur transmission, sans impliquer que toutes les pratiques économiques se transmettent de la même façon (Dohmen et al., 2012).
 - **H3d — Mémoire historique :** des expériences collectives passées peuvent influencer les comportements présents, notamment lorsqu'elles sont réactivées par un événement contemporain. La mémoire déclarée, l'exposition historique et les comportements observés ne sont pas des mesures interchangeables.
 - **H3e — Transformation socioculturelle :** les habitudes, croyances et normes peuvent évoluer sous l'effet de transformations économiques, institutionnelles, démographiques et technologiques.
 
@@ -687,7 +687,7 @@ Ce registre est un dictionnaire de recherche, non une liste de variables déjà 
 
 Trois niveaux doivent rester séparés : **la croyance déclarée**, **la norme que la personne attribue à son entourage** et **le comportement effectivement observé**. Une personne peut déclarer valoriser l'épargne sans épargner, ou épargner pour une raison qui n'est pas celle qu'elle exprime. Les déclarations ne remplacent donc pas les données comportementales.
 
-Les instruments existants sur les habitudes, tels que le Self-Report Habit Index (SRHI) et le Self-Report Behavioural Automaticity Index (SRBAI), peuvent servir de points de départ (Verplanken et Orbell, 2003 ; Wood et Rünger, 2016). Ils doivent être adaptés à un comportement précis et faire l'objet de tests de compréhension et de validité dans la population étudiée. Une fréquence élevée n'établit pas à elle seule l'automaticité. Les travaux de synthèse sur la formation des habitudes signalent d'ailleurs une hétérogénéité substantielle des estimations selon les contextes et les niveaux d'analyse.
+Les instruments existants sur les habitudes, tels que le Self-Report Habit Index (SRHI) et le Self-Report Behavioural Automaticity Index (SRBAI), peuvent servir de points de départ (Verplanken et Orbell, 2003 ; Wood et Rünger, 2016). Ils doivent être adaptés à un comportement précis et faire l'objet de tests de compréhension et de validité dans la population étudiée. Une fréquence élevée n'établit pas à elle seule l'automaticité. Les travaux de synthèse sur la formation des habitudes signalent d'ailleurs une hétérogénéité substantielle des estimations selon les contextes et les niveaux d'analyse (Havránek, Rusnák et Sokolova, 2017).
 
 Les normes doivent être opérationnalisées en distinguant les attentes descriptives et injonctives. Les recherches sur les normes sociales soulignent qu'une explication normative doit identifier précisément la norme et son mécanisme d'application, faute de quoi presque tout comportement pourrait être rationalisé après coup (Fehr et Fischbacher, 2004 ; Fehr et Schurtenberger, 2018). Les pratiques familiales doivent être décrites par des actes et des arrangements observables, et non par des étiquettes générales attribuées à une population. La mémoire historique doit distinguer l'événement passé, l'exposition de la personne, le souvenir déclaré et les canaux de transmission. Les travaux sur les effets économiques de l'histoire montrent que les institutions, la culture et la transmission constituent des canaux possibles, mais qu'ils doivent être identifiés empiriquement (Nunn, 2009). Les travaux sur la transmission culturelle soulignent notamment les interactions entre famille, institutions et environnement socio-économique (Bisin et Verdier, 2023).
 
@@ -798,8 +798,6 @@ Un grand échantillon n'est pas nécessairement représentatif ; il faut auditer
 
 # Partie III — Méthodes et infrastructure empirique
 
-**Lot 3 — version de travail, 16 décembre 2026**  
-**Auteur : Tété Etonam Kondo**
 
 ## Chapitre 11 — Enquêtes longitudinales et données répétées
 
@@ -1069,8 +1067,6 @@ Une réplication réussie dans un contexte proche ne garantit pas la validité u
 
 # Partie IV — Le programme empirique CES
 
-**Lot 4 — version de travail, 16 décembre 2026**  
-**Auteur : Tété Etonam Kondo**
 
 ## Chapitre 16 — La Consumer Expectations Survey : instruments, population et limites
 
@@ -1121,7 +1117,7 @@ La formulation officielle doit être conservée même dans un ouvrage en frança
 
 > This paper uses data from the ECB Consumer Expectations Survey.
 
-**La vente de ce livre est suspendue jusqu'à l'obtention d'une clarification écrite de la BCE** sur le traitement des résultats agrégés, coefficients, tableaux et graphiques dérivés des microdonnées. Le disclaimer ne permet pas, à lui seul, de conclure si la commercialisation d'un ouvrage présentant uniquement des résultats agrégés est autorisée ou non. Il serait imprudent de supposer que la publication scientifique et la vente d'un ouvrage sont juridiquement équivalentes.
+**La commercialisation de ce livre avec des analyses dérivées des microdonnées CES doit rester suspendue tant qu'une autorisation écrite explicite de la BCE n'a pas été obtenue ou qu'une base de données et de résultats indépendante, dont les droits commerciaux sont établis, n'a pas remplacé ces analyses.** Le point 2 du disclaimer officiel interdit d'employer les microdonnées à des fins commerciales. Il ne faut donc pas présumer qu'un ouvrage vendu, même s'il ne reproduit que des résultats agrégés, échappe à cette restriction. La portée juridique précise de cette condition et les possibilités d'autorisation doivent être confirmées par écrit auprès de la BCE avant toute commercialisation.
 
 La demande de clarification préparée est archivée dans `docs/ECB_CES_PUBLICATION_RIGHTS_REQUEST_DRAFT.md`. La réponse de la BCE n'est pas encore obtenue à la date du manuscrit. Les sorties Psychobusiness doivent rester agrégées : aucune microdonnée, aucun identifiant et aucune ligne individuelle ne doivent être publiés. (Banque centrale européenne, 2026, mise à jour du 23 octobre.)
 
@@ -1400,8 +1396,6 @@ Une structure statistique stable n'est pas nécessairement un construit latent v
 
 # Partie V — Démontrer la valeur ajoutée de Psychobusiness
 
-**Lot 5 — version de travail, 16 décembre 2026**  
-**Auteur : Tété Etonam Kondo**
 
 ## Chapitre 21 — Comparer les prévisions aux références économiques
 
@@ -1681,8 +1675,6 @@ Le statut scientifique doit être révisable ; il ne se décrète pas par l'ambi
 
 # Partie VI — Applications, Afrique de l'Ouest et avenir du programme
 
-**Lot 6 — version de travail, 16 décembre 2026**  
-**Auteur : Tété Etonam Kondo**
 
 ## Chapitre 26 — Applications possibles : ménages, entreprises et politiques publiques
 
@@ -2055,7 +2047,7 @@ Avant l'ouverture des données confirmatoires, le protocole devrait préciser :
 
 # Bibliographie générale
 
-**Bibliographie de travail — références à vérifier avant publication. Version de travail, actualisée le 21 décembre 2026.**
+**Bibliographie de travail — références à vérifier avant publication. Version de travail, actualisée le 23 décembre 2026.**
 
 ## Théorie économique, attentes et décisions
 
