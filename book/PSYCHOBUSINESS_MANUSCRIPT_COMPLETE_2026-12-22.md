@@ -1,6 +1,8 @@
-# PSYCHOBUSINESS — Science des connaissances, perceptions et anticipations économiques
+# PSYCHOBUSINESS
 
-## Fondements théoriques, méthodes empiriques et programme de validation
+## Comprendre les mécanismes psychologiques et sociaux des comportements économiques
+
+### Fondements théoriques, méthodes empiriques et programme de validation
 
 **Auteur : Tété Etonam Kondo (T.E. KONDO)**
 
@@ -63,9 +65,6 @@ Ce manuscrit présente Psychobusiness comme un programme de recherche en constru
 Cette version enrichit chacun des trente chapitres par une explication pédagogique, un exemple concret et une limite d'interprétation. Les exemples sont illustratifs ; ils ne constituent pas des résultats empiriques locaux. Le manuscrit demeure soumis à revue scientifique indépendante, vérification des chiffres et références, contrôle des droits d'utilisation des sources et édition finale.
 
 # Partie I — Fonder le champ Psychobusiness
-
-**Lot 1 — version de travail, 15 décembre 2026**  
-**Auteur : Tété Etonam Kondo**
 
 ## Chapitre 1 — Pourquoi étudier ensemble psychologie et économie ?
 
@@ -487,9 +486,6 @@ Un test logiciel vérifie le calcul ; une simulation vérifie un comportement so
 
 # Partie II — Construire les concepts et les mesures
 
-**Lot 2 — version de travail, 15 décembre 2026**  
-**Auteur : Tété Etonam Kondo**
-
 ## Chapitre 6 — Perceptions, croyances et anticipations économiques
 
 
@@ -696,6 +692,36 @@ Les instruments existants sur les habitudes, tels que le Self-Report Habit Index
 Les normes doivent être opérationnalisées en distinguant les attentes descriptives et injonctives. Les pratiques familiales doivent être décrites par des actes et des arrangements observables, et non par des étiquettes générales attribuées à une population. La mémoire historique doit distinguer l'événement passé, l'exposition de la personne, le souvenir déclaré et les canaux de transmission.
 
 Le MCS ne doit pas produire un score global par simple addition. Les sept dimensions restent séparées tant que leur structure, leur validité, leur fiabilité et leur comparabilité n'ont pas été établies. L'invariance de mesure entre langues, générations, régions et périodes doit être étudiée avant de comparer directement des moyennes ou des coefficients.
+
+### 9.6. Pression socio-économique : contraintes, sollicitations et marges de décision
+
+La pression socio-économique désigne ici l'ensemble des demandes, contraintes et attentes économiques auxquelles une personne ou un ménage doit répondre, compte tenu de ses ressources et de sa marge de manœuvre. Elle peut provenir du coût de la vie, de l'instabilité du revenu, de l'endettement, des obligations familiales, des normes de consommation, des événements collectifs ou de l'accès limité aux services. Elle ne constitue pas, à ce stade, un construit psychométrique unifié ni un indice validé.
+
+Il faut distinguer au moins quatre dimensions :
+
+- **Pression matérielle :** écart entre les ressources disponibles et les dépenses nécessaires ou contraintes.
+- **Pression relationnelle et familiale :** transferts, entraide, obligations, attentes et négociations au sein des réseaux proches.
+- **Pression normative et statutaire :** attentes perçues concernant la consommation, la réussite, la contribution ou le niveau de vie.
+- **Pression temporelle et institutionnelle :** échéances, instabilité, démarches, règles et délais qui réduisent la capacité d'arbitrage.
+
+Ces dimensions peuvent se cumuler, se compenser ou entrer en conflit. Deux personnes ayant le même revenu peuvent connaître des pressions différentes selon la composition du ménage, la stabilité des ressources, les obligations, les prix locaux et les soutiens disponibles. Il serait donc incorrect de déduire la pression vécue du seul revenu.
+
+Un **modèle conceptuel de pression socio-économique (MDPSE)** peut organiser l'étude en cinq blocs : (1) environnement économique et institutionnel ; (2) ressources et obligations ; (3) pressions perçues et contraintes objectives ; (4) mécanismes cognitifs, émotionnels, sociaux et motivationnels ; (5) décisions et conséquences. Des boucles de rétroaction sont possibles : une décision d'endettement peut réduire la marge future, tandis qu'un soutien familial peut alléger une contrainte. Ce schéma est une architecture de recherche, non une chaîne causale déjà démontrée.
+
+Pour l'opérationnaliser, il faut conserver des indicateurs distincts : ratio dépenses contraintes/revenu disponible, variabilité du revenu, fréquence et montant des transferts, demandes d'aide reçues, renoncements, retards de paiement, perception de la pression et capacité déclarée à faire face à une dépense imprévue. Les indicateurs objectifs et subjectifs ne doivent pas être fusionnés sans validation. Une mesure de pression doit préciser sa période de référence, l'unité (personne ou ménage) et le contexte local.
+
+### 9.7. Familles de mécanismes associés aux décisions économiques
+
+Pour guider la formulation des variables et des hypothèses, le programme peut examiner six familles de mécanismes, sans les présenter comme une classification exhaustive ou validée :
+
+1. **Cognitifs :** attention, mémoire, apprentissage, interprétation, croyances et anticipation.
+2. **Émotionnels :** peur, confiance, anxiété, espoir, honte, colère et sentiment de sécurité.
+3. **Sociaux :** imitation, conformité, comparaison, réputation, reconnaissance et influence des pairs.
+4. **Culturels et historiques :** habitudes, normes, traditions, mémoire collective et transmission intergénérationnelle.
+5. **Liés aux contraintes et à l'adaptation :** arbitrages, manque de ressources, endettement, stratégies de précaution et ajustement.
+6. **Motivationnels et identitaires :** autonomie, ambition, appartenance, statut, accomplissement et protection de l'image de soi.
+
+Une même décision observable peut résulter de mécanismes différents ; un même mécanisme peut produire des décisions différentes selon les ressources et le contexte. Cette équifinalité et cette multifinalité interdisent de déduire directement une motivation à partir d'un comportement. Les mécanismes doivent être mesurés par des indicateurs appropriés, confrontés à des explications concurrentes et, lorsque l'objectif est causal, étudiés avec un dispositif d'identification adapté.
 
 ### Développement pédagogique — comprendre le mécanisme
 
@@ -1823,6 +1849,10 @@ L'absence de liaison administrative n'interdit pas la recherche : des journaux d
 
 ### 28.7. Module culturel et sociétal : protocole de mesure expérimental
 
+Ce module doit être articulé à un bloc transversal sur la pression socio-économique, sans supposer que toutes les pressions sont psychologiques. Le questionnaire distinguera les contraintes observables (revenu, dépenses essentielles, dette, variabilité des ressources, transferts et obligations) des pressions perçues (sentiment de devoir répondre à des demandes, difficulté à refuser, inquiétude financière et marge de choix ressentie). Il recueillera, lorsque cela est possible, des comportements ou événements datés plutôt que de s'appuyer uniquement sur des impressions générales.
+
+Les six familles de mécanismes proposées au chapitre 9 — cognitives, émotionnelles, sociales, culturelles et historiques, liées aux contraintes et à l'adaptation, motivationnelles et identitaires — serviront de grille de conception. Elles ne doivent pas devenir six scores automatiques. Chaque item sera relié à une hypothèse, une période de référence et une variable de résultat. Les entretiens cognitifs vérifieront notamment que les notions de solidarité, d'obligation familiale, de réussite et de pression sociale sont comprises sans jugement moral et dans les langues de passation.
+
 Le MCS doit compléter les enquêtes existantes sans répéter inutilement leurs questions. Son premier pilote peut couvrir six domaines : habitudes économiques, croyances, normes sociales, pratiques familiales, mémoire historique et transmission. Le changement socioculturel sera étudié par des observations répétées et des questions contextualisées.
 
 Exemples d'items de départ, à tester et non à considérer comme une échelle validée :
@@ -1955,6 +1985,38 @@ Le résultat temporel Background–Monthly indique que certaines informations su
 
 La conclusion n'est donc ni un triomphalisme ni un renoncement. Psychobusiness est un programme de recherche empirique en construction. Il peut devenir un cadre scientifique solide à condition de conserver la distinction entre données, mesures, associations, prédictions et causalité ; de publier ses résultats négatifs ; et de soumettre ses propositions à des tests qui peuvent réellement les réfuter.
 
+### 30.6. Programme de travail actualisé
+
+La mise à jour du 22 décembre 2026 fixe une séquence de recherche prudente.
+
+**Étape 1 — Consolider le noyau empirique.** Maintenir les analyses confirmatoires WPIV/CES gelées et séparées. Les résultats déjà obtenus, y compris les résultats nuls ou défavorables, ne doivent pas être réécrits à la lumière des nouvelles extensions socioculturelles. Les données CES restent soumises à leurs conditions d'utilisation.
+
+**Étape 2 — Auditer les données existantes.** Pour Afrobarometer Togo, vérifier le questionnaire, le codebook et les fichiers de la série 10, puis documenter chaque variable, les modalités, les valeurs manquantes, les pondérations et les identifiants du plan d'enquête. Pour WVS, vérifier la présence effective du Togo dans chaque vague. Pour CES, conserver la séparation entre anticipations déclarées et comportements effectivement réalisés.
+
+**Étape 3 — Valider les mesures.** Tester la compréhension, la fiabilité, la validité de construit et la comparabilité des indicateurs du MCS. Ne pas construire d'indice global avant que sa structure soit soutenue. Les habitudes, croyances, normes, pratiques familiales et mémoire historique doivent d'abord rester des dimensions distinctes.
+
+**Étape 4 — Tester la valeur prédictive.** Comparer, sur les mêmes observations et horizons, des modèles de référence et des modèles enrichis. Utiliser validation temporelle, origines glissantes, hindcasting, prévisions probabilistes et calibration. Les modèles d'ensemble ne sont retenus que s'ils apportent une amélioration reproductible.
+
+**Étape 5 — Tester les mécanismes causaux.** Lorsque la question porte sur l'influence d'une norme, d'une croyance ou de la diffusion d'une prévision, concevoir des expériences ou stratégies d'identification adaptées. Une association descriptive ne doit pas être présentée comme une causalité.
+
+**Étape 6 — Étudier la réflexivité et les ruptures.** Documenter les événements rares, les transformations institutionnelles et les effets possibles de la connaissance publique des prévisions. Les scénarios de long terme restent conditionnels et ne sont pas assimilés à des prévisions ponctuelles fiables.
+
+Le statut du programme demeure celui d'une recherche interdisciplinaire en construction. L'originalité éventuelle de Psychobusiness ne résidera pas dans la découverte isolée que la culture, les croyances ou les habitudes influencent l'économie — ces relations sont déjà étudiées — mais devra être démontrée par une architecture de mesure, de comparaison et de prévision qui apporte une valeur empirique vérifiable.
+
+### Développement pédagogique — comprendre le mécanisme
+
+Psychobusiness doit avancer par modules cumulables : définitions, mesures, tests empiriques, comparaisons, réplications et extensions. Les hypothèses H1–H6 organisent les phénomènes à étudier, mais leur formulation générale est déjà couverte par des littératures établies. La contribution originale devra venir de questions précises et de résultats reproductibles. Les systèmes dynamiques, la physique statistique, les réseaux et la cliodynamique sont des extensions méthodologiques conditionnelles, non des preuves de prévision séculaire.
+
+### Exemple concret
+
+On peut commencer par tester si les anticipations d'inflation d'un ménage apportent une information sur ses anticipations de dépenses le mois suivant. Si ce test est robuste, on peut étudier d'autres pays et d'autres résultats. Beaucoup plus tard, avec des séries historiques comparables et des mécanismes documentés, on pourra explorer des scénarios de transformations collectives sur plusieurs décennies. Cela ne permet pas de prédire avec certitude la société en 2200.
+
+### Ce que cet exemple ne prouve pas
+
+La cohérence du programme se construit en reliant des études vérifiables, pas en affirmant d'emblée une théorie universelle.
+
+---
+
 ## Annexe A — Matrice de préenregistrement pour une étude Psychobusiness
 
 Avant l'ouverture des données confirmatoires, le protocole devrait préciser :
@@ -1990,38 +2052,6 @@ Avant l'ouverture des données confirmatoires, le protocole devrait préciser :
 - **Validation externe :** évaluation dans une source indépendante, selon des critères définis.
 - **Causalité :** effet identifié sous des hypothèses et un design crédibles.
 - **Utilité :** amélioration réelle d'une décision ou d'un résultat, avec bénéfices, coûts et risques évalués.
-
-### 30.6. Programme de travail actualisé
-
-La mise à jour du 22 décembre 2026 fixe une séquence de recherche prudente.
-
-**Étape 1 — Consolider le noyau empirique.** Maintenir les analyses confirmatoires WPIV/CES gelées et séparées. Les résultats déjà obtenus, y compris les résultats nuls ou défavorables, ne doivent pas être réécrits à la lumière des nouvelles extensions socioculturelles. Les données CES restent soumises à leurs conditions d'utilisation.
-
-**Étape 2 — Auditer les données existantes.** Pour Afrobarometer Togo, vérifier le questionnaire, le codebook et les fichiers de la série 10, puis documenter chaque variable, les modalités, les valeurs manquantes, les pondérations et les identifiants du plan d'enquête. Pour WVS, vérifier la présence effective du Togo dans chaque vague. Pour CES, conserver la séparation entre anticipations déclarées et comportements effectivement réalisés.
-
-**Étape 3 — Valider les mesures.** Tester la compréhension, la fiabilité, la validité de construit et la comparabilité des indicateurs du MCS. Ne pas construire d'indice global avant que sa structure soit soutenue. Les habitudes, croyances, normes, pratiques familiales et mémoire historique doivent d'abord rester des dimensions distinctes.
-
-**Étape 4 — Tester la valeur prédictive.** Comparer, sur les mêmes observations et horizons, des modèles de référence et des modèles enrichis. Utiliser validation temporelle, origines glissantes, hindcasting, prévisions probabilistes et calibration. Les modèles d'ensemble ne sont retenus que s'ils apportent une amélioration reproductible.
-
-**Étape 5 — Tester les mécanismes causaux.** Lorsque la question porte sur l'influence d'une norme, d'une croyance ou de la diffusion d'une prévision, concevoir des expériences ou stratégies d'identification adaptées. Une association descriptive ne doit pas être présentée comme une causalité.
-
-**Étape 6 — Étudier la réflexivité et les ruptures.** Documenter les événements rares, les transformations institutionnelles et les effets possibles de la connaissance publique des prévisions. Les scénarios de long terme restent conditionnels et ne sont pas assimilés à des prévisions ponctuelles fiables.
-
-Le statut du programme demeure celui d'une recherche interdisciplinaire en construction. L'originalité éventuelle de Psychobusiness ne résidera pas dans la découverte isolée que la culture, les croyances ou les habitudes influencent l'économie — ces relations sont déjà étudiées — mais devra être démontrée par une architecture de mesure, de comparaison et de prévision qui apporte une valeur empirique vérifiable.
-
-### Développement pédagogique — comprendre le mécanisme
-
-Psychobusiness doit avancer par modules cumulables : définitions, mesures, tests empiriques, comparaisons, réplications et extensions. Les hypothèses H1–H6 organisent les phénomènes à étudier, mais leur formulation générale est déjà couverte par des littératures établies. La contribution originale devra venir de questions précises et de résultats reproductibles. Les systèmes dynamiques, la physique statistique, les réseaux et la cliodynamique sont des extensions méthodologiques conditionnelles, non des preuves de prévision séculaire.
-
-### Exemple concret
-
-On peut commencer par tester si les anticipations d'inflation d'un ménage apportent une information sur ses anticipations de dépenses le mois suivant. Si ce test est robuste, on peut étudier d'autres pays et d'autres résultats. Beaucoup plus tard, avec des séries historiques comparables et des mécanismes documentés, on pourra explorer des scénarios de transformations collectives sur plusieurs décennies. Cela ne permet pas de prédire avec certitude la société en 2200.
-
-### Ce que cet exemple ne prouve pas
-
-La cohérence du programme se construit en reliant des études vérifiables, pas en affirmant d'emblée une théorie universelle.
-
----
 
 # Bibliographie générale
 
