@@ -1202,7 +1202,7 @@ Ces nombres décrivent les fichiers et règles de cette exécution. Ils ne doive
 
 ### 18.2. Résultats H1 et H2
 
-Dans la spécification pondérée gelée, H1 donne β = −0,2549, erreur-type = 0,1786 et p = 0,1536. Le résultat n'est pas statistiquement soutenu au seuil de 5 %. H2 donne β = +0,00750, erreur-type = 0,0299 et p = 0,8019 ; elle n'est pas soutenue non plus. Le test conjoint donne χ²(2) = 2,096 et p = 0,3507.
+Dans la spécification pondérée gelée, H1 donne β = −0,2549, erreur-type = 0,1786, IC de Wald à 95 % ≈ [−0,6050 ; +0,0952] et p = 0,1533. Le résultat n'est pas statistiquement soutenu au seuil de 5 %. H2 donne β = +0,00750, erreur-type = 0,0299, IC de Wald à 95 % ≈ [−0,0511 ; +0,0661] et p = 0,8019 ; elle n'est pas soutenue non plus. Les intervalles sont calculés par approximation normale à partir des coefficients et erreurs-types rapportés ; ils ne remplacent pas les intervalles exacts de l'artefact. Le test conjoint donne χ²(2) = 2,096 et p = 0,3507.
 
 Les analyses à double regroupement des erreurs-types donnent p = 0,161 pour l'entropie et p = 0,785 pour le désaccord. Elles ne changent pas la conclusion. Une estimation non pondérée antérieure donne un résultat H1 plus significatif, mais elle utilise le même échantillon et n'est pas une réplication indépendante. Elle signale une sensibilité à la pondération.
 
@@ -1255,7 +1255,7 @@ L'absence de trou dans les fichiers disponibles ne garantit pas l'équivalence d
 
 ### 19.2. Résultats groupés
 
-Dans le modèle groupé à six pays, l'entropie présente une association négative avec l'anticipation de dépenses ultérieure (β = −0,3642 ; p = 0,000062). Dans le modèle à onze pays, l'association est également négative (β = −0,2404 ; p = 0,0183). Le désaccord collectif n'est pas soutenu dans les deux cohortes (p = 0,7639 et p = 0,7920).
+Dans le modèle groupé à six pays, l'entropie présente une association négative avec l'anticipation de dépenses ultérieure (β = −0,3642 ; p = 0,000062). Dans le modèle à onze pays, l'association est également négative (β = −0,2404 ; p = 0,0183). Le désaccord collectif n'est pas soutenu dans les deux cohortes (p = 0,7955 pour six pays et p = 0,3358 pour onze pays).
 
 Ces résultats sont exploratoires. Le modèle groupé ne démontre pas que la relation est identique dans tous les pays, ni qu'elle est causale. Les coefficients nationaux sont parfois imprécis ; dans la cohorte six pays, l'association est statistiquement détectable en Allemagne mais pas dans les cinq autres pays au seuil de 5 %.
 
