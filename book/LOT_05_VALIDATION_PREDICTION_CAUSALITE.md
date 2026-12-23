@@ -5,6 +5,8 @@
 
 ## Chapitre 21 — Comparer les prévisions aux références économiques
 
+
+
 ### 21.1. Une revendication prédictive doit être comparative
 
 Un modèle ne prédit pas utilement parce qu'il produit une valeur future. Il prédit utilement s'il fait mieux que des méthodes concurrentes, sur des données qui n'ont pas servi à le construire, selon des métriques définies à l'avance.
@@ -45,7 +47,20 @@ Une prévision individuelle de dépense, une prévision de l'incertitude moyenne
 
 Psychobusiness ne doit pas revendiquer une performance macroéconomique à partir d'un test qui prédit uniquement des réponses individuelles d'enquête. Le passage de l'individu à l'agrégat exige une validation distincte.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Une comparaison équitable impose que les modèles utilisent la même cible, les mêmes observations, les mêmes origines de prévision et des budgets de réglage comparables. Il faut inclure des références simples et compétitives. Le modèle le plus complexe n'est pas automatiquement le meilleur.
+
+### Exemple concret
+
+Pour prévoir une anticipation de dépense, comparons d'abord la dernière valeur connue, une moyenne historique et un modèle économique avec revenu, emploi et prix. Ensuite, ajoutons les perceptions et l'incertitude. Si l'ajout ne réduit pas l'erreur hors échantillon de façon stable, la complexité supplémentaire n'est pas justifiée.
+
+### Ce que cet exemple ne prouve pas
+
+Un modèle Psychobusiness doit gagner contre des concurrents sérieux, pas seulement produire des coefficients intéressants.
 ## Chapitre 22 — Prévoir hors échantillon sans fuite d'information
+
+
 
 ### 22.1. Le principe du holdout temporel
 
@@ -59,9 +74,11 @@ Un test distinct du modèle WPIV a été exécuté sur les vagues CES 73 et 81. 
 
 L'échantillon comprend 19 364 observations complètes à l'entraînement et 19 272 au test. Les deux vagues partagent 8 377 répondants ; 10 895 répondants du test ne sont pas présents dans l'entraînement. Les prédicteurs Background sont reliés aux résultats Monthly.
 
-Sur l'ensemble du test, l'ajout des variables Background au modèle pays seul améliore le (R^2) pondéré pour les six issues, avec des gains de 0,27 à 4,09 points selon l'issue. Le résultat est plus nuancé parmi les 10 895 nouveaux répondants : le gain est de 4,09 points pour l'anticipation des prix, 4,72 pour l'incertitude des prix, 0,37 pour l'anticipation immobilière, 2,78 pour l'incertitude immobilière, presque nul pour l'anticipation des revenus et 3,46 pour l'incertitude des revenus.
+Sur l'ensemble du test, l'ajout des variables Background au modèle pays seul améliore le (R^2) pondéré pour les six issues, avec des gains de 0,27 à 3,66 points selon l'issue. Le résultat est plus nuancé parmi les 10 895 nouveaux répondants : le gain est de 4,09 points pour l'anticipation des prix, 4,72 pour l'incertitude des prix, 0,37 pour l'anticipation immobilière, 2,78 pour l'incertitude immobilière, presque nul pour l'anticipation des revenus et 3,46 pour l'incertitude des revenus. Le gain de 4,09 points concerne donc les nouveaux répondants pour l'anticipation des prix, et non l'ensemble du test.
 
 Cette analyse constitue une validation temporelle interne du lien entre caractéristiques Background et anticipations Monthly. Elle ne teste pas directement l'entropie WPIV ni le désaccord collectif. Les résultats MAM reposent sur des milieux de classes ; les ERPS sont des mesures ordinales de dispersion. Le holdout reste dans la même enquête et la même source de données.
+
+**Traçabilité :** run 49741050072, commit `4ea8adf8c55cb26364717980d6b0cb83183164a7`, artefact ID 16971853276. Le rapport technique `docs/PSYCHOBUSINESS_TEMPORAL_HOLDOUT_RUN_49741050072.md` conserve les métriques détaillées et l'empreinte de l'artefact. Les empreintes des fichiers CES d'entrée ne sont toutefois pas présentes dans le JSON de ce run.
 
 ### 22.3. Le contraste avec le holdout WPIV
 
@@ -83,7 +100,22 @@ Le run 49725489963 a exécuté cette comparaison sur 19 272 cas complets de la v
 
 Ce résultat constitue une preuve de transport géographique interne au dispositif CES pour certaines issues, au-delà des caractéristiques démographiques. Il n'est pas une validation indépendante, les différences de performance n'ont pas encore d'intervalles d'incertitude, et les MAM restent des approximations. Il ne valide pas directement les mesures WPIV (U_{it}) et (D_{gt}).
 
+**Traçabilité :** run 49725489963, commit `c729689887a710d63bcd2f796200d65f9818aef9`, artefact ID 16966286287. Le rapport `docs/LOCO_BACKGROUND_MONTHLY_RUN_49725489963.md` reproduit les six comparaisons groupées. Les empreintes des fichiers CES d'entrée ne sont pas consignées dans le JSON de cette exécution.
+
+### Développement pédagogique — comprendre le mécanisme
+
+Un test temporel simule la situation réelle : à une date donnée, seules les informations déjà disponibles peuvent être utilisées pour prévoir la suite. La fuite d'information survient lorsqu'une variable, une transformation ou une décision de modèle utilise indirectement des données futures.
+
+### Exemple concret
+
+Pour prévoir les anticipations de juin à partir de mai, il serait incorrect d'utiliser une variable publiée en juillet, même si elle décrit économiquement le mois de mai. Le modèle réel de mai ne pouvait pas connaître cette publication. Il faut donc conserver la date de disponibilité, pas seulement la période à laquelle la variable se rapporte.
+
+### Ce que cet exemple ne prouve pas
+
+Une prévision rétrospective doit respecter l'information qui était réellement accessible à l'époque.
 ## Chapitre 23 — Réplications indépendantes et validation externe
+
+
 
 ### 23.1. Les degrés de réplication
 
@@ -93,11 +125,19 @@ Le vocabulaire doit refléter le niveau réellement atteint. Les mots « réplic
 
 ### 23.2. Le pont NY Fed SCE
 
-Le programme a exécuté une analyse sur la Survey of Consumer Expectations de la Federal Reserve Bank of New York. Les scores objectifs de numératie et de littératie financière sont négativement associés à l'intervalle interquartile de la distribution d'inflation à un an, dans les extractions 2020–2024 et 2025–2026.
+Le programme a exécuté une analyse sur la Survey of Consumer Expectations (SCE) de la Federal Reserve Bank of New York. Deux fichiers sont distingués : l'archive 2020-01 à 2024-12 (8 184 répondants ayant un bloc QNUM complet) et l'extraction récente 2025-01 à 2026-01 (1 551 répondants ayant un bloc QNUM complet). Les items QNUM sont administrés aux nouveaux répondants ; les régressions utilisent respectivement 8 083 et 1 534 observations complètes.
 
-Les corrélations de rang pondérées sont négatives dans les deux périodes, et les régressions ajustées sur la médiane d'inflation et des caractéristiques démographiques disponibles conservent le même signe. Ce résultat fournit une preuve externe partielle d'une relation entre connaissances financières et incertitude subjective.
+Les corrélations de Spearman pondérées entre les scores de connaissances et l'intervalle interquartile Q9_iqr de la distribution d'inflation à un an sont négatives dans les deux périodes. Pour 2020-2024, elles sont de −0,377 pour la numératie, −0,307 pour la littératie financière et −0,406 pour le score exploratoire à sept items. Pour janvier 2025 à janvier 2026, elles sont respectivement de −0,443, −0,341 et −0,471. Les régressions pondérées, avec erreurs-types HC3 et contrôle de la médiane Q9_cent50, conservent le même signe. Pour l'extraction récente, les coefficients sont −1,784 (numératie), −2,605 (littératie) et −1,555 (score à sept items). Les intervalles bootstrap reposent sur 999 rééchantillonnages de répondants ; ils ne sont pas des intervalles de variance fondés sur le plan d'enquête.
 
-Il ne s'agit pas d'une réplication exacte de la CES : Q9_iqr est une mesure différente de l'entropie et de l'ERPS, l'enquête est américaine et les poids/erreurs-types utilisés ne reproduisent pas intégralement le plan de sondage. Le résultat ne démontre pas que la littératie financière cause une réduction de l'incertitude.
+Ce résultat fournit un pont externe partiel entre connaissances financières et dispersion des anticipations. Il ne s'agit pas d'une réplication exacte de la CES : Q9_iqr est une mesure différente de l'entropie et de l'ERPS, l'enquête est américaine et les poids/erreurs-types utilisés ne reproduisent pas intégralement le plan de sondage. Le score à sept items est exploratoire et ne constitue pas une échelle unidimensionnelle validée. Le résultat ne démontre pas que la littératie financière cause une réduction de l'incertitude.
+
+**Traçabilité :** run 50017870307, commit `36d33b4ca410aef55179d5ed4ee58c3733781d10`, artefact ID 17099436623. Les fichiers SCE et leurs empreintes, les coefficients, les intervalles bootstrap et les limites sont décrits dans `docs/psychobusiness_nyfed_sce_external_bridge_validation.md`.
+
+**Attribution de la source, reprise du fichier de résultats :**
+
+> Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at newyorkfed.org and may be used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis and interpretation of SCE data.
+
+L'usage du nom et du logo de la New York Fed ne doit jamais suggérer un soutien ou un endossement de l'analyse par l'institution (Federal Reserve Bank of New York, Terms of Use, consulté le 21 décembre 2026).
 
 ### 23.3. Réplication par d'autres sources
 
@@ -111,7 +151,20 @@ Une association qui se répète dans deux enquêtes augmente la plausibilité d'
 
 Il faut donc publier les convergences et les divergences, et ne pas agréger les coefficients comme s'ils provenaient d'un protocole identique.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Une validation externe teste le modèle dans un environnement qui diffère réellement de celui où il a été construit. Une autre enquête peut utiliser des questions, des populations ou des calendriers différents. Il faut donc comparer les concepts, pas seulement les noms de variables.
+
+### Exemple concret
+
+Un modèle d'anticipations entraîné sur CES peut être confronté à la Survey of Consumer Expectations de la Federal Reserve de New York. Si les questions et les populations diffèrent, le test doit être décrit comme un pont externe partiel, et non comme une réplication identique.
+
+### Ce que cet exemple ne prouve pas
+
+La validation externe porte aussi sur la comparabilité des mesures et la définition des résultats.
 ## Chapitre 24 — Expériences et stratégies d'identification causale
+
+
 
 ### 24.1. Pourquoi les associations ne suffisent pas
 
@@ -146,7 +199,20 @@ Les réponses d'enquête doivent, lorsque c'est possible, être reliées à des 
 
 Les anticipations et les comportements sont deux objets distincts. Une personne peut déclarer vouloir épargner sans pouvoir le faire ; l'écart entre intention et réalisation est lui-même une question de recherche.
 
+### Développement pédagogique — comprendre le mécanisme
+
+Pour établir un effet causal, il faut identifier une variation du facteur étudié qui ne soit pas confondue avec d'autres changements. Une expérience d'information peut être utile si l'assignation est éthique, transparente et suffisamment contrôlée. Les effets doivent être mesurés sur des comportements ou résultats définis.
+
+### Exemple concret
+
+Des ménages sont répartis aléatoirement entre deux groupes. Le premier reçoit une fiche expliquant l'inflation et les taux d'intérêt ; le second reçoit une information neutre de longueur comparable. On mesure ensuite leur compréhension et leurs choix déclarés ou observés. La différence entre groupes peut estimer l'effet de l'information, sous réserve du respect du protocole.
+
+### Ce que cet exemple ne prouve pas
+
+Un changement de réponse après information ne prouve pas automatiquement un changement durable de comportement.
 ## Chapitre 25 — Critères de succès, critères d'échec et statut scientifique
+
+
 
 ### 25.1. Une discipline se construit par cumul de preuves
 
@@ -198,3 +264,15 @@ Le statut scientifique le plus exact est donc celui d'un **programme interdiscip
 Le progrès ne consiste pas à accumuler des coefficients significatifs. Il consiste à réduire l'incertitude sur les concepts, à améliorer les mesures, à obtenir des résultats qui résistent à des tests plus exigeants, à découvrir les limites de transportabilité et à identifier les mécanismes causaux lorsque les données le permettent.
 
 La crédibilité future de Psychobusiness dépendra de sa capacité à publier ses résultats nuls, à corriger ses erreurs et à laisser les données contredire ses intuitions initiales.
+
+### Développement pédagogique — comprendre le mécanisme
+
+Un programme scientifique progresse lorsqu'il définit à l'avance ce qui compterait comme un succès, un échec ou un résultat indéterminé. Les critères peuvent porter sur la validité des mesures, la reproductibilité, la calibration, la valeur prédictive ajoutée et la généralisation. Il faut éviter de modifier le critère après avoir vu les résultats.
+
+### Exemple concret
+
+Avant un test, l'équipe décide qu'un modèle ne sera considéré comme amélioré que si son score prédictif dépasse un benchmark défini, avec un gain d'une ampleur jugée utile et stable dans plusieurs origines temporelles. Si le gain disparaît dans les tests, le critère n'est pas atteint.
+
+### Ce que cet exemple ne prouve pas
+
+Le statut scientifique doit être révisable ; il ne se décrète pas par l'ambition ou le nombre de chapitres.

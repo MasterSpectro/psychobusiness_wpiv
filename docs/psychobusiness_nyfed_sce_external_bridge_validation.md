@@ -49,7 +49,11 @@ La relation « connaissances objectives ↔ incertitude anticipative » reçoit 
 
 Ce résultat ne valide ni la CCA CES exacte, ni un facteur psychologique général, ni une causalité. Le SCE est américain ; Q9_iqr n'est pas le ERPS CES ; le bootstrap ne reproduit pas le plan de sondage complet. Les variables Q24_iqr et C1_iqr sont réservées aux répondants récurrents, alors que les QNUM sont posées aux nouveaux entrants.
 
-**Attribution obligatoire :** Source: Survey of Consumer Expectations, © 2013–2026 Federal Reserve Bank of New York. Les données sont accessibles gratuitement selon les conditions de licence SCE ; FRBNY décline toute responsabilité quant à cette analyse.
+**Attribution obligatoire, reprise du fichier de résultats SCE :**
+
+> Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at newyorkfed.org and may be used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis and interpretation of SCE data.
+
+Les conditions générales de la New York Fed demandent de conserver les avis de copyright et identifiants de source fournis avec les données, de distinguer clairement toute modification et de ne pas suggérer que la Banque soutient ou endosse l'analyse ou un produit qui en dérive. Voir https://www.newyorkfed.org/privacy/termsofuse.
 
 
 ## Provenance des fichiers
@@ -60,6 +64,19 @@ Ce résultat ne valide ni la CCA CES exacte, ni un facteur psychologique génér
 | SCE archive 2020–2024 | 71 976 | `1b57ffb75c2170d767f46a001002db8c40c228fe5691f6dd19e39777ffe469c6` |
 
 Les dimensions brutes du classeur indiquées par le lecteur Excel incluaient des lignes vides ; les nombres ci-dessus correspondent aux lignes effectivement importées par pandas. Les fichiers complets ne sont pas copiés dans le dépôt : seul le rapport agrégé est archivé.
+
+## Exécution consolidée dans le dépôt MasterSpectro — run 50017870307
+
+Le run [50017870307](https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/50017870307) a terminé avec succès le 17 décembre 2026. Il a exécuté la version 1.2 du protocole avec 999 réplications bootstrap, graine 20261210 et rééchantillonnage non paramétrique au niveau répondant. L'artefact `nyfed-sce-external-bridge-validation` (ID 17099436623) a pour empreinte SHA-256 `c86729f6575d373348a327fdc7d0e07b617352003615756aa7ff5f08ae7e385b`.
+
+- Commit : `36d33b4ca410aef55179d5ed4ee58c3733781d10`.
+- Script : `scripts/run_nyfed_sce_external_bridge_validation.py`, blob Git `5a1ccb4e8cd5744d6fc49855bd1f4bafc6a825b6`.
+- Fichier SCE récent : SHA-256 `91ed17a541aea463158a38dee9f3f2a5613a432dd5d5b458962b31224ba05d65`, 13 726 lignes lues, période 2025-01 à 2026-01, 1 551 répondants ayant un bloc QNUM complet.
+- Archive 2020–2024 : SHA-256 `1b57ffb75c2170d767f46a001002db8c40c228fe5691f6dd19e39777ffe469c6`, 71 976 lignes lues, période 2020-01 à 2024-12, 8 184 répondants ayant un bloc QNUM complet.
+
+Le run confirme les signes négatifs des corrélations pondérées et des régressions HC3 avec contrôle de Q9_cent50. Les tailles d'échantillon de régression sont 1 534 et 8 083. Le score à sept items reste exploratoire. Les intervalles bootstrap sont des intervalles approximatifs au niveau répondant et ne constituent pas une estimation de variance fondée sur le plan de sondage.
+
+La page SCE présente l'enquête comme un panel Internet nationalement représentatif d'environ 1 300 chefs de ménage, avec rotation mensuelle et participation individuelle jusqu'à douze mois. Cette structure renforce l'intérêt de distinguer répondants récurrents et nouveaux entrants ; elle ne rend pas l'analyse présente équivalente à une réplication CES. (Federal Reserve Bank of New York, SCE, consulté le 21 décembre 2026.)
 
 ## Sensibilités complémentaires exécutées — run 48601282449
 

@@ -5,6 +5,8 @@
 
 ## Chapitre 1 — Pourquoi étudier ensemble psychologie et économie ?
 
+
+
 ### 1.1. L'économie est aussi une science des représentations
 
 Les décisions économiques se déroulent dans un environnement matériel : revenus, prix, emploi, accès au crédit, patrimoine, institutions et contraintes de temps. Mais les individus ne répondent pas mécaniquement à cet environnement. Ils agissent à partir d'informations incomplètes, d'expériences passées, de croyances, d'anticipations et d'interprétations.
@@ -84,11 +86,31 @@ Pour chaque étude, il faudra identifier au moins quatre éléments :
 
 Une enquête transversale peut documenter une association, mais ne permet généralement pas d'établir le sens causal. Un panel permet d'étudier les évolutions au sein des personnes, sans éliminer automatiquement les facteurs de confusion variant dans le temps. Une expérience peut renforcer l'identification causale, à condition que le traitement, l'assignation et les résultats soient correctement définis.
 
+
+### Développement pédagogique — comprendre le mécanisme
+
+Une même variation économique ne produit pas nécessairement une même réaction. Pour comprendre une décision, il faut examiner simultanément les ressources disponibles, l'information reçue, l'interprétation de cette information et les contraintes qui limitent l'action. Cette approche évite deux erreurs symétriques : expliquer toute décision par la psychologie, ou supposer que les prix et les revenus suffisent à expliquer toutes les différences de comportement.
+
+### Exemple concret
+
+Deux ménages togolais apprennent que le prix du maïs augmente. Le premier dispose d'un stock, d'un revenu régulier et pense que la hausse sera passagère. Le second achète au jour le jour, dépend d'un revenu saisonnier et craint une hausse durable. Ils ne réagissent pas de la même manière, non parce que l'un serait nécessairement plus rationnel, mais parce que leurs informations, anticipations et marges de manœuvre diffèrent.
+
+### Ce que cet exemple ne prouve pas
+
+Une différence de réaction n'identifie pas encore un mécanisme psychologique : les ressources et les contraintes doivent être mesurées.
 ## Chapitre 2 — Définir Psychobusiness : objet, concepts et frontières
+
+
 
 ### 2.1. Définition de travail
 
-**Psychobusiness est un programme interdisciplinaire de recherche sur les relations entre les processus psychologiques et sociaux des agents économiques, leurs anticipations, leurs décisions et les résultats économiques observables, dans leurs contextes matériels et institutionnels.**
+**Définition de référence v1.1 — Psychobusiness est un programme interdisciplinaire de recherche empirique qui étudie comment les perceptions, croyances, connaissances, confiance, incertitude, anticipations et interactions sociales des agents économiques, en relation avec leurs ressources, contraintes et institutions, sont associées à leurs décisions et aux résultats économiques observables. Il construit et évalue des mesures et des modèles descriptifs, explicatifs ou prédictifs, en les comparant aux références économiques pertinentes et en délimitant leur validité selon les populations, périodes et contextes étudiés.**
+
+
+
+**Noyau empirique initial.** Le premier terrain de démonstration porte sur les anticipations économiques des ménages mesurées par enquêtes répétées, notamment la CES : distributions probabilistes d'anticipations, incertitude subjective, désaccord entre répondants et informations de contexte (connaissances, perceptions, confiance). La question prioritaire est de savoir si ces informations améliorent la description ou la prévision d'anticipations ultérieures par rapport à des références économiques et démographiques. Les résultats actuels ne démontrent pas encore une capacité générale à prévoir les dépenses effectivement réalisées, les comportements de toutes les populations ou les trajectoires macroéconomiques.
+
+**Extensions de recherche.** Les dynamiques collectives, les institutions, les réseaux, les ruptures, les transmissions historiques et les horizons de plusieurs décennies ou siècles appartiennent au programme élargi. Ils exigent des données, des unités et des validations spécifiques ; ils ne sont pas inclus dans le noyau empirique déjà testé.
 
 Le terme désigne à la fois :
 - un domaine de questions ;
@@ -138,7 +160,20 @@ Psychobusiness entretient des relations avec l'économie comportementale, la psy
 
 La nouveauté d'un champ ne se démontre pas par son nom. Elle se démontre par des questions distinctives, des méthodes rigoureuses, des résultats reproductibles et une contribution qui améliore l'état des connaissances.
 
+### Développement pédagogique — comprendre le mécanisme
+
+La définition doit préciser ce que le programme étudie et ce qu'il ne prétend pas faire. Psychobusiness n'est ni une méthode pour lire la personnalité financière d'une personne, ni un indice universel, ni un modèle qui prédit toutes les décisions. C'est un programme de recherche qui relie des mesures subjectives et sociales à des résultats économiques observables, en les comparant aux explications économiques conventionnelles. Son unité peut être l'individu, le ménage, le groupe ou une population, mais chaque étude doit en choisir une explicitement.
+
+### Exemple concret
+
+Une étude peut examiner si les anticipations d'inflation déclarées par un ménage aident à prévoir ses anticipations de dépenses le mois suivant. Une autre peut étudier l'évolution du désaccord entre ménages d'un pays. Les deux relèvent du programme, mais leurs unités, leurs données et leurs conclusions ne sont pas interchangeables.
+
+### Ce que cet exemple ne prouve pas
+
+Une définition large organise un programme ; elle ne démontre pas que tous ses objets peuvent être réunis dans une seule théorie.
 ## Chapitre 3 — De l'intuition à l'hypothèse falsifiable
+
+
 
 ### 3.1. Une intuition n'est pas encore une hypothèse
 
@@ -191,7 +226,35 @@ Le programme utilisera une hiérarchie pratique :
 
 Cette hiérarchie n'est pas une échelle universelle de qualité, mais un garde-fou contre les glissements de langage. Une analyse peut être excellente au niveau descriptif sans apporter de preuve causale.
 
+### 3.6. Les six hypothèses comme carte de recherche
+
+Les six hypothèses structurantes du programme décrivent des propriétés générales des systèmes économiques et sociaux. Elles ne constituent pas six découvertes originales : leurs phénomènes sont déjà étudiés dans les sciences sociales, l'économie, l'histoire quantitative et les sciences des systèmes. Psychobusiness doit donc réutiliser ces connaissances et formuler des tests précis dans des domaines où une lacune empirique est démontrable.
+
+| Hypothèse structurante | Question en langage simple | Exemple de question testable |
+|---|---|---|
+| H1 — Régularités collectives | Une population peut-elle présenter des régularités sans que chaque personne soit prévisible ? | Une statistique agrégée d'anticipations reste-t-elle stable et prédit-elle une cible définie ? |
+| H2 — Hétérogénéité | Les personnes réagissent-elles différemment à une même situation ? | Les différences de réaction persistent-elles après contrôle de la composition et des erreurs de mesure ? |
+| H3 — Dépendance historique et culturelle | Le passé et les normes transmises peuvent-ils peser sur les décisions présentes ? | Une exposition historique ou un mécanisme de transmission mesuré apporte-t-il une information au-delà des conditions actuelles ? |
+| H4 — Adaptation et changement | Les comportements évoluent-ils lorsque l'environnement change ? | Les paramètres ou distributions changent-ils après un choc daté, au-delà d'un artefact de mesure ? |
+| H5 — Ruptures et événements atypiques | Un choc rare ou un acteur influent peut-il modifier une trajectoire collective ? | Une propagation mesurable est-elle observée au-delà du bruit et des facteurs communs ? |
+| H6 — Réflexivité | Une prévision connue peut-elle modifier ce qu'elle annonce ? | L'exposition à une prévision modifie-t-elle les croyances ou les décisions par rapport à un groupe de comparaison ? |
+
+Ces six hypothèses ne sont pas les hypothèses confirmatoires du seul programme WPIV. En particulier, les labels « H1 » et « H2 » employés dans le protocole WPIV désignent deux propositions spécifiques à cette étude. Il faut toujours préciser le niveau et le protocole auxquels une hypothèse appartient.
+
+### Développement pédagogique — comprendre le mécanisme
+
+Pour devenir scientifique, une intuition doit être transformée en proposition qui pourrait être contredite par les données. Il faut nommer le prédicteur, la cible, la population, la période, l'horizon, les variables de contrôle, le modèle de référence et le résultat qui conduirait à rejeter ou limiter la proposition. Plus la formulation est précise, moins le chercheur peut réinterpréter après coup un résultat défavorable comme une confirmation.
+
+### Exemple concret
+
+Formulation vague : « l'incertitude influence les dépenses ». Formulation testable : « chez les répondants CES observés à deux vagues consécutives, l'incertitude subjective mesurée à la vague t améliore-t-elle la prévision de l'anticipation de dépenses à t+1, au-delà de l'anticipation initiale et des variables de référence ? » Si le modèle enrichi ne fait pas mieux, la valeur prédictive ajoutée n'est pas établie dans ce test.
+
+### Ce que cet exemple ne prouve pas
+
+Une hypothèse bien formulée peut être rejetée. La possibilité d'un résultat négatif est une force du protocole, pas un défaut.
 ## Chapitre 4 — Ce que les premières recherches CES permettent de dire
+
+
 
 ### 4.1. Pourquoi utiliser la Consumer Expectations Survey ?
 
@@ -223,8 +286,20 @@ Les analyses multivariées du programme CES documentent des structures descripti
 
 La conclusion raisonnable est donc celle d'un programme empirique prometteur mais encore en validation, et non celle d'une science déjà démontrée dans toutes ses dimensions.
 
+### Développement pédagogique — comprendre le mécanisme
 
+Les premiers travaux fournissent un état des lieux circonscrit, pas un certificat de validation de l'ensemble du programme. Il faut distinguer les résultats descriptifs, les associations entre blocs, les tests confirmatoires et les tests prédictifs. Un résultat observé dans une enquête européenne ne s'étend pas automatiquement à d'autres pays, à des comportements réalisés ou à des horizons très longs.
+
+### Exemple concret
+
+Supposons qu'une analyse trouve une association reproductible entre un bloc de réponses sur les connaissances financières et un bloc d'anticipations. Cela montre que les deux blocs covarient dans les données et selon le protocole utilisé. Cela ne prouve ni que les connaissances causent les anticipations, ni que le même lien existe au Togo, ni qu'il améliore une prévision future.
+
+### Ce que cet exemple ne prouve pas
+
+La conclusion doit rester exactement à la hauteur de la question et du dispositif effectivement testés.
 ## Chapitre 5 — Ce qui compte comme preuve scientifique
+
+
 
 ### 5.1. Une affirmation doit être reliée à une observation
 
@@ -314,6 +389,22 @@ Psychobusiness ne sera crédible que si le programme accepte trois issues : conf
 
 Le succès du programme ne se mesurera pas au nombre de coefficients significatifs, mais à sa capacité à produire des connaissances cumulatives, reproductibles, utiles et correctement limitées.
 
+
+
+
+
+### Développement pédagogique — comprendre le mécanisme
+
+Une preuve se construit par une chaîne traçable : question, définition, mesure, données, protocole, analyse, incertitude, réplication et interprétation. Une valeur p isolée ou un graphique convaincant ne suffit pas. Il faut aussi conserver les résultats qui ne vont pas dans le sens attendu et expliquer les limites de chaque étape.
+
+### Exemple concret
+
+Une simulation peut montrer qu'un algorithme retrouve un signal lorsqu'on lui donne des données artificielles où ce signal a été programmé. Elle vérifie le comportement du code dans ce scénario. Elle ne prouve pas que le signal existe chez les ménages réels. Pour cela, il faut des observations réelles, des mesures valides et une validation indépendante.
+
+### Ce que cet exemple ne prouve pas
+
+Un test logiciel vérifie le calcul ; une simulation vérifie un comportement sous hypothèses ; une analyse empirique teste des observations. Ces niveaux ne doivent pas être confondus.
+
 ## Références de base à vérifier et compléter dans la bibliographie finale
 
 - Kahneman, D., & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. *Econometrica*, 47(2), 263–291.
@@ -322,3 +413,24 @@ Le succès du programme ne se mesurera pas au nombre de coefficients significati
 - Le Roux, B., & Rouanet, H. (2010). *Multiple Correspondence Analysis*. SAGE.
 - Greenacre, M. (2017). *Correspondence Analysis in Practice* (3rd ed.). CRC Press.
 - Les documents et dictionnaires officiels de la BCE relatifs à la Consumer Expectations Survey devront être cités avec leur version et leur date exactes dans les chapitres empiriques.
+
+## Références de base à vérifier et compléter dans la bibliographie finale
+
+- Kahneman, D., & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. *Econometrica*, 47(2), 263–291.
+- Manski, C. F. (2004). Measuring Expectations. *Econometrica*, 72(5), 1329–1376.
+- Shannon, C. E. (1948). A Mathematical Theory of Communication. *Bell System Technical Journal*, 27, 379–423, 623–656.
+- Le Roux, B., & Rouanet, H. (2010). *Multiple Correspondence Analysis*. SAGE.
+- Greenacre, M. (2017). *Correspondence Analysis in Practice* (3rd ed.). CRC Press.
+- Les documents et dictionnaires officiels de la BCE relatifs à la Consumer Expectations Survey devront être cités avec leur version et leur date exactes dans les chapitres empiriques.
+
+### Développement pédagogique — comprendre le mécanisme
+
+Une preuve se construit par une chaîne traçable : question, définition, mesure, données, protocole, analyse, incertitude, réplication et interprétation. Une valeur p isolée ou un graphique convaincant ne suffit pas. Il faut aussi conserver les résultats qui ne vont pas dans le sens attendu et expliquer les limites de chaque étape.
+
+### Exemple concret
+
+Une simulation peut montrer qu'un algorithme retrouve un signal lorsqu'on lui donne des données artificielles où ce signal a été programmé. Elle vérifie le comportement du code dans ce scénario. Elle ne prouve pas que le signal existe chez les ménages réels. Pour cela, il faut des observations réelles, des mesures valides et une validation indépendante.
+
+### Ce que cet exemple ne prouve pas
+
+Un test logiciel vérifie le calcul ; une simulation vérifie un comportement sous hypothèses ; une analyse empirique teste des observations. Ces niveaux ne doivent pas être confondus.

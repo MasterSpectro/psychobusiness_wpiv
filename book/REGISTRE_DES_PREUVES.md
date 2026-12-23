@@ -1,9 +1,15 @@
 # Psychobusiness — registre des preuves et décisions scientifiques
 
-**Version : 1.0 — 15 décembre 2026**  
+**Version : 1.1 — 21 décembre 2026**  
 **Usage :** registre de contrôle du livre et du programme de recherche. Les statuts doivent être actualisés à partir d'artefacts ou de rapports vérifiables, jamais à partir d'une impression générale.
 
-## Tableau de statut courant — 17 décembre 2026
+## Mise à jour documentaire — 21 décembre 2026
+
+L'audit de provenance des chapitres 18, 19 (WPIV), 22.2, 22.4 et 23 est consigné dans `docs/PSYCHOBUSINESS_EVIDENCE_PROVENANCE_AUDIT_2026-12-21.md`. Les rapports de sensibilité dynamique, holdout temporel et LOCO ont été ajoutés dans `docs/`. Les exécutions 49599603940, 49724872292, 49725489963, 49741050072 et 50017870307 sont terminées avec succès ; leurs commits et empreintes d'artefacts sont documentés.
+
+La correction éditoriale importante du chapitre 22.2 porte sur la plage de gains : 0,27 à 3,66 points de R² pour l'ensemble du test ; 4,09 points seulement pour l'anticipation des prix chez les nouveaux répondants. La sous-section BCS/Eurostat du chapitre 19 reste à auditer séparément. Les empreintes des fichiers d'entrée des runs temporel et LOCO manquent encore. La commercialisation du livre reste suspendue dans l'attente d'une clarification écrite de la BCE.
+
+## Tableau de statut courant — 21 décembre 2026
 
 Ce tableau prévaut pour l'état présent du programme. Les sections historiques ci-dessous sont conservées pour la traçabilité et doivent être lues selon leur date de rédaction.
 
