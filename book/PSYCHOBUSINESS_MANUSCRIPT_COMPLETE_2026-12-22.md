@@ -147,7 +147,7 @@ Pour chaque étude, il faudra identifier au moins quatre éléments :
 3. la décision ou l'anticipation étudiée ;
 4. les facteurs de confusion et les mécanismes alternatifs plausibles.
 
-Une enquête transversale peut documenter une association, mais ne permet généralement pas d'établir le sens causal. Un panel permet d'étudier les évolutions au sein des personnes, sans éliminer automatiquement les facteurs de confusion variant dans le temps. Une expérience peut renforcer l'identification causale, à condition que le traitement, l'assignation et les résultats soient correctement définis.
+Une enquête transversale peut documenter une association, mais ne permet généralement pas d'établir le sens causal. Les modèles de panel et leurs hypothèses d'identification doivent être exposés explicitement ; les méthodes d'estimation ne remplacent pas une stratégie causale crédible (Wooldridge, 2010 ; Angrist et Pischke, 2009). Un panel permet d'étudier les évolutions au sein des personnes, sans éliminer automatiquement les facteurs de confusion variant dans le temps. Une expérience peut renforcer l'identification causale, à condition que le traitement, l'assignation et les résultats soient correctement définis.
 
 
 ### Développement pédagogique — comprendre le mécanisme
@@ -270,7 +270,7 @@ Toute hypothèse doit être confrontée à des explications alternatives. Une re
 - une variable omise ;
 - un changement de formulation de l'enquête.
 
-Une bonne étude ne cherche pas seulement des résultats compatibles avec sa théorie. Elle cherche aussi à déterminer quelles observations pourraient la mettre en défaut.
+Une bonne étude ne cherche pas seulement des résultats compatibles avec sa théorie. Elle cherche aussi à déterminer quelles observations pourraient la mettre en défaut. Pour les stratégies d'identification causale, les ouvrages de référence insistent sur la définition de l'estimand, les hypothèses d'identification et les analyses de sensibilité (Hernán et Robins, 2020 ; Imbens et Rubin, 2015).
 
 ### 3.4. Les résultats nuls et les résultats contraires
 
@@ -494,7 +494,7 @@ Un test logiciel vérifie le calcul ; une simulation vérifie un comportement so
 
 Une perception est une appréciation subjective d'une situation présente ou passée. Une croyance est une représentation qu'un individu tient pour plausible, avec un degré de certitude qui peut varier. Une anticipation porte sur un événement ou une variable future. Une attente déclarée dans une enquête est une mesure de cette anticipation, et non une observation directe de l'avenir.
 
-Ces notions ne sont pas interchangeables. Une personne peut percevoir que les prix ont fortement augmenté, croire que cette évolution va continuer et anticiper une hausse plus modérée pour les douze prochains mois. Elle peut aussi répondre à une question d'enquête en utilisant une stratégie de réponse ou un point de référence différent de celui d'un autre répondant.
+Ces notions ne sont pas interchangeables. Une personne peut percevoir que les prix ont fortement augmenté, croire que cette évolution va continuer et anticiper une hausse plus modérée pour les douze prochains mois. Elle peut aussi répondre à une question d'enquête en utilisant une stratégie de réponse ou un point de référence différent de celui d'un autre répondant. La mesure des anticipations déclarées et de leur contenu probabiliste s'inscrit dans la littérature sur l'élicitation des attentes subjectives (Manski, 2004).
 
 ### 6.2. L'anticipation comme objet probabiliste
 
@@ -545,7 +545,7 @@ U_{it}=\frac{H_{it}}{\ln(K)}.
 
 Alors (U_{it}\) appartient à l'intervalle [0,1], sous réserve que les probabilités aient été correctement harmonisées et normalisées. Une valeur proche de zéro indique une distribution très concentrée ; une valeur proche de un indique une distribution proche de l'uniformité.
 
-Cette mesure est une propriété de la distribution déclarée. Elle ne doit pas être appelée « anxiété », « pessimisme » ou « confusion » sans instrument distinct et validation spécifique.
+Cette mesure est une propriété de la distribution déclarée. Elle ne doit pas être appelée « anxiété », « pessimisme » ou « confusion » sans instrument distinct et validation spécifique. L'entropie utilisée ici est celle de la théorie de l'information de Shannon (1948) ; son interprétation dépend de la définition des catégories et de la distribution mesurée.
 
 ### 7.2. Les limites de l'entropie
 
@@ -610,11 +610,11 @@ Il faut donc rapporter séparément les réponses objectives, les réponses « n
 
 La fiabilité concerne la précision ou la cohérence d'une mesure dans un contexte donné. La validité concerne la justification de l'interprétation des scores et de leur usage. Une mesure peut être cohérente sans mesurer le concept annoncé. Un coefficient de cohérence interne élevé ne suffit donc pas à démontrer la validité d'un construit.
 
-La validation doit combiner théorie, contenu des items, structure interne, relations avec d'autres variables, stabilité, sensibilité au contexte et, lorsque nécessaire, invariance entre groupes. Les critères dépendent de l'usage prévu : description, comparaison, prédiction ou décision individuelle.
+La validation doit combiner théorie, contenu des items, structure interne, relations avec d'autres variables, stabilité, sensibilité au contexte et, lorsque nécessaire, invariance entre groupes. Les critères dépendent de l'usage prévu : description, comparaison, prédiction ou décision individuelle. Cette conception de la validité comme justification des interprétations et des usages s'appuie notamment sur Messick (1995) ; l'étude de l'invariance entre groupes doit être envisagée lorsque les comparaisons l'exigent (Vandenberg et Lance, 2000).
 
 ### 8.3. Confiance et attitudes face au risque
 
-La confiance peut porter sur des personnes, des institutions, des marchés ou des informations. Ces formes doivent être distinguées. Une question générale de confiance ne mesure pas nécessairement la confiance envers une banque centrale, un établissement financier ou un partenaire commercial.
+La confiance peut porter sur des personnes, des institutions, des marchés ou des informations. Les travaux sur la culture et les résultats économiques montrent l'importance de traiter ces dimensions dans leur contexte institutionnel plutôt que comme des traits universels (Guiso, Sapienza et Zingales, 2006). Ces formes doivent être distinguées. Une question générale de confiance ne mesure pas nécessairement la confiance envers une banque centrale, un établissement financier ou un partenaire commercial.
 
 L'attitude face au risque est également dépendante du domaine et du contexte. Une réponse sur le risque financier ne doit pas être interprétée automatiquement comme une propension générale au risque dans toutes les décisions.
 
@@ -687,9 +687,9 @@ Ce registre est un dictionnaire de recherche, non une liste de variables déjà 
 
 Trois niveaux doivent rester séparés : **la croyance déclarée**, **la norme que la personne attribue à son entourage** et **le comportement effectivement observé**. Une personne peut déclarer valoriser l'épargne sans épargner, ou épargner pour une raison qui n'est pas celle qu'elle exprime. Les déclarations ne remplacent donc pas les données comportementales.
 
-Les instruments existants sur les habitudes, tels que le Self-Report Habit Index (SRHI) et le Self-Report Behavioural Automaticity Index (SRBAI), peuvent servir de points de départ. Ils doivent être adaptés à un comportement précis et faire l'objet de tests de compréhension et de validité dans la population étudiée. Une fréquence élevée n'établit pas à elle seule l'automaticité. Les travaux de synthèse sur la formation des habitudes signalent d'ailleurs une hétérogénéité substantielle des estimations selon les contextes et les niveaux d'analyse.
+Les instruments existants sur les habitudes, tels que le Self-Report Habit Index (SRHI) et le Self-Report Behavioural Automaticity Index (SRBAI), peuvent servir de points de départ (Verplanken et Orbell, 2003 ; Wood et Rünger, 2016). Ils doivent être adaptés à un comportement précis et faire l'objet de tests de compréhension et de validité dans la population étudiée. Une fréquence élevée n'établit pas à elle seule l'automaticité. Les travaux de synthèse sur la formation des habitudes signalent d'ailleurs une hétérogénéité substantielle des estimations selon les contextes et les niveaux d'analyse.
 
-Les normes doivent être opérationnalisées en distinguant les attentes descriptives et injonctives. Les pratiques familiales doivent être décrites par des actes et des arrangements observables, et non par des étiquettes générales attribuées à une population. La mémoire historique doit distinguer l'événement passé, l'exposition de la personne, le souvenir déclaré et les canaux de transmission.
+Les normes doivent être opérationnalisées en distinguant les attentes descriptives et injonctives. Les pratiques familiales doivent être décrites par des actes et des arrangements observables, et non par des étiquettes générales attribuées à une population. La mémoire historique doit distinguer l'événement passé, l'exposition de la personne, le souvenir déclaré et les canaux de transmission. Les travaux sur la transmission culturelle soulignent notamment les interactions entre famille, institutions et environnement socio-économique (Bisin et Verdier, 2023).
 
 Le MCS ne doit pas produire un score global par simple addition. Les sept dimensions restent séparées tant que leur structure, leur validité, leur fiabilité et leur comparabilité n'ont pas été établies. L'invariance de mesure entre langues, générations, régions et périodes doit être étudiée avant de comparer directement des moyennes ou des coefficients.
 
@@ -959,7 +959,7 @@ La référence doit être suffisamment forte et choisie avant l'évaluation fina
 
 Le test doit utiliser uniquement les informations disponibles à la date de prévision. Les normalisations, sélections de variables, imputations et réglages doivent être calculés dans l'échantillon d'entraînement. Toute utilisation d'une information future dans la préparation des prédicteurs constitue une fuite d'information.
 
-Une validation rolling-origin entraîne le modèle sur une fenêtre passée, produit une prévision pour la période suivante, puis avance l'origine de prévision. Elle permet d'évaluer la stabilité de la performance dans le temps.
+Une validation rolling-origin entraîne le modèle sur une fenêtre passée, produit une prévision pour la période suivante, puis avance l'origine de prévision. Elle permet d'évaluer la stabilité de la performance dans le temps. Le choix de la validation doit respecter la structure temporelle et hiérarchique des données, plutôt que recourir mécaniquement à une validation croisée aléatoire (Roberts et al., 2017).
 
 ### 14.4. Métriques et incertitude des performances
 
@@ -979,7 +979,7 @@ La météorologie fournit des méthodes utiles pour organiser la prévision sous
 
 Six pratiques sont particulièrement pertinentes.
 
-1. **Prévisions d'ensemble (ensembles).** Au lieu de dépendre d'un modèle unique, plusieurs modèles plausibles produisent des prévisions. Leur combinaison peut réduire la dépendance à une spécification particulière. Les poids de combinaison doivent être déterminés uniquement à partir des données disponibles dans l'échantillon d'entraînement ; une combinaison n'est pas automatiquement supérieure à son meilleur composant.
+1. **Prévisions d'ensemble.** Au lieu de dépendre d'un modèle unique, plusieurs modèles plausibles produisent des prévisions. Leur combinaison peut réduire la dépendance à une spécification particulière. Les poids de combinaison doivent être déterminés uniquement à partir des données disponibles dans l'échantillon d'entraînement ; une combinaison n'est pas automatiquement supérieure à son meilleur composant.
 2. **Prévisions probabilistes.** Le résultat doit être représenté par une distribution ou des quantiles, et non uniquement par une valeur ponctuelle. Il faut évaluer la calibration — les probabilités annoncées correspondent-elles aux fréquences observées ? — et la concentration des distributions. Les scores propres, notamment le score logarithmique, le Brier score pour les événements binaires et le CRPS pour les distributions, peuvent compléter MAE et RMSE selon la cible.
 3. **Révisions séquentielles et assimilation de nouvelles données.** À mesure que de nouvelles observations arrivent, les estimations peuvent être mises à jour. Les règles de mise à jour, les dates de disponibilité et les révisions des données doivent être documentées pour éviter toute fuite d'information.
 4. **Hindcasting.** Le modèle est réexécuté sur des périodes passées comme si l'on se trouvait à l'époque considérée. Les prédicteurs doivent être limités à ceux qui étaient réellement disponibles à cette date. Le hindcasting aide à vérifier les performances dans plusieurs régimes historiques, mais ne remplace pas une validation future indépendante.
@@ -1812,7 +1812,7 @@ Un échantillon de clients d'une institution financière ne représente pas tous
 
 ### 28.2. Plan d'échantillonnage
 
-Le plan doit décrire la base de sondage, les strates, les grappes, les probabilités d'inclusion, les substitutions, les non-réponses et les ajustements de pondération. Si le but est de comparer les régions ou les activités, la taille des sous-échantillons doit être calculée pour la précision des estimations pertinentes.
+Le plan doit décrire la base de sondage, les strates, les grappes, les probabilités d'inclusion, les substitutions, les non-réponses et les ajustements de pondération. Ces choix relèvent des principes classiques de méthodologie d'enquête et doivent être documentés de façon à rendre l'inférence vérifiable (Groves et al., 2009 ; Kish, 1965). Si le but est de comparer les régions ou les activités, la taille des sous-échantillons doit être calculée pour la précision des estimations pertinentes.
 
 Les pondérations doivent être documentées et leur variance estimée en tenant compte du plan lorsque les informations nécessaires sont disponibles. Un poids de calibration n'est pas une garantie automatique de représentativité.
 
@@ -2109,7 +2109,7 @@ Avant l'ouverture des données confirmatoires, le protocole devrait préciser :
 - Bisin, A., & Verdier, T. (2023). Advances in the Economic Theory of Cultural Transmission. *Annual Review of Economics*, 15, 63–89. https://doi.org/10.1146/annurev-economics-090622-100258
 - Dohmen, T., Falk, A., Huffman, D., & Sunde, U. (2012). The Intergenerational Transmission of Risk and Trust Attitudes. *Review of Economic Studies*, 79(2), 645–677. https://doi.org/10.1093/restud/rdr027
 - Fehr, E., & Fischbacher, U. (2004). Social norms and human cooperation. *Trends in Cognitive Sciences*, 8(4), 185–190.
-- Fehr, E., & Schurtenberger, I. (2018). Normative Foundations of Human Cooperation. *Nature Human Behaviour*, 2, 458–468.
+- Fehr, E., & Schurtenberger, I. (2018). Normative Foundations of Human Cooperation. *Nature Human Behaviour*, 2, 458–468. https://doi.org/10.1038/s41562-018-0385-5
 - Fouka, V., & Voth, H.-J. (2023). Collective Remembrance and Private Choice: German–Greek Conflict and Behavior in Times of Crisis. *American Political Science Review*, 117(3), 851–870. https://doi.org/10.1017/S0003055422001095
 - Guiso, L., Sapienza, P., & Zingales, L. (2006). Does Culture Affect Economic Outcomes? *Journal of Economic Perspectives*, 20(2), 23–48. https://doi.org/10.1257/jep.20.2.23
 - Havránek, T., Rusnák, M., & Sokolova, A. (2017). Habit Formation in Consumption: A Meta-Analysis. *European Economic Review*, 95, 142–167. https://doi.org/10.1016/j.euroecorev.2017.03.009
