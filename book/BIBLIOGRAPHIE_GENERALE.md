@@ -1,15 +1,18 @@
 # Bibliographie générale
 
-**Bibliographie de travail — références à vérifier avant publication. Version de travail, actualisée le 21 décembre 2026.**
+**Bibliographie de travail — références à vérifier avant publication. Version de travail, actualisée le 23 décembre 2026.**
 
 ## Théorie économique, attentes et décisions
 
+- D'Acunto, F., & Weber, M. (2024). Why Survey-Based Subjective Expectations Are Meaningful and Important. *Annual Review of Economics*, 16, 329–357. https://doi.org/10.1146/annurev-economics-092123-111021
+- Bhandari, A., Borovička, J., & Ho, P. (2025). Survey Data and Subjective Beliefs in Business Cycle Models. *The Review of Economic Studies*, 92(3), 1375–1437. https://doi.org/10.1093/restud/rdae054
 - Kahneman, D., & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. *Econometrica*, 47(2), 263–291. https://doi.org/10.2307/1914185
 - Manski, C. F. (2004). Measuring Expectations. *Econometrica*, 72(5), 1329–1376. https://doi.org/10.1111/j.1468-0262.2004.00537.x
 - Shannon, C. E. (1948). A Mathematical Theory of Communication. *Bell System Technical Journal*, 27, 379–423, 623–656. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x ; https://doi.org/10.1002/j.1538-7305.1948.tb00917.x
 
 ## Mesure, psychométrie et analyse multivariée
 
+- Becker, C. K., Dürsch, P., Eife, T., & Glas, A. (2025). Personalizing probabilistic survey scales. *Journal of Economic Behavior & Organization*, 236, 107072. https://doi.org/10.1016/j.jebo.2025.107072
 - Cronbach, L. J. (1951). Coefficient alpha and the internal structure of tests. *Psychometrika*, 16, 297–334. https://doi.org/10.1007/BF02310555
 - Greenacre, M. (2017). *Correspondence Analysis in Practice* (3rd ed.). CRC Press.
 - Le Roux, B., & Rouanet, H. (2010). *Multiple Correspondence Analysis*. SAGE.
