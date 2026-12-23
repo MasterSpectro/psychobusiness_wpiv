@@ -82,7 +82,7 @@ Cela ne signifie pas que les perceptions remplacent les conditions économiques.
 
 La psychologie étudie notamment les processus de perception, d'apprentissage, de jugement, de mémoire, de motivation et de décision. L'économie analyse les choix sous contraintes, les marchés, les institutions, les incitations, les agrégats et leurs évolutions. La sociologie et les sciences politiques éclairent les normes, les réseaux, les rapports de pouvoir et la confiance institutionnelle. La statistique et l'économétrie fournissent des outils pour mesurer les régularités et quantifier l'incertitude.
 
-Psychobusiness ne prétend pas absorber ces disciplines ni leur substituer une nouvelle terminologie. Son ambition est de construire un cadre de recherche où les phénomènes psychologiques et économiques sont articulés par des concepts définis et des hypothèses testables.
+Psychobusiness ne prétend pas absorber ces disciplines ni leur substituer une nouvelle terminologie. Son ambition est de construire un cadre de recherche où les phénomènes psychologiques et économiques sont articulés par des concepts définis et des hypothèses testables. Les travaux sur les préférences sous risque et les biais de jugement montrent déjà que les décisions économiques ne se réduisent pas à un calcul mécanique des incitations (Kahneman et Tversky, 1979).
 
 Une interdisciplinarité sérieuse ne consiste pas à juxtaposer des mots issus de plusieurs domaines. Elle exige :
 - des définitions opérationnelles ;
@@ -543,7 +543,7 @@ L'entropie est minimale lorsque toute la probabilité est concentrée sur un seu
 U_{it}=\frac{H_{it}}{\ln(K)}.
 \]
 
-Alors (U_{it}\) appartient à l'intervalle [0,1], sous réserve que les probabilités aient été correctement harmonisées et normalisées. Une valeur proche de zéro indique une distribution très concentrée ; une valeur proche de un indique une distribution proche de l'uniformité.
+Alors \(U_{it}\) appartient à l'intervalle [0,1], sous réserve que les probabilités aient été correctement harmonisées et normalisées et que le nombre de catégories soit supérieur à un. Une valeur proche de zéro indique une distribution très concentrée ; une valeur proche de un indique une distribution proche de l'uniformité.
 
 Cette mesure est une propriété de la distribution déclarée. Elle ne doit pas être appelée « anxiété », « pessimisme » ou « confusion » sans instrument distinct et validation spécifique. L'entropie utilisée ici est celle de la théorie de l'information de Shannon (1948) ; son interprétation dépend de la définition des catégories et de la distribution mesurée.
 
@@ -689,7 +689,7 @@ Trois niveaux doivent rester séparés : **la croyance déclarée**, **la norme 
 
 Les instruments existants sur les habitudes, tels que le Self-Report Habit Index (SRHI) et le Self-Report Behavioural Automaticity Index (SRBAI), peuvent servir de points de départ (Verplanken et Orbell, 2003 ; Wood et Rünger, 2016). Ils doivent être adaptés à un comportement précis et faire l'objet de tests de compréhension et de validité dans la population étudiée. Une fréquence élevée n'établit pas à elle seule l'automaticité. Les travaux de synthèse sur la formation des habitudes signalent d'ailleurs une hétérogénéité substantielle des estimations selon les contextes et les niveaux d'analyse.
 
-Les normes doivent être opérationnalisées en distinguant les attentes descriptives et injonctives. Les pratiques familiales doivent être décrites par des actes et des arrangements observables, et non par des étiquettes générales attribuées à une population. La mémoire historique doit distinguer l'événement passé, l'exposition de la personne, le souvenir déclaré et les canaux de transmission. Les travaux sur la transmission culturelle soulignent notamment les interactions entre famille, institutions et environnement socio-économique (Bisin et Verdier, 2023).
+Les normes doivent être opérationnalisées en distinguant les attentes descriptives et injonctives. Les recherches sur les normes sociales soulignent qu'une explication normative doit identifier précisément la norme et son mécanisme d'application, faute de quoi presque tout comportement pourrait être rationalisé après coup (Fehr et Fischbacher, 2004 ; Fehr et Schurtenberger, 2018). Les pratiques familiales doivent être décrites par des actes et des arrangements observables, et non par des étiquettes générales attribuées à une population. La mémoire historique doit distinguer l'événement passé, l'exposition de la personne, le souvenir déclaré et les canaux de transmission. Les travaux sur les effets économiques de l'histoire montrent que les institutions, la culture et la transmission constituent des canaux possibles, mais qu'ils doivent être identifiés empiriquement (Nunn, 2009). Les travaux sur la transmission culturelle soulignent notamment les interactions entre famille, institutions et environnement socio-économique (Bisin et Verdier, 2023).
 
 Le MCS ne doit pas produire un score global par simple addition. Les sept dimensions restent séparées tant que leur structure, leur validité, leur fiabilité et leur comparabilité n'ont pas été établies. L'invariance de mesure entre langues, générations, régions et périodes doit être étudiée avant de comparer directement des moyennes ou des coefficients.
 
@@ -2108,7 +2108,7 @@ Avant l'ouverture des données confirmatoires, le protocole devrait préciser :
 - Bisin, A., & Verdier, T. (2001). The Economics of Cultural Transmission and the Dynamics of Preferences. *Journal of Economic Theory*, 97(2), 298–319. https://doi.org/10.1006/jeth.2000.2678
 - Bisin, A., & Verdier, T. (2023). Advances in the Economic Theory of Cultural Transmission. *Annual Review of Economics*, 15, 63–89. https://doi.org/10.1146/annurev-economics-090622-100258
 - Dohmen, T., Falk, A., Huffman, D., & Sunde, U. (2012). The Intergenerational Transmission of Risk and Trust Attitudes. *Review of Economic Studies*, 79(2), 645–677. https://doi.org/10.1093/restud/rdr027
-- Fehr, E., & Fischbacher, U. (2004). Social norms and human cooperation. *Trends in Cognitive Sciences*, 8(4), 185–190.
+- Fehr, E., & Fischbacher, U. (2004). Social norms and human cooperation. *Trends in Cognitive Sciences*, 8(4), 185–190. https://doi.org/10.1016/j.tics.2004.02.007
 - Fehr, E., & Schurtenberger, I. (2018). Normative Foundations of Human Cooperation. *Nature Human Behaviour*, 2, 458–468. https://doi.org/10.1038/s41562-018-0385-5
 - Fouka, V., & Voth, H.-J. (2023). Collective Remembrance and Private Choice: German–Greek Conflict and Behavior in Times of Crisis. *American Political Science Review*, 117(3), 851–870. https://doi.org/10.1017/S0003055422001095
 - Guiso, L., Sapienza, P., & Zingales, L. (2006). Does Culture Affect Economic Outcomes? *Journal of Economic Perspectives*, 20(2), 23–48. https://doi.org/10.1257/jep.20.2.23
