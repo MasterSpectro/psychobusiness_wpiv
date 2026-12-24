@@ -1041,7 +1041,6 @@ Les observations nouvelles peuvent mettre à jour l'état estimé et les prévis
 **Limite d'interprétation :** l'ensemble de prévisions ne supprime pas l'incertitude et ne garantit pas que les probabilités soient justes. Seule une vérification prospective répétée peut établir leur calibration et leur utilité dans une population et un horizon déterminés.
 
 
-## Chapitre 15 —
 ## Chapitre 15 — Réplication, transportabilité et validation externe
 
 
@@ -1651,7 +1650,6 @@ La confidentialité est particulièrement importante lorsque les questions porte
 **Limite :** une intervention d'information qui change les anticipations n'identifie pas automatiquement l'effet de l'émotion ; il faut mesurer le mécanisme et distinguer l'effet direct, les médiations et les réponses comportementales.
 
 
-## Chapitre 25 —
 ## Chapitre 25 — Critères de succès, critères d'échec et statut scientifique
 
 
