@@ -178,7 +178,7 @@ Deux ménages togolais apprennent que le prix du maïs augmente. Le premier disp
 ### Ce que cet exemple ne prouve pas
 
 Une différence de réaction n'identifie pas encore un mécanisme psychologique : les ressources et les contraintes doivent être mesurées.
-## Chapitre 2 — Définir Psychobusiness : objet, concepts et frontières
+## Chapitre 2 — Définir Psychobusiness : une approche de l'économie prédictive
 
 
 
