@@ -335,6 +335,18 @@ La formulation de travail de H3 devient donc : *les comportements économiques i
 
 Cette formulation ne présume ni que ces mécanismes sont présents partout, ni qu'ils améliorent nécessairement la prévision. Chaque sous-hypothèse doit préciser la population, la période, le comportement étudié, la mesure, le modèle de comparaison et le résultat qui conduirait à la limiter ou à la rejeter.
 
+### 3.8. Rendre H1, H2, H4, H5 et H6 opérationnelles
+
+Les six hypothèses forment une carte de recherche, pas un bloc de prédicteurs à intégrer automatiquement dans chaque modèle. Chacune correspond à une question distincte et à un type de test particulier.
+
+- **H1 — Régularités collectives :** comparer la prévisibilité des agrégats à celle des trajectoires individuelles. Une régularité collective ne sera retenue que si elle se maintient sur des périodes ou échantillons non utilisés pour la construction du modèle. Elle peut être rejetée ou fortement limitée si l'agrégat n'est pas plus stable ou prédictible que les références simples.
+- **H2 — Hétérogénéité :** tester si les réactions diffèrent selon des caractéristiques ou contextes définis avant l'analyse, par exemple avec des interactions, des pentes aléatoires ou des modèles hiérarchiques. Les écarts entre sous-groupes doivent être assortis d'intervalles d'incertitude et validés sur de nouvelles données. Une segmentation découverte après coup ne constitue pas une preuve d'hétérogénéité reproductible.
+- **H4 — Adaptation et changement :** distinguer l'adaptation progressive à un environnement qui évolue des ruptures brutales étudiées par H5. Les tests peuvent examiner l'évolution des paramètres, des distributions ou des erreurs de prévision après un changement économique, institutionnel, technologique ou social daté. Il faut vérifier que le changement n'est pas dû à une modification du questionnaire, de la population ou de la mesure.
+- **H5 — Ruptures et événements atypiques :** étudier les événements rares, les chocs extrêmes et les acteurs dont l'influence peut se propager à un collectif. Une valeur extrême ou une personne atypique ne suffit pas à établir une rupture. Il faut documenter le mécanisme de propagation, le changement observé, les facteurs concurrents et l'incertitude, en évitant de construire un modèle sur un événement unique puis de prétendre l'avoir prédit.
+- **H6 — Réflexivité :** distinguer la prévision calculée mais non diffusée de la prévision communiquée aux acteurs. Les tests peuvent comparer les croyances ou décisions de groupes exposés et non exposés à une information prédictive, ou étudier des diffusions réelles lorsque les conditions d'identification sont défendables. Le moment, le canal, l'audience et le contenu de la communication doivent être enregistrés. Une réaction après publication ne prouve pas automatiquement que la prévision l'a causée.
+
+Ces hypothèses se chevauchent parfois dans la réalité, mais ne doivent pas être confondues dans les protocoles. H4 concerne l'ajustement à un changement ; H5 concerne une rupture ou une propagation atypique ; H6 concerne le retour de l'information prédictive dans le système qu'elle décrit. Les mêmes données peuvent contribuer à plusieurs analyses, mais chaque question exige un estimand, une cible, un horizon et une stratégie de validation propres.
+
 ### Développement pédagogique — comprendre le mécanisme
 
 Pour devenir scientifique, une intuition doit être transformée en proposition qui pourrait être contredite par les données. Il faut nommer le prédicteur, la cible, la population, la période, l'horizon, les variables de contrôle, le modèle de référence et le résultat qui conduirait à rejeter ou limiter la proposition. Plus la formulation est précise, moins le chercheur peut réinterpréter après coup un résultat défavorable comme une confirmation.
@@ -515,7 +527,7 @@ Ces notions ne sont pas interchangeables. Une personne peut percevoir que les pr
 
 
 
-### 6.8. Pression socioéconomique : contraintes, perceptions et marges de décision
+### 6.2. Pression socioéconomique : contraintes, perceptions et marges de décision
 
 La pression socioéconomique désigne ici l'ensemble des contraintes matérielles et sociales qui réduisent les marges de choix perçues ou réelles : insuffisance ou instabilité du revenu, hausse du coût de la vie, dette exigible, précarité de l'emploi, responsabilités familiales, accès limité aux services, exposition à des sanctions ou attentes du groupe. Elle ne constitue pas une émotion unique ni un construit psychologique unidimensionnel. Elle doit être décomposée en dimensions observables et contextualisées.
 
@@ -529,19 +541,19 @@ La pression socioéconomique peut être étudiée comme exposition, médiateur, 
 
 **Limite d'interprétation :** une forte contrainte matérielle n'implique pas automatiquement une forte détresse émotionnelle, et une détresse déclarée ne démontre pas à elle seule une contrainte économique objective.
 
-### 6.2. L'anticipation comme objet probabiliste
+### 6.3. L'anticipation comme objet probabiliste
 
 Lorsque l'enquête demande une distribution de probabilités sur plusieurs scénarios, elle fournit davantage qu'une prévision ponctuelle. Elle permet d'étudier à la fois le centre de la distribution et sa dispersion. Deux personnes peuvent déclarer la même inflation moyenne anticipée, mais des distributions de probabilités très différentes : l'une concentre sa masse autour d'un scénario, l'autre attribue une probabilité importante à plusieurs scénarios éloignés.
 
 Cette distinction est centrale pour Psychobusiness. Une moyenne décrit le niveau anticipé ; une mesure de dispersion décrit une partie de l'incertitude subjective. Ces informations peuvent être associées à des décisions différentes, mais cette possibilité doit être testée et non supposée.
 
-### 6.3. Attentes déclarées et réalisations
+### 6.4. Attentes déclarées et réalisations
 
 Une anticipation de dépense n'est pas une dépense observée. Une probabilité déclarée de trouver un emploi n'est pas une transition vers l'emploi. Une prévision d'inflation n'est pas l'inflation réalisée. Les résultats d'une enquête doivent être nommés selon ce qu'ils mesurent effectivement.
 
 Lorsque les données le permettent, il est utile de relier les anticipations aux réalisations ultérieures. Il faut alors documenter la correspondance temporelle, l'attrition, les changements d'instrument et les événements survenus entre la réponse et le résultat.
 
-### 6.4. Les erreurs de réponse
+### 6.5. Les erreurs de réponse
 
 Les réponses peuvent être affectées par la compréhension de la question, les arrondis, les réponses en heaping, les valeurs extrêmes, la mémoire, les normes sociales et la difficulté à exprimer une probabilité. L'erreur de mesure peut être aléatoire ou systématique. Elle peut aussi varier selon le niveau d'éducation, la langue, le pays et le contexte économique.
 
@@ -1760,7 +1772,7 @@ Les résultats disponibles montrent :
 - une absence de gain prédictif matériel dans le holdout français WPIV ;
 - un résultat temporel favorable pour certaines issues Background–Monthly, qui ne valide pas directement les mesures WPIV.
 
-Le statut scientifique le plus exact est donc celui d'un **programme interdisciplinaire de recherche empirique en cours de structuration**, avec des sous-résultats prometteurs et des hypothèses importantes non soutenues. Il est prématuré de présenter Psychobusiness comme une théorie générale validée ou comme une discipline autonome déjà établie.
+Le statut scientifique le plus exact est celui d'une **approche de l'économie prédictive en cours de formalisation et de validation empirique**. Certains résultats sont descriptivement reproductibles ou exploratoirement prometteurs ; d'autres hypothèses ne sont pas soutenues dans les protocoles testés. Il est prématuré de présenter Psychobusiness comme une théorie générale validée, comme une discipline autonome déjà établie ou comme un système ayant démontré une supériorité prédictive générale.
 
 ### 25.5. Une règle de progrès
 
@@ -2085,13 +2097,13 @@ Le logiciel doit ainsi suivre la science : les méthodes validées deviennent de
 
 ### 30.5. Conclusion générale
 
-Psychobusiness propose d'étudier de manière intégrée les relations entre perceptions, connaissances, confiance, incertitude, anticipations et décisions économiques. Son ambition est interdisciplinaire, mais ses propositions doivent rester précises et testables.
+Psychobusiness se définit comme une approche de l'économie prédictive : il cherche à anticiper des comportements et phénomènes économiques à partir de données et de modèles évalués empiriquement. Il examine si les perceptions, connaissances, confiance, incertitude, anticipations et dynamiques sociales apportent une information utile au-delà des références économiques pertinentes. Ces variables ne sont retenues qu'après vérification de leur mesure et de leur contribution prédictive.
 
 Les travaux CES montrent des structures descriptives reproductibles, des associations inter-blocs répétées et un signal externe partiel entre connaissances financières et incertitude subjective. Ils montrent aussi des limites importantes : les hypothèses WPIV françaises ne sont pas soutenues dans la spécification confirmatoire, le holdout WPIV ne révèle pas de gain prédictif matériel, et les mesures globales ne sont pas validées.
 
 Le résultat temporel Background–Monthly indique que certaines informations subjectives et cognitives peuvent améliorer la prévision de distributions d'anticipations dans un contexte précis. Il reste à confirmer avec des benchmarks plus forts, des validations indépendantes et des données nouvelles.
 
-La conclusion n'est donc ni un triomphalisme ni un renoncement. Psychobusiness est un programme de recherche empirique en construction. Il peut devenir un cadre scientifique solide à condition de conserver la distinction entre données, mesures, associations, prédictions et causalité ; de publier ses résultats négatifs ; et de soumettre ses propositions à des tests qui peuvent réellement les réfuter.
+La conclusion n'est donc ni un triomphalisme ni un renoncement. Psychobusiness est une approche de l'économie prédictive en cours de formalisation et de validation. Sa solidité dépendra de la distinction entre données, mesures, associations, prévisions et causalité ; de la publication des résultats négatifs ; de comparaisons avec des références compétitives ; et de tests susceptibles de réfuter ou de limiter chacune de ses propositions.
 
 ### 30.6. Programme de travail actualisé
 
@@ -2127,7 +2139,7 @@ La cohérence du programme se construit en reliant des études vérifiables, pas
 
 
 
-### 30.7. Trois ambitions coordonnées, trois validations distinctes
+### 30.7. Prévision, mécanismes et instrument : trois fonctions complémentaires
 
 Le programme se structure autour d'une finalité centrale et de deux fonctions d'appui : (1) anticiper les comportements et phénomènes économiques et déterminer dans quelles conditions les prévisions sont fiables ; (2) comprendre et mesurer les mécanismes psychologiques, émotionnels, sociaux, culturels et institutionnels susceptibles d'améliorer leur interprétation ou leur performance ; (3) construire un instrument informatique permettant de visualiser, tester, simuler et comparer les modèles de façon reproductible.
 
@@ -2135,7 +2147,7 @@ Ces fonctions se renforcent mutuellement mais ne se valident pas l'une par l'aut
 
 La connaissance publique des prévisions introduit une difficulté supplémentaire. Si les ménages, entreprises ou institutions réagissent à une prévision diffusée, celle-ci peut modifier les comportements qu'elle cherche à anticiper. Le registre doit donc préciser si la prévision est privée ou publiée, qui y est exposé, par quel canal et à quel moment. Cette réflexivité constitue une différence majeure avec la prévision météorologique.
 
-**Limite :** les trois ambitions forment un programme de recherche cohérent, mais leur intégration dans un même cadre ne constitue pas la preuve qu'une discipline autonome ou un modèle général est déjà validé.
+**Limite :** ces trois fonctions forment un programme cohérent, mais leur intégration dans un même cadre ne prouve ni l'autonomie disciplinaire de Psychobusiness ni la validité d'un modèle général.
 
 
 ## Annexe A —
