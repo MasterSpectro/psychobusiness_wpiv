@@ -496,6 +496,22 @@ Une perception est une appréciation subjective d'une situation présente ou pas
 
 Ces notions ne sont pas interchangeables. Une personne peut percevoir que les prix ont fortement augmenté, croire que cette évolution va continuer et anticiper une hausse plus modérée pour les douze prochains mois. Elle peut aussi répondre à une question d'enquête en utilisant une stratégie de réponse ou un point de référence différent de celui d'un autre répondant. La mesure des anticipations déclarées et de leur contenu probabiliste s'inscrit dans la littérature sur l'élicitation des attentes subjectives (Manski, 2004).
 
+
+
+### 6.8. Pression socioéconomique : contraintes, perceptions et marges de décision
+
+La pression socioéconomique désigne ici l'ensemble des contraintes matérielles et sociales qui réduisent les marges de choix perçues ou réelles : insuffisance ou instabilité du revenu, hausse du coût de la vie, dette exigible, précarité de l'emploi, responsabilités familiales, accès limité aux services, exposition à des sanctions ou attentes du groupe. Elle ne constitue pas une émotion unique ni un construit psychologique unidimensionnel. Elle doit être décomposée en dimensions observables et contextualisées.
+
+Il faut distinguer au moins quatre niveaux : (1) les conditions objectives, comme le revenu disponible, les prix, l'emploi et les échéances de dette ; (2) la pression sociale, comme les obligations familiales, les normes de réciprocité ou la comparaison au groupe ; (3) l'évaluation subjective de la situation, notamment le sentiment de manque de contrôle, d'urgence ou d'insécurité ; (4) les réponses affectives et comportementales, par exemple inquiétude, report d'achat, réduction de l'épargne ou recours au crédit. Ces niveaux peuvent interagir, mais ne sont pas interchangeables.
+
+Exemple : deux ménages confrontés à la même hausse du prix des aliments ne disposent pas nécessairement de la même marge d'adaptation. L'un a une épargne et peut lisser sa consommation ; l'autre doit réduire immédiatement certaines dépenses et peut ressentir une forte pression. L'écart ne prouve pas que l'émotion explique seule la décision : les ressources, les obligations, les prix locaux et les possibilités de substitution doivent être mesurés.
+
+Une mesure empirique devrait combiner des indicateurs objectifs, des items subjectifs validés, des événements datés et, lorsque possible, des comportements observés. Les items de stress financier ne doivent pas être assimilés sans validation à des diagnostics cliniques. Les comparaisons entre pays ou groupes exigent une adaptation linguistique et culturelle, une analyse de l'invariance de mesure et une attention aux différences institutionnelles.
+
+La pression socioéconomique peut être étudiée comme exposition, médiateur, modérateur ou résultat, selon une question préenregistrée. Les analyses transversales décrivent des associations ; elles ne suffisent pas à identifier un effet causal. Les designs longitudinaux, les expériences naturelles et les interventions randomisées peuvent renforcer l'identification, à condition de préciser l'estimand et les hypothèses.
+
+**Limite d'interprétation :** une forte contrainte matérielle n'implique pas automatiquement une forte détresse émotionnelle, et une détresse déclarée ne démontre pas à elle seule une contrainte économique objective.
+
 ### 6.2. L'anticipation comme objet probabiliste
 
 Lorsque l'enquête demande une distribution de probabilités sur plusieurs scénarios, elle fournit davantage qu'une prévision ponctuelle. Elle permet d'étudier à la fois le centre de la distribution et sa dispersion. Deux personnes peuvent déclarer la même inflation moyenne anticipée, mais des distributions de probabilités très différentes : l'une concentre sa masse autour d'un scénario, l'autre attribue une probabilité importante à plusieurs scénarios éloignés.
@@ -1008,6 +1024,24 @@ Une enquête indique que les ménages qui s'attendent à une hausse des prix pr�
 ### Ce que cet exemple ne prouve pas
 
 La bonne question prédictive est : le modèle enrichi fait-il mieux que le meilleur modèle de référence, sur le même test ?
+
+
+### 14.7. Prévisions probabilistes et inspiration météorologique
+
+La météorologie offre une analogie méthodologique utile, non une équivalence entre atmosphère et société. Les prévisions météorologiques modernes ne reposent pas sur une trajectoire unique : elles combinent observations, état estimé du système, modèles et ensembles de trajectoires. Psychobusiness peut reprendre cette discipline en explicitant les sources d'incertitude et en vérifiant les probabilités annoncées.
+
+Un protocole ensembliste doit distinguer au moins : l'incertitude d'échantillonnage, l'incertitude des paramètres, l'incertitude de spécification entre modèles, l'incertitude des mesures et l'incertitude liée aux changements de régime. Tirer plusieurs graines aléatoires dans un même modèle ne suffit pas à produire un ensemble scientifiquement informatif si ces tirages ne représentent aucune source d'incertitude définie.
+
+Pour chaque origine de prévision, le registre doit conserver la date, la population, la variable cible, l'horizon, les informations disponibles à cette date, la version des données et du code, les modèles concurrents, la distribution ou l'intervalle prédit et les observations ultérieures. Les évaluations doivent être répétées à plusieurs horizons et comparées à des références naïves et économétriques.
+
+La calibration doit être évaluée : parmi les événements annoncés à 70 %, environ 70 % devraient se réaliser dans des cas comparables, avec une incertitude d'échantillonnage correctement rapportée. Selon la cible, on peut utiliser le score de Brier, le score logarithmique, le CRPS, la couverture et la largeur des intervalles. Une bonne discrimination sans calibration, ou une bonne calibration obtenue par une prévision peu informative, ne suffit pas à démontrer une valeur prédictive utile.
+
+Les observations nouvelles peuvent mettre à jour l'état estimé et les prévisions, mais chaque mise à jour doit conserver l'historique des versions afin d'éviter la réécriture rétrospective des performances. Les ruptures, chocs et modifications institutionnelles doivent être traités comme des risques de changement de régime, non comme de simples erreurs aléatoires.
+
+**Limite d'interprétation :** l'ensemble de prévisions ne supprime pas l'incertitude et ne garantit pas que les probabilités soient justes. Seule une vérification prospective répétée peut établir leur calibration et leur utilité dans une population et un horizon déterminés.
+
+
+## Chapitre 15 —
 ## Chapitre 15 — Réplication, transportabilité et validation externe
 
 
@@ -1604,6 +1638,20 @@ Des ménages sont répartis aléatoirement entre deux groupes. Le premier reçoi
 ### Ce que cet exemple ne prouve pas
 
 Un changement de réponse après information ne prouve pas automatiquement un changement durable de comportement.
+
+
+### 24.6. Identifier l'effet de la pression socioéconomique et des émotions
+
+Une étude causale doit éviter de fusionner contrainte objective, perception subjective et émotion dans un seul score. Une hausse exogène des prix peut modifier le budget réel ; l'information reçue peut modifier la perception de cette hausse ; une intervention de soutien peut modifier les ressources disponibles. Ces traitements ne répondent pas à la même question.
+
+Un protocole possible mesure avant l'intervention les ressources et contraintes, les obligations sociales, les anticipations, les affects déclarés et les décisions passées. Il définit ensuite un traitement précis — par exemple une information vérifiable ou une aide budgétaire — et mesure les résultats à des horizons prédéfinis. Les médiations psychologiques ne sont interprétées causalement que si les hypothèses supplémentaires nécessaires à leur identification sont défendables.
+
+La confidentialité est particulièrement importante lorsque les questions portent sur la dette, la précarité ou les conflits familiaux. La collecte doit minimiser les données sensibles, prévoir le droit de retrait et éviter toute utilisation individuelle à des fins de notation commerciale ou de sanction.
+
+**Limite :** une intervention d'information qui change les anticipations n'identifie pas automatiquement l'effet de l'émotion ; il faut mesurer le mécanisme et distinguer l'effet direct, les médiations et les réponses comportementales.
+
+
+## Chapitre 25 —
 ## Chapitre 25 — Critères de succès, critères d'échec et statut scientifique
 
 
@@ -2009,6 +2057,20 @@ La cohérence du programme se construit en reliant des études vérifiables, pas
 
 ---
 
+
+
+### 30.7. Trois ambitions coordonnées, trois validations distinctes
+
+Le programme se structure autour de trois ambitions : (1) identifier les régularités collectives et déterminer dans quelles conditions elles sont prévisibles ; (2) construire un instrument informatique permettant de visualiser, tester, simuler et comparer les modèles ; (3) comprendre et mesurer les mécanismes psychologiques, émotionnels et sociaux associés aux décisions économiques.
+
+Ces ambitions se renforcent mutuellement mais ne se valident pas l'une par l'autre. Un logiciel fonctionnel ne prouve pas la validité d'un modèle. Une association psychologique ne prouve pas un effet causal. Une prévision performante ne révèle pas nécessairement le mécanisme qui produit le comportement. Chaque axe doit disposer de ses propres critères : validité de mesure et identification pour les mécanismes ; tests logiciels, traçabilité et reproductibilité pour l'instrument ; comparaison hors échantillon, calibration, stabilité et réplication pour la prévision.
+
+La connaissance publique des prévisions introduit une difficulté supplémentaire. Si les ménages, entreprises ou institutions réagissent à une prévision diffusée, celle-ci peut modifier les comportements qu'elle cherche à anticiper. Le registre doit donc préciser si la prévision est privée ou publiée, qui y est exposé, par quel canal et à quel moment. Cette réflexivité constitue une différence majeure avec la prévision météorologique.
+
+**Limite :** les trois ambitions forment un programme de recherche cohérent, mais leur intégration dans un même cadre ne constitue pas la preuve qu'une discipline autonome ou un modèle général est déjà validé.
+
+
+## Annexe A —
 ## Annexe A — Matrice de préenregistrement pour une étude Psychobusiness
 
 Avant l'ouverture des données confirmatoires, le protocole devrait préciser :
@@ -2045,6 +2107,18 @@ Avant l'ouverture des données confirmatoires, le protocole devrait préciser :
 - **Causalité :** effet identifié sous des hypothèses et un design crédibles.
 - **Utilité :** amélioration réelle d'une décision ou d'un résultat, avec bénéfices, coûts et risques évalués.
 
+
+
+## Attentes subjectives, mémoire, émotions et incertitude de mesure
+
+- Andre, P., Chopra, F., Michels, L., & Wohlfart, J. (2026). *Do People Have Economic Expectations?* CEBI Working Paper 26-07 / CESifo Working Paper 12603. https://www.econ.ku.dk/cebi/publikationer/working-papers/CEBI_WP_07-26.pdf
+- Bhandari, A., Borovička, J., & Ho, P. (2025). Survey Data and Subjective Beliefs in Business Cycle Models. *Review of Economic Studies*, 92(3), 1375–1437. https://doi.org/10.1093/restud/rdae054
+- Binder, C., Crespo, L., Gento, C., Guirola, L. M., & Villanueva, E. (2026). *(Mis)measuring Uncertainty: Bunching in Probabilistic Expectations*. NBER Working Paper 35733. https://doi.org/10.3386/w35733
+- Bordalo, P., Gennaioli, N., Lopez-de-Silanes, F., Schröder, S. G., Shleifer, A., & van Rooij, M. (2026). *The Psychology of Macroeconomic Expectations*. NBER Working Paper 35214. https://doi.org/10.3386/w35214
+- Coibion, O., & Gorodnichenko, Y. (2026). Schumpeter Lecture 2025: The New Causal Macroeconomics of Surveys and Experiments. *Journal of the European Economic Association*, 24(1), 58–81. https://doi.org/10.1093/jeea/jvaf050
+- D'Acunto, F., & Weber, M. (2024). Why Survey-Based Subjective Expectations Are Meaningful and Important. *Annual Review of Economics*, 16, 329–357. https://doi.org/10.1146/annurev-economics-091523-043659
+
+# Bibliographie générale
 # Bibliographie générale
 
 **Bibliographie de travail — références à vérifier avant publication. Version de travail, actualisée le 23 décembre 2026.**
