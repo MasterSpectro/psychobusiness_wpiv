@@ -240,6 +240,57 @@ Psychobusiness entretient des relations avec l'économie comportementale, la psy
 
 La nouveauté d'un champ ne se démontre pas par son nom. Elle se démontre par des questions distinctives, des méthodes rigoureuses, des résultats reproductibles et une contribution qui améliore l'état des connaissances.
 
+### 2.6. Audit critique de l'originalité scientifique
+
+L'examen de la littérature conduit à écarter plusieurs revendications de nouveauté trop larges. La mesure des anticipations subjectives, leur hétérogénéité, leurs biais, leurs liens avec les décisions de consommation et d'épargne, ainsi que leur utilisation dans des modèles de prévision sont déjà des objets établis. Les travaux de Manski sur la mesure des anticipations, de Pesaran et Weale sur les enquêtes d'anticipations, de Bovi sur les distorsions psychologiques, et la synthèse récente de D'Acunto et Weber montrent que le rapprochement entre économie et processus subjectifs n'est pas une invention de Psychobusiness.
+
+Les méthodes prédictives mobilisant des données riches et l'apprentissage automatique ont également été utilisées pour étudier les distorsions des croyances. D'autres recherches ont montré que la distribution des anticipations des ménages — et pas seulement leur moyenne — peut contenir de l'information sur l'inflation future. Il serait donc excessif de présenter l'incertitude subjective, le désaccord collectif, les biais cognitifs ou les variables psychologiques comme des apports inédits en eux-mêmes.
+
+L'état provisoire de l'audit peut être résumé ainsi :
+
+| Élément | Statut au regard de la littérature | Position à retenir |
+|---|---|---|
+| Prévision à partir d'anticipations subjectives | Déjà étudiée | Ne pas revendiquer l'invention |
+| Hétérogénéité des anticipations et des réactions | Déjà étudiée | En faire une dimension testable du programme |
+| Biais psychologiques dans les prévisions | Déjà étudiés | Tester leur stabilité et leur valeur hors échantillon |
+| Données d'enquête et apprentissage automatique | Déjà mobilisés | Comparer les performances, sans revendiquer la méthode |
+| Habitudes, normes, culture et transmission | Littérature établie dans plusieurs disciplines | Tester leur apport prédictif additionnel selon le contexte |
+| Ruptures, événements extrêmes et non-stationnarité | Domaine classique de la prévision | Définir des procédures de détection et d'évaluation |
+| Réflexivité des anticipations et de l'information | Question déjà présente en économie et sciences sociales | Opérationnaliser les effets de diffusion et de rétroaction |
+| Architecture Psychobusiness intégrant ces dimensions dans un protocole cumulatif commun | Contribution candidate, à comparer systématiquement aux cadres existants | Ne pas encore la qualifier de nouveauté démontrée |
+
+Les hypothèses H1 à H6 ne sont donc pas présentées comme six découvertes originales. Elles constituent une grille de structuration et de réfutation. Leur intérêt dépendra de leur précision opérationnelle, de la qualité des mesures, de la possibilité de les distinguer empiriquement et de leur capacité à produire des résultats qui ne se réduisent pas à ceux déjà établis dans les disciplines voisines.
+
+### 2.7. Contribution candidate : une architecture cumulative de test de valeur prédictive
+
+La contribution la plus défendable à ce stade n'est pas une nouvelle loi universelle du comportement économique ni un algorithme inédit. C'est la proposition d'un programme empirique cumulatif dans lequel chaque apport humain ou contextuel est soumis à une même exigence : démontrer ce qu'il ajoute, pour quelle cible, à quel horizon, dans quelle population et sous quelles conditions.
+
+Pour chaque problème prédictif, le protocole doit comparer au minimum :
+
+1. **Une référence économique et institutionnelle**, construite avec les variables usuelles disponibles et pertinentes pour la cible.
+2. **Une référence temporelle ou naïve**, afin de vérifier que le modèle ne fait pas mieux qu'une extrapolation élémentaire.
+3. **Un modèle augmenté**, ajoutant un bloc précisément défini d'anticipations, de perceptions, de croyances, de comportements ou de variables sociales et historiques.
+4. **Des variantes de robustesse**, qui vérifient si le gain persiste selon les périodes, les groupes, les pays et les spécifications raisonnables.
+
+L'évaluation doit être réalisée sur des données qui n'ont pas servi à sélectionner les variables ni à ajuster le modèle. Selon la structure des données, elle peut associer validation temporelle, validation par pays ou groupe laissé de côté, calibration des prévisions probabilistes, intervalles d'incertitude, analyse des erreurs et tests de stabilité. Les critères de comparaison doivent être adaptés à la cible : une amélioration de l'ajustement dans l'échantillon ne suffit pas.
+
+Cette architecture permet de poser une question centrale et réfutable : **l'ajout d'informations humaines et contextuelles améliore-t-il de façon reproductible les prévisions économiques par rapport à des références pertinentes, et dans quelles conditions cet apport disparaît-il ?**
+
+Si la réponse est négative, le bloc ajouté ne doit pas être conservé au seul motif qu'il paraît psychologiquement intéressant. Si le gain est positif mais limité à une population ou à un horizon, la conclusion doit rester limitée à cette population et à cet horizon. Si le gain disparaît lors d'une validation externe, la transportabilité n'est pas établie.
+
+Cette proposition est une architecture de recherche et d'évaluation, non une nouvelle méthode statistique revendiquée comme telle. Les procédures de validation temporelle, les modèles multiniveaux, les modèles d'apprentissage automatique et les comparaisons de prévisions existent déjà. La contribution candidate réside dans leur articulation systématique autour de l'évaluation incrémentale des informations humaines et contextuelles, à condition qu'une revue comparative plus exhaustive confirme que cette articulation apporte effectivement quelque chose aux cadres existants.
+
+### 2.8. Conditions nécessaires pour revendiquer une originalité
+
+Avant de qualifier cette architecture de contribution originale, quatre travaux sont indispensables :
+
+- **Revue systématique ou cartographie structurée :** rechercher les cadres et protocoles comparables dans l'économie prédictive, les enquêtes d'anticipations, l'économie comportementale, la psychologie économique, la prévision sociale et les sciences des systèmes.
+- **Comparaison méthodologique :** établir une matrice qui compare les objectifs, variables, unités d'analyse, modèles de référence, méthodes de validation, mesures d'incertitude et traitements des ruptures.
+- **Démonstration empirique :** montrer sur plusieurs cibles et jeux de données qu'un bloc de variables apporte une amélioration hors échantillon, calibrée et reproductible.
+- **Réplication indépendante :** permettre à une autre équipe de reproduire les résultats et de vérifier les limites annoncées.
+
+À ce stade, le statut exact est donc le suivant : Psychobusiness est une approche de l'économie prédictive en cours de formalisation. Son architecture intégrative constitue une contribution candidate. Son originalité scientifique, sa supériorité éventuelle et sa capacité à former un cadre distinctif restent à démontrer.
+
 ### Développement pédagogique — comprendre le mécanisme
 
 La définition doit préciser ce que le programme étudie et ce qu'il ne prétend pas faire. Psychobusiness n'est ni une méthode pour lire la personnalité financière d'une personne, ni un indice universel, ni un modèle qui prédit toutes les décisions. C'est un programme de recherche qui relie des mesures subjectives et sociales à des résultats économiques observables, en les comparant aux explications économiques conventionnelles. Son unité peut être l'individu, le ménage, le groupe ou une population, mais chaque étude doit en choisir une explicitement.
@@ -2222,6 +2273,17 @@ Avant l'ouverture des données confirmatoires, le protocole devrait préciser :
 - Le Roux, B., & Rouanet, H. (2010). *Multiple Correspondence Analysis*. SAGE.
 - Messick, S. (1995). Validity of psychological assessment: Validation of inferences from persons' responses and performances as scientific inquiry into score meaning. *American Psychologist*, 50(9), 741–749. https://doi.org/10.1037/0003-066X.50.9.741
 - Vandenberg, R. J., & Lance, C. E. (2000). A review and synthesis of the measurement invariance literature. *Organizational Research Methods*, 3(1), 4–70. https://doi.org/10.1177/109442810031002
+
+## Anticipations subjectives, prévision et économie comportementale
+
+- Bianchi, F., Ludvigson, S. C., & Ma, S. (2022). Belief Distortions and Macroeconomic Fluctuations. *American Economic Review*, 112(7), 2269–2315. https://doi.org/10.1257/aer.20201713
+- Bovi, M. (2009). Economic versus psychological forecasting: Evidence from consumer confidence surveys. *Journal of Economic Psychology*, 30(4), 563–574. https://doi.org/10.1016/j.joep.2009.04.001
+- D'Acunto, F., & Weber, M. (2024). Why Survey-Based Subjective Expectations Are Meaningful and Important. *Annual Review of Economics*, 16, 329–357. https://doi.org/10.1146/annurev-economics-091523-043659
+- Eva, K., & Winkler, F. (2023). A Comprehensive Empirical Evaluation of Biases in Expectation Formation. *Finance and Economics Discussion Series*, 2023-042, Board of Governors of the Federal Reserve System. https://doi.org/10.17016/FEDS.2023.042
+- Jang, T.-S., & Sacht, S. (2021). Forecast heuristics, consumer expectations, and New-Keynesian macroeconomics: A horse race. *Journal of Economic Behavior & Organization*, 182, 493–511. https://doi.org/10.1016/j.jebo.2019.01.017
+- Manski, C. F. (2004). Measuring Expectations. *Econometrica*, 72(5), 1329–1376. https://doi.org/10.1111/j.1468-0262.2004.00537.x
+- Manski, C. F. (2018). Survey Measurement of Probabilistic Macroeconomic Expectations: Progress and Promise. *NBER Macroeconomics Annual*, 32. https://doi.org/10.1086/696061
+- Pesaran, M. H., & Weale, M. (2006). Survey Expectations. In *Handbook of Economic Forecasting*, 1, 715–776. https://doi.org/10.1016/S1574-0706(05)01014-1
 
 ## Méthodes d'enquête, échantillonnage et pondération
 
