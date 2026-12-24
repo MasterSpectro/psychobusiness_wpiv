@@ -802,6 +802,29 @@ Les performances doivent être rapportées séparément selon l'horizon : imméd
 
 Psychobusiness devra donc publier des performances par horizon, par population et, lorsque les effectifs le permettent, par sous-groupe. Une moyenne globale peut masquer des échecs importants dans certaines populations.
 
+
+### 14.11. De l'économie prédictive à la contribution propre de Psychobusiness
+
+L'économie prédictive n'est pas une discipline unique ni une méthode particulière. Elle désigne plutôt un ensemble de travaux qui construisent et évaluent des prévisions économiques à partir de séries temporelles, de modèles économétriques, d'indicateurs conjoncturels, d'enquêtes et, de plus en plus, de méthodes computationnelles. La littérature sur la prévision économique insiste sur la comparaison aux références, la fonction de perte correspondant à l'usage et l'évaluation hors échantillon (Elliott & Timmermann, 2008). Les modèles autorégressifs, les régressions, les méthodes de séries temporelles ou les algorithmes d'apprentissage automatique ne sont donc pas des concurrents de Psychobusiness par définition : ce sont des familles de méthodes auxquelles tout modèle Psychobusiness doit pouvoir être comparé.
+
+La distinction proposée porte sur la question de recherche, non sur une opposition entre « économie » et « psychologie » :
+
+| Approche | Question principale | Informations mobilisées |
+|---|---|---|
+| Prévision économique conventionnelle | Que peut-on anticiper à partir des informations économiques disponibles ? | Séries macroéconomiques, prix, emploi, revenus, indicateurs conjoncturels, données financières et enquêtes |
+| Psychologie économique et économie comportementale | Comment les croyances, perceptions, préférences et processus de décision sont-ils associés aux choix économiques ? | Mesures subjectives, expériences, décisions observées et contexte |
+| Programme Psychobusiness | Les mécanismes subjectifs et sociaux, mesurés de façon valide, apportent-ils une compréhension ou une prévision supplémentaire au-delà des références économiques ? | Variables économiques et institutionnelles, perceptions, croyances, anticipations, incertitude, confiance, normes et interactions sociales |
+
+Cette distinction ne signifie pas que les approches économiques existantes ignorent les attentes ou les comportements. Les enquêtes d'anticipations sont déjà utilisées dans la recherche économique. Les travaux de Manski (2004), Delavande, Giné et McKenzie (2011), ainsi que D'Acunto et Weber (2024), montrent l'intérêt scientifique de mesurer les croyances subjectives et d'étudier leurs liens avec les décisions. Ils montrent aussi que la mesure, la formulation des questions, l'hétérogénéité des répondants et la qualité des données sont des enjeux centraux. Psychobusiness doit donc s'appuyer sur cette littérature plutôt que présenter l'étude des attentes comme une découverte nouvelle.
+
+Sa contribution éventuelle est plus exigeante : articuler plusieurs dimensions psychologiques et sociales avec les contraintes matérielles, puis vérifier si cette articulation apporte une valeur explicative ou prédictive reproductible. Une variable subjective peut être associée à une décision sans améliorer sa prévision. Elle peut améliorer une prévision sans identifier un mécanisme causal. Ces trois constats doivent rester séparés.
+
+Un exemple simple permet de comprendre le test. Supposons que l'on cherche à prévoir si les ménages réduiront leurs dépenses au cours du trimestre suivant. Un premier modèle utilise le revenu, l'inflation, l'emploi et les dépenses antérieures. Un deuxième ajoute les anticipations d'inflation et de revenu. Un troisième ajoute, si elles sont correctement mesurées, l'incertitude subjective, la confiance et certaines contraintes sociales. Si le troisième modèle ne fait pas mieux hors échantillon, il faut le reconnaître : la complexité supplémentaire n'a pas apporté de gain prédictif démontré pour cette cible et cet horizon. Si un gain apparaît, il doit être quantifié, assorti d'une incertitude, comparé à des références compétitives et répliqué sur une autre période ou population.
+
+Le programme peut ainsi emprunter à la prévision économique ses exigences de comparaison, à la psychologie économique ses instruments d'étude des représentations, à la sociologie ses analyses des normes et des réseaux, et à la météorologie certaines pratiques de prévision ensembliste et de calibration. Il ne doit toutefois assimiler ni les mécanismes sociaux aux mécanismes atmosphériques, ni la précision d'une prévision à la vérité d'une explication.
+
+**Principe de démarcation :** Psychobusiness ne se définit pas par l'ajout automatique de variables psychologiques à une équation économique. Il se définit par l'étude testable de la contribution des perceptions, croyances, anticipations et interactions sociales, au-delà des informations économiques de référence, avec des critères explicites d'échec, de réplication et de transportabilité.
+
 ## Chapitre 15 — Réplication, transportabilité et validation externe
 
 ### 15.1. Réplication interne et réplication indépendante
@@ -1144,6 +1167,25 @@ Le programme doit comparer au minimum :
 - un modèle qui ajoute les dimensions Psychobusiness préspécifiées.
 
 La référence doit être compétitive. Un modèle complexe comparé uniquement à une moyenne globale peut sembler performant sans apporter une valeur ajoutée substantielle.
+
+
+### 21.1 bis. Un test incrémental pour isoler la contribution Psychobusiness
+
+La comparaison doit être conçue comme une expérience de valeur ajoutée prédictive, même lorsqu'elle utilise des données observationnelles. Les modèles doivent être évalués sur les mêmes unités, les mêmes périodes, les mêmes cibles et les mêmes horizons, avec un budget de réglage comparable. Les variables doivent être datées : une information publiée après l'origine de prévision ne peut pas être utilisée comme prédicteur.
+
+Un protocole minimal peut procéder par blocs emboîtés :
+
+1. **Référence économique :** variables économiques, démographiques, institutionnelles et historiques disponibles à la date de prévision.
+2. **Bloc d'anticipations :** attentes déclarées sur les prix, les revenus, l'emploi ou les dépenses.
+3. **Bloc subjectif complémentaire :** incertitude, confiance, perceptions et connaissances, uniquement lorsque les mesures sont documentées et admissibles.
+4. **Bloc social et historique :** normes, exposition aux réseaux, transmission ou mémoire collective, uniquement si les données permettent de les mesurer sans proxy abusif.
+5. **Modèle combiné :** combinaison ou régularisation des blocs, réglée exclusivement dans les données d'entraînement.
+
+L'intérêt du protocole est de savoir quel bloc contribue, pour quelle cible et à quel horizon. Si l'ajout des variables d'anticipations suffit, il serait incorrect d'attribuer le gain à la confiance ou aux normes sociales. Si un bloc n'améliore pas la prévision, il peut conserver un intérêt descriptif ou théorique, mais son apport prédictif n'est pas établi.
+
+L'évaluation doit rapporter les différences de MAE/RMSE ou de scores probabilistes, leurs intervalles d'incertitude, la calibration lorsque des probabilités sont émises, ainsi que la stabilité selon les périodes et les sous-groupes préspécifiés. Les tests multiples, la sélection postérieure des sous-groupes et la réutilisation répétée du même holdout peuvent produire des gains artificiels. Une validation externe ou temporelle indépendante reste donc nécessaire.
+
+Enfin, un gain prédictif incrémental ne prouve pas que les variables subjectives causent le comportement. Pour identifier un effet causal, il faut un dispositif adapté — par exemple une expérience d'information, une variation exogène crédible ou une stratégie quasi expérimentale — et des hypothèses d'identification défendables. La prévision répond à « que peut-on anticiper ? » ; l'explication mécanistique à « par quels processus ? » ; l'inférence causale à « que se passerait-il si l'on intervenait ? ». Une même étude ne répond pas nécessairement aux trois questions.
 
 ### 21.2. Distinguer les familles de prédicteurs
 
@@ -1627,6 +1669,13 @@ Avant l'ouverture des données confirmatoires, le protocole devrait préciser :
 - Kahneman, D., & Tversky, A. (1979). Prospect Theory: An Analysis of Decision under Risk. *Econometrica*, 47(2), 263–291. https://doi.org/10.2307/1914185
 - Manski, C. F. (2004). Measuring Expectations. *Econometrica*, 72(5), 1329–1376. https://doi.org/10.1111/j.1468-0262.2004.00537.x
 - Shannon, C. E. (1948). A Mathematical Theory of Communication. *Bell System Technical Journal*, 27, 379–423, 623–656. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x ; https://doi.org/10.1002/j.1538-7305.1948.tb00917.x
+
+## Prévision économique et mesure des anticipations subjectives
+
+- D'Acunto, F., & Weber, M. (2024). Why Survey-Based Subjective Expectations are Meaningful and Important. *Annual Review of Economics*, 16. https://doi.org/10.1146/annurev-economics-091523-043659
+- Delavande, A., Giné, X., & McKenzie, D. (2011). Measuring Subjective Expectations in Developing Countries: A Critical Review and New Evidence. *Journal of Development Economics*, 94(2), 151–163. https://doi.org/10.1016/j.jdeveco.2010.01.008
+- Elliott, G., & Timmermann, A. (2008). Economic Forecasting. *Journal of Economic Literature*, 46(1), 3–56. https://doi.org/10.1257/jel.46.1.3
+- Pesaran, M. H., & Weale, M. (2006). Survey Expectations. In *Handbook of Economic Forecasting*, Vol. 1. Elsevier. https://doi.org/10.1016/S1574-0706(05)01014-1
 
 ## Mesure, psychométrie et analyse multivariée
 
