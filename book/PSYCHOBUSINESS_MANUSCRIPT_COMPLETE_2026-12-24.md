@@ -1,8 +1,8 @@
 # PSYCHOBUSINESS
 
-## Comprendre les mécanismes psychologiques et sociaux des comportements économiques
+## Une approche de l'économie prédictive
 
-### Fondements théoriques, méthodes empiriques et programme de validation
+### Anticiper les comportements et phénomènes économiques par les données, les modèles et l'étude des mécanismes humains
 
 **Auteur : Tété Etonam Kondo (T.E. KONDO)**
 
@@ -10,22 +10,24 @@
 
 ## Résumé
 
-Psychobusiness est un programme interdisciplinaire de recherche empirique qui étudie comment les perceptions, croyances, connaissances, confiance, incertitude, anticipations et interactions sociales des agents économiques, en relation avec leurs ressources, contraintes et institutions, sont associées à leurs décisions et aux résultats économiques observables. Le noyau empirique initial porte sur les anticipations économiques des ménages mesurées dans des enquêtes répétées, notamment l'ECB Consumer Expectations Survey (CES). Il examine si les distributions d'anticipations, l'incertitude subjective, le désaccord et les informations contextuelles apportent une information descriptive ou prédictive supplémentaire par rapport à des références économiques et démographiques.
+Psychobusiness est une approche interdisciplinaire de l'économie prédictive. Son objet est de construire, tester et améliorer des prévisions relatives aux comportements et aux phénomènes économiques, individuels et collectifs, en mobilisant les données économiques et institutionnelles ainsi que, lorsque leur mesure est valide, les informations psychologiques, comportementales, sociales, culturelles et historiques. La prévision constitue la finalité organisatrice ; l'étude des mécanismes humains et des contraintes constitue un moyen de mieux sélectionner les variables, comprendre les régularités, interpréter les résultats et repérer les conditions dans lesquelles les prévisions peuvent échouer.
 
-Les résultats disponibles sont circonscrits à des protocoles précis : certaines structures et relations entre blocs de réponses CES sont descriptivement reproductibles ; les deux hypothèses confirmatoires françaises WPIV ne sont pas soutenues dans la spécification pondérée gelée ; le modèle WPIV M3 n'a pas démontré de gain prédictif matériel sur M0 dans le test rapporté ; aucun effet causal général n'est établi. Les anticipations déclarées ne sont pas assimilées aux dépenses réalisées. Les dynamiques collectives, historiques et institutionnelles, les réseaux et les horizons de plusieurs décennies ou siècles sont des extensions théoriques à tester séparément, non des capacités prédictives déjà démontrées. Le manuscrit propose également un cadre exploratoire de pression socio-économique et six familles de mécanismes (cognitifs, émotionnels, sociaux, culturels et historiques, liés aux contraintes et à l'adaptation, motivationnels et identitaires) ; ces propositions ne constituent pas encore des échelles validées et ne sont pas présentées comme des résultats empiriques.
+Le programme distingue trois questions : que peut-on anticiper, par quels mécanismes les phénomènes observés peuvent-ils se produire, et dans quelles conditions une prévision risque-t-elle de devenir invalide ? Ces questions relèvent respectivement de l'évaluation prédictive, de l'analyse explicative et, lorsque le protocole le permet, de l'inférence causale. Le noyau empirique initial porte sur les anticipations économiques des ménages mesurées dans des enquêtes répétées, notamment l'ECB Consumer Expectations Survey (CES), et sur leur comparaison à des références économiques et démographiques.
 
-**Mots-clés :** anticipations économiques, croyances, incertitude subjective, enquêtes, psychométrie, analyse multivariée, prévision, validation externe, causalité.
+Les résultats disponibles restent circonscrits à des protocoles précis : certaines structures et relations entre blocs de réponses CES sont descriptivement reproductibles ; les deux hypothèses confirmatoires françaises WPIV ne sont pas soutenues dans la spécification pondérée gelée ; le modèle WPIV M3 n'a pas démontré de gain prédictif matériel sur M0 dans le test rapporté ; aucun effet causal général n'est établi. Les anticipations déclarées ne sont pas assimilées aux dépenses réalisées. Les dynamiques collectives, historiques et institutionnelles, les réseaux, les ruptures et les horizons de plusieurs décennies ou siècles sont des extensions à tester séparément, non des capacités prédictives déjà démontrées.
+
+**Mots-clés :** économie prédictive, prévision économique, comportements économiques, anticipations, incertitude, données d'enquête, modèles prédictifs, validation hors échantillon, réflexivité.
 
 ## Positionnement scientifique
 
-Ce manuscrit présente Psychobusiness comme un programme de recherche en construction. Il distingue les connaissances déjà établies dans les disciplines voisines, le noyau empirique initial, les résultats observés et les extensions théoriques à tester. Il ne revendique ni une théorie universelle validée, ni un score global, ni une capacité prédictive sur plusieurs siècles.
+Ce manuscrit présente Psychobusiness comme une approche de l'économie prédictive en cours de formalisation et de validation. Il ne prétend pas inventer la prévision économique, remplacer l'économétrie ou s'opposer à l'économie comportementale : il propose une architecture qui place l'anticipation des comportements et phénomènes économiques au centre, et qui examine la valeur éventuelle des données subjectives, sociales, culturelles et historiques en complément des références économiques. Il distingue les résultats observés, les hypothèses, les mécanismes plausibles et les extensions à tester. Il ne revendique ni une théorie universelle validée, ni une supériorité générale sur les modèles existants, ni une capacité prédictive sur plusieurs siècles.
 
 ---
 
 ## Table des matières
 
-- Chapitre 1 — Pourquoi étudier ensemble psychologie et économie ?
-- Chapitre 2 — Définir Psychobusiness : objet, concepts et frontières
+- Chapitre 1 — Pourquoi une approche prédictive des phénomènes économiques ?
+- Chapitre 2 — Définir Psychobusiness : une approche de l'économie prédictive
 - Chapitre 3 — De l'intuition à l'hypothèse falsifiable
 - Chapitre 4 — Ce que les premières recherches CES permettent de dire
 - Chapitre 5 — Ce qui compte comme preuve scientifique
@@ -53,7 +55,7 @@ Ce manuscrit présente Psychobusiness comme un programme de recherche en constru
 - Chapitre 27 — Pourquoi l'Afrique de l'Ouest exige une recherche propre
 - Chapitre 28 — Construire une enquête Psychobusiness en Afrique de l'Ouest
 - Chapitre 29 — Éthique, confidentialité, équité et intelligence artificielle
-- Chapitre 30 — Vers un programme de recherche cumulatif
+- Chapitre 30 — Vers un programme cumulatif d'économie prédictive
 - Annexe A — Matrice de préenregistrement pour une étude Psychobusiness
 - Annexe B — Lexique de prudence
 - Bibliographie générale
@@ -66,7 +68,22 @@ Cette version enrichit chacun des trente chapitres par une explication pédagogi
 
 # Partie I — Fonder le champ Psychobusiness
 
-## Chapitre 1 — Pourquoi étudier ensemble psychologie et économie ?
+## Chapitre 1 — Pourquoi une approche prédictive des phénomènes économiques ?
+
+
+### 1.0. Le point de départ : anticiper les phénomènes économiques
+
+L'ambition centrale de Psychobusiness est prédictive. Il s'agit de déterminer quelles régularités économiques peuvent être anticipées, à quelle échéance, pour quelle population ou unité d'analyse, avec quelle incertitude et sous quelles conditions de validité. Cette ambition concerne aussi bien les décisions des ménages et des entreprises que certains phénomènes collectifs, dès lors que des données et des méthodes adaptées sont disponibles.
+
+La prévision économique existe déjà : économétrie, séries temporelles, enquêtes d'anticipations, modèles structurels, méthodes statistiques et apprentissage automatique contribuent depuis longtemps à cet objectif. Psychobusiness ne revendique donc pas la création de la prévision économique. Il cherche à proposer une façon structurée d'étudier si l'information relative aux perceptions, croyances, émotions, habitudes, normes, réseaux, expériences historiques et contraintes sociales améliore la compréhension ou la prévision des phénomènes économiques au-delà des références pertinentes.
+
+La psychologie et les sciences sociales n'occupent pas ici une place décorative ni une fin isolée. Elles peuvent aider à identifier des variables, à comprendre l'hétérogénéité des réactions, à anticiper les changements de comportement et à expliquer pourquoi une relation prédictive se maintient ou se rompt. Leur utilité doit toutefois être démontrée empiriquement : une variable psychologique n'est pas pertinente pour la prévision simplement parce qu'elle paraît intuitivement intéressante.
+
+L'architecture générale est donc la suivante :
+1. **Anticiper :** produire une prévision datée, ciblée, assortie d'un horizon et d'une mesure d'incertitude.
+2. **Comprendre :** examiner les mécanismes et facteurs susceptibles de générer la régularité observée.
+3. **Éprouver :** comparer la prévision à des références, à des observations ultérieures et à des validations indépendantes.
+4. **Délimiter :** identifier les populations, périodes, contextes et ruptures pour lesquels le modèle cesse d'être fiable.
 
 
 
@@ -167,19 +184,19 @@ Une différence de réaction n'identifie pas encore un mécanisme psychologique 
 
 ### 2.1. Définition de travail
 
-**Définition de référence v1.1 — Psychobusiness est un programme interdisciplinaire de recherche empirique qui étudie comment les perceptions, croyances, connaissances, confiance, incertitude, anticipations et interactions sociales des agents économiques, en relation avec leurs ressources, contraintes et institutions, sont associées à leurs décisions et aux résultats économiques observables. Il construit et évalue des mesures et des modèles descriptifs, explicatifs ou prédictifs, en les comparant aux références économiques pertinentes et en délimitant leur validité selon les populations, périodes et contextes étudiés.**
+**Définition de référence v2.0 — Psychobusiness est une approche interdisciplinaire de l'économie prédictive qui vise à anticiper les comportements et les phénomènes économiques, individuels et collectifs, au moyen de données et de modèles évalués empiriquement. Elle mobilise les variables économiques et institutionnelles ainsi que, lorsque leur mesure et leur apport sont démontrés, les informations psychologiques, comportementales, sociales, culturelles et historiques. Elle associe la production de prévisions à l'étude des mécanismes qui les sous-tendent, à la mesure de leur incertitude et à l'identification des conditions de leur validité ou de leur rupture.**
 
 
 
-**Noyau empirique initial.** Le premier terrain de démonstration porte sur les anticipations économiques des ménages mesurées par enquêtes répétées, notamment la CES : distributions probabilistes d'anticipations, incertitude subjective, désaccord entre répondants et informations de contexte (connaissances, perceptions, confiance). La question prioritaire est de savoir si ces informations améliorent la description ou la prévision d'anticipations ultérieures par rapport à des références économiques et démographiques. Les résultats actuels ne démontrent pas encore une capacité générale à prévoir les dépenses effectivement réalisées, les comportements de toutes les populations ou les trajectoires macroéconomiques.
+**Noyau empirique initial.** Le premier terrain de démonstration est la prévision des anticipations économiques des ménages à partir d'enquêtes répétées, notamment la CES. Il consiste à tester si les distributions probabilistes d'anticipations, l'incertitude subjective, le désaccord entre répondants et certaines informations de contexte améliorent les prévisions par rapport à des références économiques et démographiques. Ce noyau constitue un premier banc d'essai, et non la totalité de l'économie prédictive visée. Les résultats actuels ne démontrent pas encore une capacité générale à prévoir les dépenses effectivement réalisées, les comportements de toutes les populations ou les trajectoires macroéconomiques.
 
 **Extensions de recherche.** Les dynamiques collectives, les institutions, les réseaux, les ruptures, les transmissions historiques et les horizons de plusieurs décennies ou siècles appartiennent au programme élargi. Ils exigent des données, des unités et des validations spécifiques ; ils ne sont pas inclus dans le noyau empirique déjà testé.
 
 Le terme désigne à la fois :
-- un domaine de questions ;
-- un vocabulaire conceptuel à stabiliser ;
-- un ensemble de méthodes empiriques ;
-- un programme cumulatif de validation et de réplication.
+- une orientation de recherche centrée sur la prévision économique ;
+- un cadre pour sélectionner et articuler les données économiques et humaines ;
+- un ensemble de méthodes de mesure, modélisation, comparaison et validation ;
+- un programme cumulatif de prévision, d'analyse des mécanismes et de réplication.
 
 Il ne désigne pas encore une théorie unifiée dotée d'un mécanisme unique, ni une échelle psychométrique universelle, ni un indice global validé.
 
@@ -1042,28 +1059,32 @@ Les observations nouvelles peuvent mettre à jour l'état estimé et les prévis
 
 
 
-### 14.8. Prévision économique et contribution propre de Psychobusiness
+### 14.8. Psychobusiness comme approche de l'économie prédictive
 
-L'expression « économie prédictive » ne désigne pas une discipline unique ni une méthode particulière. Elle renvoie à un ensemble de travaux qui construisent et évaluent des prévisions économiques à partir de séries temporelles, de modèles économétriques, d'indicateurs conjoncturels, d'enquêtes et de méthodes computationnelles. La littérature sur la prévision économique insiste sur la comparaison aux références, la fonction de perte correspondant à l'usage et l'évaluation hors échantillon (Elliott & Timmermann, 2008). Les régressions, modèles autorégressifs, méthodes de séries temporelles ou algorithmes d'apprentissage automatique ne sont donc pas, par nature, des concurrents extérieurs à Psychobusiness : ce sont des méthodes auxquelles ses modèles doivent être comparés.
+Le positionnement central est désormais explicite : **Psychobusiness = une approche de l'économie prédictive**. Cette formule exprime la finalité du programme, mais ne signifie ni que Psychobusiness remplace l'économie prédictive existante, ni qu'il constitue déjà une discipline autonome dont la supériorité serait démontrée. La prévision économique est un domaine ancien et pluraliste, qui mobilise notamment séries temporelles, économétrie, enquêtes, modèles structurels, indicateurs conjoncturels et méthodes computationnelles. La littérature souligne l'importance des objectifs de prévision, des fonctions de perte, des références compétitives et de l'évaluation hors échantillon (Elliott & Timmermann, 2008).
 
-La distinction proposée porte sur la question de recherche, et non sur une opposition entre économie et psychologie :
+Psychobusiness adopte cette finalité prédictive et pose une question complémentaire : **dans quelles conditions l'intégration rigoureuse de variables psychologiques, comportementales, sociales, culturelles et historiques améliore-t-elle l'anticipation des comportements et phénomènes économiques ?** Ces variables ne sont pas présumées utiles. Elles doivent être mesurées avant l'événement à prévoir, comparées aux variables économiques de référence et retenues seulement si leur apport est robuste, reproductible et pertinent pour la cible et l'horizon considérés.
 
-| Approche | Question principale | Informations mobilisées |
+La relation entre les champs peut être résumée ainsi :
+
+| Domaine ou fonction | Question principale | Place dans Psychobusiness |
 |---|---|---|
-| Prévision économique conventionnelle | Que peut-on anticiper à partir des informations économiques disponibles ? | Séries macroéconomiques, prix, emploi, revenus, indicateurs conjoncturels, données financières et enquêtes |
-| Psychologie économique et économie comportementale | Comment les croyances, perceptions, préférences et processus de décision sont-ils associés aux choix économiques ? | Mesures subjectives, expériences, décisions observées et contexte |
-| Programme Psychobusiness | Les mécanismes subjectifs et sociaux, mesurés de façon valide, apportent-ils une compréhension ou une prévision supplémentaire au-delà des références économiques ? | Variables économiques et institutionnelles, perceptions, croyances, anticipations, incertitude, confiance, normes et interactions sociales |
+| Économie prédictive | Que peut-on anticiper à partir des informations disponibles ? | Finalité centrale : produire et évaluer des prévisions économiques |
+| Économétrie et statistique | Comment estimer, comparer et quantifier l'incertitude des modèles ? | Boîte à outils méthodologique essentielle |
+| Psychologie économique et économie comportementale | Comment les croyances, perceptions, préférences et processus de décision interviennent-ils dans les choix ? | Sources possibles de variables et d'hypothèses mécanistiques |
+| Sciences sociales et histoire économique | Comment normes, réseaux, institutions, habitudes et héritages influencent-ils les comportements dans le temps ? | Sources possibles de variables contextuelles et d'hypothèses sur la stabilité ou les ruptures |
+| Psychobusiness | Ces informations combinées permettent-elles de mieux anticiper les comportements et phénomènes économiques, et dans quelles limites ? | Cadre intégrateur orienté vers la prévision, sa compréhension et sa validation |
 
-Cette distinction ne signifie pas que les économistes ignorent les attentes ou les comportements. Les enquêtes d'anticipations sont déjà un domaine établi. Les travaux sur la mesure des attentes et des anticipations probabilistes montrent leur intérêt pour l'analyse des décisions, tout en soulignant les difficultés de mesure, d'hétérogénéité et d'interprétation (Manski, 2004 ; Pesaran & Weale, 2006 ; Delavande, Giné & McKenzie, 2011 ; D'Acunto & Weber, 2024). Psychobusiness doit s'appuyer sur cette littérature plutôt que présenter l'étude des attentes comme une découverte nouvelle.
+Cette articulation ne signifie pas que les économistes ignorent les attentes ou les comportements. Les enquêtes d'anticipations et leur mesure constituent déjà un champ établi. Les travaux sur les attentes subjectives montrent leur intérêt analytique tout en soulignant les difficultés de mesure, d'hétérogénéité et d'interprétation (Manski, 2004 ; Pesaran & Weale, 2006 ; Delavande, Giné & McKenzie, 2011 ; D'Acunto & Weber, 2024). Psychobusiness doit s'appuyer sur ces acquis et démontrer sa contribution par des tests comparatifs.
 
-Sa contribution éventuelle est plus exigeante : articuler plusieurs dimensions psychologiques et sociales avec les contraintes matérielles, puis vérifier si cette articulation apporte une valeur explicative ou prédictive reproductible. Une variable subjective peut être associée à une décision sans améliorer sa prévision. Elle peut améliorer une prévision sans identifier un mécanisme causal. Ces constats doivent rester séparés.
+Trois fonctions doivent rester distinctes :
+1. **Prévision :** estimer ce qui est susceptible de se produire, pour une cible, une date d'origine et un horizon explicités.
+2. **Explication :** étudier les facteurs et mécanismes qui peuvent rendre compte d'une régularité ou d'une erreur de prévision.
+3. **Inférence causale :** estimer ce qui changerait sous une intervention, à partir d'un dispositif d'identification crédible.
 
-**Exemple.** Supposons que l'on cherche à prévoir si les ménages réduiront leurs dépenses au cours du trimestre suivant. Un premier modèle utilise le revenu, l'inflation, l'emploi et les dépenses antérieures. Un deuxième ajoute les anticipations d'inflation et de revenu. Un troisième ajoute, si elles sont correctement mesurées, l'incertitude subjective, la confiance et certaines contraintes sociales. Si le troisième modèle ne fait pas mieux hors échantillon, il faut le reconnaître : la complexité supplémentaire n'a pas apporté de gain prédictif démontré pour cette cible et cet horizon. Si un gain apparaît, il doit être quantifié, assorti d'une incertitude, comparé à des références compétitives et répliqué sur une autre période ou population.
+Une bonne prévision n'établit pas à elle seule le mécanisme causal. Une explication plausible ne garantit pas une bonne prévision. Un effet causal identifié dans un contexte ne suffit pas à établir une capacité prédictive générale. Le programme doit donc publier des critères distincts pour ces trois fonctions.
 
-Le programme peut ainsi emprunter à la prévision économique ses exigences de comparaison, à la psychologie économique ses instruments d'étude des représentations, à la sociologie ses analyses des normes et des réseaux, et à la météorologie certaines pratiques de prévision ensembliste et de calibration. Il ne doit toutefois assimiler ni les mécanismes sociaux aux mécanismes atmosphériques, ni la précision d'une prévision à la vérité d'une explication.
-
-**Principe de démarcation :** Psychobusiness ne se définit pas par l'ajout automatique de variables psychologiques à une équation économique. Il se définit par l'étude testable de la contribution des perceptions, croyances, anticipations et interactions sociales, au-delà des informations économiques de référence, avec des critères explicites d'échec, de réplication et de transportabilité.
-
+Sa contribution éventuelle résidera dans une architecture qui compare systématiquement les modèles économiques de référence à des modèles enrichis, mesure la valeur ajoutée des informations humaines et contextuelles, évalue la calibration et la stabilité, et documente les conditions de rupture. Elle ne sera acquise que si les résultats résistent aux validations temporelles, géographiques et externes.
 ## Chapitre 15 — Réplication, transportabilité et validation externe
 
 
@@ -2004,7 +2025,14 @@ Si un modèle estime qu'un quartier a une forte probabilité de défaut de rembo
 ### Ce que cet exemple ne prouve pas
 
 La précision moyenne d'un modèle ne garantit ni l'équité ni la légitimité de son usage.
-## Chapitre 30 — Vers un programme de recherche cumulatif
+## Chapitre 30 — Vers un programme cumulatif d'économie prédictive
+
+### 30.0. Finalité générale : construire une approche prédictive cumulative
+
+Le programme de Psychobusiness doit être jugé d'abord sur sa capacité à produire des prévisions mieux évaluées, mieux calibrées ou plus utiles que les références pertinentes, pour des cibles et des horizons clairement définis. Les variables psychologiques et sociales sont des apports possibles à cette finalité, non des explications automatiques ni des prédicteurs obligatoires. Le modèle le plus simple peut être préférable si les variables supplémentaires n'améliorent pas les résultats hors échantillon.
+
+Le programme avance par une boucle cumulative : définir la cible et l'horizon ; établir un modèle de référence ; identifier les informations additionnelles admissibles ; mesurer leur apport ; tester la stabilité ; expliquer les erreurs ; réviser le modèle sans effacer les résultats antérieurs. Les prévisions doivent être archivées avec leur date, leurs données disponibles, leurs hypothèses et leur incertitude afin de permettre une évaluation honnête après observation des résultats.
+
 
 
 
@@ -2101,9 +2129,9 @@ La cohérence du programme se construit en reliant des études vérifiables, pas
 
 ### 30.7. Trois ambitions coordonnées, trois validations distinctes
 
-Le programme se structure autour de trois ambitions : (1) identifier les régularités collectives et déterminer dans quelles conditions elles sont prévisibles ; (2) construire un instrument informatique permettant de visualiser, tester, simuler et comparer les modèles ; (3) comprendre et mesurer les mécanismes psychologiques, émotionnels et sociaux associés aux décisions économiques.
+Le programme se structure autour d'une finalité centrale et de deux fonctions d'appui : (1) anticiper les comportements et phénomènes économiques et déterminer dans quelles conditions les prévisions sont fiables ; (2) comprendre et mesurer les mécanismes psychologiques, émotionnels, sociaux, culturels et institutionnels susceptibles d'améliorer leur interprétation ou leur performance ; (3) construire un instrument informatique permettant de visualiser, tester, simuler et comparer les modèles de façon reproductible.
 
-Ces ambitions se renforcent mutuellement mais ne se valident pas l'une par l'autre. Un logiciel fonctionnel ne prouve pas la validité d'un modèle. Une association psychologique ne prouve pas un effet causal. Une prévision performante ne révèle pas nécessairement le mécanisme qui produit le comportement. Chaque axe doit disposer de ses propres critères : validité de mesure et identification pour les mécanismes ; tests logiciels, traçabilité et reproductibilité pour l'instrument ; comparaison hors échantillon, calibration, stabilité et réplication pour la prévision.
+Ces fonctions se renforcent mutuellement mais ne se valident pas l'une par l'autre. Un logiciel fonctionnel ne prouve pas la validité d'un modèle. Une association psychologique ne prouve pas un effet causal. Une prévision performante ne révèle pas nécessairement le mécanisme qui produit le comportement. La prévision demeure le critère organisateur du programme : comparaison hors échantillon, calibration, stabilité, utilité et réplication. Les mécanismes exigent en plus une validité de mesure et, pour les affirmations causales, une identification défendable ; l'instrument exige tests logiciels, traçabilité et reproductibilité.
 
 La connaissance publique des prévisions introduit une difficulté supplémentaire. Si les ménages, entreprises ou institutions réagissent à une prévision diffusée, celle-ci peut modifier les comportements qu'elle cherche à anticiper. Le registre doit donc préciser si la prévision est privée ou publiée, qui y est exposé, par quel canal et à quel moment. Cette réflexivité constitue une différence majeure avec la prévision météorologique.
 
