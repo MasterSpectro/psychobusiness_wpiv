@@ -62,7 +62,7 @@ Chaque prédicteur doit avoir une date de disponibilité documentée. Ne jamais 
 7. Rapporter MAE/RMSE pour les statistiques numériques, erreurs des parts, gains absolus/relatifs, incertitude des différences, calibration, couverture et largeur des intervalles prédictifs.
 8. Conserver les échecs, les origines impossibles et les cas où P2 dégrade les références.
 
-La série française mensuelle depuis 2020 ne comporte qu'un nombre limité de vagues. Le nombre de répondants améliore potentiellement la précision de l'agrégat, mais ne transforme pas 57 vagues en milliers d'observations temporelles. Le premier essai doit donc être parcimonieux ; les modèles à forte dimension et interactions nombreuses sont proscrits sans justification et validation imbriquée convaincantes.
+Le nombre exact de vagues françaises utilisables doit être établi à partir de l'inventaire de fichiers et de la métadonnée officielle. L'audit local existant couvre les fichiers mensuels 2022–2026, soit les vagues 25–81 (57 vagues) ; cela ne signifie pas que le CES français ne commence qu'en 2022, puisque la France appartient au groupe initial depuis 2020. La couverture et l'accès aux vagues antérieures doivent être vérifiés avant de fixer le nombre total de points. Même si les microdonnées contiennent beaucoup de répondants par vague, cela n'augmente pas le nombre d'observations temporelles indépendantes. Le premier essai doit donc être parcimonieux ; les modèles à forte dimension et interactions nombreuses sont proscrits sans justification et validation imbriquée convaincantes.
 
 Le poids seul ne suffit pas à calculer une variance design-based. Sans informations officielles de plan, un bootstrap naïf des répondants ne doit pas être présenté comme un intervalle de sondage valide.
 
