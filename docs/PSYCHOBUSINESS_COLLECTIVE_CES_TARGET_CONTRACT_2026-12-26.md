@@ -93,3 +93,43 @@ Consigner version du guide, date de téléchargement, empreintes des fichiers lo
 - **Hypothèse à tester :** les informations subjectives collectives ajoutent une valeur prédictive aux références temporelles et économiques.
 - **Empirique :** aucun résultat nouveau dans cette note.
 - **Validation :** non atteinte. La cible reste candidate, sous réserve de l'audit de disponibilité, de qualité et de faisabilité temporelle.
+
+
+## 10. Vérification documentaire actualisée — 27 décembre 2026
+
+Une nouvelle consultation de la documentation officielle BCE confirme que la version affichée du guide microdonnées est datée du 23 octobre 2026. La page méthodologique indique également que les microdonnées sont publiées trimestriellement, que les fichiers de l'année courante sont généralement actualisés, et qu'un jeu complémentaire de variables trimestrielles non régulières a été ajouté en juillet 2026. Cette mise à jour impose de consigner la version exacte du guide et la date de chaque extraction ; elle ne permet pas de supposer que tous les fichiers historiques ont été révisés de manière identique.
+
+La documentation officielle confirme les points de codage suivants :
+- C6120 est en usage depuis la première vague CES ; son domaine valide est −100 à +100 et −999 signifie « ne sait pas ».
+- C6120 est automatiquement renseignée à zéro lorsque C6110 vaut 5 (« exactement inchangé »).
+- C6110 distingue hausse importante (1), baisse importante (2), hausse légère (3), baisse légère (4) et stabilité exacte (5).
+
+### Conséquence pour l'estimand
+
+Le protocole doit conserver deux vues complémentaires :
+1. **Distribution ordinale principale**, construite à partir des cinq catégories C6110, avec les parts hausse/baisse/stabilité obtenues par regroupement explicitement documenté.
+2. **Distribution numérique secondaire**, construite à partir de C6120 valide, avec moyenne, médiane, quantiles et dispersion.
+
+Les zéros de C6120 associés à C6110=5 sont des valeurs structurellement auto-renseignées. Ils ne doivent pas être interprétés comme des estimations numériques indépendantes fournies spontanément. Le rapport doit afficher leur proportion parmi les C6120 valides et distinguer, lorsque les fichiers le permettent, les valeurs auto-renseignées des réponses numériques réellement saisies. Si le fichier ne permet pas cette distinction autrement que par C6110=5, cette règle de classification doit être explicite.
+
+C6130 (tranches) ne doit pas être fusionnée silencieusement avec C6120. Elle constitue une mesure catégorisée à analyser séparément ou dans une analyse de sensibilité dont les règles de correspondance sont définies avant estimation. Les valeurs « ne sait pas », les absences structurelles et les non-réponses doivent rester des états distincts si les métadonnées les distinguent.
+
+### Comparabilité avec les agrégats publiés par la BCE
+
+Le guide de calcul des statistiques agrégées présente notamment la moyenne et la médiane pour C6120, ainsi que les parts hausse/baisse/stabilité et le solde net pour C6110. Les communiqués récents précisent que la statistique par défaut est généralement la moyenne winsorisée à 2 %. En conséquence :
+- ne pas comparer directement une moyenne brute calculée localement à la moyenne officielle winsorisée comme s'il s'agissait du même estimand ;
+- reproduire d'abord la règle officielle à partir du guide de calcul applicable à la période ;
+- rapporter séparément la moyenne brute, la moyenne winsorisée selon la règle documentée et la médiane ;
+- documenter toute différence de couverture, de pondération, de traitement des valeurs extrêmes ou de millésime.
+
+La BCE indique que le CES compte actuellement environ 19 000 adultes dans onze pays de la zone euro. Cet effectif global ne doit pas être présenté comme l'effectif français ni comme le nombre d'observations temporelles indépendantes. Pour la France, les effectifs valides et l'effectif efficace doivent être calculés vague par vague à partir des fichiers et poids admissibles.
+
+### Statut de preuve et disponibilité
+
+Cette vérification est **documentaire**. Elle n'apporte aucune estimation nouvelle, ne valide pas la représentativité d'un sous-échantillon français et ne démontre aucune performance prédictive. La page BCE consultée annonce la prochaine publication de résultats au 7 janvier 2027 ; au 27 décembre 2026, aucun résultat de janvier ne doit être anticipé ou traité comme disponible.
+
+Sources officielles consultées le 27 décembre 2026 :
+- BCE, Data and methodological information, version affichée du 23 octobre 2026 : https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html
+- BCE, Microdata guide, entrées C6110 et C6120 : https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.fr.pdf
+- BCE, Guide to the computation of aggregate statistics : https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/CES_aggregate_statistics_guide.en.pdf
+- BCE, Consumer Expectations Survey : https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/index.en.html
