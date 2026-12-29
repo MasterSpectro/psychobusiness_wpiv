@@ -2,8 +2,8 @@
 
 **Date :** 29 décembre 2026  
 **Statut :** nouvelle implémentation synthétique ; tests locaux déterministes réussis ; aucune validation empirique.  
-**Branche :** `research/collective-aggregation-monte-carlo-2026-12-29`  
-**Base :** branche de la PR #6 (`research/ppm-v2-multivariate-core`).
+**Branche :** \`research/collective-aggregation-monte-carlo-2026-12-29\`  
+**Base :** branche de la PR #6 (\`research/ppm-v2-multivariate-core\`).
 
 ## 1. Question traitée
 
@@ -13,59 +13,59 @@ Le présent module comble ce manque de portée : il génère des individus synth
 
 ## 2. Modèle générateur
 
-Pour l'individu (i) et la période (t), le modèle de base est :
+Pour l'individu \(i\) et la période \(t\), le modèle de base est :
 
-[
-Y_{it} = eta_i F_t + U_{g(i),t} + arepsilon_{it},
-]
+\[
+Y_{it} = \beta_i F_t + U_{g(i),t} + \varepsilon_{it},
+\]
 
 où certains termes sont absents selon le scénario :
-- (F_t) : facteur commun à toute la population ;
-- (eta_i) : chargement individuel, éventuellement hétérogène mais fixe dans une simulation ;
-- (U_{g(i),t}) : choc partagé par les membres du groupe (g(i)) ;
-- (arepsilon_{it}) : bruit idiosyncratique indépendant.
+- \(F_t\) : facteur commun à toute la population ;
+- \(\beta_i\) : chargement individuel, éventuellement hétérogène mais fixe dans une simulation ;
+- \(U_{g(i),t}\) : choc partagé par les membres du groupe \(g(i)\) ;
+- \(\varepsilon_{it}\) : bruit idiosyncratique indépendant.
 
-La moyenne collective est (ar Y_t=N^{-1}sum_iY_{it}).
+La moyenne collective est \(\bar Y_t=N^{-1}\sum_iY_{it}\).
 
 ### Cas analytiques couverts
 
 **Bruit idiosyncratique seul**
 
-[
-operatorname{Var}(ar Y_t)=rac{sigma_arepsilon^2}{N}.
-]
+\[
+\operatorname{Var}(\bar Y_t)=\frac{\sigma_\varepsilon^2}{N}.
+\]
 
 **Facteur commun de population**
 
-[
-operatorname{Var}(ar Y_t)=sigma_F^2+rac{sigma_arepsilon^2}{N}.
-]
+\[
+\operatorname{Var}(\bar Y_t)=\sigma_F^2+\frac{\sigma_\varepsilon^2}{N}.
+\]
 
-**Chocs de groupe**, avec (G) groupes de même taille et chocs indépendants de variance (sigma_U^2) :
+**Chocs de groupe**, avec \(G\) groupes de même taille et chocs indépendants de variance \(\sigma_U^2\) :
 
-[
-operatorname{Var}(ar Y_t)=rac{sigma_U^2}{G}+rac{sigma_arepsilon^2}{N}.
-]
+\[
+\operatorname{Var}(\bar Y_t)=\frac{\sigma_U^2}{G}+\frac{\sigma_\varepsilon^2}{N}.
+\]
 
-**Chargements hétérogènes**, avec chargements fixes (eta_i) et facteur commun :
+**Chargements hétérogènes**, avec chargements fixes \(\beta_i\) et facteur commun :
 
-[
-operatorname{Var}(ar Y_t)=sigma_F^2areta^2+rac{sigma_arepsilon^2}{N},
-qquad
-areta=N^{-1}sum_ieta_i.
-]
+\[
+\operatorname{Var}(\bar Y_t)=\sigma_F^2\bar\beta^2+\frac{\sigma_\varepsilon^2}{N},
+\qquad
+\bar\beta=N^{-1}\sum_i\beta_i.
+\]
 
-**Rupture de variance du facteur commun** : la variance de (F_t) change entre deux régimes. Le module rapporte les variances avant et après rupture séparément ; il ne résume pas ces régimes par une variance stationnaire unique.
+**Rupture de variance du facteur commun** : la variance de \(F_t\) change entre deux régimes. Le module rapporte les variances avant et après rupture séparément ; il ne résume pas ces régimes par une variance stationnaire unique.
 
 ## 3. Scénarios implémentés
 
 | Scénario | Mécanisme | Résultat à vérifier |
 |---|---|---|
-| `idiosyncratic_only` | Bruit individuel indépendant | La variance agrégée décroît comme (1/N). |
-| `population_common_shock` | Choc identique pour tous | Une borne de variance persiste quand (N) augmente. |
-| `cluster_common_shocks` | Choc partagé au sein de groupes | Le nombre de groupes, et non le seul nombre d'individus, gouverne la réduction du terme commun. |
-| `heterogeneous_loadings` | Réponses différentes à un facteur commun | La variance dépend du chargement moyen de la population. |
-| `common_shock_variance_break` | Hausse de la variance du facteur commun | La stabilité de l'agrégat se dégrade après rupture. |
+| \`idiosyncratic_only\` | Bruit individuel indépendant | La variance agrégée décroît comme \(1/N\). |
+| \`population_common_shock\` | Choc identique pour tous | Une borne de variance persiste quand \(N\) augmente. |
+| \`cluster_common_shocks\` | Choc partagé au sein de groupes | Le nombre de groupes, et non le seul nombre d'individus, gouverne la réduction du terme commun. |
+| \`heterogeneous_loadings\` | Réponses différentes à un facteur commun | La variance dépend du chargement moyen de la population. |
+| \`common_shock_variance_break\` | Hausse de la variance du facteur commun | La stabilité de l'agrégat se dégrade après rupture. |
 
 Le moteur conserve les résultats par graine. La grille est déterministe : les graines sont dérivées des indices de scénario, de taille de population et de réplication.
 
@@ -93,7 +93,7 @@ Ces tests vérifient le comportement logiciel sur des DGP déclarés. Ils ne con
 
 ## 6. Interprétation scientifique
 
-Ce stress-test donne des contre-exemples contrôlés à l'affirmation inconditionnelle selon laquelle une population plus grande rendrait nécessairement un agrégat plus stable. L'augmentation de (N) réduit le bruit idiosyncratique, mais ne supprime pas les facteurs communs. Avec des chocs de groupe, le nombre de groupes indépendants devient déterminant. Avec des chargements hétérogènes, la composition de la population influe sur l'exposition au facteur commun.
+Ce stress-test donne des contre-exemples contrôlés à l'affirmation inconditionnelle selon laquelle une population plus grande rendrait nécessairement un agrégat plus stable. L'augmentation de \(N\) réduit le bruit idiosyncratique, mais ne supprime pas les facteurs communs. Avec des chocs de groupe, le nombre de groupes indépendants devient déterminant. Avec des chargements hétérogènes, la composition de la population influe sur l'exposition au facteur commun.
 
 Le résultat ne démontre pas que le modèle collectif Psychobusiness prévoit mieux l'économie réelle. Il établit uniquement que la stabilité d'un agrégat dépend de la structure de dépendance et de la composition, dans les mécanismes synthétiques spécifiés.
 
