@@ -129,15 +129,23 @@ def run_monte_carlo(*, seeds=30, individuals=(20, 100, 500), periods=500,
         raise ValueError("all individual counts must be integers >= 2")
     if any(scenario not in SCENARIOS for scenario in scenarios):
         raise ValueError("all scenarios must be declared")
+    if isinstance(groups, bool) or not isinstance(groups, int) or groups < 1:
+        raise ValueError("groups must be a positive integer")
     cells = []
     for scenario_index, scenario in enumerate(scenarios):
         for n_index, n in enumerate(individuals):
             runs = []
             for seed_offset in range(seeds):
                 seed = seed_start + scenario_index * 100000 + n_index * 1000 + seed_offset
+                # Use the largest valid equal-sized partition not exceeding
+                # the requested group count; never create an invalid partial group.
+                effective_groups = max(
+                    candidate for candidate in range(1, min(groups, n) + 1)
+                    if n % candidate == 0
+                )
                 runs.append(simulate_aggregate(
                     n_individuals=n, periods=periods, seed=seed,
-                    scenario=scenario, groups=min(groups, n),
+                    scenario=scenario, groups=effective_groups,
                 ))
             empirical = [run["empirical_aggregate_variance"] for run in runs]
             cell = {
