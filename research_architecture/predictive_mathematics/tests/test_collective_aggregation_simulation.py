@@ -67,6 +67,17 @@ class CollectiveAggregationSimulationTests(unittest.TestCase):
         self.assertEqual(len(result["cells"][0]["seed_level_variances"]), 3)
         self.assertEqual(result["status"], "synthetic_diagnostic_only")
 
+    def test_monte_carlo_uses_valid_group_partition_for_nondivisible_request(self):
+        result = run_monte_carlo(
+            seeds=2, individuals=(12,), periods=40,
+            scenarios=("cluster_common_shocks",), groups=10,
+        )
+        self.assertEqual(result["n_cells"], 1)
+        self.assertAlmostEqual(
+            result["cells"][0]["theoretical_aggregate_variance"],
+            0.4 / 6 + 1 / 12,
+        )
+
     def test_rejects_invalid_inputs(self):
         with self.assertRaises(ValueError):
             simulate_aggregate(n_individuals=1)
