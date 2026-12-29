@@ -32,6 +32,8 @@ jobs:
         run: python -m unittest research_architecture.predictive_mathematics.tests.test_survey_data_audit -v
       - name: Run collective aggregation Monte Carlo tests
         run: python -m unittest research_architecture.predictive_mathematics.tests.test_collective_aggregation_simulation -v
+      - name: Run multi-seed collective aggregation Monte Carlo
+        run: python research_architecture/predictive_mathematics/collective_aggregation_simulation.py --seeds 20 --periods 300 --individuals 20,100,500 --output artifacts/collective_aggregation_monte_carlo.json
       - name: Run PPM V2 DGP falsification suite
         run: python research_architecture/predictive_mathematics/multivariate_engine.py --n 180 --seeds 20 --step 20 --output artifacts/ppm_v2_multivariate.json
       - name: Upload synthetic benchmark
@@ -39,4 +41,10 @@ jobs:
         with:
           name: ppm-v2-multivariate-synthetic
           path: artifacts/ppm_v2_multivariate.json
+          if-no-files-found: error
+      - name: Upload collective aggregation Monte Carlo
+        uses: actions/upload-artifact@v4
+        with:
+          name: collective-aggregation-monte-carlo
+          path: artifacts/collective_aggregation_monte_carlo.json
           if-no-files-found: error
