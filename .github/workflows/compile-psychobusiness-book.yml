@@ -15,17 +15,16 @@ permissions:
 jobs:
   compile-book:
     runs-on: ubuntu-latest
+    container:
+      image: pandoc/latex:3.6
     timeout-minutes: 20
+    defaults:
+      run:
+        shell: sh
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
-      - name: Install document converters
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pandoc libreoffice-writer
       - name: Compile and validate manuscript
-        run: bash book/compile_psychobusiness.sh
+        run: sh book/compile_psychobusiness.sh
       - name: Upload compiled book
         uses: actions/upload-artifact@v4
         with:
