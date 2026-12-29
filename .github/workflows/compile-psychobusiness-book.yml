@@ -1,0 +1,35 @@
+name: Compile Psychobusiness book
+
+on:
+  push:
+    branches:
+      - book/psychobusiness-complete-edition-compile-2026-12-29
+  pull_request:
+    branches:
+      - research/psychobusiness-manuscript-expanded-30-chapters-2026-12-21
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile-book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+      - name: Install document converters
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc libreoffice-writer
+      - name: Compile and validate manuscript
+        run: bash book/compile_psychobusiness.sh
+      - name: Upload compiled book
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychobusiness-complete-book-2026-12-29
+          path: dist/psychobusiness/*
+          if-no-files-found: error
+          retention-days: 30
