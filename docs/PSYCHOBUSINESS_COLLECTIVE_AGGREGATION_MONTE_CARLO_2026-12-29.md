@@ -2,8 +2,8 @@
 
 **Date :** 29 décembre 2026  
 **Statut :** nouvelle implémentation synthétique ; tests locaux déterministes réussis ; aucune validation empirique.  
-**Branche :** \`research/collective-aggregation-monte-carlo-2026-12-29\`  
-**Base :** branche de la PR #6 (\`research/ppm-v2-multivariate-core\`).
+**Branche :** `research/collective-aggregation-monte-carlo-2026-12-29`  
+**Base :** branche de la PR #6 (`research/ppm-v2-multivariate-core`).
 
 ## 1. Question traitée
 
@@ -61,11 +61,11 @@ La moyenne collective est \(\bar Y_t=N^{-1}\sum_iY_{it}\).
 
 | Scénario | Mécanisme | Résultat à vérifier |
 |---|---|---|
-| \`idiosyncratic_only\` | Bruit individuel indépendant | La variance agrégée décroît comme \(1/N\). |
-| \`population_common_shock\` | Choc identique pour tous | Une borne de variance persiste quand \(N\) augmente. |
-| \`cluster_common_shocks\` | Choc partagé au sein de groupes | Le nombre de groupes, et non le seul nombre d'individus, gouverne la réduction du terme commun. |
-| \`heterogeneous_loadings\` | Réponses différentes à un facteur commun | La variance dépend du chargement moyen de la population. |
-| \`common_shock_variance_break\` | Hausse de la variance du facteur commun | La stabilité de l'agrégat se dégrade après rupture. |
+| `idiosyncratic_only` | Bruit individuel indépendant | La variance agrégée décroît comme \(1/N\). |
+| `population_common_shock` | Choc identique pour tous | Une borne de variance persiste quand \(N\) augmente. |
+| `cluster_common_shocks` | Choc partagé au sein de groupes | Le nombre de groupes, et non le seul nombre d'individus, gouverne la réduction du terme commun. |
+| `heterogeneous_loadings` | Réponses différentes à un facteur commun | La variance dépend du chargement moyen de la population. |
+| `common_shock_variance_break` | Hausse de la variance du facteur commun | La stabilité de l'agrégat se dégrade après rupture. |
 
 Le moteur conserve les résultats par graine. La grille est déterministe : les graines sont dérivées des indices de scénario, de taille de population et de réplication.
 
