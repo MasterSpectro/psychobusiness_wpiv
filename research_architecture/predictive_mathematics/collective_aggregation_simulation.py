@@ -180,3 +180,33 @@ def run_monte_carlo(*, seeds=30, individuals=(20, 100, 500), periods=500,
             "no causal, empirical or confirmatory claim is supported",
         ],
     }
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description="Run collective aggregation Monte Carlo stress tests")
+    parser.add_argument("--seeds", type=int, default=20)
+    parser.add_argument("--periods", type=int, default=300)
+    parser.add_argument("--individuals", default="20,100,500")
+    parser.add_argument("--groups", type=int, default=10)
+    parser.add_argument("--output", default="artifacts/collective_aggregation_monte_carlo.json")
+    args = parser.parse_args()
+    population_sizes = tuple(int(value) for value in args.individuals.split(","))
+    report = run_monte_carlo(
+        seeds=args.seeds,
+        individuals=population_sizes,
+        periods=args.periods,
+        groups=args.groups,
+    )
+    output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    print(json.dumps({
+        "status": report["status"],
+        "scenarios": report["n_scenarios"],
+        "cells": report["n_cells"],
+        "seeds_per_cell": report["seeds_per_cell"],
+        "output": str(output_path),
+    }))
