@@ -1,13 +1,13 @@
 name: PPM V2 multivariate falsification
 on:
   push:
-    branches: ["research/ppm-v2-multivariate-core"]
+    branches: ["research/ppm-v2-multivariate-core", "research/collective-aggregation-monte-carlo-2026-12-29"]
     paths:
       - "research_architecture/predictive_mathematics/**"
       - ".github/workflows/ppm-v2-multivariate.yml"
       - "docs/PPM_V2_MULTIVARIATE_PROGRAMME.md"
   pull_request:
-    branches: ["research/ppm-alternative-hypotheses-v1"]
+    branches: ["research/ppm-alternative-hypotheses-v1", "research/ppm-v2-multivariate-core"]
     paths:
       - "research_architecture/predictive_mathematics/**"
       - ".github/workflows/ppm-v2-multivariate.yml"
@@ -30,6 +30,8 @@ jobs:
         run: python -m unittest research_architecture.predictive_mathematics.tests.test_cross_sectional_engine -v
       - name: Run local survey data audit tests
         run: python -m unittest research_architecture.predictive_mathematics.tests.test_survey_data_audit -v
+      - name: Run collective aggregation Monte Carlo tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_collective_aggregation_simulation -v
       - name: Run PPM V2 DGP falsification suite
         run: python research_architecture/predictive_mathematics/multivariate_engine.py --n 180 --seeds 20 --step 20 --output artifacts/ppm_v2_multivariate.json
       - name: Upload synthetic benchmark
