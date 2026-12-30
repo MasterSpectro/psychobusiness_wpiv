@@ -17,7 +17,7 @@ grep -Eq '^#{1,2} Bibliographie générale([[:space:]]|$)' "$SOURCE" || {
   echo "Bibliography heading missing" >&2
   exit 1
 }
-if grep -Ein '\\b(TODO|TBD|PLACEHOLDER|À COMPLÉTER|INSÉRER ICI)\\b' "$SOURCE"; then
+if grep -Ein 'TODO|TBD|PLACEHOLDER|À COMPLÉTER|INSÉRER ICI' "$SOURCE"; then
   echo "Placeholder marker found" >&2
   exit 1
 fi
