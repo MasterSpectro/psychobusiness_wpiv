@@ -3,7 +3,7 @@
 **Date:** 2026-12-30  
 **Status:** architecture baseline; implementation not yet certified  
 **Repository:** `MasterSpectro/psychobusiness_wpiv`  
-**Work branch:** `engine/psychobusiness-engine-v0.1-2026-12-30`
+**Work branch:** `engine/psychobusiness-engine-v0.1-integration-2026-12-30`
 
 ## 1. Mission and separation of concerns
 
