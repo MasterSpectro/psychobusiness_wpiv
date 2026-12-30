@@ -17,7 +17,7 @@ def write_panel(path: Path, n: int = 110):
             x = math.sin(t / 7) + t * 0.002
             mean = math.cos(t / 9) * 0.4
             sd = 0.8 + abs(math.sin(t / 13)) * 0.3
-            skew = mean * 0.2
+            skew = math.sin(t / 5) * 0.2 + math.cos(t / 11) * 0.05
             next_y = 0.35 * y + 0.65 * x + 0.2 * mean
             writer.writerow({"time": t, "x": x, "psych_mean": mean, "psych_sd": sd,
                              "psych_skew": skew, "target_current": y, "target_next": next_y})
