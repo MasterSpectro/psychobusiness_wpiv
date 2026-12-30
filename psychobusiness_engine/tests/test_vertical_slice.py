@@ -1,5 +1,6 @@
 import csv
 import math
+import random
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,12 +14,13 @@ def write_panel(path: Path, n: int = 110):
         writer = csv.DictWriter(stream, fieldnames=fields)
         writer.writeheader()
         y = 0.0
+        rng = random.Random(20261230)
         for t in range(n):
-            x = math.sin(t / 7) + t * 0.002
-            mean = math.cos(t / 9) * 0.4
-            sd = 0.8 + abs(math.sin(t / 13)) * 0.3
-            skew = math.sin(t / 5) * 0.2 + math.cos(t / 11) * 0.05
-            next_y = 0.35 * y + 0.65 * x + 0.2 * mean
+            x = rng.gauss(0, 1)
+            mean = rng.gauss(0, 0.4)
+            sd = 0.4 + abs(rng.gauss(0, 0.3))
+            skew = rng.gauss(0, 0.5)
+            next_y = 0.35 * y + 0.65 * x + 0.2 * mean + rng.gauss(0, 0.3)
             writer.writerow({"time": t, "x": x, "psych_mean": mean, "psych_sd": sd,
                              "psych_skew": skew, "target_current": y, "target_next": next_y})
             y = next_y
