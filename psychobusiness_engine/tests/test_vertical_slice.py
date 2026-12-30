@@ -41,7 +41,7 @@ class VerticalSliceTests(unittest.TestCase):
     def test_rejects_missing_columns(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "bad.csv"
-            path.write_text("time,x\\n0,1\\n", encoding="utf-8")
+            path.write_text("time,x\n0,1\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Missing required columns"):
                 load_panel(path)
 
@@ -51,7 +51,7 @@ class VerticalSliceTests(unittest.TestCase):
             write_panel(path)
             content = path.read_text(encoding="utf-8").splitlines()
             content[2] = content[1]
-            path.write_text("\\n".join(content) + "\\n", encoding="utf-8")
+            path.write_text("\n".join(content) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "strictly increasing"):
                 load_panel(path)
 
@@ -59,7 +59,7 @@ class VerticalSliceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "panel.csv"
             write_panel(path)
-            content = path.read_text(encoding="utf-8").replace("0.0,0.0,0.8", "nan,0.0,0.8", 1)
+            content = path.read_text(encoding="utf-8").replace(",0.4,0.8,", ",nan,0.8,", 1)
             path.write_text(content, encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Non-finite"):
                 load_panel(path)
