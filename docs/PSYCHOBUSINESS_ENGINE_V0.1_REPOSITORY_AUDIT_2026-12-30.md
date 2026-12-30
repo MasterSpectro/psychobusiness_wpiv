@@ -94,3 +94,19 @@ Acceptance tests for this slice:
 ## 7. Scope of this audit
 
 Inspected source files and directory listings on the named research branch, plus the Engine specification and autonomous execution plan on the integration branch. This was not a complete review of every repository file, dependency, workflow, branch or dataset. No local code execution was performed in this audit. The findings above must not be presented as a complete security audit, scientific validation or release certification.
+
+
+## 8. Engine V0.1 vertical-slice implementation and CI update
+
+After the source audit, a first orchestration slice was added under `psychobusiness_engine/`:
+
+- CSV loader with strict schema, numeric, finite-value, non-negative dispersion and chronological-key checks;
+- transparent derivation of three declared lag/dispersion features;
+- adapter to the existing naive persistence/M0–M3 forecast engine;
+- common-forecast-sample assertion and dataset SHA-256 provenance;
+- JSON and Markdown run reports;
+- CLI instructions, input/run contract and a dedicated scoped GitHub Actions workflow.
+
+The first CI attempts exposed two test-fixture issues: a singular synthetic design matrix and then a non-finite-value fixture that did not actually insert a NaN after the fixture values changed. The singularity was addressed by using a non-collinear deterministic fixture; the NaN test was rewritten to edit the CSV field by header name. A prior run (#5, commit `3b392eae8fedd7d04d7d6976f45849a10b99635e`) completed successfully with **4/4 tests passed**. The subsequent run (#6, commit `3a67093f4c634c4da655fc0ee35ea0cbc049b8ae`) correctly caught the ineffective NaN fixture. The corrected test is committed as `e9bd82fde7e27edc70aeb7dff4551f42f8fb34d4`; its workflow run #7 was queued at the time of this update and is not yet certified.
+
+This is a narrow software prototype only. It does not constitute a complete Engine release, does not integrate PPM V2 yet, and does not validate Psychobusiness hypotheses on real data.
