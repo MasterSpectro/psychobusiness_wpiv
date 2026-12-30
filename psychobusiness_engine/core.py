@@ -136,7 +136,7 @@ def run_forecast(path: str | Path, output_dir: str | Path, *, min_train: int = 8
     }
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
-    (destination / "run_report.json").write_text(json.dumps(run, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    (destination / "run_report.json").write_text(json.dumps(run, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     lines = [
         "# Psychobusiness Engine — run report", "",
         f"- Engine version: {ENGINE_VERSION}", f"- Evidence status: {evidence_status}",
@@ -147,5 +147,5 @@ def run_forecast(path: str | Path, output_dir: str | Path, *, min_train: int = 8
     for model in results:
         lines.append(f"| {model['model']} | {model['mae']:.6f} | {model['rmse']:.6f} | {model['n_forecasts']} |")
     lines += ["", "## Limitations", ""] + [f"- {item}" for item in run["limitations"]]
-    (destination / "run_report.md").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    (destination / "run_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return run
