@@ -61,8 +61,15 @@ class VerticalSliceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "panel.csv"
             write_panel(path)
-            content = path.read_text(encoding="utf-8").replace(",0.4,0.8,", ",nan,0.8,", 1)
-            path.write_text(content, encoding="utf-8")
+            with path.open("r", newline="", encoding="utf-8") as stream:
+                reader = csv.DictReader(stream)
+                fieldnames = reader.fieldnames
+                records = list(reader)
+            records[0]["psych_mean"] = "nan"
+            with path.open("w", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, fieldnames=fieldnames)
+                writer.writeheader()
+                writer.writerows(records)
             with self.assertRaisesRegex(ValueError, "Non-finite"):
                 load_panel(path)
 
