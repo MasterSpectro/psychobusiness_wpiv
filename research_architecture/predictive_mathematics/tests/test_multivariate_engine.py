@@ -8,7 +8,7 @@ sys.path.insert(0, str(HERE.parents[1]))
 
 from multivariate_engine import (
     BASE_FEATURES, evaluate_multivariate, generate_multivariate_panel,
-    run_dgp_suite,
+    run_dgp_suite, _linear_drift_forecast,
 )
 
 
@@ -31,6 +31,11 @@ class MultivariateEngineTests(unittest.TestCase):
         self.assertNotIn("normalized_joint_rmse", one["models"]["M1_MACRO_PLUS_PSYCH_VECTOR"])
         self.assertIn("outcome_financial", both["models"]["M1_MACRO_PLUS_PSYCH_VECTOR"])
         self.assertEqual(both["predictor_dimension"], "multivariate_vector_and_single_feature_ablations")
+
+    def test_linear_drift_uses_training_only_linear_trend(self):
+        rows = generate_multivariate_panel(n=90, seed=32, scenario="null")
+        linear_rows = [replace(row, outcome_economic=2.0 * row.time + 3.0) for row in rows[:40]]
+        self.assertAlmostEqual(_linear_drift_forecast(linear_rows, "outcome_economic", 40), 83.0)
 
     def test_naive_baselines_share_all_forecast_origins(self):
         rows = generate_multivariate_panel(n=100, seed=31, scenario="shared_signal")
