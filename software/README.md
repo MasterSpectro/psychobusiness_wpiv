@@ -27,7 +27,13 @@ Ouvrir `psychobusiness_research_studio.html` dans un navigateur moderne. Aucune 
 - Histogramme pondéré.
 - Diagnostics de valeurs manquantes et de poids non valides.
 - Export de résultats agrégés en JSON et CSV.
-- Tests intégrés de cinq propriétés de calcul.
+- Tests intégrés de propriétés numériques générales et de contrôles synthétiques CES.
+
+## Module CES-01 à CES-08 (prototype expérimental)
+
+Le module CES dédié calcule, à partir d'un fichier importé localement, la moyenne et médiane pondérées de C6120, les quantiles 10/90 et leur écart, le solde qualitatif et la part inchangée de C6110, les diagnostics de valeurs invalides/manquantes, l'effectif efficace et des résumés descriptifs par groupe. Les colonnes et les trois modalités qualitatives doivent être confirmées par l'utilisateur dans le dictionnaire officiel de la vague. Le calcul est bloqué si les colonnes ou modalités requises ne sont pas sélectionnées.
+
+Le module n'identifie pas automatiquement le poids correct, les filtres d'éligibilité, les strates, PSU ou poids de réplication. Le dénominateur des diagnostics est le nombre de lignes importées ; il peut différer de la population éligible. Le calcul des indicateurs qualitatifs exclut les modalités inconnues et les signale. Il n'effectue aucune inférence conforme au plan de sondage et ne valide ni la comparabilité inter-vagues ni la qualité empirique du construit. Les jeux synthétiques intégrés servent uniquement aux tests logiciels.
 
 ## Limites scientifiques explicites
 
@@ -50,3 +56,6 @@ Les fonctions suivantes ne seront ajoutées qu'après formalisation scientifique
 ## Statut
 
 Prototype logiciel de recherche. L'audit de syntaxe JavaScript et les tests internes sont des contrôles techniques ; ils ne constituent pas une validation scientifique ou une validation indépendante multi-navigateurs.
+
+
+Le module CES-01–CES-08 fournit également des diagnostics bruts et pondérés de valeurs manquantes / non reconnues (dénominateur limité aux lignes importées et aux poids positifs disponibles), ainsi que des contrastes descriptifs par paires pour CES-08. Ces sorties ne constituent ni des dénominateurs d'éligibilité certifiés ni une inférence de plan.

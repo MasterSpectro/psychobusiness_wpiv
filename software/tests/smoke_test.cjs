@@ -35,9 +35,12 @@ async function main() {
   assert.equal(getElementById("valueVar").value, "perception_economie");
   assert.equal(getElementById("groupVar").value, "groupe");
   assert.equal(getElementById("weightVar").value, "poids");
+  assert.equal(getElementById("cesNumeric").value, "C6120");
+  assert.equal(getElementById("cesQual").value, "C6110");
+  assert.equal(getElementById("cesWeight").value, "poids");
 
   getElementById("selfTest").handlers.click();
-  assert.match(getElementById("testStatus").innerHTML, /5 tests réussis/);
+  assert.match(getElementById("testStatus").innerHTML, /8 tests réussis/);
 
   getElementById("analyse").handlers.click();
   assert.match(getElementById("analysisStatus").textContent, /Calcul terminé/);
@@ -46,6 +49,16 @@ async function main() {
   assert.ok(getElementById("diagnostics").innerHTML.length > 100, "Les diagnostics doivent être rendus.");
   assert.equal(getElementById("exportJson").disabled, false);
   assert.equal(getElementById("exportCsv").disabled, false);
+
+  getElementById("cesRise").value = "1";
+  getElementById("cesSame").value = "3";
+  getElementById("cesFall").value = "5";
+  getElementById("cesGroup").value = "groupe";
+  getElementById("cesCalculate").handlers.click();
+  assert.match(getElementById("cesStatus").textContent, /Calcul terminé/);
+  assert.match(getElementById("cesResults").innerHTML, /CES-01/);
+  assert.match(getElementById("cesResults").innerHTML, /CES-08/);
+  assert.match(getElementById("cesResults").innerHTML, /Différence médianes/);
 
   // Test réel du parseur CSV : séparateur point-virgule, guillemets et décimale française.
   const csv = 'score;groupe;poids\n"1,5";A;2\n2;B;1\n3;A;1';
