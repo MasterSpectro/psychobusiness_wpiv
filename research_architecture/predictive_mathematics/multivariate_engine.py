@@ -377,10 +377,13 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS, availa
     persistence = {target: {"actual": [], "predicted": []} for target in targets}
     expanding_mean = {target: {"actual": [], "predicted": []} for target in targets}
     drift = {target: {"actual": [], "predicted": []} for target in targets}
+    forecast_records = []
     origins = []
     for origin in range(min_train, len(rows), step):
         train, test = rows[:origin], rows[origin]
         origins.append(test.time)
+        forecast_origin = str(rows[origin-1].time)
+        valid_time = str(test.time)
         for target in targets:
             actual_value = float(getattr(test, target))
             train_values = [float(getattr(row, target)) for row in train]
@@ -389,7 +392,18 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS, availa
             expanding_mean[target]["actual"].append(actual_value)
             expanding_mean[target]["predicted"].append(sum(train_values) / len(train_values))
             drift[target]["actual"].append(actual_value)
-            drift[target]["predicted"].append(_linear_drift_forecast(train, target, test.time))
+            drift_forecast = _linear_drift_forecast(train, target, test.time)
+            drift[target]["predicted"].append(drift_forecast)
+            for model_id, prediction in (
+                ("NAIVE_PERSISTENCE", train_values[-1]),
+                ("NAIVE_EXPANDING_MEAN", sum(train_values) / len(train_values)),
+                ("NAIVE_DRIFT_LINEAR_TREND", drift_forecast),
+            ):
+                forecast_records.append({
+                    "model_id": model_id, "target_id": target,
+                    "origin": forecast_origin, "valid_time": valid_time,
+                    "horizon": 1, "actual": actual_value, "predicted": prediction,
+                })
         for model in models:
             if model == "M1_MULTI_TASK_GROUP_LASSO":
                 features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
@@ -397,8 +411,14 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS, availa
                 fitted = _fit_multitask_group_lasso(train, features, targets, penalty_ratio)
                 forecasts = _predict_multitask(test, features, fitted)
                 for k, target in enumerate(targets):
-                    records[model][target]["actual"].append(float(getattr(test, target)))
+                    actual_value = float(getattr(test, target))
+                    records[model][target]["actual"].append(actual_value)
                     records[model][target]["predicted"].append(forecasts[k])
+                    forecast_records.append({
+                        "model_id": model, "target_id": target,
+                        "origin": forecast_origin, "valid_time": valid_time,
+                        "horizon": 1, "actual": actual_value, "predicted": forecasts[k],
+                    })
                 continue
             if model.startswith("SINGLE_"):
                 feature = next(f for f in PSYCH if model == "SINGLE_"+f.upper())
@@ -409,8 +429,14 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS, availa
                 penalty = _choose_penalty(train, features, target)
                 fitted = _fit_standardized(train, features, target, penalty)
                 forecast = _predict(test, features, fitted)
-                records[model][target]["actual"].append(float(getattr(test, target)))
+                actual_value = float(getattr(test, target))
+                records[model][target]["actual"].append(actual_value)
                 records[model][target]["predicted"].append(forecast)
+                forecast_records.append({
+                    "model_id": model, "target_id": target,
+                    "origin": forecast_origin, "valid_time": valid_time,
+                    "horizon": 1, "actual": actual_value, "predicted": forecast,
+                })
     output = {}
     for target in targets:
         output["NAIVE_PERSISTENCE"] = output.get("NAIVE_PERSISTENCE", {})
@@ -439,6 +465,7 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS, availa
         "outcome_dimension": "one_or_multiple_outcomes_scored_separately",
         "min_train": min_train, "step": step, "origins": origins,
         "models": output,
+        "forecast_records": forecast_records,
         "selection_rule": "ridge penalties selected per target within each training window; multi-task group-lasso ratio selected on joint normalized loss in chronological inner validation; all naive baselines use only the current expanding training window",
         "naive_baselines": ["NAIVE_PERSISTENCE: last observed target", "NAIVE_EXPANDING_MEAN: mean of observed training target", "NAIVE_DRIFT_LINEAR_TREND: training-only linear trend extrapolated to the next timestamp"],
         "joint_loss": "equal-weight mean of target RMSE divided by target SD estimated on initial training block",

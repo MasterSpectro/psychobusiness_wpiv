@@ -1,0 +1,30 @@
+name: Psychobusiness paired forecast comparison
+on:
+  pull_request:
+    paths:
+      - "research_architecture/predictive_mathematics/forecast_comparison.py"
+      - "research_architecture/predictive_mathematics/multivariate_engine.py"
+      - "research_architecture/predictive_mathematics/tests/test_forecast_comparison.py"
+      - "docs/PSYCHOBUSINESS_PAIRED_FORECAST_COMPARISON_V1.md"
+      - ".github/workflows/psychobusiness-paired-forecast-comparison.yml"
+  push:
+    branches:
+      - "research/paired-forecast-comparison-v1-2027-01-01"
+    paths:
+      - "research_architecture/predictive_mathematics/forecast_comparison.py"
+      - "research_architecture/predictive_mathematics/tests/test_forecast_comparison.py"
+      - "docs/PSYCHOBUSINESS_PAIRED_FORECAST_COMPARISON_V1.md"
+      - ".github/workflows/psychobusiness-paired-forecast-comparison.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired-comparison:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run paired forecast comparison contract tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_forecast_comparison -v
