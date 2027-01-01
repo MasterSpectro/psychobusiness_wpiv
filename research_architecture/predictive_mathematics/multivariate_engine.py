@@ -466,7 +466,7 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS, availa
         "min_train": min_train, "step": step, "origins": origins,
         "models": output,
         "forecast_records": forecast_records,
-        "selection_rule: "ridge penalties selected per target within each training window; multi-task group-lasso ratio selected on joint normalized loss in chronological inner validation; all naive baselines use only the current expanding training window",
+        "selection_rule": "ridge penalties selected per target within each training window; multi-task group-lasso ratio selected on joint normalized loss in chronological inner validation; all naive baselines use only the current expanding training window",
         "naive_baselines": ["NAIVE_PERSISTENCE: last observed target", "NAIVE_EXPANDING_MEAN: mean of observed training target", "NAIVE_DRIFT_LINEAR_TREND: training-only linear trend extrapolated to the next timestamp"],
         "joint_loss": "equal-weight mean of target RMSE divided by target SD estimated on initial training block",
         "limitations": [
