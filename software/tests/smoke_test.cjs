@@ -53,10 +53,12 @@ async function main() {
   getElementById("cesRise").value = "1";
   getElementById("cesSame").value = "3";
   getElementById("cesFall").value = "5";
+  getElementById("cesGroup").value = "groupe";
   getElementById("cesCalculate").handlers.click();
   assert.match(getElementById("cesStatus").textContent, /Calcul terminé/);
   assert.match(getElementById("cesResults").innerHTML, /CES-01/);
   assert.match(getElementById("cesResults").innerHTML, /CES-08/);
+  assert.match(getElementById("cesResults").innerHTML, /Différence médianes/);
 
   // Test réel du parseur CSV : séparateur point-virgule, guillemets et décimale française.
   const csv = 'score;groupe;poids\n"1,5";A;2\n2;B;1\n3;A;1';
