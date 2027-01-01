@@ -32,6 +32,19 @@ class MultivariateEngineTests(unittest.TestCase):
         self.assertIn("outcome_financial", both["models"]["M1_MACRO_PLUS_PSYCH_VECTOR"])
         self.assertEqual(both["predictor_dimension"], "multivariate_vector_and_single_feature_ablations")
 
+    def test_naive_baselines_share_all_forecast_origins(self):
+        rows = generate_multivariate_panel(n=100, seed=31, scenario="shared_signal")
+        result = evaluate_multivariate(rows, min_train=30, step=5)
+        expected_n = len(result["origins"])
+        for name in ("NAIVE_PERSISTENCE", "NAIVE_EXPANDING_MEAN", "NAIVE_DRIFT_LINEAR_TREND"):
+            self.assertIn(name, result["models"])
+            for target in ("outcome_economic", "outcome_financial"):
+                self.assertEqual(result["models"][name][target]["n"], expected_n)
+                self.assertGreaterEqual(result["models"][name][target]["mae"], 0.0)
+                self.assertGreaterEqual(result["models"][name][target]["rmse"], 0.0)
+        self.assertIn("NAIVE_EXPANDING_MEAN", result["naive_baselines"][1])
+        self.assertIn("NAIVE_DRIFT_LINEAR_TREND", result["naive_baselines"][2])
+
     def test_single_feature_ablation_and_macro_baseline_are_present(self):
         rows = generate_multivariate_panel(n=100, seed=5, scenario="suppressor")
         result = evaluate_multivariate(rows, min_train=30, step=5)
