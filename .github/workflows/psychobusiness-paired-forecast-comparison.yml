@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - "research_architecture/predictive_mathematics/forecast_comparison.py"
+      - "research_architecture/predictive_mathematics/multivariate_engine.py"
       - "research_architecture/predictive_mathematics/tests/test_forecast_comparison.py"
       - "docs/PSYCHOBUSINESS_PAIRED_FORECAST_COMPARISON_V1.md"
       - ".github/workflows/psychobusiness-paired-forecast-comparison.yml"
