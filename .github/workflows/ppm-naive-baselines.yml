@@ -1,0 +1,34 @@
+name: PPM V2 naive baseline regression tests
+on:
+  push:
+    branches:
+      - "research/ppm-naive-baselines-v1-2027-01-01"
+    paths:
+      - "research_architecture/predictive_mathematics/**"
+      - ".github/workflows/ppm-naive-baselines.yml"
+      - "docs/PPM_NAIVE_BASELINES_AUDIT_V1.md"
+  pull_request:
+    branches:
+      - "research/ppm-v2-multivariate-core"
+    paths:
+      - "research_architecture/predictive_mathematics/**"
+      - ".github/workflows/ppm-naive-baselines.yml"
+      - "docs/PPM_NAIVE_BASELINES_AUDIT_V1.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  naive-baseline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run PPM V2 unit tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_multivariate_engine -v
+      - name: Run weighted cross-sectional holdout tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_cross_sectional_engine -v
+      - name: Run local survey data audit tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_survey_data_audit -v

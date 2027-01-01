@@ -271,6 +271,19 @@ def _metrics(actual, predicted):
             "rmse": sqrt(sum(e*e for e in errors)/len(errors))}
 
 
+def _linear_drift_forecast(train_rows, target, forecast_time):
+    """Extrapolate the OLS linear trend in the target using training rows only."""
+    times = [float(row.time) for row in train_rows]
+    values = [float(getattr(row, target)) for row in train_rows]
+    mean_time = sum(times) / len(times)
+    mean_value = sum(values) / len(values)
+    denominator = sum((time - mean_time) ** 2 for time in times)
+    slope = (sum((time - mean_time) * (value - mean_value)
+                for time, value in zip(times, values)) / denominator
+             if denominator > 0 else 0.0)
+    return values[-1] + slope * (float(forecast_time) - times[-1])
+
+
 def _aggregate(target_metrics, train_rows):
     # Predeclared equal-weight average of target-specific RMSE normalized by
     # each target's training SD; avoids post-hoc unit/weight selection.
@@ -316,13 +329,21 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
     records = {name: {target: {"actual": [], "predicted": []} for target in targets}
                for name in models}
     persistence = {target: {"actual": [], "predicted": []} for target in targets}
+    expanding_mean = {target: {"actual": [], "predicted": []} for target in targets}
+    drift = {target: {"actual": [], "predicted": []} for target in targets}
     origins = []
     for origin in range(min_train, len(rows), step):
         train, test = rows[:origin], rows[origin]
         origins.append(test.time)
         for target in targets:
-            persistence[target]["actual"].append(float(getattr(test, target)))
-            persistence[target]["predicted"].append(float(getattr(train[-1], target)))
+            actual_value = float(getattr(test, target))
+            train_values = [float(getattr(row, target)) for row in train]
+            persistence[target]["actual"].append(actual_value)
+            persistence[target]["predicted"].append(train_values[-1])
+            expanding_mean[target]["actual"].append(actual_value)
+            expanding_mean[target]["predicted"].append(sum(train_values) / len(train_values))
+            drift[target]["actual"].append(actual_value)
+            drift[target]["predicted"].append(_linear_drift_forecast(train, target, test.time))
         for model in models:
             if model == "M1_MULTI_TASK_GROUP_LASSO":
                 features = BASE_FEATURES["M1_MACRO_PLUS_PSYCH_VECTOR"]
@@ -349,6 +370,8 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
         output["NAIVE_PERSISTENCE"] = output.get("NAIVE_PERSISTENCE", {})
         output["NAIVE_PERSISTENCE"][target] = _metrics(
             persistence[target]["actual"], persistence[target]["predicted"])
+    output["NAIVE_EXPANDING_MEAN"] = {target: _metrics(expanding_mean[target]["actual"], expanding_mean[target]["predicted"]) for target in targets}
+    output["NAIVE_DRIFT_LINEAR_TREND"] = {target: _metrics(drift[target]["actual"], drift[target]["predicted"]) for target in targets}
     for model, by_target in records.items():
         output[model] = {}
         for target in targets:
@@ -367,7 +390,8 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
         "outcome_dimension": "one_or_multiple_outcomes_scored_separately",
         "min_train": min_train, "step": step, "origins": origins,
         "models": output,
-        "selection_rule": "ridge penalties selected per target within each training window; multi-task group-lasso ratio selected on joint normalized loss in chronological inner validation",
+        "selection_rule": "ridge penalties selected per target within each training window; multi-task group-lasso ratio selected on joint normalized loss in chronological inner validation; all naive baselines use only the current expanding training window",
+        "naive_baselines": ["NAIVE_PERSISTENCE: last observed target", "NAIVE_EXPANDING_MEAN: mean of observed training target", "NAIVE_DRIFT_LINEAR_TREND: training-only linear trend extrapolated to the next timestamp"],
         "joint_loss": "equal-weight mean of target RMSE divided by target SD estimated on initial training block",
         "limitations": [
             "no survey weights, strata, PSUs or replicate weights are inferred",
