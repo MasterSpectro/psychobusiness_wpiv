@@ -1,0 +1,502 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MasterSpectro/psychobusiness_wpiv/blob/main/schemas/psychobusiness-indicator-contract.schema.json",
+  "title": "Psychobusiness indicator contract",
+  "description": "Machine-readable contract for aggregate indicators. A valid contract documents requirements; it does not certify data rights, empirical validity, or predictive performance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "indicator_id",
+    "name",
+    "construct",
+    "source",
+    "population",
+    "time",
+    "inputs",
+    "estimator",
+    "missing_data",
+    "survey_design",
+    "outputs",
+    "availability_at_forecast_origin",
+    "governance",
+    "maturity",
+    "evidence"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "indicator_id": {
+      "enum": [
+        "CES-01",
+        "CES-02",
+        "CES-03",
+        "CES-04",
+        "CES-05",
+        "CES-06",
+        "CES-07",
+        "CES-08"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "construct": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "definition",
+        "interpretation",
+        "not_interpretable_as"
+      ],
+      "properties": {
+        "definition": {
+          "type": "string",
+          "minLength": 10
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 10
+        },
+        "not_interpretable_as": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "dataset",
+        "release_or_version",
+        "documentation_uri",
+        "access_class",
+        "rights_review"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "string"
+        },
+        "release_or_version": {
+          "type": "string"
+        },
+        "documentation_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "access_class": {
+          "enum": [
+            "public_aggregate",
+            "public_microdata",
+            "restricted_microdata",
+            "licensed",
+            "synthetic"
+          ]
+        },
+        "rights_review": {
+          "enum": [
+            "not_reviewed",
+            "research_only",
+            "commercial_permitted",
+            "commercial_prohibited",
+            "permission_required"
+          ]
+        },
+        "citation_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "population": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "target_population",
+        "geography"
+      ],
+      "properties": {
+        "unit": {
+          "enum": [
+            "respondent",
+            "household",
+            "group",
+            "country_aggregate"
+          ]
+        },
+        "target_population": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        },
+        "subgroup_definition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "time": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_period",
+        "frequency",
+        "fieldwork_date_field",
+        "release_date_field"
+      ],
+      "properties": {
+        "reference_period": {
+          "type": "string"
+        },
+        "frequency": {
+          "enum": [
+            "monthly",
+            "quarterly",
+            "annual",
+            "irregular"
+          ]
+        },
+        "fieldwork_date_field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "release_date_field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "variable",
+          "role",
+          "unit",
+          "valid_domain",
+          "missing_codes",
+          "availability"
+        ],
+        "properties": {
+          "variable": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "outcome",
+              "classification",
+              "weight",
+              "group",
+              "covariate"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "valid_domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "missing_codes": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "number",
+                "integer"
+              ]
+            }
+          },
+          "availability": {
+            "enum": [
+              "verified_for_release",
+              "candidate_unverified",
+              "not_available"
+            ]
+          }
+        }
+      }
+    },
+    "estimator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "formula",
+        "weight_variable",
+        "denominator",
+        "quantile_method",
+        "variance_method"
+      ],
+      "properties": {
+        "formula": {
+          "type": "string"
+        },
+        "weight_variable": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "denominator": {
+          "type": "string"
+        },
+        "quantile_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "variance_method": {
+          "enum": [
+            "not_estimated",
+            "iid_descriptive_only",
+            "linearization",
+            "replicate_weights",
+            "provider_published",
+            "other_documented"
+          ]
+        },
+        "implementation_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "missing_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy",
+        "invalid_response_reporting",
+        "imputation"
+      ],
+      "properties": {
+        "policy": {
+          "enum": [
+            "exclude_with_report",
+            "retain_as_category",
+            "provider_defined",
+            "block_until_verified"
+          ]
+        },
+        "invalid_response_reporting": {
+          "type": "boolean"
+        },
+        "imputation": {
+          "enum": [
+            "none",
+            "provider_defined_only",
+            "documented_model_based"
+          ]
+        }
+      }
+    },
+    "survey_design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "weights",
+        "strata",
+        "psu",
+        "replicate_weights",
+        "design_inference_status"
+      ],
+      "properties": {
+        "weights": {
+          "enum": [
+            "verified",
+            "not_applicable_aggregate",
+            "missing",
+            "unverified"
+          ]
+        },
+        "strata": {
+          "enum": [
+            "verified",
+            "not_applicable_aggregate",
+            "missing",
+            "unverified"
+          ]
+        },
+        "psu": {
+          "enum": [
+            "verified",
+            "not_applicable_aggregate",
+            "missing",
+            "unverified"
+          ]
+        },
+        "replicate_weights": {
+          "enum": [
+            "verified",
+            "not_applicable_aggregate",
+            "missing",
+            "unverified"
+          ]
+        },
+        "design_inference_status": {
+          "enum": [
+            "design_based_supported",
+            "descriptive_only",
+            "blocked_pending_design_metadata"
+          ]
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "estimate",
+          "weighted_share",
+          "weighted_quantile",
+          "weighted_mean",
+          "iqr",
+          "effective_sample_size",
+          "missingness_rate",
+          "group_contrast"
+        ]
+      }
+    },
+    "availability_at_forecast_origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "timestamp_field",
+        "release_lag_policy",
+        "leakage_test_required"
+      ],
+      "properties": {
+        "timestamp_field": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "release_lag_policy": {
+          "type": "string"
+        },
+        "leakage_test_required": {
+          "const": true
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "microdata_in_repository",
+        "individual_identifiers_in_repository",
+        "commercial_use_status",
+        "aggregate_disclosure_review"
+      ],
+      "properties": {
+        "microdata_in_repository": {
+          "const": false
+        },
+        "individual_identifiers_in_repository": {
+          "const": false
+        },
+        "commercial_use_status": {
+          "enum": [
+            "not_assessed",
+            "research_only",
+            "prohibited",
+            "permitted_after_review"
+          ]
+        },
+        "aggregate_disclosure_review": {
+          "enum": [
+            "not_required_by_policy",
+            "pending",
+            "passed",
+            "failed"
+          ]
+        }
+      }
+    },
+    "maturity": {
+      "enum": [
+        "M0",
+        "M1",
+        "M2",
+        "M3",
+        "M4"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "tests",
+        "empirical_validation",
+        "external_replication"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "specification_only",
+            "synthetic_tested",
+            "exploratory_empirical",
+            "confirmatory_empirical"
+          ]
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "empirical_validation": {
+          "enum": [
+            "none",
+            "pending",
+            "completed"
+          ]
+        },
+        "external_replication": {
+          "enum": [
+            "none",
+            "pending",
+            "completed"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
