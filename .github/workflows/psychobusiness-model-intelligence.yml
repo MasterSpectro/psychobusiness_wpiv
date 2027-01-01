@@ -1,0 +1,33 @@
+name: Psychobusiness model intelligence diagnostics
+on:
+  pull_request:
+    paths:
+      - "research_architecture/predictive_mathematics/forecast_comparison.py"
+      - "research_architecture/predictive_mathematics/model_intelligence.py"
+      - "research_architecture/predictive_mathematics/tests/test_model_intelligence.py"
+      - "docs/PSYCHOBUSINESS_MODEL_INTELLIGENCE_V1.md"
+      - ".github/workflows/psychobusiness-model-intelligence.yml"
+  push:
+    branches:
+      - "research/model-intelligence-diagnostics-v1-2027-01-01"
+    paths:
+      - "research_architecture/predictive_mathematics/forecast_comparison.py"
+      - "research_architecture/predictive_mathematics/model_intelligence.py"
+      - "research_architecture/predictive_mathematics/tests/test_model_intelligence.py"
+      - "docs/PSYCHOBUSINESS_MODEL_INTELLIGENCE_V1.md"
+      - ".github/workflows/psychobusiness-model-intelligence.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  model-intelligence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run model intelligence contract tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_model_intelligence -v
+      - name: Run paired comparison contract tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_forecast_comparison -v
