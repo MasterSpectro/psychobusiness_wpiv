@@ -2,6 +2,9 @@ import math
 import unittest
 
 from research_architecture.predictive_mathematics.forecast_comparison import compare_forecasts
+from research_architecture.predictive_mathematics.multivariate_engine import (
+    evaluate_multivariate, generate_multivariate_panel,
+)
 
 
 def fixture():
@@ -91,6 +94,18 @@ class PairedForecastComparisonTests(unittest.TestCase):
         self.assertEqual(len(result["cells"]), 2)
         self.assertEqual({(c["target_id"], c["horizon"]) for c in result["cells"]},
                          {("consumer_confidence", 1), ("household_spending", 3)})
+
+    def test_ppm_v2_engine_emits_records_consumable_by_comparator(self):
+        panel = generate_multivariate_panel(n=90, seed=71, scenario="shared_signal")
+        engine_result = evaluate_multivariate(panel, min_train=30, step=10)
+        comparison = compare_forecasts(
+            engine_result["forecast_records"], baseline_model="NAIVE_PERSISTENCE"
+        )
+        self.assertEqual(len(comparison["cells"]), 2)
+        for cell in comparison["cells"]:
+            self.assertEqual(cell["n_common_origins"], len(engine_result["origins"]))
+            self.assertIn("M1_MACRO_PLUS_PSYCH_VECTOR", cell["scores"])
+            self.assertIn("NAIVE_DRIFT_LINEAR_TREND", cell["scores"])
 
     def test_zero_baseline_error_has_no_relative_improvement(self):
         rows = fixture()
