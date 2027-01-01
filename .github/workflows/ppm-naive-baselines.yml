@@ -3,13 +3,16 @@ on:
   push:
     branches:
       - "research/ppm-naive-baselines-v1-2027-01-01"
+      - "research/ppm-temporal-availability-gate-v1-2027-01-01"
     paths:
       - "research_architecture/predictive_mathematics/**"
       - ".github/workflows/ppm-naive-baselines.yml"
       - "docs/PPM_NAIVE_BASELINES_AUDIT_V1.md"
+      - "docs/PPM_TEMPORAL_AVAILABILITY_GATE_V1.md"
   pull_request:
     branches:
       - "research/ppm-v2-multivariate-core"
+      - "research/ppm-naive-baselines-v1-2027-01-01"
     paths:
       - "research_architecture/predictive_mathematics/**"
       - ".github/workflows/ppm-naive-baselines.yml"

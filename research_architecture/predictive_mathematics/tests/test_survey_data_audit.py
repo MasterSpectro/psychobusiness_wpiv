@@ -22,9 +22,9 @@ class SurveyDataAuditTests(unittest.TestCase):
 
     def test_metadata_only_audit_and_target_leakage_guard(self):
         rows = [
-            {"id":"a1","psu":"p1","stratum":"urban","weight":"1.2","date":"2024-11-14","x":"2","y":"1","component":"1"},
-            {"id":"a2","psu":"p1","stratum":"urban","weight":"0.8","date":"2024-11-15","x":"3","y":"0","component":"0"},
-            {"id":"b1","psu":"p2","stratum":"rural","weight":"1.5","date":"2024-11-16","x":"4","y":"2","component":"2"},
+            {"id":"RESPONDENT_PRIVATE_001","psu":"p1","stratum":"urban","weight":"1.2","date":"2024-11-14","x":"2","y":"1","component":"1"},
+            {"id":"RESPONDENT_PRIVATE_002","psu":"p1","stratum":"urban","weight":"0.8","date":"2024-11-15","x":"3","y":"0","component":"0"},
+            {"id":"RESPONDENT_PRIVATE_003","psu":"p2","stratum":"rural","weight":"1.5","date":"2024-11-16","x":"4","y":"2","component":"2"},
         ]
         path = self._file(rows)
         result = audit_survey_csv(
@@ -35,7 +35,9 @@ class SurveyDataAuditTests(unittest.TestCase):
         self.assertEqual(result["n_rows"], 3)
         self.assertEqual(result["n_groups"], 2)
         self.assertEqual(result["complete_case_rows_for_declared_model"], 3)
-        self.assertNotIn("a1", str(result))
+        self.assertNotIn("RESPONDENT_PRIVATE_001", str(result))
+        self.assertNotIn("RESPONDENT_PRIVATE_002", str(result))
+        self.assertNotIn("RESPONDENT_PRIVATE_003", str(result))
         with self.assertRaises(ValueError):
             audit_survey_csv(
                 path, dataset_id="test", target_fields=("y",),

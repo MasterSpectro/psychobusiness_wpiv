@@ -315,10 +315,56 @@ def _validate_panel(rows, targets):
                 raise ValueError(f"non-finite or missing value in required field: {name}")
 
 
-def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
+def _audit_feature_availability(rows, availability_by_feature, *, min_train, step):
+    """Verify each forecast-row predictor was available by the prior origin time.
+
+    availability_by_feature maps each predictor name to a sequence aligned with
+    rows. Values are numeric timestamps in the same time scale as PanelRow.time.
+    """
+    required = sorted(set(name for block in BASE_FEATURES.values() for name in block))
+    missing = [name for name in required if name not in availability_by_feature]
+    if missing:
+        raise ValueError("availability timestamps missing for predictors: " + ", ".join(missing))
+    bad = []
+    checked = 0
+    for index in range(min_train, len(rows), step):
+        origin_time = float(rows[index-1].time)
+        for feature in required:
+            timestamps = availability_by_feature[feature]
+            if len(timestamps) != len(rows):
+                raise ValueError(f"availability sequence length mismatch for {feature}")
+            raw = timestamps[index]
+            if raw is None:
+                bad.append({"row_index": index, "feature": feature, "reason": "missing_availability"})
+                continue
+            try:
+                available_at = float(raw)
+            except (TypeError, ValueError):
+                bad.append({"row_index": index, "feature": feature, "reason": "invalid_availability"})
+                continue
+            if not isfinite(available_at):
+                bad.append({"row_index": index, "feature": feature, "reason": "nonfinite_availability"})
+                continue
+            checked += 1
+            if available_at > origin_time:
+                bad.append({"row_index": index, "feature": feature,
+                            "available_at": available_at, "origin_time": origin_time,
+                            "reason": "available_after_forecast_origin"})
+    return {"status": "passed" if not bad else "failed",
+            "rule": "predictor availability timestamp must be <= previous training row timestamp",
+            "n_forecast_origins": len(range(min_train, len(rows), step)),
+            "n_predictor_origin_checks": checked,
+            "n_violations": len(bad), "violations": bad[:100],
+            "truncated_violations": len(bad) > 100}
+
+
+def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS, availability_by_feature=None):
     if len(rows) <= min_train or min_train < 20 or step < 1:
         raise ValueError("need > min_train rows; min_train >= 20 and step >= 1")
     _validate_panel(rows, targets)
+    availability_audit = (_audit_feature_availability(rows, availability_by_feature, min_train=min_train, step=step) if availability_by_feature is not None else {"status": "unverified", "reason": "feature availability timestamps were not supplied; results are conditional on predictors from the scored row"})
+    if availability_audit["status"] == "failed":
+        raise ValueError("temporal availability audit failed: " + str(availability_audit["n_violations"]) + " predictor values were unavailable at forecast origin")
     if tuple(targets) not in (("outcome_economic",), ("outcome_financial",), TARGETS):
         raise ValueError("targets must be one supported outcome or both outcomes")
     models = list(BASE_FEATURES) + ["M1_MULTI_TASK_GROUP_LASSO"]
@@ -384,7 +430,10 @@ def evaluate_multivariate(rows, *, min_train=50, step=1, targets=TARGETS):
                 {t: output[model][t] for t in targets}, rows[:min_train])
     return {
         "status": "completed_synthetic_or_user_supplied_panel",
-        "evaluation": "expanding_window_with_nested_chronological_ridge_selection",
+        "evaluation": ("expanding_window_with_predictor_availability_verified_at_origin" if availability_by_feature is not None else "expanding_window_conditional_on_scored_row_predictors"),
+        "prediction_interpretation": ("forecast_eligible_on_temporally_audited_inputs" if availability_by_feature is not None else "contemporaneous_conditional_estimation_not_an_operational_forecast"),
+        "forecast_readiness": availability_audit["status"],
+        "availability_audit": availability_audit,
         "predictor_dimension": "multivariate_vector_and_single_feature_ablations",
         "multi_task_model": "row_group_lasso_shared_feature_selection_across_outcomes",
         "outcome_dimension": "one_or_multiple_outcomes_scored_separately",
