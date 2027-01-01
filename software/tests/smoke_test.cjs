@@ -50,6 +50,9 @@ async function main() {
   assert.equal(getElementById("exportJson").disabled, false);
   assert.equal(getElementById("exportCsv").disabled, false);
 
+  getElementById("cesRise").value = "1";
+  getElementById("cesSame").value = "3";
+  getElementById("cesFall").value = "5";
   getElementById("cesCalculate").handlers.click();
   assert.match(getElementById("cesStatus").textContent, /Calcul terminé/);
   assert.match(getElementById("cesResults").innerHTML, /CES-01/);
