@@ -56,3 +56,6 @@ Les fonctions suivantes ne seront ajoutées qu'après formalisation scientifique
 ## Statut
 
 Prototype logiciel de recherche. L'audit de syntaxe JavaScript et les tests internes sont des contrôles techniques ; ils ne constituent pas une validation scientifique ou une validation indépendante multi-navigateurs.
+
+
+Le module CES-01–CES-08 fournit également des diagnostics bruts et pondérés de valeurs manquantes / non reconnues (dénominateur limité aux lignes importées et aux poids positifs disponibles), ainsi que des contrastes descriptifs par paires pour CES-08. Ces sorties ne constituent ni des dénominateurs d'éligibilité certifiés ni une inférence de plan.
