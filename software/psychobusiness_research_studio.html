@@ -38,23 +38,37 @@
    <div id="analysisStatus" class="status muted">L'analyse sera activée après le chargement des données.</div>
   </article>
   <article class="card span-12">
-   <div class="row between"><h2>3. Aperçu des données</h2><span class="pill" id="datasetBadge">Aucune donnée</span></div>
+<div class="row between"><h2>3. Module CES — CES-01 à CES-08</h2><span class="pill">Descriptif · expérimental</span></div>
+<p class="small">Calculs descriptifs locaux sur C6120, C6110 et poids de la version importée. Vérifiez le dictionnaire et les codes de la vague. Aucun résultat n'est une validation empirique ou une inférence conforme au plan de sondage.</p>
+<div class="grid">
+<div class="field span-4"><label for="cesNumeric">C6120 — anticipation numérique</label><select id="cesNumeric" disabled></select></div>
+<div class="field span-4"><label for="cesQual">C6110 — anticipation qualitative</label><select id="cesQual" disabled></select></div>
+<div class="field span-4"><label for="cesWeight">Poids officiel</label><select id="cesWeight" disabled></select></div>
+<div class="field span-3"><label for="cesRise">Modalité hausse</label><select id="cesRise" disabled></select></div>
+<div class="field span-3"><label for="cesSame">Modalité inchangé</label><select id="cesSame" disabled></select></div>
+<div class="field span-3"><label for="cesFall">Modalité baisse</label><select id="cesFall" disabled></select></div>
+<div class="field span-3"><label for="cesGroup">Groupe facultatif</label><select id="cesGroup" disabled></select></div>
+</div><div class="row" style="margin-top:12px"><button id="cesCalculate" class="primary" disabled>Calculer CES-01 à CES-08</button></div>
+<div id="cesStatus" class="status muted">Importez un fichier et vérifiez les colonnes et modalités.</div><div id="cesResults" class="empty" style="margin-top:12px">Aucun calcul CES effectué.</div>
+</article>
+<article class="card span-12">
+   <div class="row between"><h2>4. Aperçu des données</h2><span class="pill" id="datasetBadge">Aucune donnée</span></div>
    <div id="preview" class="empty">Importez un fichier ou chargez le jeu d'exemple pour commencer.</div>
   </article>
   <article class="card span-12">
-   <div class="row between"><h2>4. Résultats descriptifs</h2><span class="tag">Pas d'inférence causale</span></div>
+   <div class="row between"><h2>5. Résultats descriptifs</h2><span class="tag">Pas d'inférence causale</span></div>
    <div id="results" class="empty">Les résultats apparaîtront ici après le calcul.</div>
   </article>
   <article class="card span-12">
-   <h2>5. Comparaison descriptive par groupe</h2>
+   <h2>6. Comparaison descriptive par groupe</h2>
    <div id="groups" class="empty">Sélectionnez une variable de groupe pour comparer les distributions.</div>
   </article>
   <article class="card span-12">
-   <h2>6. Contrôles, provenance et reproductibilité</h2>
+   <h2>7. Contrôles, provenance et reproductibilité</h2>
    <div id="diagnostics" class="empty">Les contrôles seront affichés après le calcul.</div>
   </article>
   <article class="card span-12">
-   <div class="row between"><h2>7. Vérifications internes</h2><button id="selfTest">Exécuter les tests intégrés</button></div>
+   <div class="row between"><h2>8. Vérifications internes</h2><button id="selfTest">Exécuter les tests intégrés</button></div>
    <div id="testStatus" class="status muted">Les tests vérifient quelques propriétés numériques de base. Ils ne remplacent pas une validation indépendante du logiciel.</div>
   </article>
  </section>
@@ -104,7 +118,7 @@ function loadTable(matrix,name){
  $("datasetBadge").textContent=rows.length+" lignes · "+headers.length+" variables";
  $("analyse").disabled=nums.length===0;$("exportJson").disabled=true;$("exportCsv").disabled=true;
  $("analysisStatus").textContent=nums.length?"Choisissez les rôles des variables puis lancez le calcul.":"Aucune variable quantitative détectée.";
- renderPreview();$("results").className="empty";$("results").textContent="Lancez le calcul pour afficher les indicateurs.";
+ renderPreview();cesInit();$("results").className="empty";$("results").textContent="Lancez le calcul pour afficher les indicateurs.";
  $("groups").className="empty";$("groups").textContent="Sélectionnez une variable de groupe pour comparer les distributions.";
  $("diagnostics").className="empty";$("diagnostics").textContent="Les contrôles seront affichés après le calcul.";
 }
@@ -197,7 +211,7 @@ function download(name,blob){const url=URL.createObjectURL(blob),a=document.crea
 function sample(){const data=[["id","pays","groupe","perception_economie","confiance","poids"],["1","Togo","Urbain","4","3","1.2"],["2","Togo","Rural","2","2","0.9"],["3","Togo","Urbain","3","4","1.1"],["4","Togo","Rural","1","2","1.4"],["5","Togo","Urbain","5","4","0.8"],["6","Togo","Rural","2","1","1.3"],["7","Togo","Urbain","4","3","1.0"],["8","Togo","Rural","3","2","1.2"],["9","Togo","Urbain","5","5","0.7"],["10","Togo","Rural","1","1","1.4"],["11","Togo","Urbain","3","3","1.0"],["12","Togo","Rural","2","2","1.1"]];loadTable(data,"jeu_exemple_synthetique.csv");$("valueVar").value="perception_economie";$("categoryVar").value="confiance";$("weightVar").value="poids";$("groupVar").value="groupe";}
 $("file").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const text=await f.text();loadTable(parseCSV(text),f.name);}catch(err){$("loadStatus").className="status error";$("loadStatus").textContent="Import impossible : "+err.message;}});
 $("loadSample").addEventListener("click",sample);
-$("clearData").addEventListener("click",()=>{rows=[];headers=[];lastReport=null;$("file").value="";["valueVar","groupVar","weightVar","categoryVar"].forEach(id=>setOptions(id,[{value:"",label:"Aucune donnée"}],true));$("analyse").disabled=true;$("exportJson").disabled=true;$("exportCsv").disabled=true;$("datasetBadge").textContent="Aucune donnée";$("loadStatus").textContent="Données effacées de la mémoire de la page.";$("preview").className="empty";$("preview").textContent="Importez un fichier ou chargez le jeu d'exemple pour commencer.";$("results").className="empty";$("results").textContent="Les résultats apparaîtront ici après le calcul.";$("groups").className="empty";$("groups").textContent="Sélectionnez une variable de groupe pour comparer les distributions.";$("diagnostics").className="empty";$("diagnostics").textContent="Les contrôles seront affichés après le calcul.";});
+$("clearData").addEventListener("click",()=>{rows=[];headers=[];lastReport=null;$("file").value="";["valueVar","groupVar","weightVar","categoryVar"].forEach(id=>setOptions(id,[{value:"",label:"Aucune donnée"}],true));$("analyse").disabled=true;$("exportJson").disabled=true;$("exportCsv").disabled=true;$("datasetBadge").textContent="Aucune donnée";$("cesCalculate").disabled=true;$("cesResults").className="empty";$("cesResults").textContent="Aucun calcul CES effectué.";$("loadStatus").textContent="Données effacées de la mémoire de la page.";$("preview").className="empty";$("preview").textContent="Importez un fichier ou chargez le jeu d'exemple pour commencer.";$("results").className="empty";$("results").textContent="Les résultats apparaîtront ici après le calcul.";$("groups").className="empty";$("groups").textContent="Sélectionnez une variable de groupe pour comparer les distributions.";$("diagnostics").className="empty";$("diagnostics").textContent="Les contrôles seront affichés après le calcul.";});
 $("analyse").addEventListener("click",runAnalysis);
 $("exportJson").addEventListener("click",()=>{if(lastReport)download("psychobusiness_rapport.json",new Blob([JSON.stringify(lastReport,null,2)],{type:"application/json"}));});
 $("exportCsv").addEventListener("click",()=>{if(!lastReport)return;const s=lastReport.summary,lines=[["indicateur","valeur"],...Object.entries(s).map(([k,v])=>[k,v])];if(lastReport.entropy)Object.entries(lastReport.entropy).filter(([k,v])=>typeof v==="number").forEach(([k,v])=>lines.push(["entropie_"+k,v]));const csv=lines.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\n");download("psychobusiness_indicateurs.csv",new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));});
@@ -210,6 +224,15 @@ $("selfTest").addEventListener("click",()=>{
  test("Entropie catégorie unique",()=>entropy([{category:"a",w:1}]).normalised===0);
  const failed=checks.filter(x=>!x.ok);$("testStatus").className="status "+(failed.length?"error":"ok");$("testStatus").innerHTML=checks.map(x=>(x.ok?"✓ ":"✗ ")+esc(x.name)+(x.error?" — "+esc(x.error):"")).join("<br>")+"<br><strong>"+(failed.length?"Échec de "+failed.length+" test(s).":"5 tests réussis.")+"</strong>";
 });
+
+function cesWeightedMean(a){const v=a.filter(z=>Number.isFinite(z.x)&&Number.isFinite(z.w)&&z.w>0),sw=v.reduce((s,z)=>s+z.w,0);return sw?v.reduce((s,z)=>s+z.x*z.w,0)/sw:null;}
+function cesStats(data,col,wcol){const all=data.map(r=>({x:toNumber(r[col]),w:toNumber(r[wcol])})),v=all.filter(z=>z.x!==null&&z.x>=-100&&z.x<=100&&z.w!==null&&z.w>0),sw=v.reduce((s,z)=>s+z.w,0),sw2=v.reduce((s,z)=>s+z.w*z.w,0),q10=weightedQuantile(v,.1),q50=weightedQuantile(v,.5),q90=weightedQuantile(v,.9);return {n:v.length,mean:cesWeightedMean(v),q10,q50,q90,iqr:q10===null||q90===null?null:q90-q10,neff:sw2?sw*sw/sw2:null,invalidY:all.filter(z=>z.x===null||z.x < -100||z.x > 100).length,invalidW:all.filter(z=>z.w===null||z.w<=0).length};}
+function cesOptions(id,values,disabled){const el=$(id);el.innerHTML="";values.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;el.appendChild(o);});el.disabled=disabled;}
+function cesInit(){const nums=headers.filter(isNumericColumn),cats=headers.map(x=>x);cesOptions("cesNumeric",nums,false);cesOptions("cesQual",cats,false);cesOptions("cesWeight",nums,false);cesOptions("cesGroup",["",...cats],false);const a=nums.find(x=>/C6120/i.test(x)),b=cats.find(x=>/C6110/i.test(x)),w=nums.find(x=>/weight|poids|wgt/i.test(x));if(a)$("cesNumeric").value=a;if(b)$("cesQual").value=b;if(w)$("cesWeight").value=w;cesUpdateCats();$("cesCalculate").disabled=!(a&&b&&w);}
+function cesUpdateCats(){const col=$("cesQual").value;if(!col)return;const vals=[...new Set(rows.map(r=>String(r[col]??"").trim()).filter(Boolean))].sort();["cesRise","cesSame","cesFall"].forEach(id=>cesOptions(id,vals,!vals.length));const pick=re=>vals.find(v=>re.test(v));const a=pick(/^(1|increase|higher|hausse)/i),b=pick(/^(2|3|unchanged|same|inchang)/i),c=pick(/^(4|5|decrease|lower|baisse)/i);if(a)$("cesRise").value=a;if(b)$("cesSame").value=b;if(c)$("cesFall").value=c;}
+function cesRun(){try{const v=$("cesNumeric").value,q=$("cesQual").value,w=$("cesWeight").value,g=$("cesGroup").value,rise=$("cesRise").value,same=$("cesSame").value,fall=$("cesFall").value;if(!v||!q||!w)throw Error("C6120, C6110 et poids sont obligatoires.");if(!rise||!same||!fall||new Set([rise,same,fall]).size!==3)throw Error("Sélectionnez trois modalités distinctes et vérifiées dans le dictionnaire de la vague.");const s=cesStats(rows,v,w);if(!s.n)throw Error("Aucune réponse C6120 valide avec poids positif.");let eligible=0,up=0,flat=0,down=0,miss=0,invalid=0;rows.forEach(row=>{const val=String(row[q]??"").trim(),wt=toNumber(row[w]);if(!val){miss++;return;}if(wt===null||wt<=0){invalid++;return;}eligible++;if(val===rise)up+=wt;else if(val===same)flat+=wt;else if(val===fall)down+=wt;else miss++;});const sw=up+flat+down;const qualN=up+flat+down;const balance=sw?100*(up-down)/sw:null,unchanged=sw?100*flat/sw:null;const groups=g?[...new Set(rows.map(x=>String(x[g]??"").trim()||"(manquant)"))].sort().map(name=>{const sub=rows.filter(x=>(String(x[g]??"").trim()||"(manquant)")===name),z=cesStats(sub,v,w);return {group:name,n:z.n,mean:z.mean,median:z.q50,neff:z.neff};}):null;const report={application:"Psychobusiness Research Studio",module:"CES-01–CES-08",version:"0.1.0",status:"descriptive_only",sourceFile:fileName,rows:rows.length,mapping:{C6120:v,C6110:q,weight:w,group:g||null,rise,same,fall},indicators:{"CES-01":{weightedMean:s.mean,n:s.n},"CES-02":{weightedMedian:s.q50,method:"inverse weighted empirical CDF"},"CES-03":{q10:s.q10,q90:s.q90,iqr:s.iqr},"CES-04":{weightedBalance:balance},"CES-05":{unchangedShare:unchanged},"CES-06":{C6120MissingOrInvalid:s.invalidY,C6110MissingOrUnmapped:miss,invalidWeights:s.invalidW+invalid,rows:rows.length},"CES-07":{effectiveN:s.neff},"CES-08":{groups}},limitations:["Descriptive only; no design-based variance.","No strata, PSU or replicate weights.","C6110 category mapping must be verified against the official wave dictionary.","No predictive or empirical validity claim."]};const items=[["CES-01",fmt(s.mean)],["CES-02",fmt(s.q50)],["CES-03",fmt(s.iqr)],["CES-04",fmt(balance)+" points"],["CES-05",fmt(unchanged)+" %"],["CES-06",s.invalidY+" invalides C6120 · "+miss+" C6110 manquants/non reconnus"],["CES-07",fmt(s.neff,2)],["CES-08",groups?groups.length+" groupes":"Non calculé"]];let out="<div class='metric-list'>"+items.map(x=>metric(x[0],x[1],"Descriptif · non confirmatoire")).join("")+"</div>";if(groups)out+="<div class='table-wrap' style='margin-top:10px'><table><thead><tr><th>Groupe</th><th>n</th><th>Moyenne</th><th>Médiane</th><th>n effectif</th></tr></thead><tbody>"+groups.map(x=>"<tr><td>"+esc(x.group)+"</td><td>"+x.n+"</td><td>"+fmt(x.mean)+"</td><td>"+fmt(x.median)+"</td><td>"+fmt(x.neff,2)+"</td></tr>").join("")+"</tbody></table></div>";$("cesResults").className="";$("cesResults").innerHTML=out+"<p class='small'>C6120 est limité à [-100,100]. Dénominateur des diagnostics = lignes importées, pas nécessairement la population éligible. Vérifier les filtres, modalités et poids par vague. n effectif ne représente pas une variance de plan.</p>";lastReport=report;$("cesStatus").className="status ok";$("cesStatus").textContent="Calcul terminé sur "+s.n+" réponses C6120 valides. Descriptif uniquement.";}catch(e){$("cesStatus").className="status error";$("cesStatus").textContent="Calcul bloqué : "+e.message;$("cesResults").className="empty";$("cesResults").textContent="Aucun résultat CES publié.";}}
+$("cesCalculate").addEventListener("click",cesRun);$("cesQual").addEventListener("change",cesUpdateCats);
+
 setOptions("valueVar",[{value:"",label:"Charger des données"}],true);setOptions("groupVar",[{value:"",label:"Aucun groupe"}],true);setOptions("weightVar",[{value:"",label:"Non pondéré"}],true);setOptions("categoryVar",[{value:"",label:"Non calculée"}],true);
 })();
 </script>
