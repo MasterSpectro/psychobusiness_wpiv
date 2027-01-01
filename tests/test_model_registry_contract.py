@@ -1,5 +1,4 @@
 """Metadata-only tests for the Psychobusiness model registry contract."""
-import copy
 import json
 import unittest
 from pathlib import Path
@@ -82,6 +81,24 @@ def synthetic_model():
     }
 
 
+def validate_predictive_semantics(record):
+    """Cross-field rules not conveniently expressed by the JSON Schema."""
+    if record["purpose"] != "predictive":
+        return
+    if record["temporal_protocol"]["availability_gate"] != "required_and_passed":
+        raise ValueError("Predictive records require a passed temporal availability gate.")
+    if record["validation"]["design"] in {"random_split_descriptive_only", "none"}:
+        raise ValueError("Predictive records require a time/group-aware validation design.")
+    if not record["validation"]["train_validation_test_separation"]:
+        raise ValueError("Predictive records require separated train/validation/test data.")
+    if not record["validation"]["common_origins"]:
+        raise ValueError("Model comparisons require common forecast origins.")
+    if any(item["availability_status"] != "verified_at_origin"
+           for item in record["inputs"]
+           if item["role"] != "identifier_for_grouping"):
+        raise ValueError("Every predictive input must be verified at the forecast origin.")
+
+
 class ModelRegistryContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -89,20 +106,41 @@ class ModelRegistryContractTests(unittest.TestCase):
         Draft202012Validator.check_schema(cls.schema)
         cls.validator = Draft202012Validator(cls.schema)
 
+    def assert_record_valid(self, record):
+        self.validator.validate(record)
+        validate_predictive_semantics(record)
+
     def test_synthetic_model_record_is_valid(self):
-        self.validator.validate(synthetic_model())
+        self.assert_record_valid(synthetic_model())
 
     def test_rejects_microdata_in_repository(self):
         record = synthetic_model()
         record["governance"]["microdata_in_repository"] = True
         self.assertTrue(list(self.validator.iter_errors(record)))
 
-    def test_rejects_unverified_temporal_gate_for_passed_status(self):
+    def test_rejects_unverified_temporal_gate_for_predictive_model(self):
         record = synthetic_model()
         record["temporal_protocol"]["availability_gate"] = "required_but_unverified"
-        self.assertEqual(record["validation"]["design"], "rolling_origin")
-        self.assertTrue(list(self.validator.iter_errors(record)) == [] )
-        # The schema validates structure; semantic cross-field rules are tested separately.
+        with self.assertRaisesRegex(ValueError, "passed temporal availability gate"):
+            self.assert_record_valid(record)
+
+    def test_rejects_predictor_without_verified_release_time(self):
+        record = synthetic_model()
+        record["inputs"][0]["availability_status"] = "unverified"
+        with self.assertRaisesRegex(ValueError, "verified at the forecast origin"):
+            self.assert_record_valid(record)
+
+    def test_rejects_random_split_for_predictive_model(self):
+        record = synthetic_model()
+        record["validation"]["design"] = "random_split_descriptive_only"
+        with self.assertRaisesRegex(ValueError, "time/group-aware"):
+            self.assert_record_valid(record)
+
+    def test_rejects_non_common_forecast_origins(self):
+        record = synthetic_model()
+        record["validation"]["common_origins"] = False
+        with self.assertRaisesRegex(ValueError, "common forecast origins"):
+            self.assert_record_valid(record)
 
     def test_rejects_missing_baseline(self):
         record = synthetic_model()
