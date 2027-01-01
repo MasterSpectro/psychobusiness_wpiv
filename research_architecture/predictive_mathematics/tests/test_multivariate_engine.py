@@ -50,6 +50,37 @@ class MultivariateEngineTests(unittest.TestCase):
         self.assertIn("NAIVE_EXPANDING_MEAN", result["naive_baselines"][1])
         self.assertIn("NAIVE_DRIFT_LINEAR_TREND", result["naive_baselines"][2])
 
+    def test_results_are_marked_unverified_without_availability_timestamps(self):
+        rows = generate_multivariate_panel(n=90, seed=41, scenario="shared_signal")
+        result = evaluate_multivariate(rows, min_train=30, step=10)
+        self.assertEqual(result["forecast_readiness"], "unverified")
+        self.assertEqual(result["prediction_interpretation"],
+                         "contemporaneous_conditional_estimation_not_an_operational_forecast")
+
+    def test_availability_gate_accepts_predictors_known_at_origin(self):
+        rows = generate_multivariate_panel(n=90, seed=42, scenario="shared_signal")
+        features = set(name for block in BASE_FEATURES.values() for name in block)
+        availability = {name: [row.time - 1 for row in rows] for name in features}
+        result = evaluate_multivariate(rows, min_train=30, step=10,
+                                       availability_by_feature=availability)
+        self.assertEqual(result["forecast_readiness"], "passed")
+        self.assertEqual(result["availability_audit"]["n_violations"], 0)
+        self.assertEqual(result["prediction_interpretation"],
+                         "forecast_eligible_on_temporally_audited_inputs")
+
+    def test_availability_gate_rejects_late_and_missing_predictor_dates(self):
+        rows = generate_multivariate_panel(n=90, seed=43, scenario="shared_signal")
+        features = set(name for block in BASE_FEATURES.values() for name in block)
+        availability = {name: [row.time - 1 for row in rows] for name in features}
+        availability["belief_confidence"][30] = rows[30].time
+        with self.assertRaisesRegex(ValueError, "temporal availability audit failed"):
+            evaluate_multivariate(rows, min_train=30, step=10,
+                                  availability_by_feature=availability)
+        del availability["belief_uncertainty"]
+        with self.assertRaisesRegex(ValueError, "availability timestamps missing"):
+            evaluate_multivariate(rows, min_train=30, step=10,
+                                  availability_by_feature=availability)
+
     def test_single_feature_ablation_and_macro_baseline_are_present(self):
         rows = generate_multivariate_panel(n=100, seed=5, scenario="suppressor")
         result = evaluate_multivariate(rows, min_train=30, step=5)
