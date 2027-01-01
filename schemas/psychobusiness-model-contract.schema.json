@@ -1,0 +1,453 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MasterSpectro/psychobusiness_wpiv/blob/main/schemas/psychobusiness-model-contract.schema.json",
+  "title": "Psychobusiness model registry contract",
+  "description": "Metadata-only contract for registering and comparing candidate models. A valid record does not certify empirical validity or predictive performance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "model_id",
+    "name",
+    "family",
+    "purpose",
+    "target",
+    "population",
+    "inputs",
+    "temporal_protocol",
+    "validation",
+    "benchmarking",
+    "uncertainty",
+    "ensemble_role",
+    "governance",
+    "maturity",
+    "evidence"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "model_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9._-]{2,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "family": {
+      "enum": [
+        "persistence",
+        "historical_mean",
+        "linear_trend",
+        "autoregressive",
+        "arima",
+        "ets",
+        "regularized_regression",
+        "latent_factor",
+        "state_space",
+        "hierarchical_panel",
+        "ppm_v2",
+        "machine_learning",
+        "ensemble",
+        "other"
+      ]
+    },
+    "purpose": {
+      "enum": [
+        "descriptive",
+        "explanatory",
+        "predictive",
+        "scenario_simulation"
+      ]
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "variable_id",
+        "definition",
+        "unit",
+        "frequency",
+        "forecast_horizon"
+      ],
+      "properties": {
+        "variable_id": {
+          "type": "string"
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 10
+        },
+        "unit": {
+          "type": "string"
+        },
+        "frequency": {
+          "enum": [
+            "monthly",
+            "quarterly",
+            "annual",
+            "irregular"
+          ]
+        },
+        "forecast_horizon": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "horizon_unit": {
+          "enum": [
+            "periods",
+            "months",
+            "quarters",
+            "years"
+          ]
+        }
+      }
+    },
+    "population": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "geography",
+        "population_definition",
+        "analysis_unit"
+      ],
+      "properties": {
+        "geography": {
+          "type": "string"
+        },
+        "population_definition": {
+          "type": "string"
+        },
+        "analysis_unit": {
+          "enum": [
+            "individual",
+            "household",
+            "group",
+            "region",
+            "country",
+            "panel_unit"
+          ]
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "variable_id",
+          "role",
+          "availability_status"
+        ],
+        "properties": {
+          "variable_id": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "predictor",
+              "control",
+              "lagged_target",
+              "exogenous_scenario_input",
+              "identifier_for_grouping"
+            ]
+          },
+          "availability_status": {
+            "enum": [
+              "verified_at_origin",
+              "unverified",
+              "unavailable"
+            ]
+          },
+          "availability_timestamp_field": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "publication_lag_policy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "temporal_protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origin_definition",
+        "availability_gate",
+        "vintage_policy",
+        "leakage_tests"
+      ],
+      "properties": {
+        "origin_definition": {
+          "type": "string"
+        },
+        "availability_gate": {
+          "enum": [
+            "required_and_passed",
+            "required_but_unverified",
+            "not_applicable_descriptive_only"
+          ]
+        },
+        "vintage_policy": {
+          "enum": [
+            "real_time_vintages",
+            "latest_vintage_only_descriptive",
+            "not_documented"
+          ]
+        },
+        "leakage_tests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "design",
+        "train_validation_test_separation",
+        "common_origins",
+        "external_validation_status"
+      ],
+      "properties": {
+        "design": {
+          "enum": [
+            "rolling_origin",
+            "expanding_window",
+            "blocked_time_series",
+            "leave_group_out",
+            "random_split_descriptive_only",
+            "none"
+          ]
+        },
+        "train_validation_test_separation": {
+          "type": "boolean"
+        },
+        "common_origins": {
+          "type": "boolean"
+        },
+        "external_validation_status": {
+          "enum": [
+            "not_attempted",
+            "in_progress",
+            "passed",
+            "failed"
+          ]
+        }
+      }
+    },
+    "benchmarking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_baselines",
+        "metrics",
+        "comparison_status"
+      ],
+      "properties": {
+        "required_baselines": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "persistence",
+              "historical_mean",
+              "linear_trend",
+              "seasonal_naive"
+            ]
+          },
+          "minItems": 1
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "mae",
+              "rmse",
+              "mase",
+              "symmetric_mape",
+              "log_score",
+              "crps",
+              "coverage",
+              "interval_width"
+            ]
+          },
+          "minItems": 1
+        },
+        "comparison_status": {
+          "enum": [
+            "not_run",
+            "in_sample_only",
+            "out_of_sample",
+            "replicated"
+          ]
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prediction_interval_status",
+        "calibration_status",
+        "parameter_uncertainty",
+        "model_uncertainty",
+        "scenario_uncertainty"
+      ],
+      "properties": {
+        "prediction_interval_status": {
+          "enum": [
+            "not_available",
+            "uncalibrated",
+            "calibrated_on_validation",
+            "externally_calibrated"
+          ]
+        },
+        "calibration_status": {
+          "enum": [
+            "not_evaluated",
+            "failed",
+            "evaluated_in_sample",
+            "evaluated_out_of_sample"
+          ]
+        },
+        "parameter_uncertainty": {
+          "type": "boolean"
+        },
+        "model_uncertainty": {
+          "type": "boolean"
+        },
+        "scenario_uncertainty": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ensemble_role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "member_of_ensemble",
+        "combination_method",
+        "dependence_assessment"
+      ],
+      "properties": {
+        "member_of_ensemble": {
+          "type": "boolean"
+        },
+        "combination_method": {
+          "enum": [
+            "none",
+            "equal_weight",
+            "performance_weighted",
+            "stacking",
+            "bayesian_model_average",
+            "other_documented"
+          ]
+        },
+        "dependence_assessment": {
+          "enum": [
+            "not_applicable",
+            "not_assessed",
+            "assessed"
+          ]
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data_rights_review",
+        "microdata_in_repository",
+        "individual_identifiers_in_repository",
+        "reproducible_artifacts"
+      ],
+      "properties": {
+        "data_rights_review": {
+          "enum": [
+            "not_reviewed",
+            "research_only",
+            "commercial_permitted",
+            "permission_required",
+            "prohibited"
+          ]
+        },
+        "microdata_in_repository": {
+          "const": false
+        },
+        "individual_identifiers_in_repository": {
+          "const": false
+        },
+        "reproducible_artifacts": {
+          "enum": [
+            "missing",
+            "partial",
+            "complete"
+          ]
+        }
+      }
+    },
+    "maturity": {
+      "enum": [
+        "prototype",
+        "synthetic_tested",
+        "exploratory_empirical",
+        "temporal_validation",
+        "external_replication",
+        "bounded_decision_use"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "dataset_vintage",
+        "run_reference",
+        "limitations"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "specification_only",
+            "synthetic_tested",
+            "exploratory",
+            "confirmatory",
+            "replicated"
+          ]
+        },
+        "dataset_vintage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "run_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    }
+  }
+}
