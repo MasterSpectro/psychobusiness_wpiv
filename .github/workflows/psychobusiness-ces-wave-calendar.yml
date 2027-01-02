@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate calendar contract
-        run: python -m unittest tests/test_ces_wave_calendar.py -v
+        run: python -m unittest discover -s tests -p 'test_ces_wave_calendar.py' -v
       - name: Build metadata-only alignment CSV
         run: python scripts/build_ces_wave_calendar.py --output /tmp/ces_wave_hicp_alignment.csv
       - name: Verify generated row count
