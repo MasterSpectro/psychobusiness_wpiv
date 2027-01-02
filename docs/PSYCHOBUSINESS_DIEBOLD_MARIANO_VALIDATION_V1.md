@@ -19,11 +19,11 @@ Un différentiel moyen positif favorise le candidat. Deux fonctions de perte son
 
 La variance de long terme est estimée par Newey-West avec pondérations de Bartlett. Par défaut, le nombre de retards HAC est h-1, où h est l'horizon de prévision. Pour des prévisions chevauchantes à plusieurs pas, l'utilisateur peut spécifier davantage de retards, mais pas moins que h-1. La série est ordonnée par valid_time, puis par origin. Les dates doivent donc être fournies dans un format chronologiquement triable, de préférence ISO-8601.
 
-Le facteur de correction de petit échantillon de Harvey-Leybourne-Newbold peut être activé. Il ajuste la statistique DM ; il ne transforme pas la p-value normale asymptotique en probabilité exacte.
+Le facteur de correction de petit échantillon de Harvey-Leybourne-Newbold peut être activé. Lorsqu'il est activé, la statistique corrigée est comparée à une loi de Student à n-1 degrés de liberté ; sans cette correction, la p-value repose sur l'approximation normale asymptotique. Cette référence de Student reste une approximation de petit échantillon et ne dispense pas de vérifier les hypothèses, le nombre d'observations et la dépendance temporelle.
 
 ## Sorties et interprétation
 
-Le moteur renvoie, pour chaque candidat, le différentiel moyen de perte, son intervalle normal fondé sur l'erreur-type HAC, la statistique DM corrigée ou non, et une p-value bilatérale asymptotique. Une variance HAC nulle est signalée comme cas dégénéré au lieu de produire une division par zéro.
+Le moteur renvoie, pour chaque candidat, le différentiel moyen de perte, son intervalle normal fondé sur l'erreur-type HAC, la statistique DM corrigée ou non, et une p-value bilatérale : loi de Student à n-1 degrés de liberté après correction HLN, ou approximation normale asymptotique sans correction. Une variance HAC nulle est signalée comme cas dégénéré au lieu de produire une division par zéro.
 
 Une p-value faible indique une incompatibilité avec l'égalité des précisions prédictives sous les hypothèses du test et l'estimateur de variance choisi. Elle ne mesure ni l'importance pratique de l'amélioration, ni la probabilité que Psychobusiness soit vrai.
 
