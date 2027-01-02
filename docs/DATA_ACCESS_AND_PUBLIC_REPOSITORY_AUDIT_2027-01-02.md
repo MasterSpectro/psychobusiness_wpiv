@@ -7,7 +7,7 @@
 
 ## 1. Constat immédiat
 
-L'arbre public de `main` au commit `b9d27a755195b35dc5151df347e5d8958fcad3ea` contenait sept fichiers CSV de microdonnées CES : mensuels 2022, 2023, 2024, 2025 et 2026, trimestriel 2026, ainsi que le fichier background. Les tailles cumulées étaient d'environ 530 Mo. Ces fichiers ne sont pas nécessaires pour documenter le schéma ou tester les calculateurs.
+L'arbre public de `main` au commit `b9d27a755195b35dc5151df347e5d8958fcad3ea` contenait sept fichiers CSV de microdonnées CES : mensuels 2022, 2023, 2024, 2025 et 2026, trimestriel 2026, ainsi que le fichier background. Les tailles cumulées étaient d'environ 450,5 Mo. Ces fichiers ne sont pas nécessaires pour documenter le schéma ou tester les calculateurs.
 
 Le présent lot propose de retirer ces sept fichiers de l'arbre versionné. Les métadonnées agrégées (dictionnaires, labels et nombres d'observations) ne sont pas assimilées à des microdonnées dans cet audit, mais leur provenance, conditions de réutilisation et empreintes doivent rester documentées.
 
