@@ -99,7 +99,7 @@ def write_outputs(records: list[dict], url: str, output: Path, start_period: str
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--start-period", default="2023-08")
+    parser.add_argument("--start-period", default="2023-07")
     parser.add_argument("--end-period", default="2025-12")
     parser.add_argument("--output", type=Path, default=Path("outputs/hicp_fr_legacy_first_release.csv"))
     args = parser.parse_args()
