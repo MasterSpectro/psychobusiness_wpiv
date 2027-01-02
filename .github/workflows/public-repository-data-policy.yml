@@ -1,0 +1,31 @@
+name: Public repository data policy
+on:
+  pull_request:
+    paths:
+      - "data/**"
+      - "scripts/check_public_repository_data_policy.py"
+      - "tests/test_public_repository_data_policy.py"
+      - ".github/workflows/public-repository-data-policy.yml"
+  push:
+    branches:
+      - "security/remove-tracked-ces-microdata-2027-01-02"
+    paths:
+      - "data/**"
+      - "scripts/check_public_repository_data_policy.py"
+      - "tests/test_public_repository_data_policy.py"
+      - ".github/workflows/public-repository-data-policy.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-data-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check tracked public data paths
+        run: python scripts/check_public_repository_data_policy.py
+      - name: Run policy unit tests
+        run: python -m unittest tests.test_public_repository_data_policy -v
