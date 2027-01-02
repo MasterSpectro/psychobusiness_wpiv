@@ -185,7 +185,7 @@ def diebold_mariano(
                 "hac_long_run_variance": lrv,
                 "standard_error": se,
                 "confidence_level": confidence_level,
-        "significance_level": significance_level,
+                "significance_level": significance_level,
                 "mean_loss_differential_interval": interval,
                 "dm_statistic_raw": raw_stat,
                 "small_sample_correction_factor": correction,
@@ -213,6 +213,7 @@ def diebold_mariano(
         ),
         "small_sample_correction": small_sample_correction,
         "confidence_level": confidence_level,
+        "significance_level": significance_level,
         "cells": cells,
         "limitations": [
             "The test assumes correctly paired forecasts and meaningful chronological ordering.",
