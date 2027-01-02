@@ -52,6 +52,8 @@ The new script `scripts/fetch_eurostat_hicp_first_release.py` extracts France al
 
 A documented technical caveat: Eurostat reports that the first-released January 2026 data published on 25 February 2026 were technically corrected on 3 March 2026. This exception must be retained in the provenance record; “first released” does not guarantee that the stored first-release dataset was never technically corrected.
 
+**Extraction réalisée le 2 janvier 2027 :** l'extracteur a récupéré 35 observations mensuelles de 2024-01 à 2026-11, toutes non manquantes et sans drapeau d'observation dans le résultat. Le filtre `release=FIN` sélectionne la publication mensuelle complète/finale et exclut le flash estimate (`FLS`). SHA-256 du CSV : `a7ffd2b0ebab1ba95703b544e72c5112957fe483bc6142fb9cb02daff9e59cc9`. L'artefact GitHub Actions (30 jours) est disponible ici : https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/53311707634/artifacts/18471566626. Cette extraction est vérifiée techniquement ; elle ne fournit pas, à elle seule, la date de publication historique de chaque mois.
+
 Official sources:
 - https://ec.europa.eu/eurostat/databrowser/product/page/prc_hicp_fpd
 - https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm
