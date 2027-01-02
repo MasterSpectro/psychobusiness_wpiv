@@ -67,7 +67,7 @@ class RollingOriginSplitTests(unittest.TestCase):
 
     def test_inner_split_failure_is_explicit(self):
         with self.assertRaisesRegex(ValueError, "insufficient_rows"):
-            nested_rolling_origin_splits(12, 10, outer_gap=1, inner_min_train_size=5)
+            nested_rolling_origin_splits(12, 10, outer_gap=1, inner_min_train_size=10, inner_gap=1)
 
 
 if __name__ == "__main__":
