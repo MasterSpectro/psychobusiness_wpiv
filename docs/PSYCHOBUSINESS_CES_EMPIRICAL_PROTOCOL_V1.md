@@ -69,7 +69,7 @@ Pour chaque origine t :
 - n'utiliser que les valeurs et versions qui étaient disponibles à la date de prévision ;
 - documenter les délais de publication, révisions et éventuelles différences entre première publication et dernière valeur révisée.
 
-La série HICP, son identifiant Eurostat/ECB exact, son unité, son calendrier de publication et sa politique de révision doivent être inscrits dans un manifeste de provenance avant analyse. Le fichier cible n'est pas présent dans le dépôt audité ; aucune estimation ne peut donc être lancée actuellement.
+La série cible candidate est le jeu Eurostat `prc_hicp_minr` (DOI `10.2908/prc_hicp_minr`), qui remplace l'ancien jeu `prc_hicp_manr`, désormais arrêté. `prc_hicp_minr` fournit les indices mensuels, le taux annuel, le taux mensuel et le taux moyen sur douze mois ; la sélection primaire devra retenir France, HICP tous postes et taux annuel de variation. Au 17 décembre 2026, Eurostat indiquait une couverture jusqu'à novembre 2026. Les codes exacts des dimensions, l'unité, le calendrier de publication, les versions/vintages disponibles et la politique de révision doivent être vérifiés via les métadonnées et inscrits dans le manifeste avant extraction. Ne pas continuer à utiliser `prc_hicp_manr` comme source active : Eurostat le signale comme arrêté et remplacé par `prc_hicp_minr`. Le fichier cible n'est pas présent dans le dépôt audité ; aucune estimation ne peut donc être lancée actuellement.
 
 Cible secondaire envisagée : anticipation individuelle de prix à la vague suivante (C1120), uniquement si le dictionnaire, la continuité de mesure, les règles de panel et les conditions d'utilisation autorisent cette analyse. Elle ne sera pas substituée à la cible primaire.
 
