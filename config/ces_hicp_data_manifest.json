@@ -23,7 +23,7 @@
     "weight_type": "cross_sectional_by_wave",
     "release_frequency": "quarterly",
     "vintage_status": "historical_vintages_not_verified",
-    "real_time_reconstruction_possible": "partial: six origins have public release-date evidence; full 51-wave reconstruction remains incomplete",
+    "real_time_reconstruction_possible": false,
     "validation_mode_if_no_vintages": "pseudo_out_of_sample_using_latest_revised_vintage",
     "repository_policy": {
       "individual_microdata_in_public_git": false,
@@ -124,7 +124,8 @@
       "total_potential_origins": 51,
       "remaining_unverified": 45,
       "validation_status": "date-ordering verified for six only; C1152 data quality/availability and full-vintage contents not audited"
-    }
+    },
+    "real_time_reconstruction_status": "partial_evidence_only: six documented origins; full 51-wave reconstruction not possible without remaining vintages"
   },
   "hicp": {
     "provider": "Eurostat",
