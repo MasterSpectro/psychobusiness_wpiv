@@ -5,9 +5,11 @@ on:
       - "scripts/fetch_eurostat_hicp_first_release.py"
       - "scripts/fetch_eurostat_hicp_legacy_first_release.py"
       - "scripts/compare_hicp_first_release_versions.py"
+      - "scripts/build_ces_hicp_first_release_targets.py"
       - "tests/test_fetch_eurostat_hicp_first_release.py"
       - "tests/test_fetch_eurostat_hicp_legacy_first_release.py"
       - "tests/test_compare_hicp_first_release_versions.py"
+      - "tests/test_build_ces_hicp_first_release_targets.py"
       - ".github/workflows/psychobusiness-hicp-first-release-bridge.yml"
   push:
     branches:
@@ -35,6 +37,7 @@ jobs:
           python -m unittest discover -s tests -p "test_fetch_eurostat_hicp_first_release.py" -v
           python -m unittest discover -s tests -p "test_fetch_eurostat_hicp_legacy_first_release.py" -v
           python -m unittest discover -s tests -p "test_compare_hicp_first_release_versions.py" -v
+          python -m unittest discover -s tests -p "test_build_ces_hicp_first_release_targets.py" -v
       - name: Fetch ECOICOP1 first-published values including overlap
         run: |
           python scripts/fetch_eurostat_hicp_legacy_first_release.py \
@@ -51,6 +54,12 @@ jobs:
             --legacy outputs/hicp_fr_legacy_first_release.csv \
             --ecoicop2 outputs/hicp_fr_first_release.csv \
             --output outputs/hicp_first_release_bridge.json
+      - name: Build unified 40-month HICP target series
+        run: |
+          python scripts/build_ces_hicp_first_release_targets.py \\
+            --legacy outputs/hicp_fr_legacy_first_release.csv \\
+            --ecoicop2 outputs/hicp_fr_first_release.csv \\
+            --output outputs/ces_hicp_first_release_targets.csv
       - name: Upload first-release series, bridge diagnostic and provenance
         uses: actions/upload-artifact@v4
         with:
@@ -61,4 +70,6 @@ jobs:
             outputs/hicp_fr_first_release.csv
             outputs/hicp_fr_first_release.csv.manifest.json
             outputs/hicp_first_release_bridge.json
+            outputs/ces_hicp_first_release_targets.csv
+            outputs/ces_hicp_first_release_targets.csv.manifest.json
           retention-days: 30
