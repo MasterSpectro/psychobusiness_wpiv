@@ -43,8 +43,15 @@ def validate_manifest(path: Path = DEFAULT_PATH) -> list[str]:
     legacy = hicp.get("legacy_repository_extract", {})
     if legacy.get("status") != "legacy_only_not_active_target":
         errors.append("Legacy ECB ICP CSV must not be treated as the active HICP target")
-    if hicp.get("extraction_status") != "pending":
-        errors.append("HICP extraction must remain pending until provenance and vintages are recorded")
+    extraction_status = hicp.get("extraction_status")
+    if extraction_status not in {"pending", "completed_artifact_only"}:
+        errors.append("HICP extraction status must be pending or completed_artifact_only")
+    if extraction_status == "completed_artifact_only":
+        extraction = hicp.get("extraction", {})
+        if not extraction.get("artifact_id") or not extraction.get("csv_sha256"):
+            errors.append("Completed HICP artifact must include its artifact ID and CSV SHA-256")
+        if extraction.get("returned_rows", 0) <= 0:
+            errors.append("Completed HICP artifact must report returned rows")
 
     if not data.get("blocking_configuration_differences"):
         errors.append("Known configuration differences must remain visible as blockers")
