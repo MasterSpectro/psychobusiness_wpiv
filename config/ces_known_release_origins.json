@@ -59,7 +59,8 @@
       "ces_microdata_release": "2023-02-07",
       "ces_release_period": "Q4 2022",
       "target_hicp_month": "2023-11",
-      "hicp_first_full_release": "2023-12-19"
+      "hicp_first_full_release": "2023-12-19",
+      "days_between_predictor_release_and_target_release": 315
     },
     {
       "wave": 35,
@@ -67,7 +68,8 @@
       "ces_microdata_release": "2023-02-07",
       "ces_release_period": "Q4 2022",
       "target_hicp_month": "2023-11",
-      "hicp_first_full_release": "2023-12-19"
+      "hicp_first_full_release": "2023-12-19",
+      "days_between_predictor_release_and_target_release": 315
     },
     {
       "wave": 36,
@@ -75,7 +77,8 @@
       "ces_microdata_release": "2023-02-07",
       "ces_release_period": "Q4 2022",
       "target_hicp_month": "2024-01",
-      "hicp_first_full_release": "2024-02-22"
+      "hicp_first_full_release": "2024-02-22",
+      "days_between_predictor_release_and_target_release": 380
     },
     {
       "wave": 46,
@@ -83,7 +86,8 @@
       "ces_microdata_release": "2024-02-06",
       "ces_release_period": "Q4 2023",
       "target_hicp_month": "2024-11",
-      "hicp_first_full_release": "2024-12-18"
+      "hicp_first_full_release": "2024-12-18",
+      "days_between_predictor_release_and_target_release": 316
     },
     {
       "wave": 47,
@@ -91,7 +95,8 @@
       "ces_microdata_release": "2024-02-06",
       "ces_release_period": "Q4 2023",
       "target_hicp_month": "2024-12",
-      "hicp_first_full_release": "2025-01-17"
+      "hicp_first_full_release": "2025-01-17",
+      "days_between_predictor_release_and_target_release": 346
     },
     {
       "wave": 48,
@@ -99,14 +104,16 @@
       "ces_microdata_release": "2024-02-06",
       "ces_release_period": "Q4 2023",
       "target_hicp_month": "2025-01",
-      "hicp_first_full_release": "2025-02-24"
+      "hicp_first_full_release": "2025-02-24",
+      "days_between_predictor_release_and_target_release": 384
     }
   ],
   "interpretation": {
     "verified_real_time_origins": 6,
     "eligible_origins": 6,
     "rule": "CES microdata publication date must be strictly earlier than the first full HICP publication date for the target month.",
-    "caveat": "These six origins are supported by explicit ECB/EUROSTAT public release statements. This does not establish release dates for all other waves or prove that every relevant C1152 field is present/usable in the corresponding public file."
+    "caveat": "These six origins are supported by explicit ECB/EUROSTAT public release statements. This does not establish release dates for all other waves or prove that every relevant C1152 field is present/usable in the corresponding public file.",
+    "lead_time_definition": "Calendar days between the public CES microdata release and first full HICP publication for the target month; not the fieldwork-to-target interval."
   },
   "unverified": "Exact CES microdata release dates for the remaining monthly waves 31-81, including the contents of every quarterly vintage, remain unverified."
 }
