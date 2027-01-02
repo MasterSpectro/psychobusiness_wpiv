@@ -1,0 +1,33 @@
+name: Psychobusiness Diebold-Mariano validation
+on:
+  pull_request:
+    paths:
+      - "research_architecture/predictive_mathematics/diebold_mariano.py"
+      - "research_architecture/predictive_mathematics/tests/test_diebold_mariano.py"
+      - "research_architecture/predictive_mathematics/forecast_comparison.py"
+      - ".github/workflows/psychobusiness-diebold-mariano.yml"
+  push:
+    branches:
+      - "research/diebold-mariano-validation-v1-2027-01-02"
+    paths:
+      - "research_architecture/predictive_mathematics/diebold_mariano.py"
+      - "research_architecture/predictive_mathematics/tests/test_diebold_mariano.py"
+      - "research_architecture/predictive_mathematics/forecast_comparison.py"
+      - ".github/workflows/psychobusiness-diebold-mariano.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diebold-mariano:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Diebold-Mariano contract tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_diebold_mariano -v
+      - name: Run statistical evidence and upstream comparison tests
+        run: |
+          python -m unittest research_architecture.predictive_mathematics.tests.test_statistical_evidence -v
+          python -m unittest research_architecture.predictive_mathematics.tests.test_forecast_comparison -v
