@@ -70,9 +70,13 @@ def statistical_evidence(
 
     comparison = compare_forecasts(records, baseline_model=baseline_model)
     by_cell = {}
+    valid_time_by_cell_origin = {}
     for row in records:
         key = (row["target_id"], row["horizon"])
-        by_cell.setdefault(key, {}).setdefault(row["model_id"], {})[row["origin"]] = (
+        origin = row["origin"]
+        valid_time = row["valid_time"]
+        valid_time_by_cell_origin.setdefault(key, {})[origin] = valid_time
+        by_cell.setdefault(key, {}).setdefault(row["model_id"], {})[origin] = (
             float(row["actual"]) - float(row["predicted"])
         )
 
@@ -81,7 +85,13 @@ def statistical_evidence(
     for cell in comparison["cells"]:
         key = (cell["target_id"], cell["horizon"])
         model_errors = by_cell[key]
-        origins = cell["origins"]
+        # Preserve chronological dependence: origin labels are identifiers, not time.
+        origins = sorted(
+            cell["origins"],
+            key=lambda origin: (valid_time_by_cell_origin[key][origin], origin),
+        )
+        if block_length > len(origins):
+            raise ValueError("block_length cannot exceed the number of paired origins")
         base = [model_errors[baseline_model][origin] for origin in origins]
         model_results = []
         for model in sorted(model_errors):
