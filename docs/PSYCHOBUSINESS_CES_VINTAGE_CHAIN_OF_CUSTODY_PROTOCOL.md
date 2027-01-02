@@ -77,3 +77,37 @@ As of 2 January 2027:
 - estimation remains blocked.
 
 No request has been sent to the ECB. This protocol does not authorise external contact.
+
+## 6. Aggregate sample-quality diagnostics (after vintage authentication)
+
+Once a historical file is authenticated and its exact column names have been checked against the matching official background metadata, the aggregate-only diagnostic may be run locally:
+
+```bash
+python scripts/ces_sample_quality_audit.py \
+  --file /secure/path/to/ces_monthly_vintage.csv \
+  --wave-column A0030 \
+  --country-column [official_country_column] \
+  --country France \
+  --respondent-id-column [official_panel_identifier] \
+  --weight-column [official_weight_column] \
+  --measure-columns C1152_1 C1152_2 \
+  --output /secure/path/to/ces_quality_report.json
+```
+
+The example measure columns are illustrative only. Supply the exact C1152 item names and official variable definitions confirmed for that vintage; do not assume that one field represents the full probabilistic response.
+
+The report contains aggregate, per-wave diagnostics:
+- row counts, identifier completeness, unique respondent count, and duplicate identifier excess;
+- missingness for each declared measure, plus numeric parse counts and descriptive means only where values are numeric;
+- weight completeness, zero/negative counts, positive-weight count, and Kish effective sample size;
+- respondent retention, non-observation and new/returning identifier counts between numerically adjacent waves only.
+
+Identifiers are held in memory solely to calculate aggregate uniqueness and transitions; they are never written to the report. The report does not include row-level values or identifier lists.
+
+Interpretation safeguards:
+- Missingness must be interpreted using official skip patterns and questionnaire routing; blank is not automatically non-response.
+- The Kish effective sample size is only a weight-dispersion diagnostic. It does not account for clustering, stratification, calibration, or replicate-weight variance.
+- A panel identifier's disappearance may reflect attrition, rotation, nonresponse, or a file design change; it is not automatically attrition.
+- Do not calculate retention across a missing wave number.
+- Compare distributions and weighted/unweighted summaries only after checking coding, units, top-coding, imputation, and revisions in the relevant vintage.
+- These diagnostics do not authorise estimation and do not certify representativeness or forecast-origin eligibility.
