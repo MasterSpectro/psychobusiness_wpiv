@@ -1,7 +1,7 @@
 # CES release and HICP first-release vintage audit
 
 **Audit date:** 2 January 2027  
-**Status:** fieldwork calendar source verified; historical CES microdata release dates not recoverable from the currently exposed ECB page; first-release HICP extraction added.
+**Status:** monthly A0030 calendar and HICP target alignment verified; six provisional release-date candidates documented; historical CES file contents remain unverified.
 
 ## 1. CES monthly wave identifiers verified
 
