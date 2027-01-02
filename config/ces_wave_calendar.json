@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "source": "ECB Consumer Expectations Survey — Microdata guide, 2026 version 10, monthly A0030 survey-round table, pp. 58–60",
+  "source_url": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf",
+  "audit_date": "2027-01-02",
+  "country": "FR",
+  "wave_start": 31,
+  "wave_end": 81,
+  "fieldwork_dates": [
+    {
+      "wave": 31,
+      "fieldwork_start": "2022-07-07",
+      "fieldwork_end": "2022-08-03"
+    },
+    {
+      "wave": 32,
+      "fieldwork_start": "2022-08-04",
+      "fieldwork_end": "2022-09-07"
+    },
+    {
+      "wave": 33,
+      "fieldwork_start": "2022-09-08",
+      "fieldwork_end": "2022-10-05"
+    },
+    {
+      "wave": 34,
+      "fieldwork_start": "2022-10-06",
+      "fieldwork_end": "2022-11-02"
+    },
+    {
+      "wave": 35,
+      "fieldwork_start": "2022-11-03",
+      "fieldwork_end": "2022-11-30"
+    },
+    {
+      "wave": 36,
+      "fieldwork_start": "2022-12-02",
+      "fieldwork_end": "2023-01-04"
+    },
+    {
+      "wave": 37,
+      "fieldwork_start": "2023-01-05",
+      "fieldwork_end": "2023-02-01"
+    },
+    {
+      "wave": 38,
+      "fieldwork_start": "2023-02-02",
+      "fieldwork_end": "2023-03-01"
+    },
+    {
+      "wave": 39,
+      "fieldwork_start": "2023-03-02",
+      "fieldwork_end": "2023-04-05"
+    },
+    {
+      "wave": 40,
+      "fieldwork_start": "2023-04-06",
+      "fieldwork_end": "2023-05-03"
+    },
+    {
+      "wave": 41,
+      "fieldwork_start": "2023-05-04",
+      "fieldwork_end": "2023-05-31"
+    },
+    {
+      "wave": 42,
+      "fieldwork_start": "2023-06-01",
+      "fieldwork_end": "2023-07-05"
+    },
+    {
+      "wave": 43,
+      "fieldwork_start": "2023-07-06",
+      "fieldwork_end": "2023-08-02"
+    },
+    {
+      "wave": 44,
+      "fieldwork_start": "2023-08-03",
+      "fieldwork_end": "2023-09-06"
+    },
+    {
+      "wave": 45,
+      "fieldwork_start": "2023-09-07",
+      "fieldwork_end": "2023-10-04"
+    },
+    {
+      "wave": 46,
+      "fieldwork_start": "2023-10-05",
+      "fieldwork_end": "2023-11-01"
+    },
+    {
+      "wave": 47,
+      "fieldwork_start": "2023-11-02",
+      "fieldwork_end": "2023-12-06"
+    },
+    {
+      "wave": 48,
+      "fieldwork_start": "2023-12-07",
+      "fieldwork_end": "2024-01-03"
+    },
+    {
+      "wave": 49,
+      "fieldwork_start": "2024-01-04",
+      "fieldwork_end": "2024-01-31"
+    },
+    {
+      "wave": 50,
+      "fieldwork_start": "2024-02-01",
+      "fieldwork_end": "2024-03-06"
+    },
+    {
+      "wave": 51,
+      "fieldwork_start": "2024-03-07",
+      "fieldwork_end": "2024-04-03"
+    },
+    {
+      "wave": 52,
+      "fieldwork_start": "2024-04-04",
+      "fieldwork_end": "2024-05-01"
+    },
+    {
+      "wave": 53,
+      "fieldwork_start": "2024-05-02",
+      "fieldwork_end": "2024-06-05"
+    },
+    {
+      "wave": 54,
+      "fieldwork_start": "2024-06-06",
+      "fieldwork_end": "2024-07-03"
+    },
+    {
+      "wave": 55,
+      "fieldwork_start": "2024-07-04",
+      "fieldwork_end": "2024-07-31"
+    },
+    {
+      "wave": 56,
+      "fieldwork_start": "2024-08-01",
+      "fieldwork_end": "2024-09-04"
+    },
+    {
+      "wave": 57,
+      "fieldwork_start": "2024-09-05",
+      "fieldwork_end": "2024-10-02"
+    },
+    {
+      "wave": 58,
+      "fieldwork_start": "2024-10-03",
+      "fieldwork_end": "2024-11-06"
+    },
+    {
+      "wave": 59,
+      "fieldwork_start": "2024-11-07",
+      "fieldwork_end": "2024-12-04"
+    },
+    {
+      "wave": 60,
+      "fieldwork_start": "2024-12-05",
+      "fieldwork_end": "2025-01-01"
+    },
+    {
+      "wave": 61,
+      "fieldwork_start": "2025-01-02",
+      "fieldwork_end": "2025-02-05"
+    },
+    {
+      "wave": 62,
+      "fieldwork_start": "2025-02-06",
+      "fieldwork_end": "2025-03-05"
+    },
+    {
+      "wave": 63,
+      "fieldwork_start": "2025-03-06",
+      "fieldwork_end": "2025-04-02"
+    },
+    {
+      "wave": 64,
+      "fieldwork_start": "2025-04-03",
+      "fieldwork_end": "2025-04-29"
+    },
+    {
+      "wave": 65,
+      "fieldwork_start": "2025-04-30",
+      "fieldwork_end": "2025-06-04"
+    },
+    {
+      "wave": 66,
+      "fieldwork_start": "2025-06-05",
+      "fieldwork_end": "2025-07-02"
+    },
+    {
+      "wave": 67,
+      "fieldwork_start": "2025-07-03",
+      "fieldwork_end": "2025-08-06"
+    },
+    {
+      "wave": 68,
+      "fieldwork_start": "2025-08-07",
+      "fieldwork_end": "2025-09-03"
+    },
+    {
+      "wave": 69,
+      "fieldwork_start": "2025-09-04",
+      "fieldwork_end": "2025-10-01"
+    },
+    {
+      "wave": 70,
+      "fieldwork_start": "2025-10-02",
+      "fieldwork_end": "2025-11-05"
+    },
+    {
+      "wave": 71,
+      "fieldwork_start": "2025-11-06",
+      "fieldwork_end": "2025-12-03"
+    },
+    {
+      "wave": 72,
+      "fieldwork_start": "2025-12-04",
+      "fieldwork_end": "2026-01-07"
+    },
+    {
+      "wave": 73,
+      "fieldwork_start": "2026-01-08",
+      "fieldwork_end": "2026-02-04"
+    },
+    {
+      "wave": 74,
+      "fieldwork_start": "2026-02-05",
+      "fieldwork_end": "2026-03-04"
+    },
+    {
+      "wave": 75,
+      "fieldwork_start": "2026-03-05",
+      "fieldwork_end": "2026-04-01"
+    },
+    {
+      "wave": 76,
+      "fieldwork_start": "2026-04-02",
+      "fieldwork_end": "2026-05-06"
+    },
+    {
+      "wave": 77,
+      "fieldwork_start": "2026-05-07",
+      "fieldwork_end": "2026-06-03"
+    },
+    {
+      "wave": 78,
+      "fieldwork_start": "2026-06-04",
+      "fieldwork_end": "2026-07-01"
+    },
+    {
+      "wave": 79,
+      "fieldwork_start": "2026-07-02",
+      "fieldwork_end": "2026-07-29"
+    },
+    {
+      "wave": 80,
+      "fieldwork_start": "2026-07-30",
+      "fieldwork_end": "2026-08-26"
+    },
+    {
+      "wave": 81,
+      "fieldwork_start": "2026-08-27",
+      "fieldwork_end": "2026-09-30"
+    }
+  ],
+  "rules": {
+    "target_month": "calendar month containing fieldwork_end plus 12 calendar months",
+    "target_definition": "HICP annual rate of change, France, all-items (TOTAL), monthly frequency",
+    "hicp_coverage_start": "1996-01",
+    "hicp_coverage_end": "2026-11",
+    "hicp_source": "Eurostat prc_hicp_minr; freq=M, unit=RCH_A, coicop18=TOTAL, geo=FR",
+    "forecast_origin": "Not set: actual date of access to each CES microdata release remains unverified",
+    "real_time_status": "not_certifiable_without_archived_release_vintages",
+    "note": "Target-month mapping is a deterministic calendar convention, not proof that the target was unknown at the actual forecast origin."
+  }
+}
