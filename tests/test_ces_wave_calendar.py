@@ -32,16 +32,17 @@ class CesWaveCalendarTests(unittest.TestCase):
             ("2026-08-27", "2026-09-30"),
         )
 
-    def test_target_is_twelve_calendar_months_after_fieldwork_end(self):
+    def test_target_is_twelve_calendar_months_after_monthly_a0030_reference_month(self):
         rows = build_rows(self.manifest)
-        self.assertEqual(rows[0]["target_hicp_month"], "2023-08")
-        self.assertEqual(rows[-1]["target_hicp_month"], "2027-09")
+        self.assertEqual((rows[0]["survey_month"], rows[0]["target_hicp_month"]), ("2022-07", "2023-07"))
+        self.assertEqual((rows[5]["survey_month"], rows[5]["target_hicp_month"]), ("2022-12", "2023-12"))
+        self.assertEqual((rows[-1]["survey_month"], rows[-1]["target_hicp_month"]), ("2026-09", "2027-09"))
 
-    def test_current_hicp_extract_covers_40_target_months(self):
+    def test_current_hicp_extract_covers_41_target_months(self):
         rows = build_rows(self.manifest)
         covered = [row for row in rows if row["target_in_extracted_coverage"] == "true"]
-        self.assertEqual(len(covered), 40)
-        self.assertEqual(covered[0]["target_hicp_month"], "2023-08")
+        self.assertEqual(len(covered), 41)
+        self.assertEqual(covered[0]["target_hicp_month"], "2023-07")
         self.assertEqual(covered[-1]["target_hicp_month"], "2026-11")
 
     def test_no_operational_forecast_origin_is_invented(self):
