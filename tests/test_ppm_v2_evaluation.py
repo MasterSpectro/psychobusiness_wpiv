@@ -74,6 +74,41 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(result["provenance"]["target_id"], "UNDECIDED")
         self.assertIn("not_performed", result["provenance_verification"])
 
+    def test_mase_and_wis_integrated_on_same_origins(self):
+        histories = {
+            "o1": [1, 2, 1, 2], "o2": [2, 3, 2, 3], "o3": [3, 4, 3, 4]
+        }
+        probabilistic = {
+            "A": {
+                "o1": {"median": 9, "intervals": {"0.5": {"lower": 8, "upper": 10}}},
+                "o2": {"median": 12, "intervals": {"0.5": {"lower": 11, "upper": 13}}},
+                "o3": {"median": 15, "intervals": {"0.5": {"lower": 14, "upper": 16}}},
+            },
+            "B": {
+                "o1": {"median": 10, "intervals": {"0.5": {"lower": 7, "upper": 13}}},
+                "o2": {"median": 11, "intervals": {"0.5": {"lower": 8, "upper": 14}}},
+                "o3": {"median": 13, "intervals": {"0.5": {"lower": 10, "upper": 16}}},
+            },
+        }
+        result = evaluate_forecasts(
+            self.actuals, self.forecasts,
+            training_history_by_origin=histories,
+            probabilistic_forecasts_by_model=probabilistic,
+        )
+        self.assertEqual(result["mase"]["common_origins"], result["common_origins"])
+        self.assertEqual(result["wis"]["common_origins"], result["common_origins"])
+        self.assertEqual(result["not_computed"], [
+            "nominal_interval_calibration_requires_independent_chronological_calibration",
+            "causal_effects",
+        ])
+
+    def test_mase_history_must_cover_all_point_origins(self):
+        with self.assertRaisesRegex(ValueError, "missing_training_history_for_common_origin"):
+            evaluate_forecasts(
+                self.actuals, self.forecasts,
+                training_history_by_origin={"o1": [1, 2, 1]},
+            )
+
     def test_at_least_two_models_required(self):
         with self.assertRaisesRegex(ValueError, "at_least_two_models_required"):
             evaluate_forecasts({"o": 1}, {"A": {"o": 1}})
