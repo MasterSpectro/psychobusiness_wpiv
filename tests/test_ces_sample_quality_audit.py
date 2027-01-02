@@ -31,7 +31,7 @@ class CESSampleQualityAuditTests(unittest.TestCase):
         self.assertEqual(wave34["n_rows"], 3)
         self.assertEqual(wave34["duplicate_id_excess_n"], 1)
         self.assertEqual(wave34["measures"]["C1152_1"]["missing_n"], 1)
-        self.assertAlmostEqual(wave34["weight_effective_sample_size_kish"], 1.8)
+        self.assertAlmostEqual(wave34["weight_effective_sample_size_kish"], 8 / 3)
         transition = result["panel_transitions"][0]
         self.assertEqual(transition["retained_ids_n"], 1)
         self.assertAlmostEqual(transition["retention_rate_from_previous_wave"], 0.5)
