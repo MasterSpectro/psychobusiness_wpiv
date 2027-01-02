@@ -10,267 +10,389 @@
     {
       "wave": 31,
       "fieldwork_start": "2022-07-07",
-      "fieldwork_end": "2022-08-03"
+      "fieldwork_end": "2022-08-03",
+      "survey_month": "2022-07",
+      "target_hicp_month": "2023-07"
     },
     {
       "wave": 32,
       "fieldwork_start": "2022-08-04",
-      "fieldwork_end": "2022-09-07"
+      "fieldwork_end": "2022-09-07",
+      "survey_month": "2022-08",
+      "target_hicp_month": "2023-08"
     },
     {
       "wave": 33,
       "fieldwork_start": "2022-09-08",
-      "fieldwork_end": "2022-10-05"
+      "fieldwork_end": "2022-10-05",
+      "survey_month": "2022-09",
+      "target_hicp_month": "2023-09"
     },
     {
       "wave": 34,
       "fieldwork_start": "2022-10-06",
-      "fieldwork_end": "2022-11-02"
+      "fieldwork_end": "2022-11-02",
+      "survey_month": "2022-10",
+      "target_hicp_month": "2023-10"
     },
     {
       "wave": 35,
       "fieldwork_start": "2022-11-03",
-      "fieldwork_end": "2022-11-30"
+      "fieldwork_end": "2022-11-30",
+      "survey_month": "2022-11",
+      "target_hicp_month": "2023-11"
     },
     {
       "wave": 36,
       "fieldwork_start": "2022-12-02",
-      "fieldwork_end": "2023-01-04"
+      "fieldwork_end": "2023-01-04",
+      "survey_month": "2022-12",
+      "target_hicp_month": "2023-12"
     },
     {
       "wave": 37,
       "fieldwork_start": "2023-01-05",
-      "fieldwork_end": "2023-02-01"
+      "fieldwork_end": "2023-02-01",
+      "survey_month": "2023-01",
+      "target_hicp_month": "2024-01"
     },
     {
       "wave": 38,
       "fieldwork_start": "2023-02-02",
-      "fieldwork_end": "2023-03-01"
+      "fieldwork_end": "2023-03-01",
+      "survey_month": "2023-02",
+      "target_hicp_month": "2024-02"
     },
     {
       "wave": 39,
       "fieldwork_start": "2023-03-02",
-      "fieldwork_end": "2023-04-05"
+      "fieldwork_end": "2023-04-05",
+      "survey_month": "2023-03",
+      "target_hicp_month": "2024-03"
     },
     {
       "wave": 40,
       "fieldwork_start": "2023-04-06",
-      "fieldwork_end": "2023-05-03"
+      "fieldwork_end": "2023-05-03",
+      "survey_month": "2023-04",
+      "target_hicp_month": "2024-04"
     },
     {
       "wave": 41,
       "fieldwork_start": "2023-05-04",
-      "fieldwork_end": "2023-05-31"
+      "fieldwork_end": "2023-05-31",
+      "survey_month": "2023-05",
+      "target_hicp_month": "2024-05"
     },
     {
       "wave": 42,
       "fieldwork_start": "2023-06-01",
-      "fieldwork_end": "2023-07-05"
+      "fieldwork_end": "2023-07-05",
+      "survey_month": "2023-06",
+      "target_hicp_month": "2024-06"
     },
     {
       "wave": 43,
       "fieldwork_start": "2023-07-06",
-      "fieldwork_end": "2023-08-02"
+      "fieldwork_end": "2023-08-02",
+      "survey_month": "2023-07",
+      "target_hicp_month": "2024-07"
     },
     {
       "wave": 44,
       "fieldwork_start": "2023-08-03",
-      "fieldwork_end": "2023-09-06"
+      "fieldwork_end": "2023-09-06",
+      "survey_month": "2023-08",
+      "target_hicp_month": "2024-08"
     },
     {
       "wave": 45,
       "fieldwork_start": "2023-09-07",
-      "fieldwork_end": "2023-10-04"
+      "fieldwork_end": "2023-10-04",
+      "survey_month": "2023-09",
+      "target_hicp_month": "2024-09"
     },
     {
       "wave": 46,
       "fieldwork_start": "2023-10-05",
-      "fieldwork_end": "2023-11-01"
+      "fieldwork_end": "2023-11-01",
+      "survey_month": "2023-10",
+      "target_hicp_month": "2024-10"
     },
     {
       "wave": 47,
       "fieldwork_start": "2023-11-02",
-      "fieldwork_end": "2023-12-06"
+      "fieldwork_end": "2023-12-06",
+      "survey_month": "2023-11",
+      "target_hicp_month": "2024-11"
     },
     {
       "wave": 48,
       "fieldwork_start": "2023-12-07",
-      "fieldwork_end": "2024-01-03"
+      "fieldwork_end": "2024-01-03",
+      "survey_month": "2023-12",
+      "target_hicp_month": "2024-12"
     },
     {
       "wave": 49,
       "fieldwork_start": "2024-01-04",
-      "fieldwork_end": "2024-01-31"
+      "fieldwork_end": "2024-01-31",
+      "survey_month": "2024-01",
+      "target_hicp_month": "2025-01"
     },
     {
       "wave": 50,
       "fieldwork_start": "2024-02-01",
-      "fieldwork_end": "2024-03-06"
+      "fieldwork_end": "2024-03-06",
+      "survey_month": "2024-02",
+      "target_hicp_month": "2025-02"
     },
     {
       "wave": 51,
       "fieldwork_start": "2024-03-07",
-      "fieldwork_end": "2024-04-03"
+      "fieldwork_end": "2024-04-03",
+      "survey_month": "2024-03",
+      "target_hicp_month": "2025-03"
     },
     {
       "wave": 52,
       "fieldwork_start": "2024-04-04",
-      "fieldwork_end": "2024-05-01"
+      "fieldwork_end": "2024-05-01",
+      "survey_month": "2024-04",
+      "target_hicp_month": "2025-04"
     },
     {
       "wave": 53,
       "fieldwork_start": "2024-05-02",
-      "fieldwork_end": "2024-06-05"
+      "fieldwork_end": "2024-06-05",
+      "survey_month": "2024-05",
+      "target_hicp_month": "2025-05"
     },
     {
       "wave": 54,
       "fieldwork_start": "2024-06-06",
-      "fieldwork_end": "2024-07-03"
+      "fieldwork_end": "2024-07-03",
+      "survey_month": "2024-06",
+      "target_hicp_month": "2025-06"
     },
     {
       "wave": 55,
       "fieldwork_start": "2024-07-04",
-      "fieldwork_end": "2024-07-31"
+      "fieldwork_end": "2024-07-31",
+      "survey_month": "2024-07",
+      "target_hicp_month": "2025-07"
     },
     {
       "wave": 56,
       "fieldwork_start": "2024-08-01",
-      "fieldwork_end": "2024-09-04"
+      "fieldwork_end": "2024-09-04",
+      "survey_month": "2024-08",
+      "target_hicp_month": "2025-08"
     },
     {
       "wave": 57,
       "fieldwork_start": "2024-09-05",
-      "fieldwork_end": "2024-10-02"
+      "fieldwork_end": "2024-10-02",
+      "survey_month": "2024-09",
+      "target_hicp_month": "2025-09"
     },
     {
       "wave": 58,
       "fieldwork_start": "2024-10-03",
-      "fieldwork_end": "2024-11-06"
+      "fieldwork_end": "2024-11-06",
+      "survey_month": "2024-10",
+      "target_hicp_month": "2025-10"
     },
     {
       "wave": 59,
       "fieldwork_start": "2024-11-07",
-      "fieldwork_end": "2024-12-04"
+      "fieldwork_end": "2024-12-04",
+      "survey_month": "2024-11",
+      "target_hicp_month": "2025-11"
     },
     {
       "wave": 60,
       "fieldwork_start": "2024-12-05",
-      "fieldwork_end": "2025-01-01"
+      "fieldwork_end": "2025-01-01",
+      "survey_month": "2024-12",
+      "target_hicp_month": "2025-12"
     },
     {
       "wave": 61,
       "fieldwork_start": "2025-01-02",
-      "fieldwork_end": "2025-02-05"
+      "fieldwork_end": "2025-02-05",
+      "survey_month": "2025-01",
+      "target_hicp_month": "2026-01"
     },
     {
       "wave": 62,
       "fieldwork_start": "2025-02-06",
-      "fieldwork_end": "2025-03-05"
+      "fieldwork_end": "2025-03-05",
+      "survey_month": "2025-02",
+      "target_hicp_month": "2026-02"
     },
     {
       "wave": 63,
       "fieldwork_start": "2025-03-06",
-      "fieldwork_end": "2025-04-02"
+      "fieldwork_end": "2025-04-02",
+      "survey_month": "2025-03",
+      "target_hicp_month": "2026-03"
     },
     {
       "wave": 64,
       "fieldwork_start": "2025-04-03",
-      "fieldwork_end": "2025-04-29"
+      "fieldwork_end": "2025-04-29",
+      "survey_month": "2025-04",
+      "target_hicp_month": "2026-04"
     },
     {
       "wave": 65,
       "fieldwork_start": "2025-04-30",
-      "fieldwork_end": "2025-06-04"
+      "fieldwork_end": "2025-06-04",
+      "survey_month": "2025-05",
+      "target_hicp_month": "2026-05"
     },
     {
       "wave": 66,
       "fieldwork_start": "2025-06-05",
-      "fieldwork_end": "2025-07-02"
+      "fieldwork_end": "2025-07-02",
+      "survey_month": "2025-06",
+      "target_hicp_month": "2026-06"
     },
     {
       "wave": 67,
       "fieldwork_start": "2025-07-03",
-      "fieldwork_end": "2025-08-06"
+      "fieldwork_end": "2025-08-06",
+      "survey_month": "2025-07",
+      "target_hicp_month": "2026-07"
     },
     {
       "wave": 68,
       "fieldwork_start": "2025-08-07",
-      "fieldwork_end": "2025-09-03"
+      "fieldwork_end": "2025-09-03",
+      "survey_month": "2025-08",
+      "target_hicp_month": "2026-08"
     },
     {
       "wave": 69,
       "fieldwork_start": "2025-09-04",
-      "fieldwork_end": "2025-10-01"
+      "fieldwork_end": "2025-10-01",
+      "survey_month": "2025-09",
+      "target_hicp_month": "2026-09"
     },
     {
       "wave": 70,
       "fieldwork_start": "2025-10-02",
-      "fieldwork_end": "2025-11-05"
+      "fieldwork_end": "2025-11-05",
+      "survey_month": "2025-10",
+      "target_hicp_month": "2026-10"
     },
     {
       "wave": 71,
       "fieldwork_start": "2025-11-06",
-      "fieldwork_end": "2025-12-03"
+      "fieldwork_end": "2025-12-03",
+      "survey_month": "2025-11",
+      "target_hicp_month": "2026-11"
     },
     {
       "wave": 72,
       "fieldwork_start": "2025-12-04",
-      "fieldwork_end": "2026-01-07"
+      "fieldwork_end": "2026-01-07",
+      "survey_month": "2025-12",
+      "target_hicp_month": "2026-12"
     },
     {
       "wave": 73,
       "fieldwork_start": "2026-01-08",
-      "fieldwork_end": "2026-02-04"
+      "fieldwork_end": "2026-02-04",
+      "survey_month": "2026-01",
+      "target_hicp_month": "2027-01"
     },
     {
       "wave": 74,
       "fieldwork_start": "2026-02-05",
-      "fieldwork_end": "2026-03-04"
+      "fieldwork_end": "2026-03-04",
+      "survey_month": "2026-02",
+      "target_hicp_month": "2027-02"
     },
     {
       "wave": 75,
       "fieldwork_start": "2026-03-05",
-      "fieldwork_end": "2026-04-01"
+      "fieldwork_end": "2026-04-01",
+      "survey_month": "2026-03",
+      "target_hicp_month": "2027-03"
     },
     {
       "wave": 76,
       "fieldwork_start": "2026-04-02",
-      "fieldwork_end": "2026-05-06"
+      "fieldwork_end": "2026-05-06",
+      "survey_month": "2026-04",
+      "target_hicp_month": "2027-04"
     },
     {
       "wave": 77,
       "fieldwork_start": "2026-05-07",
-      "fieldwork_end": "2026-06-03"
+      "fieldwork_end": "2026-06-03",
+      "survey_month": "2026-05",
+      "target_hicp_month": "2027-05"
     },
     {
       "wave": 78,
       "fieldwork_start": "2026-06-04",
-      "fieldwork_end": "2026-07-01"
+      "fieldwork_end": "2026-07-01",
+      "survey_month": "2026-06",
+      "target_hicp_month": "2027-06"
     },
     {
       "wave": 79,
       "fieldwork_start": "2026-07-02",
-      "fieldwork_end": "2026-07-29"
+      "fieldwork_end": "2026-07-29",
+      "survey_month": "2026-07",
+      "target_hicp_month": "2027-07"
     },
     {
       "wave": 80,
       "fieldwork_start": "2026-07-30",
-      "fieldwork_end": "2026-08-26"
+      "fieldwork_end": "2026-08-26",
+      "survey_month": "2026-08",
+      "target_hicp_month": "2027-08"
     },
     {
       "wave": 81,
       "fieldwork_start": "2026-08-27",
-      "fieldwork_end": "2026-09-30"
+      "fieldwork_end": "2026-09-30",
+      "survey_month": "2026-09",
+      "target_hicp_month": "2027-09"
     }
   ],
   "rules": {
-    "target_month": "calendar month containing fieldwork_end plus 12 calendar months",
-    "target_definition": "HICP annual rate of change, France, all-items (TOTAL), monthly frequency",
+    "target_month": "A0030 monthly reference month plus 12 calendar months; A0030 is a running monthly identifier starting at 4 for April 2020",
+    "target_definition": "French HICP annual rate of change, all-items (TOTAL), target month derived from monthly A0030 reference month + 12 calendar months",
     "hicp_coverage_start": "1996-01",
     "hicp_coverage_end": "2026-11",
     "hicp_source": "Eurostat prc_hicp_minr; freq=M, unit=RCH_A, coicop18=TOTAL, geo=FR",
     "forecast_origin": "Not set: actual date of access to each CES microdata release remains unverified",
     "real_time_status": "not_certifiable_without_archived_release_vintages",
-    "note": "Target-month mapping is a deterministic calendar convention, not proof that the target was unknown at the actual forecast origin."
+    "note": "Target-month mapping is a deterministic calendar convention, not proof that the target was unknown at the actual forecast origin.",
+    "reference_month_derivation": "survey_month = 2020-04 + (A0030_wave - 4) calendar months",
+    "fieldwork_end_date_role": "fieldwork end is retained for release timing/audit only; it does not define the primary HICP target month",
+    "target_coverage_current_extract": {
+      "start": "2023-07",
+      "end": "2026-11",
+      "count": 41,
+      "waves": [
+        31,
+        71
+      ]
+    },
+    "target_months_after_current_hicp_extract": {
+      "start": "2026-12",
+      "end": "2027-09",
+      "count": 10,
+      "waves": [
+        72,
+        81
+      ]
+    }
   }
 }
