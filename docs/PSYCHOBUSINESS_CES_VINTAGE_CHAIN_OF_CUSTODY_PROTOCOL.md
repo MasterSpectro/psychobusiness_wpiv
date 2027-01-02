@@ -183,3 +183,8 @@ python scripts/ces_construct_indicator_stability_validator.py --file config/ces_
 ```
 
 A successful run validates the register structure and decision safeguards only. It does not complete the empirical measurement audit or authorize CES estimation.
+
+
+## 9. Comparative predictive validation
+
+The full pre-analysis plan and machine-validated contract are maintained in `docs/PSYCHOBUSINESS_PREDICTIVE_COMPARISON_PROTOCOL_V1.md` and `config/predictive_benchmark_protocol.json`. The benchmark set includes PPM V2, last-value, seasonal-naive, drift, ARIMA, ETS and econometric ARIMAX. Evaluation is rolling-origin and strictly chronological, with a contiguous final holdout, real-time feature cutoffs, common forecast origins, point and interval metrics, and paired uncertainty. HICP t+12 and CES next-wave behavioral outcomes remain separate tracks. All authorization gates are false; this protocol is not an execution command.
