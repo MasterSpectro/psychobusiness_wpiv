@@ -58,7 +58,7 @@ The matching Eurostat first-full-HICP publication dates are explicitly documente
 
 Thus six monthly CES origins have a documented strict temporal ordering: CES microdata release before the first full HICP target release. The evidence and mapping are stored in `config/ces_known_release_origins.json`. A contract test verifies the date ordering and the fieldwork-end-plus-12-month target rule.
 
-**Current count: 6 documented admissible origins out of 51 calendared waves.** This is a minimum evidence count, not the final sample size. Exact microdata release dates and vintage contents remain unverified for the other 45 waves; no date is imputed from the usual quarterly cadence.
+**Current count: 6 documented admissible origins out of 51 calendared waves.** The interval from CES microdata publication to the first full HICP target publication is 315–384 calendar days across these six origins. This is the information lead available to a forecaster after the relevant quarterly CES file became public; it is not the fieldwork-to-target horizon. Exact day counts are recorded in `config/ces_known_release_origins.json`. This is a minimum evidence count, not the final sample size. Exact microdata release dates and vintage contents remain unverified for the other 45 waves; no date is imputed from the usual quarterly cadence.
 
 Official evidence:
 - ECB Q4 2022 release: https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.pr230207~c1d632f643.en.html
