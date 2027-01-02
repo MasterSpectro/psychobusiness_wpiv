@@ -10,6 +10,8 @@ on:
       - "tests/test_ppm_v2_temporal_validation.py"
       - "tests/test_ppm_v2_uncertainty.py"
       - "tests/test_ppm_v2_evaluation.py"
+      - "config/ppm_v2_model_ladder_v1.json"
+      - "tests/test_ppm_v2_model_ladder_contract.py"
       - ".github/workflows/ppm-v2-forecasting.yml"
   push:
     branches:
@@ -33,10 +35,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run synthetic forecasting, temporal split, uncertainty, and evaluation tests
+      - name: Run synthetic forecasting, temporal split, uncertainty, evaluation, and model-spec contract tests
         run: |
           python -m unittest discover -s tests -p "test_ppm_v2_forecasting.py" -v
           python -m unittest discover -s tests -p "test_ppm_v2_temporal_validation.py" -v
           python -m unittest discover -s tests -p "test_ppm_v2_uncertainty.py" -v
           python -m unittest discover -s tests -p "test_ppm_v2_evaluation.py" -v
-          # Synthetic software checks only; no CES/HICP empirical execution.
+          python -m unittest discover -s tests -p "test_ppm_v2_model_ladder_contract.py" -v
+          # Synthetic/software contract checks only; no CES/HICP empirical execution.
