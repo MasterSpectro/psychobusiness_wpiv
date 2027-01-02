@@ -92,17 +92,32 @@
       },
       "returned_rows": 371,
       "non_missing_values": 359,
-      "missing_periods": 12,
+      "missing_periods": {
+        "start": "1996-01",
+        "end": "1996-12",
+        "count": 12
+      },
       "flagged_observations": 240,
       "observation_status_counts": {
         "e": 240
       },
-      "estimated_periods": "captured in the workflow artifact manifest",
+      "estimated_periods": {
+        "start": "1997-01",
+        "end": "2016-12",
+        "count": 240
+      },
       "csv_sha256": "8fe6c33a7fc7571cd1b6c68ffe0280e41df70505905ef731980b7e197e158762",
-      "workflow_run_id": 53310266625,
-      "artifact_id": 18469918567,
-      "artifact_url": "https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/53310266625/artifacts/18469918567",
-      "storage": "GitHub Actions artifact only; not committed to repository"
+      "workflow_run_id": 53310327612,
+      "artifact_id": 18470558492,
+      "artifact_url": "https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/53310327612/artifacts/18470558492",
+      "storage": "GitHub Actions artifact only; not committed to repository",
+      "unflagged_observations": 119,
+      "target_window_quality": {
+        "start": "2023-07",
+        "end": "2026-11",
+        "estimated_flagged_observations": 0,
+        "note": "All observations in this target window are unflagged in the extracted series; wave-to-month alignment remains to be verified."
+      }
     }
   },
   "blocking_configuration_differences": [
