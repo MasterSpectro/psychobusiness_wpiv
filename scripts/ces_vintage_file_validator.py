@@ -44,7 +44,7 @@ def inspect_csv(path: Path, wave: int, wave_column: str, country_column: str,
             sample = stream.read(8192)
             stream.seek(0)
             try:
-                dialect = csv.Sniffer().sniff(sample, delimiters=",;\\t|")
+                dialect = csv.Sniffer().sniff(sample, delimiters=",;\t|")
             except csv.Error:
                 dialect = csv.excel
             reader = csv.DictReader(stream, dialect=dialect)
