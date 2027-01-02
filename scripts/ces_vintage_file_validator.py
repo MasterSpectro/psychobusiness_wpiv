@@ -148,7 +148,7 @@ def main() -> int:
         args.country_value, args.c1152_column, args.respondent_id_column,
         args.weight_column, args.expected_sha256,
     )
-    rendered = json.dumps(result, indent=2, ensure_ascii=False) + "\\n"
+    rendered = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
     if args.output:
         args.output.write_text(rendered, encoding="utf-8")
     print(rendered, end="")
