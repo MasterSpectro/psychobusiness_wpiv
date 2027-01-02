@@ -180,15 +180,17 @@
         "freq": "M",
         "unit": "RCH_A",
         "coicop18": "TOTAL",
+        "release": "FIN",
         "geo": "FR"
       },
       "measure": "first-released annual rate of change",
       "extraction_script": "scripts/fetch_eurostat_hicp_first_release.py",
-      "extraction_status": "script_added_ci_pending",
+      "extraction_status": "script_and_tests_added_ci_run_pending",
       "technical_correction": "January 2026 first-released data published 2026-02-25 were technically corrected 2026-03-03",
       "classification_bridge": "not specified; ECOICOP1 and ECOICOP2 must not be concatenated without documented comparability decision",
       "publication_date_source": "Eurostat Euro indicators release calendar; exact monthly dates to be archived",
-      "source_vintage_policy": "Use first-released HICP values for target; do not treat latest revised prc_hicp_minr as first-release vintage"
+      "source_vintage_policy": "Use first-released HICP values for target; do not treat latest revised prc_hicp_minr as first-release vintage",
+      "release_selection": "FIN = final full HICP release; excludes FLS flash estimate"
     }
   },
   "blocking_configuration_differences": [
