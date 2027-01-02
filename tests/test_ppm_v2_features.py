@@ -43,6 +43,12 @@ class PPMV2FeatureTests(unittest.TestCase):
         self.assertEqual(f["exclusions"]["non_finite"], 1)
         self.assertEqual(f["exclusions"]["non_positive_weight"], 1)
 
+    def test_tolerance_closes_only_small_rounding_residual(self):
+        rows = [{"w": 1, "a": 50.005, "b": 49.995}]
+        f = build_wave_features(rows, ["a", "b"], "w")
+        self.assertAlmostEqual(sum(f["mean_probability_vector"]), 1.0)
+        self.assertTrue(f["accepted_rows_closed_for_rounding"])
+
     def test_weight_scale_invariance(self):
         a = self.rows()
         b = [{"w": 17, "a": 100, "b": 0}, {"w": 17, "a": 0, "b": 100}]
