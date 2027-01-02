@@ -111,6 +111,24 @@ class PredictiveBenchmarkProtocolTests(unittest.TestCase):
         spec["empirical_execution_authorized"] = True
         self.assertTrue(any("must be false" in e for e in validate_benchmark(spec)))
 
+    def test_inference_sample_requirement_cannot_be_guessed(self):
+        spec = valid_spec()
+        spec["evaluation"]["inferential_feasibility"] = {
+            "minimum_paired_origins_for_inference": 10,
+            "diebold_mariano_hac_minimum_lags": "horizon_minus_one",
+            "block_bootstrap_minimum_blocks": "to_be_set_on_development_data_before_final_holdout",
+        }
+        self.assertTrue(any("minimum paired origins" in e for e in validate_benchmark(spec)))
+
+    def test_dm_hac_lag_rule_is_required(self):
+        spec = valid_spec()
+        spec["evaluation"]["inferential_feasibility"] = {
+            "minimum_paired_origins_for_inference": "pending_power_and_horizon_dependence_audit",
+            "diebold_mariano_hac_minimum_lags": 0,
+            "block_bootstrap_minimum_blocks": "to_be_set_on_development_data_before_final_holdout",
+        }
+        self.assertTrue(any("horizon_minus_one" in e for e in validate_benchmark(spec)))
+
     def test_causal_claim_is_rejected(self):
         spec = valid_spec()
         spec["decision_rule"]["causal_interpretation_allowed"] = True
