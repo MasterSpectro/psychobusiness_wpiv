@@ -76,6 +76,35 @@ class DieboldMarianoTests(unittest.TestCase):
             diebold_mariano(make_records([1.0] * 8, [0.5] * 8),
                             baseline_model="BASE", loss="mape")
 
+    def test_holm_adjustment_is_applied_across_candidate_family(self):
+        rows = make_records(
+            [2.0, 2.2, 1.8, 2.1, 1.9, 2.0, 2.1, 1.9, 2.0, 2.2, 1.8, 2.1],
+            [0.5, 0.7, 0.4, 0.6, 0.5, 0.4, 0.7, 0.5, 0.6, 0.4, 0.5, 0.6],
+        )
+        alt = []
+        for row in rows:
+            copy = dict(row)
+            if copy["model_id"] == "CANDIDATE":
+                copy["model_id"] = "ALTERNATIVE"
+                copy["predicted"] = copy["actual"] - (0.8 + (int(copy["origin"][-2:]) % 3) / 10)
+            alt.append(copy)
+        result = diebold_mariano(
+            rows + alt, baseline_model="BASE", multiplicity_correction="holm"
+        )
+        candidates = result["cells"][0]["candidates"]
+        self.assertEqual(result["multiplicity_correction"], "holm")
+        self.assertEqual(len(candidates), 2)
+        for candidate in candidates:
+            self.assertIsNotNone(candidate["p_value_holm_adjusted"])
+            self.assertGreaterEqual(
+                candidate["p_value_holm_adjusted"], candidate["p_value_two_sided"]
+            )
+
+    def test_rejects_unknown_multiplicity_correction(self):
+        rows = make_records([1.0] * 8, [0.5] * 8)
+        with self.assertRaisesRegex(ValueError, "multiplicity_correction"):
+            diebold_mariano(rows, baseline_model="BASE", multiplicity_correction="bonferroni")
+
     def test_rejects_invalid_significance_level(self):
         rows = make_records([1.0] * 8, [0.5] * 8)
         with self.assertRaisesRegex(ValueError, "significance_level"):
