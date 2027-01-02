@@ -9,7 +9,10 @@
   "sources": {
     "monthly_wave_calendar": "config/ces_wave_calendar.json",
     "documented_release_origins": "config/ces_known_release_origins.json",
-    "microdata_guide": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf"
+    "microdata_guide": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf",
+    "current_ecb_page": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html",
+    "faq": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/ecb.cesfaq.en.html",
+    "guide_revision_table": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf"
   },
   "release_evidence_scope": {
     "documented_release_dates": 2,
@@ -1158,5 +1161,55 @@
       "candidate_status": "not_certifiable_release_date_unknown",
       "estimation_allowed": false
     }
-  ]
+  ],
+  "ecb_page_audit": {
+    "current_page_url": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html",
+    "current_page_last_updated": "2026-10-23",
+    "current_page_observation": "Current page exposes direct yearly CSV links for background, monthly and quarterly files; the page shows 23 October 2026 alongside current historical files and does not expose a public per-vintage version history.",
+    "direct_current_file_urls": {
+      "background": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_data_background.en.csv",
+      "monthly_2023": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_data_2023_monthly.en.csv",
+      "quarterly_2023": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_data_2023_quarterly.en.csv",
+      "monthly_2022": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_data_2022_monthly.en.csv",
+      "quarterly_2022": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_data_2022_quarterly.en.csv"
+    },
+    "official_documented_structure_changes": [
+      {
+        "date": "2022-11",
+        "change": "Regular public CES microdata publication began; quarterly release schedule."
+      },
+      {
+        "date": "2024-06",
+        "change": "With 2024 Q2 release, personal panel IDs updated."
+      },
+      {
+        "date": "2024-11",
+        "change": "Additional non-regular monthly-module variables made available."
+      },
+      {
+        "date": "2025-04",
+        "change": "Two additional annual topical modules (labour market and central banking) added."
+      },
+      {
+        "date": "2026-07",
+        "change": "Complementary quarterly non-regular variables dataset added."
+      },
+      {
+        "date": "2026-04-28",
+        "change": "Retrospective correction to Netherlands weights for Jan-May 2023 in monthly 2023, quarterly 2023 and topical files; related income quintiles affected."
+      }
+    ],
+    "historical_archive_search": {
+      "status": "not_verified",
+      "conclusion": "No authenticated original CES microdata vintage, release snapshot, version identifier or checksum has been recovered in this audit. The current ECB page and current CSV links are not historical-vintage evidence.",
+      "wayback_cdx_attempt": "The archive index endpoint could not be retrieved through the available research interface; this is not evidence that no archive exists.",
+      "next_required_evidence": [
+        "ECB-supplied original release files or authenticated release snapshots",
+        "contemporaneous release-page or file-server records",
+        "version identifiers or hashes tied to the initial release"
+      ]
+    },
+    "variable_availability_caveat": "The current guide states that C1152 replaced C1150 in wave 31 (July 2022), but the first-publication availability of C1152_1-10 in each historical public-use file remains unverified. The November 2024 addition of non-regular monthly variables must not be conflated with C1152 availability.",
+    "scope_caveat_2024": "The February 2024 press release documents expansion from six to eleven countries and says earlier aggregate comparisons were recalculated on the expanded composition from April 2022. The France-only microdata subset still requires direct inspection for sample, weights and variable continuity."
+  }
 }
