@@ -1,0 +1,83 @@
+# CES release and HICP first-release vintage audit
+
+**Audit date:** 2 January 2027  
+**Status:** fieldwork calendar source verified; historical CES microdata release dates not recoverable from the currently exposed ECB page; first-release HICP extraction added.
+
+## 1. CES monthly wave identifiers verified
+
+The ECB *Consumer Expectations Survey – Microdata guide, 2026 (version 10)* defines A0030 as a **monthly** survey-round identifier. The official table lists the exact fieldwork date ranges for waves 31–81 on pages 58–60. The calendar in `config/ces_wave_calendar.json` uses those dates; it is not based on an extrapolated weekday rule.
+
+The guide also states that C1152_1-10, the probabilistic 12-month general price expectation variable, replaced C1150 in wave 31 (July 2022). This confirms wave 31 as the first eligible wave for the current primary predictor.
+
+Official source: https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
+
+## 2. What can and cannot be established about CES release dates
+
+The ECB data page states that microdata publication began in November 2022 and follows a quarterly release schedule. The FAQ says updates usually occur in January, April, July and October. The guide explains that monthly and quarterly data are delivered in annual files; the latest files are replaced at each release until the yearly file is complete, and older files can also be replaced after revisions.
+
+The currently exposed ECB page lists the downloadable yearly files and gives the page/file update date 23 October 2026. It does not expose a wave-by-wave historical publication timestamp or an archive of the original quarterly files.
+
+Therefore the following facts are established:
+- the first public microdata release began in November 2022;
+- updates are quarterly, usually January, April, July and October;
+- annual monthly files are updated as new data arrive;
+- historical files may be revised.
+
+The following are **not** established from the available public evidence:
+- the exact first-publication date for each wave 31–81;
+- the exact file contents of each historical quarterly release;
+- whether a given wave was available in the first, second or later release after fieldwork;
+- whether the original release files can be reconstructed from a public archive.
+
+Do not assign a specific ECB release date to a wave based only on the usual quarterly cadence. The forecast origin remains unverified until dated historical files, archived web snapshots, or written confirmation from the ECB CES team are obtained.
+
+Official sources:
+- https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html
+- https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/ecb.cesfaq.en.html
+
+## 3. HICP target values: use first-released data, not only the current revised series
+
+The existing extraction uses `prc_hicp_minr`, the current HICP series. It is suitable for a latest-vintage descriptive series, but it does not by itself recreate the value available at the first publication date.
+
+Eurostat documents a dedicated first-released dataset:
+- `prc_hicp_fpd`: ECOICOP version 2 first-released data, including the annual rate of change;
+- `prc_hicp_fp`: legacy ECOICOP version 1 first-published data, now frozen/replaced.
+
+The official metadata says first-released data preserve the observations as released on the official publication dates. It also notes the ECOICOP version 2 coverage starts in January 2024, while the older classification has first-published coverage back to 1996. Thus, for the current target calendar:
+- target months August–December 2023 (waves 31–35) require the legacy first-published series if included;
+- target months January 2024–November 2026 (waves 36–70) can use `prc_hicp_fpd` with ECOICOP v2 filters;
+- the two classification versions must not be silently concatenated without a documented harmonisation/bridge decision.
+
+The new script `scripts/fetch_eurostat_hicp_first_release.py` extracts France all-items annual HICP rates from `prc_hicp_fpd` for January 2024–November 2026, preserving Eurostat status flags and writing a SHA-256 provenance manifest. It is deliberately separate from the current-vintage extractor.
+
+A documented technical caveat: Eurostat reports that the first-released January 2026 data published on 25 February 2026 were technically corrected on 3 March 2026. This exception must be retained in the provenance record; “first released” does not guarantee that the stored first-release dataset was never technically corrected.
+
+Official sources:
+- https://ec.europa.eu/eurostat/databrowser/product/page/prc_hicp_fpd
+- https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm
+- https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_fp
+
+## 4. HICP publication timing
+
+Eurostat's HICP metadata states that full HICP data for the previous reference month are generally published around the middle of the following month, typically 15–18 days after the reference month. Exact publication dates are scheduled in the Euro indicators release calendar. The calendar is available online and can be filtered by month; the official calendar also specifies Europe/Luxembourg time.
+
+For an exact historical forecast-origin audit, use the actual calendar/news-release date for each target month, not a generic “15th of next month” approximation. The first-released dataset supplies the first-released value, while the calendar/news release supplies the date it became public.
+
+Eurostat's separate vintage database currently covers unemployment, industrial production and GDP; it does not list HICP among its three vintage series. The dedicated first-released HICP dataset is therefore the relevant source for the target values, with the noted technical correction caveat.
+
+Official sources:
+- https://ec.europa.eu/eurostat/cache/metadata/en/prc_hicp_esms.htm
+- https://ec.europa.eu/eurostat/en/news/euro-indicators/release-calendar
+- https://ec.europa.eu/eurostat/web/euro-indicators/information-data
+
+## 5. Consequence for the Psychobusiness protocol
+
+The target-month convention remains frozen: month of fieldwork end + 12 calendar months. The wave/date mapping itself is now verified against the ECB's monthly A0030 table.
+
+However, no genuine real-time CES–HICP origin count is claimed yet. A wave is admissible only if:
+1. the CES predictor file containing that wave was publicly accessible by the forecast origin;
+2. the HICP target's first-release date is strictly after that origin;
+3. the target value is taken from the appropriate first-released HICP dataset;
+4. the chosen classification and any 2026 methodological break are handled consistently.
+
+The empirical execution status remains blocked until the ECB historical release date/content evidence is obtained and the first-release HICP extract is inspected. No CES microdata were downloaded, opened or processed for this audit. No confirmatory WPIV/CES analysis or configuration was changed.
