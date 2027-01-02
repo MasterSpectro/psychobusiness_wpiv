@@ -19,6 +19,9 @@ on:
       - "config/ces_temporal_comparability_register.json"
       - "scripts/ces_temporal_comparability_validator.py"
       - "tests/test_ces_temporal_comparability_validator.py"
+      - "config/predictive_benchmark_protocol.json"
+      - "scripts/validate_predictive_benchmark_protocol.py"
+      - "tests/test_predictive_benchmark_protocol.py"
       - "config/ces_construct_indicator_stability_register.json"
       - "scripts/ces_construct_indicator_stability_validator.py"
       - "tests/test_ces_construct_indicator_stability_validator.py"
@@ -74,6 +77,10 @@ jobs:
         run: python -m unittest discover -s tests -p "test_ces_construct_indicator_stability_validator.py" -v
       - name: Validate CES construct-indicator stability register structure
         run: python scripts/ces_construct_indicator_stability_validator.py --file config/ces_construct_indicator_stability_register.json
+      - name: Validate comparative predictive benchmark protocol tests
+        run: python -m unittest discover -s tests -p "test_predictive_benchmark_protocol.py" -v
+      - name: Validate comparative predictive benchmark protocol structure
+        run: python scripts/validate_predictive_benchmark_protocol.py --file config/predictive_benchmark_protocol.json
       - name: Build metadata-only alignment CSV
         run: python scripts/build_ces_wave_calendar.py --output /tmp/ces_wave_hicp_alignment.csv
       - name: Verify generated row count
