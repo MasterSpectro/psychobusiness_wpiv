@@ -61,8 +61,10 @@ jobs:
       - name: Validate aggregate CES sample quality audit
         run: python -m unittest discover -s tests -p "test_ces_sample_quality_audit.py" -v
       - name: Validate CES temporal comparability register
-        run: python -m unittest discover -s tests -p "test_ces_temporal_comparability_validator.py" -v\n      - name: Validate CES temporal comparability register structure
-        run: python scripts/ces_temporal_comparability_validator.py --file config/ces_temporal_comparability_register.json\n      - name: Build metadata-only alignment CSV
+        run: python -m unittest discover -s tests -p "test_ces_temporal_comparability_validator.py" -v
+      - name: Validate CES temporal comparability register structure
+        run: python scripts/ces_temporal_comparability_validator.py --file config/ces_temporal_comparability_register.json
+      - name: Build metadata-only alignment CSV
         run: python scripts/build_ces_wave_calendar.py --output /tmp/ces_wave_hicp_alignment.csv
       - name: Verify generated row count
         run: test "$(($(wc -l < /tmp/ces_wave_hicp_alignment.csv) - 1))" -eq 51
