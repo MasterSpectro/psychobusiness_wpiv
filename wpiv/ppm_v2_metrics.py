@@ -38,8 +38,10 @@ def score_mase(actual_by_origin: Mapping, forecasts_by_model: Mapping,
     """MASE with a separate seasonal-naive scale from each origin's train window."""
     if isinstance(seasonal_period, bool) or not isinstance(seasonal_period, int) or seasonal_period < 1:
         raise ValueError("seasonal_period_must_be_positive_integer")
-    origins = _common(actual_by_origin, forecasts_by_model,
-                      {"training_history_by_origin": training_history_by_origin})
+    origins = _common(actual_by_origin, forecasts_by_model)
+    missing_history = [o for o in origins if o not in training_history_by_origin]
+    if missing_history:
+        raise ValueError(f"missing_training_history_for_common_origin:{missing_history[0]}")
     actuals = {o: _finite(actual_by_origin[o], f"actual_{o}") for o in origins}
     scales = {}
     for origin in origins:
@@ -87,6 +89,9 @@ def _wis_one(actual, median, intervals, model, origin):
     parsed.sort()
     if len({x[0] for x in parsed}) != len(parsed):
         raise ValueError(f"duplicate_nominal_interval_level:{model}:{origin}")
+    for level,lo,hi in parsed:
+        if not lo <= median <= hi:
+            raise ValueError(f"median_outside_central_interval:{model}:{origin}")
     for inner,outer in zip(parsed,parsed[1:]):
         if outer[1]>inner[1] or outer[2]<inner[2]:
             raise ValueError(f"central_intervals_not_nested:{model}:{origin}")
