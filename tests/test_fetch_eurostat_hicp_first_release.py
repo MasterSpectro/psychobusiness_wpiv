@@ -11,7 +11,7 @@ class FirstReleaseHicpTests(unittest.TestCase):
 
     def test_france_all_items_annual_rate_filters(self):
         self.assertEqual(FILTERS, {
-            "freq": "M", "unit": "RCH_A", "coicop18": "TOTAL", "geo": "FR"
+            "freq": "M", "unit": "RCH_A", "coicop18": "TOTAL", "release": "FIN", "geo": "FR"
         })
 
     def test_url_contains_dataset_filters_and_period(self):
