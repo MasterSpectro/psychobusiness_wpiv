@@ -123,7 +123,13 @@
       "verified_minimum": 6,
       "total_potential_origins": 51,
       "remaining_unverified": 45,
-      "validation_status": "date-ordering verified for six only; C1152 data quality/availability and full-vintage contents not audited"
+      "validation_status": "date-ordering verified for six only; C1152 data quality/availability and full-vintage contents not audited",
+      "verified_release_lead_days": {
+        "minimum": 315,
+        "maximum": 384,
+        "unit": "calendar_days"
+      },
+      "note": "Lead time is between the public CES microdata release and first full HICP target publication, not fieldwork end to target month."
     },
     "real_time_reconstruction_status": "partial_evidence_only: six documented origins; full 51-wave reconstruction not possible without remaining vintages"
   },
