@@ -49,7 +49,38 @@
       "france_background_rows_reported_by_existing_audit": 24457,
       "historical_2022_2025_wave_inventory": "not_yet_recomputed"
     },
-    "fieldwork_and_release_dates": "not_yet_audited_wave_by_wave"
+    "fieldwork_and_release_dates": "fieldwork dates transcribed for waves 31-81; exact microdata release dates not verified",
+    "fieldwork_calendar": {
+      "source": "ECB CES microdata guide 2026 v10, monthly A0030, pages 58-60",
+      "path": "config/ces_wave_calendar.json",
+      "audit_document": "docs/PSYCHOBUSINESS_CES_WAVE_HICP_ALIGNMENT_2027-01-02.md",
+      "waves_included": 51,
+      "wave_range": [
+        31,
+        81
+      ],
+      "target_month_rule": "calendar month containing fieldwork_end plus 12 calendar months",
+      "target_months_in_current_hicp_extract": 40,
+      "covered_wave_range": [
+        31,
+        70
+      ],
+      "target_month_range_in_current_extract": [
+        "2023-08",
+        "2026-11"
+      ],
+      "later_target_wave_range": [
+        71,
+        81
+      ],
+      "later_target_month_range": [
+        "2026-12",
+        "2027-09"
+      ],
+      "exact_microdata_release_date_by_wave": "unverified",
+      "operational_forecast_origins": "not_calculable",
+      "genuine_real_time_oos_status": "not_certifiable_without_archived_release_vintages"
+    }
   },
   "hicp": {
     "provider": "Eurostat",
@@ -113,24 +144,25 @@
       "storage": "GitHub Actions artifact only; not committed to repository",
       "unflagged_observations": 119,
       "target_window_quality": {
-        "start": "2023-07",
+        "start": "2023-08",
         "end": "2026-11",
         "estimated_flagged_observations": 0,
-        "note": "All observations in this target window are unflagged in the extracted series; wave-to-month alignment remains to be verified."
+        "note": "These months correspond to the explicit fieldwork-end-plus-12-month target convention for waves 31-70; they do not prove historical predictor availability or vintage availability."
       }
     }
   },
   "blocking_configuration_differences": [
     "config/outcome.yml targets HICP t+12, while config/study.yml sets test_horizon=next_wave",
     "config/study.yml clusters errors by respondent_id; this does not define uncertainty for aggregate country-wave HICP forecasts",
-    "historical CES vintages and wave-specific microdata release dates are not yet available in the audit"
+    "historical CES vintages and exact wave-specific microdata release dates remain unverified; operational OOS origin count is not calculable"
   ],
   "next_steps": [
     "resolve public repository exposure and history remediation separately",
     "obtain CES microdata only in an authorized controlled research environment",
-    "audit wave-by-wave fieldwork and release dates and C1152 quality using the authorized data",
-    "extract Eurostat prc_hicp_minr with the declared filters and preserve observation flags",
-    "freeze the origin calendar and evaluate the actual number of usable forecasts",
-    "reconcile the horizon in a separate research specification without modifying confirmatory WP_IV configs"
+    "verify exact ECB quarterly release dates and archived file versions for waves 31-81",
+    "audit C1152 response quality, weights and exclusions using authorized data",
+    "establish first-publication HICP availability and revisions for each target month",
+    "count only origins where all predictors were accessible before the HICP target was published",
+    "if vintages cannot be obtained, preregister the study explicitly as pseudo-out-of-sample"
   ]
 }
