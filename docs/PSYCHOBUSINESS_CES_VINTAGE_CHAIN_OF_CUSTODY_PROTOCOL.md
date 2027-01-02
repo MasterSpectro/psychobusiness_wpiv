@@ -111,3 +111,38 @@ Interpretation safeguards:
 - Do not calculate retention across a missing wave number.
 - Compare distributions and weighted/unweighted summaries only after checking coding, units, top-coding, imputation, and revisions in the relevant vintage.
 - These diagnostics do not authorise estimation and do not certify representativeness or forecast-origin eligibility.
+
+
+## 7. Temporal comparability and questionnaire-change register
+
+The metadata-only register is `config/ces_temporal_comparability_register.json`. It is a structured review queue, not a completed documentary audit. All eight initial dimensions are marked `needs_review`; no undocumented item is silently treated as stable or comparable.
+
+The register separates:
+- instrument wording, order, reference period, units, response options and instructions;
+- variable construction, labels, special codes, imputation and questionnaire routing;
+- population/country coverage and panel refresh;
+- respondent/panel identifier definitions and continuity;
+- cross-sectional and longitudinal weights and any available design variables;
+- collection, reference-period, first-release, retrieval and revision dates;
+- within-France temporal comparability from between-country comparability.
+
+Each record must include an evidence status, exact source and locator, a short evidence excerpt, an impact hypothesis, severity, decision and an explicit questionnaire version. Use only exact variable names verified in the matching vintage's official metadata. The scaffold intentionally does not populate undocumented variable names or questionnaire versions.
+
+### C1150 to C1152
+
+The project has a reported measurement transition from C1150 to C1152 beginning at wave 31. This is recorded as a provisional measurement break requiring source-level verification and a bridge/overlap analysis. The register validator rejects a `comparable` decision for this pair unless a documented `bridge_evidence_id` is supplied. No equivalence is asserted here.
+
+### Date semantics
+
+A collection date is not a first-publication date. Record the event type explicitly. A first-release origin requires contemporaneous release evidence and the authenticated original file bytes described in sections 1–3. A current or revised file cannot be backdated to the collection period.
+
+### Validation
+
+Run:
+
+```bash
+python -m unittest discover -s tests -p "test_ces_temporal_comparability_validator.py" -v
+python scripts/ces_temporal_comparability_validator.py --file config/ces_temporal_comparability_register.json
+```
+
+A valid register means its documentation and decision rules are internally consistent. It does not mean the underlying CES questionnaire history has been fully reviewed or that any wave is approved for estimation.
