@@ -9,6 +9,7 @@ from math import erfc, exp, lgamma, log, log1p, sqrt
 from statistics import NormalDist
 
 from research_architecture.predictive_mathematics.forecast_comparison import compare_forecasts
+from research_architecture.predictive_mathematics.multiple_testing import holm_adjust_p_values
 
 
 def _loss(error, loss):
@@ -88,6 +89,7 @@ def _student_t_two_sided_p_value(statistic, degrees_of_freedom):
 def diebold_mariano(
     records, *, baseline_model, loss="squared", hac_lags=None,
     confidence_level=0.95, significance_level=0.05, small_sample_correction=True,
+    multiplicity_correction=None,
 ):
     """Compare predictive accuracy using paired loss differentials.
 
@@ -115,6 +117,8 @@ def diebold_mariano(
         or not 0.0 < significance_level < 1.0
     ):
         raise ValueError("significance_level must be between 0 and 1")
+    if multiplicity_correction not in (None, "holm"):
+        raise ValueError("multiplicity_correction must be None or 'holm'")
     if not isinstance(small_sample_correction, bool):
         raise ValueError("small_sample_correction must be a boolean")
 
@@ -191,6 +195,8 @@ def diebold_mariano(
                 "small_sample_correction_factor": correction,
                 "dm_statistic": statistic,
                 "p_value_two_sided": p_value,
+                "p_value_holm_adjusted": None,
+                "reject_equal_predictive_accuracy_after_holm": None,
                 "variance_status": variance_status,
                 "reject_equal_predictive_accuracy_at_nominal_level": (
                     p_value < significance_level if p_value is not None else None
@@ -201,6 +207,21 @@ def diebold_mariano(
             "n_paired_origins": n, "baseline_model": baseline_model,
             "candidates": candidates,
         })
+
+    if multiplicity_correction == "holm":
+        candidate_refs = [
+            candidate
+            for cell in cells
+            for candidate in cell["candidates"]
+        ]
+        adjusted = holm_adjust_p_values(
+            [candidate["p_value_two_sided"] for candidate in candidate_refs]
+        )
+        for candidate, adjusted_p in zip(candidate_refs, adjusted):
+            candidate["p_value_holm_adjusted"] = adjusted_p
+            candidate["reject_equal_predictive_accuracy_after_holm"] = (
+                adjusted_p < significance_level if adjusted_p is not None else None
+            )
 
     return {
         "status": "diebold_mariano_paired_forecast_comparison",
@@ -214,13 +235,18 @@ def diebold_mariano(
         "small_sample_correction": small_sample_correction,
         "confidence_level": confidence_level,
         "significance_level": significance_level,
+        "multiplicity_correction": multiplicity_correction,
+        "multiplicity_family": (
+            "all defined candidate comparisons across all returned targets and horizons"
+            if multiplicity_correction == "holm" else None
+        ),
         "cells": cells,
         "limitations": [
             "The test assumes correctly paired forecasts and meaningful chronological ordering.",
             "HAC lag choice affects inference; overlapping h-step forecasts require at least h-1 lags.",
             "The Student-t reference after HLN correction remains an approximation, not an exact finite-sample guarantee.",
             "The confidence interval uses the HAC standard error for the mean loss differential.",
-            "No correction is applied for multiple candidates, targets, horizons or loss functions.",
+            "Holm correction, when requested, covers all defined candidate comparisons in this call; callers must pre-specify a coherent family and should not mix unrelated loss functions or exploratory analyses.",
             "Forecast design, predictor availability, data revisions and out-of-sample provenance require upstream audit.",
             "A statistically detectable difference does not by itself establish practical or scientific importance.",
         ],
