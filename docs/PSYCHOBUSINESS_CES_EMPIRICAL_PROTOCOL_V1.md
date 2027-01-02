@@ -1,0 +1,172 @@
+# Psychobusiness — protocole empirique CES V1 (pré-enregistrement conditionnel)
+
+**Statut :** protocole de recherche proposé ; non exécuté ; non confirmatoire à ce stade.  
+**Date :** 2 janvier 2027.  
+**Périmètre initial :** CES France, instrument C1152, vagues postérieures à son introduction.  
+**Dépendance de sécurité :** branche issue de la PR #94, qui retire les microdonnées CES de l'arbre courant. Cela ne purge pas l'historique Git antérieur ; aucune microdonnée n'est ajoutée par ce protocole.
+
+## 1. Question scientifique
+
+La question primaire est de savoir si les caractéristiques de la distribution des anticipations individuelles apportent une information prédictive supplémentaire sur l'inflation future, au-delà de l'information contenue dans la moyenne de ces anticipations et dans les covariables économiques conventionnelles.
+
+Hypothèse opérationnelle :
+
+> À information disponible à la date de prévision identique, l'ajout de caractéristiques distributionnelles pré-spécifiées aux anticipations moyennes améliore-t-il la prévision hors échantillon de l'inflation HICP française à douze mois ?
+
+Cette comparaison opérationnalise une partie de H_P2 :
+\[
+I(Y_{t+12};D_t\mid X_t,M_t,\mu_t)>0.
+\]
+Elle ne constitue pas, à elle seule, une estimation non paramétrique de l'information mutuelle conditionnelle. Elle teste un apport prédictif hors échantillon dans une famille de modèles définie.
+
+## 2. Population, unité et période
+
+- Population : répondants CES en France, selon les règles de couverture et d'éligibilité de la version officielle des fichiers.
+- Unité d'analyse principale : pays-vague mensuelle (France, une observation agrégée par vague).
+- Période instrumentale : vagues à partir de la vague 31, où C1152 remplace C1150.
+- Instrument primaire : C1152_1 à C1152_10 uniquement.
+- Aucune fusion C1150/C1152 dans l'analyse primaire. Toute harmonisation inter-instruments nécessitera un protocole distinct, une justification du support commun et des tests de sensibilité.
+- Les données individuelles restent dans un environnement contrôlé autorisé ; aucun fichier individuel, identifiant ou extrait ligne à ligne ne doit être commité dans ce dépôt public.
+
+La période exacte, les vagues retenues et les exclusions ne seront fixées qu'après inventaire des fichiers autorisés, contrôle du dictionnaire correspondant à chaque version et audit des dates de terrain.
+
+## 3. Variables et construction des caractéristiques
+
+### 3.1 Instrument C1152
+
+Les dix valeurs sont des points de probabilité de 0 à 100. Pour une réponse valide, la somme doit être égale à 100 points, dans la tolérance définie par le guide officiel et vérifiée contre les données. La conversion en probabilités consiste à diviser chaque composante par 100.
+
+Les valeurs spéciales, réponses manquantes, incohérences, doublons et éventuels cas hors champ doivent être journalisés séparément. Ne pas les convertir silencieusement en zéros.
+
+### 3.2 Caractéristiques primaires
+
+Pour chaque vague, calculer avec les poids d'enquête appropriés :
+
+1. moyenne pondérée de la distribution probabiliste ;
+2. entropie normalisée de la distribution moyenne ;
+3. entropie individuelle moyenne pondérée ;
+4. écart de Jensen-Shannon (entropie de la distribution moyenne moins entropie individuelle moyenne), interprété comme mesure de désaccord/disparité distributionnelle, et non comme polarisation ;
+5. dispersion interindividuelle des anticipations, uniquement après définition explicite de la variable scalaire et de son support.
+
+Les caractéristiques seront définies avant inspection des performances sur la période test. La polarisation ne sera pas assimilée à la variance ou à l'entropie. Aucun indice de concentration d'influence ne sera construit sans mesure défendable de l'influence.
+
+### 3.3 Poids et effectifs
+
+Utiliser le poids mensuel officiel documenté pour l'analyse mensuelle, sous réserve de vérification du guide de la version téléchargée. Rapporter l'effectif brut, le nombre de réponses valides, la part exclue, la somme des poids et l'effectif effectif :
+\[
+n_{eff}=\frac{(\sum_i w_i)^2}{\sum_i w_i^2}.
+\]
+Ne pas interpréter un grand nombre de répondants comme un grand nombre d'observations temporelles indépendantes : l'unité de prévision principale est la vague mensuelle.
+
+## 4. Cible primaire et disponibilité temporelle
+
+Cible primaire provisoire : taux annuel d'inflation HICP France observé douze mois calendaires après l'intervalle de terrain de la vague CES.
+
+Pour chaque origine t :
+- associer A0030 à son intervalle de terrain documenté ;
+- définir la date d'origine comme la date à laquelle les variables CES sont effectivement disponibles ;
+- sélectionner l'observation HICP t+12 selon une règle de calendrier figée ;
+- n'utiliser que les valeurs et versions qui étaient disponibles à la date de prévision ;
+- documenter les délais de publication, révisions et éventuelles différences entre première publication et dernière valeur révisée.
+
+La série HICP, son identifiant Eurostat/ECB exact, son unité, son calendrier de publication et sa politique de révision doivent être inscrits dans un manifeste de provenance avant analyse. Le fichier cible n'est pas présent dans le dépôt audité ; aucune estimation ne peut donc être lancée actuellement.
+
+Cible secondaire envisagée : anticipation individuelle de prix à la vague suivante (C1120), uniquement si le dictionnaire, la continuité de mesure, les règles de panel et les conditions d'utilisation autorisent cette analyse. Elle ne sera pas substituée à la cible primaire.
+
+## 5. Modèles pré-spécifiés
+
+Les modèles doivent utiliser exactement les mêmes origines, cibles et horizons lorsqu'ils sont comparés.
+
+- **M0 — référence naïve :** dernière valeur connue et/ou référence saisonnière simple si la saisonnalité est définissable et pré-spécifiée. Le choix exact entre persistance, moyenne expansive et référence saisonnière sera figé avant le test.
+- **M1 — référence économique :** M0 augmenté de covariables macroéconomiques publiées et disponibles à la date d'origine. Liste, sources, transformations et retards à figer avant estimation.
+- **M2 — moyenne psychologique :** M1 augmenté de la moyenne CES pondérée.
+- **M3 — distribution psychologique :** M2 augmenté des caractéristiques distributionnelles définies à la section 3.2.
+
+Contraste primaire : M3 contre M2.  
+Contrastes secondaires : M2 contre M1 et M3 contre M1.  
+M0 sert de benchmark de compétence prédictive ; il ne remplace pas le contraste primaire.
+
+Aucun modèle ne peut recevoir une variable publiée après la date d'origine. Les transformations, standardisations, imputations et sélections de variables doivent être estimées dans les seules données d'entraînement de chaque origine.
+
+## 6. Validation temporelle
+
+- Pas de découpage aléatoire pour le test primaire.
+- Utiliser une validation à origine glissante ou croissante, dans l'ordre chronologique.
+- Les règles de fenêtre d'entraînement, le premier point test, les horizons et les exclusions doivent être définis après inventaire de la couverture et avant calcul des performances.
+- Toute origine dont la cible n'était pas encore observable à la date de gel est exclue du test réalisé à cette date, sans imputation future.
+- Les comparaisons sont strictement appariées par cible, horizon, origine et valeur observée.
+- Un pays ou une période gardés à l'écart pourront servir de réplication, mais ne seront pas mélangés au test primaire France.
+
+La taille de la période test et le nombre minimal d'origines doivent être justifiés par une analyse de puissance/simulation adaptée à la dépendance temporelle. Aucun seuil arbitraire ne sera présenté comme une règle scientifique universelle.
+
+## 7. Critères d'évaluation et inférence
+
+Mesures principales :
+- MAE et RMSE hors échantillon ;
+- gain apparié M2→M3 en MAE et RMSE ;
+- intervalles d'incertitude par bootstrap temporel/blocs, avec longueur de bloc justifiée ;
+- test Diebold-Mariano avec variance HAC, en documentant le recouvrement des horizons et les retards ;
+- correction de Holm pour une famille secondaire de comparaisons définie à l'avance.
+
+Rapporter systématiquement la taille d'effet, l'intervalle, le nombre d'origines et la stabilité temporelle. Une p-value n'est ni la probabilité que l'hypothèse soit vraie ni une mesure de l'importance économique. Si la variance HAC est dégénérée, ne pas forcer une conclusion.
+
+La calibration et les intervalles de prévision seront ajoutés lorsque les sorties probabilistes et les modèles correspondants seront disponibles. Ils ne seront pas remplacés par des métriques d'erreur ponctuelle.
+
+## 8. Analyses de robustesse
+
+Prévoir, avant ouverture des résultats :
+- sensibilité à la définition de la fenêtre d'entraînement ;
+- sensibilité à la longueur des blocs bootstrap et aux retards HAC ;
+- stabilité par sous-période ;
+- sensibilité aux réponses invalides/manquantes et aux tolérances de somme ;
+- sensibilité aux poids et à l'effectif effectif ;
+- comparaison avec un modèle sans caractéristiques distributionnelles ;
+- contrôle des révisions de la cible macroéconomique ;
+- réplication sur une période ou une géographie non utilisée pour le développement, si les données et licences le permettent.
+
+Les choix de robustesse ne doivent pas être sélectionnés après observation du résultat le plus favorable.
+
+## 9. Règles d'interprétation et de réfutation
+
+Un résultat en faveur de M3 exige au minimum :
+1. un gain prédictif hors échantillon par rapport à M2 ;
+2. un intervalle d'incertitude compatible avec un gain substantiel selon un seuil pratique fixé avant analyse ;
+3. une stabilité temporelle raisonnable ;
+4. l'absence de fuite d'information et une provenance vérifiée ;
+5. une réplication ou une confirmation indépendante avant toute revendication forte.
+
+Si M3 ne surpasse pas M2, si le gain est instable, ou si les intervalles restent trop larges, l'hypothèse d'un apport prédictif distributionnel n'est pas soutenue dans ce cadre et cette période. Un résultat nul n'est pas à masquer.
+
+Même si M3 prédit mieux, cela ne prouve pas que les caractéristiques psychologiques sont causales, que les mécanismes théoriques sont corrects, ni que H1–H6 sont toutes validées. Il faudra des mesures et des tests distincts pour la validité des construits et les mécanismes explicatifs.
+
+## 10. Conditions bloquantes avant toute exécution empirique
+
+L'exécution est interdite tant que les éléments suivants ne sont pas documentés et vérifiés :
+
+- [ ] accès et conditions d'utilisation de la version CES effectivement analysée ;
+- [ ] fichiers CES autorisés conservés hors du dépôt public ;
+- [ ] inventaire exact des vagues, dates de terrain, pays, colonnes et versions ;
+- [ ] dictionnaire officiel correspondant à chaque version ;
+- [ ] confirmation des poids et des règles d'échantillonnage ;
+- [ ] traitement des valeurs spéciales et contrôle des vecteurs C1152 ;
+- [ ] série HICP officielle, identifiant, calendrier de publication et politique de révision ;
+- [ ] liste et disponibilité en temps réel de toutes les covariables M1 ;
+- [ ] spécification exacte de M0–M3 et des transformations ;
+- [ ] calendrier de validation et période test figés ;
+- [ ] analyse de puissance/simulation temporelle et seuil d'intérêt pratique ;
+- [ ] plan de correction de multiplicité et analyses de robustesse ;
+- [ ] contrôle de confidentialité des sorties agrégées.
+
+## 11. État de départ et prochaines actions
+
+L'audit du dépôt au 2 janvier 2027 a identifié un document descriptif CES 2026 et des fichiers de métadonnées. L'arbre courant audité ne fournit pas de fichiers bruts CES dans `data/raw/`. La PR #94 traite le retrait de microdonnées suivies, mais ne purge pas les blobs de l'historique antérieur. Ce protocole est donc une spécification de recherche, pas un résultat empirique.
+
+Ordre de travail recommandé :
+1. terminer la revue humaine de sécurité et décider séparément de la remédiation historique du dépôt ;
+2. établir le manifeste de provenance des données et obtenir les fichiers dans un environnement de recherche autorisé ;
+3. auditer la série HICP et les covariables en respectant les dates de disponibilité ;
+4. exécuter les contrôles de qualité C1152 et produire un rapport d'exclusions ;
+5. figer les spécifications M0–M3, la validation et les seuils pratiques ;
+6. seulement ensuite lancer les comparaisons hors échantillon et publier tous les résultats.
+
+**Aucune conclusion empirique sur Psychobusiness n'est revendiquée par ce document.**
