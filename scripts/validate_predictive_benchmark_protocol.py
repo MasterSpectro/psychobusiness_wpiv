@@ -109,6 +109,13 @@ def validate_benchmark(spec: dict) -> list[str]:
         errors.append("all models must be evaluated on common forecast origins")
     if spec.get("evaluation", {}).get("intervals_required") is not True:
         errors.append("prediction intervals and calibration must be required")
+    infer = spec.get("evaluation", {}).get("inferential_feasibility", {})
+    if infer.get("minimum_paired_origins_for_inference") != "pending_power_and_horizon_dependence_audit":
+        errors.append("minimum paired origins must remain pending a horizon-dependence/power audit")
+    if infer.get("diebold_mariano_hac_minimum_lags") != "horizon_minus_one":
+        errors.append("overlapping h-step DM comparisons must require at least h-1 HAC lags")
+    if infer.get("block_bootstrap_minimum_blocks") != "to_be_set_on_development_data_before_final_holdout":
+        errors.append("bootstrap block count must be fixed on development data before final holdout")
 
     decision = spec.get("decision_rule", {})
     if decision.get("primary_comparison") != "PPM_V2_vs_best_baseline_selected_on_development_only":
