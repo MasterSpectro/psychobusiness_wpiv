@@ -1,5 +1,10 @@
 name: Psychobusiness Eurostat HICP first-release extraction
 on:
+  pull_request:
+    paths:
+      - "scripts/fetch_eurostat_hicp_first_release.py"
+      - "tests/test_fetch_eurostat_hicp_first_release.py"
+      - ".github/workflows/psychobusiness-eurostat-hicp-first-release.yml"
   push:
     branches:
       - "research/ces-empirical-preregistration-v1-2027-01-02"
