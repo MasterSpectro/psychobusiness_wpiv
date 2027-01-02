@@ -117,19 +117,24 @@
       "documented_real_time_origins": 6,
       "remaining_waves_with_unverified_release_dates": 45,
       "source_document": "docs/PSYCHOBUSINESS_CES_RELEASE_VINTAGE_AUDIT_2027-01-02.md",
-      "no_release_date_inference_from_cadence": true
+      "no_release_date_inference_from_cadence": true,
+      "documented_origin_candidates": 6,
+      "file_content_verified": false,
+      "C1152_wave_presence_verified": false
     },
     "operational_forecast_origins": {
-      "verified_minimum": 6,
+      "documented_candidate_minimum": 6,
+      "strict_temporal_ordering_passes": 6,
       "total_potential_origins": 51,
       "remaining_unverified": 45,
-      "validation_status": "date-ordering verified for six only; C1152 data quality/availability and full-vintage contents not audited",
+      "file_content_verified": false,
+      "C1152_presence_verified": false,
       "verified_release_lead_days": {
         "minimum": 283,
         "maximum": 346,
         "unit": "calendar_days"
       },
-      "note": "Lead time is between the public CES microdata release and first full HICP publication for the A0030 reference month +12 target."
+      "validation_status": "six provisional candidates pass date-ordering check; actual quarterly file contents and valid French C1152 observations not yet audited"
     },
     "real_time_reconstruction_status": "partial_evidence_only: six documented origins; full 51-wave reconstruction not possible without remaining vintages"
   },
