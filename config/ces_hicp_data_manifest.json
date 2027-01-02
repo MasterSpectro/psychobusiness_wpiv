@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "audit_date": "2027-01-02",
+  "project": "Psychobusiness",
+  "study": "CES France — predictive value of distributional expectations",
+  "status": "empirical_execution_blocked",
+  "ces": {
+    "provider": "European Central Bank",
+    "dataset": "Consumer Expectations Survey microdata",
+    "official_url": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html",
+    "microdata_guide_date": "2026-10-23",
+    "primary_country": "FR",
+    "primary_module": "monthly",
+    "primary_variables": [
+      "C1152_1-10"
+    ],
+    "first_eligible_wave": 31,
+    "first_eligible_wave_date": "2022-07",
+    "monthly_weight": "WGT",
+    "quarterly_weight": "WGT_Q",
+    "respondent_id": "A0010",
+    "wave_id": "A0030",
+    "weight_type": "cross_sectional_by_wave",
+    "release_frequency": "quarterly",
+    "vintage_status": "historical_vintages_not_verified",
+    "real_time_reconstruction_possible": false,
+    "validation_mode_if_no_vintages": "pseudo_out_of_sample_using_latest_revised_vintage",
+    "repository_policy": {
+      "individual_microdata_in_public_git": false,
+      "commercial_use_allowed": false,
+      "redistribution_allowed": false,
+      "research_environment_required": true,
+      "no_reidentification_or_external_individual_linkage": true
+    },
+    "coverage_audit": {
+      "audited_waves_2026": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "france_monthly_rows_2026_reported_by_existing_audit": 27626,
+      "france_quarterly_rows_2026_reported_by_existing_audit": 9119,
+      "france_background_rows_reported_by_existing_audit": 24457,
+      "historical_2022_2025_wave_inventory": "not_yet_recomputed"
+    },
+    "fieldwork_and_release_dates": "not_yet_audited_wave_by_wave"
+  },
+  "hicp": {
+    "provider": "Eurostat",
+    "dataset_code": "prc_hicp_minr",
+    "doi": "10.2908/prc_hicp_minr",
+    "official_url": "https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr",
+    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr",
+    "filters": {
+      "freq": "M",
+      "unit": "RCH_A",
+      "coicop18": "TOTAL",
+      "geo": "FR"
+    },
+    "measure": "annual_rate_of_change",
+    "unit_label": "percent",
+    "coverage_as_of_2026_12_17": {
+      "start": "1996-01",
+      "end": "2026-11"
+    },
+    "extraction_status": "pending",
+    "vintage_and_revision_policy": "to_be_documented_at_extraction",
+    "flags_must_be_preserved": true,
+    "legacy_repository_extract": {
+      "path": "data/raw/fr_hicp_annual_rate.csv",
+      "last_period": "2025-12",
+      "status": "legacy_only_not_active_target",
+      "reason": "old ECB ICP extract; contains discontinuation/replacement note for February 2026"
+    }
+  },
+  "blocking_configuration_differences": [
+    "config/outcome.yml targets HICP t+12, while config/study.yml sets test_horizon=next_wave",
+    "config/study.yml clusters errors by respondent_id; this does not define uncertainty for aggregate country-wave HICP forecasts",
+    "historical CES vintages and wave-specific microdata release dates are not yet available in the audit"
+  ],
+  "next_steps": [
+    "resolve public repository exposure and history remediation separately",
+    "obtain CES microdata only in an authorized controlled research environment",
+    "audit wave-by-wave fieldwork and release dates and C1152 quality using the authorized data",
+    "extract Eurostat prc_hicp_minr with the declared filters and preserve observation flags",
+    "freeze the origin calendar and evaluate the actual number of usable forecasts",
+    "reconcile the horizon in a separate research specification without modifying confirmatory WP_IV configs"
+  ]
+}
