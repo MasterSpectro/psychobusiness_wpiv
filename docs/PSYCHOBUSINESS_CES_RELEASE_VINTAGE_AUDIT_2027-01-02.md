@@ -46,8 +46,8 @@ Official sources:
 ## 2.2 Six origins with explicit public release-date evidence
 
 Although the full quarterly archive is unavailable, ECB press releases document two actual microdata publication events:
-- **7 February 2023:** the monthly and quarterly microdata underlying Q4 2022 CES results were published. This supports monthly waves 34, 35 and 36.
-- **6 February 2024:** the monthly and quarterly microdata underlying Q4 2023 CES results were published. This supports monthly waves 46, 47 and 48.
+- **7 February 2023:** the monthly and quarterly microdata underlying Q4 2022 CES results were published. By A0030 reference month, this is consistent with candidate monthly waves 34, 35 and 36; the exact file contents have not been inspected.
+- **6 February 2024:** the monthly and quarterly microdata underlying Q4 2023 CES results were published. By A0030 reference month, this is consistent with candidate monthly waves 46, 47 and 48; the exact file contents have not been inspected.
 
 The matching Eurostat first-full-HICP publication dates are explicitly documented under the corrected A0030 target rule:
 - wave 34, target October 2023: 17 November 2023;
