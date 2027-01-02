@@ -1,0 +1,54 @@
+import json
+import unittest
+from datetime import date
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "config" / "ces_known_release_origins.json"
+
+
+def add_months(value: date, months: int) -> date:
+    index = value.year * 12 + value.month - 1 + months
+    year, month0 = divmod(index, 12)
+    return date(year, month0 + 1, 1)
+
+
+class KnownCesReleaseOriginsTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = json.loads(CONFIG.read_text(encoding="utf-8"))
+
+    def test_only_documented_origins_are_included(self):
+        waves = [row["wave"] for row in self.data["documented_origins"]]
+        self.assertEqual(waves, [34, 35, 36, 46, 47, 48])
+
+    def test_ces_release_precedes_first_full_hicp_release(self):
+        for row in self.data["documented_origins"]:
+            self.assertLess(
+                date.fromisoformat(row["ces_microdata_release"]),
+                date.fromisoformat(row["hicp_first_full_release"]),
+            )
+
+    def test_target_month_matches_fieldwork_end_plus_twelve_months(self):
+        for row in self.data["documented_origins"]:
+            end = date.fromisoformat(row["fieldwork_end"])
+            expected = add_months(end, 12).strftime("%Y-%m")
+            self.assertEqual(row["target_hicp_month"], expected)
+
+    def test_claimed_eligible_count_matches_rows(self):
+        self.assertEqual(
+            self.data["interpretation"]["eligible_origins"],
+            len(self.data["documented_origins"]),
+        )
+        self.assertEqual(
+            self.data["interpretation"]["verified_real_time_origins"],
+            len(self.data["documented_origins"]),
+        )
+
+    def test_remaining_waves_are_explicitly_unverified(self):
+        self.assertIn("remain unverified", self.data["unverified"])
+
+
+if __name__ == "__main__":
+    unittest.main()
