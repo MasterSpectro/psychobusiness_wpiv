@@ -1,6 +1,8 @@
 import unittest
 
-from research_architecture.predictive_mathematics.diebold_mariano import diebold_mariano
+from research_architecture.predictive_mathematics.diebold_mariano import (
+    _student_t_two_sided_p_value, diebold_mariano,
+)
 
 
 def make_records(baseline_errors, candidate_errors, *, horizon=1):
@@ -30,6 +32,11 @@ class DieboldMarianoTests(unittest.TestCase):
         self.assertEqual(result["p_value_method"], "two_sided_student_t_df_n_minus_1_after_HLN_correction")
         self.assertGreaterEqual(item["p_value_two_sided"], 0.0)
         self.assertLessEqual(item["p_value_two_sided"], 1.0)
+
+    def test_student_t_tail_probability_matches_reference_value(self):
+        self.assertAlmostEqual(
+            _student_t_two_sided_p_value(1.0, 10), 0.340893132302057, places=10
+        )
 
     def test_without_hln_uses_asymptotic_normal_reference(self):
         rows = make_records([2.0, 2.2, 1.8, 2.1, 1.9, 2.0, 2.1, 1.9],
