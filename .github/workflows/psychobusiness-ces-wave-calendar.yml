@@ -9,6 +9,13 @@ on:
       - "config/ces_known_release_origins.json"
       - "tests/test_ces_known_release_origins.py"
       - ".github/workflows/psychobusiness-ces-wave-calendar.yml"
+  push:
+    branches:
+      - "research/ces-empirical-preregistration-v1-2027-01-02"
+    paths:
+      - "config/ces_known_release_origins.json"
+      - "tests/test_ces_known_release_origins.py"
+      - ".github/workflows/psychobusiness-ces-wave-calendar.yml"
   workflow_dispatch:
 
 permissions:
