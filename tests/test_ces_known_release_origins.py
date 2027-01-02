@@ -38,10 +38,11 @@ class KnownCesReleaseOriginsTests(unittest.TestCase):
             ).days
             self.assertEqual(row["days_between_predictor_release_and_target_release"], expected)
 
-    def test_target_month_matches_fieldwork_end_plus_twelve_months(self):
+    def test_target_month_matches_monthly_a0030_reference_month_plus_twelve(self):
         for row in self.data["documented_origins"]:
-            end = date.fromisoformat(row["fieldwork_end"])
-            expected = add_months(end, 12).strftime("%Y-%m")
+            survey_month = add_months(date(2020, 4, 1), row["wave"] - 4)
+            self.assertEqual(row["survey_month"], survey_month.strftime("%Y-%m"))
+            expected = add_months(survey_month, 12).strftime("%Y-%m")
             self.assertEqual(row["target_hicp_month"], expected)
 
     def test_claimed_eligible_count_matches_rows(self):
