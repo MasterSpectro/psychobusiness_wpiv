@@ -119,6 +119,22 @@ Endpoint API candidat à reproduire dans le manifeste :
 
 La requête doit être testée, les paramètres validés contre la structure officielle du jeu, puis l'extraction gelée avec date, URL, métadonnées et empreinte SHA-256. La réforme de classification ECOICOP version 2 et les changements de base doivent être documentés comme risque de rupture ; ne pas supposer que le simple nom « HICP » garantit une continuité parfaite.
 
+### Extraction contrôlée réalisée
+
+Un extracteur Python sans dépendance externe a été ajouté (`scripts/fetch_eurostat_hicp.py`), avec tests du parseur JSON-stat et workflow GitHub Actions. L'exécution du 2 janvier 2027 (run `53310327612`) a réussi et a produit un artefact téléchargeable, sans commiter le CSV dans le dépôt : https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/53310327612/artifacts/18470558492
+
+Résultat de l'extraction (1996-01 à 2026-11) :
+- 371 périodes mensuelles retournées ;
+- 359 valeurs non manquantes ;
+- 12 mois manquants, de 1996-01 à 1996-12 ;
+- 240 observations marquées `e` (estimées), toutes entre 1997-01 et 2016-12 ;
+- 119 observations non marquées ;
+- aucune observation `e` dans la fenêtre cible potentielle 2023-07 à 2026-11.
+
+Selon la nomenclature Eurostat, le drapeau `e` signifie « estimated ». Il doit être conservé et interprété, et non supprimé silencieusement. Pour notre fenêtre potentielle CES C1152 à t+12, l'absence de drapeau `e` est un point favorable, mais ne dispense pas de vérifier les autres ruptures, la première publication, les révisions et le calendrier exact des vagues.
+
+La politique générale Eurostat autorise en principe la réutilisation commerciale et non commerciale de ses données statistiques, sous réserve d'indiquer la source et de signaler les modifications ; les exceptions propres à chaque produit restent applicables. Cela distingue la série HICP agrégée des microdonnées CES, dont les conditions ECB interdisent l'usage commercial.
+
 ## 7. Incohérences à résoudre avant exécution
 
 Les fichiers de configuration actuels contiennent une discordance de niveau d'analyse :
