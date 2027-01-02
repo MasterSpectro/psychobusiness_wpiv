@@ -6,23 +6,30 @@ on:
       - "wpiv/ppm_v2_temporal_validation.py"
       - "wpiv/ppm_v2_uncertainty.py"
       - "wpiv/ppm_v2_evaluation.py"
+      - "wpiv/ppm_v2_metrics.py"
       - "tests/test_ppm_v2_forecasting.py"
       - "tests/test_ppm_v2_temporal_validation.py"
       - "tests/test_ppm_v2_uncertainty.py"
       - "tests/test_ppm_v2_evaluation.py"
+      - "tests/test_ppm_v2_metrics.py"
       - "config/ppm_v2_model_ladder_v1.json"
       - "tests/test_ppm_v2_model_ladder_contract.py"
       - ".github/workflows/ppm-v2-forecasting.yml"
   push:
     branches:
       - "research/ces-empirical-preregistration-v1-2027-01-02"
+      - "research/ppm-v2-mase-wis-evaluation-v1-2027-01-02"
     paths:
       - "wpiv/ppm_v2_forecasting.py"
       - "wpiv/ppm_v2_temporal_validation.py"
       - "wpiv/ppm_v2_uncertainty.py"
+      - "wpiv/ppm_v2_evaluation.py"
+      - "wpiv/ppm_v2_metrics.py"
       - "tests/test_ppm_v2_forecasting.py"
       - "tests/test_ppm_v2_temporal_validation.py"
       - "tests/test_ppm_v2_uncertainty.py"
+      - "tests/test_ppm_v2_evaluation.py"
+      - "tests/test_ppm_v2_metrics.py"
       - ".github/workflows/ppm-v2-forecasting.yml"
   workflow_dispatch:
 permissions:
@@ -35,11 +42,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run synthetic forecasting, temporal split, uncertainty, evaluation, and model-spec contract tests
+      - name: Run synthetic forecasting, temporal split, uncertainty, MASE, WIS, and model-spec contract tests
         run: |
           python -m unittest discover -s tests -p "test_ppm_v2_forecasting.py" -v
           python -m unittest discover -s tests -p "test_ppm_v2_temporal_validation.py" -v
           python -m unittest discover -s tests -p "test_ppm_v2_uncertainty.py" -v
           python -m unittest discover -s tests -p "test_ppm_v2_evaluation.py" -v
+          python -m unittest discover -s tests -p "test_ppm_v2_metrics.py" -v
           python -m unittest discover -s tests -p "test_ppm_v2_model_ladder_contract.py" -v
           # Synthetic/software contract checks only; no CES/HICP empirical execution.

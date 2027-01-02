@@ -12,6 +12,7 @@ from itertools import combinations
 from typing import Mapping
 
 from wpiv.ppm_v2_uncertainty import moving_block_bootstrap_mean_ci
+from wpiv.ppm_v2_metrics import score_mase, score_wis
 
 
 def _finite(value, name):
@@ -47,7 +48,11 @@ def _forecast_record(value, model, origin):
 def evaluate_forecasts(actual_by_origin: Mapping, forecasts_by_model: Mapping,
                        *, block_length: int | None = None, n_bootstrap: int = 2000,
                        confidence: float = 0.95, seed: int = 20270102,
-                       provenance: Mapping | None = None) -> dict:
+                       provenance: Mapping | None = None,
+                       training_history_by_origin: Mapping | None = None,
+                       mase_seasonal_period: int = 1,
+                       probabilistic_forecasts_by_model: Mapping | None = None,
+                       wis_block_length: int | None = None) -> dict:
     """Score common-origin point forecasts and available prediction intervals.
 
     Pairwise loss difference is MAE(model A) - MAE(model B); negative values
@@ -107,6 +112,29 @@ def evaluate_forecasts(actual_by_origin: Mapping, forecasts_by_model: Mapping,
                 "calibration_status": "not_assessable_without_declared_nominal_level_and_chronological_calibration",
             }
 
+    point_forecasts = {
+        model: {origin: records[model][origin]["point"] for origin in origins}
+        for model in forecasts_by_model
+    }
+    mase_result = None
+    if training_history_by_origin is not None:
+        mase_result = score_mase(
+            actuals, point_forecasts, training_history_by_origin,
+            seasonal_period=mase_seasonal_period,
+        )
+        if mase_result["common_origins"] != origins:
+            raise ValueError("MASE_origins_must_match_point_forecast_origins")
+
+    wis_result = None
+    if probabilistic_forecasts_by_model is not None:
+        wis_result = score_wis(
+            actuals, probabilistic_forecasts_by_model,
+            block_length=wis_block_length if wis_block_length is not None else block_length,
+            n_bootstrap=n_bootstrap, confidence=confidence, seed=seed,
+        )
+        if wis_result["common_origins"] != origins:
+            raise ValueError("WIS_origins_must_match_point_forecast_origins")
+
     pairwise = {}
     for model_a, model_b in combinations(forecasts_by_model.keys(), 2):
         # Paired loss: absolute error A minus absolute error B.
@@ -137,11 +165,13 @@ def evaluate_forecasts(actual_by_origin: Mapping, forecasts_by_model: Mapping,
         },
         "models": scores,
         "pairwise_mae_differences": pairwise,
+        "mase": mase_result,
+        "wis": wis_result,
         "provenance": dict(provenance or {}),
         "provenance_verification": "not_performed; supplied metadata is passed through only",
         "not_computed": [
-            "MASE_requires_training_only_naive_scale_per_origin",
-            "WIS_requires_declared_quantile_or_interval_levels",
+            *([] if mase_result is not None else ["MASE_requires_training_only_naive_scale_per_origin"]),
+            *([] if wis_result is not None else ["WIS_requires_declared_median_and_central_interval_levels"]),
             "nominal_interval_calibration_requires_independent_chronological_calibration",
             "causal_effects",
         ],
