@@ -37,7 +37,7 @@ jobs:
       - name: Fetch legacy first-published HICP values
         run: |
           python scripts/fetch_eurostat_hicp_legacy_first_release.py \
-            --start-period "${{ inputs.start_period || '2023-08' }}" \
+            --start-period "${{ inputs.start_period || '2023-07' }}" \
             --end-period "${{ inputs.end_period || '2025-12' }}" \
             --output outputs/hicp_fr_legacy_first_release.csv
       - name: Upload legacy first-release HICP and provenance manifest
