@@ -30,6 +30,14 @@ class KnownCesReleaseOriginsTests(unittest.TestCase):
                 date.fromisoformat(row["hicp_first_full_release"]),
             )
 
+    def test_information_lead_days_match_release_dates(self):
+        for row in self.data["documented_origins"]:
+            expected = (
+                date.fromisoformat(row["hicp_first_full_release"])
+                - date.fromisoformat(row["ces_microdata_release"])
+            ).days
+            self.assertEqual(row["days_between_predictor_release_and_target_release"], expected)
+
     def test_target_month_matches_fieldwork_end_plus_twelve_months(self):
         for row in self.data["documented_origins"]:
             end = date.fromisoformat(row["fieldwork_end"])
