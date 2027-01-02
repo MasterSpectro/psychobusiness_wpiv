@@ -1,0 +1,33 @@
+name: Psychobusiness statistical evidence engine
+on:
+  pull_request:
+    paths:
+      - "research_architecture/predictive_mathematics/forecast_comparison.py"
+      - "research_architecture/predictive_mathematics/statistical_evidence.py"
+      - "research_architecture/predictive_mathematics/tests/test_statistical_evidence.py"
+      - ".github/workflows/psychobusiness-statistical-evidence.yml"
+  push:
+    branches:
+      - "research/statistical-evidence-engine-v1-2027-01-01"
+    paths:
+      - "research_architecture/predictive_mathematics/forecast_comparison.py"
+      - "research_architecture/predictive_mathematics/statistical_evidence.py"
+      - "research_architecture/predictive_mathematics/tests/test_statistical_evidence.py"
+      - ".github/workflows/psychobusiness-statistical-evidence.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  statistical-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run statistical evidence contract tests
+        run: python -m unittest research_architecture.predictive_mathematics.tests.test_statistical_evidence -v
+      - name: Run upstream model intelligence and paired comparison tests
+        run: |
+          python -m unittest research_architecture.predictive_mathematics.tests.test_model_intelligence -v
+          python -m unittest research_architecture.predictive_mathematics.tests.test_forecast_comparison -v
