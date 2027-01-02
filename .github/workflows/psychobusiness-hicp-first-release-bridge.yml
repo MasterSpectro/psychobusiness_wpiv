@@ -18,9 +18,11 @@ on:
       - "scripts/fetch_eurostat_hicp_first_release.py"
       - "scripts/fetch_eurostat_hicp_legacy_first_release.py"
       - "scripts/compare_hicp_first_release_versions.py"
+      - "scripts/build_ces_hicp_first_release_targets.py"
       - "tests/test_fetch_eurostat_hicp_first_release.py"
       - "tests/test_fetch_eurostat_hicp_legacy_first_release.py"
       - "tests/test_compare_hicp_first_release_versions.py"
+      - "tests/test_build_ces_hicp_first_release_targets.py"
       - ".github/workflows/psychobusiness-hicp-first-release-bridge.yml"
 permissions:
   contents: read
@@ -56,9 +58,9 @@ jobs:
             --output outputs/hicp_first_release_bridge.json
       - name: Build unified 40-month HICP target series
         run: |
-          python scripts/build_ces_hicp_first_release_targets.py \\
-            --legacy outputs/hicp_fr_legacy_first_release.csv \\
-            --ecoicop2 outputs/hicp_fr_first_release.csv \\
+          python scripts/build_ces_hicp_first_release_targets.py \
+            --legacy outputs/hicp_fr_legacy_first_release.csv \
+            --ecoicop2 outputs/hicp_fr_first_release.csv \
             --output outputs/ces_hicp_first_release_targets.csv
       - name: Upload first-release series, bridge diagnostic and provenance
         uses: actions/upload-artifact@v4
