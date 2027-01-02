@@ -10,7 +10,7 @@ on:
       - "tests/test_ces_known_release_origins.py"
       - "config/ces_historical_availability_audit.json"
       - "outputs/ces_historical_availability_audit.csv"
-      - "tests/test_ces_historical_availability_audit.py"
+      - "tests/test_ces_historical_availability_audit.py"\n      - "scripts/ces_vintage_file_validator.py"\n      - "tests/test_ces_vintage_file_validator.py"
       - ".github/workflows/psychobusiness-ces-wave-calendar.yml"
   push:
     branches:
@@ -41,7 +41,7 @@ jobs:
         run: python -m unittest discover -s tests -p "test_ces_known_release_origins.py" -v
       - name: Validate historical availability audit register
         run: python -m unittest discover -s tests -p "test_ces_historical_availability_audit.py" -v
-      - name: Build metadata-only alignment CSV
+      - name: Validate CES vintage file validator\n        run: python -m unittest discover -s tests -p "test_ces_vintage_file_validator.py" -v\n      - name: Build metadata-only alignment CSV
         run: python scripts/build_ces_wave_calendar.py --output /tmp/ces_wave_hicp_alignment.csv
       - name: Verify generated row count
         run: test "$(($(wc -l < /tmp/ces_wave_hicp_alignment.csv) - 1))" -eq 51
