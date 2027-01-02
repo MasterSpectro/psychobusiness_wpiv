@@ -23,6 +23,14 @@ Therefore the following facts are established:
 - annual monthly files are updated as new data arrive;
 - historical files may be revised.
 
+
+
+### 2.1 Monthly A0030 is confirmed; quarterly A0030 is a separate coding
+
+The calendar in this study uses the **monthly module** A0030 definition on guide pages 58–60. That page explicitly labels the variable type “Monthly” and gives the consecutive wave IDs 31–81. The primary predictor C1152_1-10 is also a monthly variable and the guide states that it replaced C1150 in monthly wave 31 (July 2022). The quarterly module has a separate A0030 definition on page 162, where the identifiers advance in three-month steps (31, 34, 37, etc.). Those quarterly identifiers must not be substituted into the monthly predictor calendar.
+
+This confirms that the 51-wave calendar already built is the correct monthly calendar; no wave renumbering is required. Official guide: https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/shared/pdf/ecb.CES_microdata_guide.en.pdf
+
 The following are **not** established from the available public evidence:
 - the exact first-publication date for each wave 31–81;
 - the exact file contents of each historical quarterly release;
@@ -34,6 +42,32 @@ Do not assign a specific ECB release date to a wave based only on the usual quar
 Official sources:
 - https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html
 - https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/ecb.cesfaq.en.html
+
+## 2.2 Six origins with explicit public release-date evidence
+
+Although the full quarterly archive is unavailable, ECB press releases document two actual microdata publication events:
+- **7 February 2023:** the monthly and quarterly microdata underlying Q4 2022 CES results were published. This supports monthly waves 34, 35 and 36.
+- **6 February 2024:** the monthly and quarterly microdata underlying Q4 2023 CES results were published. This supports monthly waves 46, 47 and 48.
+
+The matching Eurostat first-full-HICP publication dates are explicitly documented:
+- target November 2023: 19 December 2023;
+- target January 2024: 22 February 2024;
+- target November 2024: 18 December 2024;
+- target December 2024: 17 January 2025;
+- target January 2025: 24 February 2025.
+
+Thus six monthly CES origins have a documented strict temporal ordering: CES microdata release before the first full HICP target release. The evidence and mapping are stored in `config/ces_known_release_origins.json`. A contract test verifies the date ordering and the fieldwork-end-plus-12-month target rule.
+
+**Current count: 6 documented admissible origins out of 51 calendared waves.** This is a minimum evidence count, not the final sample size. Exact microdata release dates and vintage contents remain unverified for the other 45 waves; no date is imputed from the usual quarterly cadence.
+
+Official evidence:
+- ECB Q4 2022 release: https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.pr230207~c1d632f643.en.html
+- ECB Q4 2023 release: https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.pr240206~3fecc82626.en.html
+- Eurostat November 2023 target release: https://ec.europa.eu/eurostat/documents/2995521/18005473/2-30112023-AP-EN.pdf
+- Eurostat January 2024 target release: https://ec.europa.eu/eurostat/documents/2995521/18426685/2-01022024-AP-EN.pdf
+- Eurostat November 2024 target release: https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-29112024-ap
+- Eurostat December 2024 target release: https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07012025-ap
+- Eurostat January 2025 target release: https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-03022025-ap
 
 ## 3. HICP target values: use first-released data, not only the current revised series
 
