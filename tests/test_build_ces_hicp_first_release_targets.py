@@ -7,7 +7,7 @@ class UnifiedHicpTargetTests(unittest.TestCase):
     def test_builds_40_month_target_series_with_classification_provenance(self):
         legacy = {"2023-07": 5.7, "2023-08": 5.7, "2024-01": 3.4, "2024-02": 3.2}
         current = {"2024-01": 3.4, "2024-02": 3.2}
-        # Complete 40-month coverage with simple deterministic fixture values.
+        # Complete 41-month coverage with simple deterministic fixture values.
         from datetime import date
         year, month = 2023, 7
         for _ in range(41):
@@ -22,7 +22,7 @@ class UnifiedHicpTargetTests(unittest.TestCase):
                 month = 1
         rows = build_targets(legacy, current)
         self.assertEqual(len(rows), 41)
-        self.assertEqual(rows[0]["TIME_PERIOD"], "2023-08")
+        self.assertEqual(rows[0]["TIME_PERIOD"], "2023-07")
         self.assertEqual(rows[-1]["TIME_PERIOD"], "2026-11")
         self.assertEqual(rows[0]["SOURCE_CLASSIFICATION"], "ECOICOP1")
         self.assertEqual(rows[6]["SOURCE_CLASSIFICATION"], "ECOICOP2")
