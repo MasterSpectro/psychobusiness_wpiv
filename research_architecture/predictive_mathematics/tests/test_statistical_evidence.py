@@ -61,5 +61,29 @@ class StatisticalEvidenceTests(unittest.TestCase):
                                  evidence_class="synthetic", n_bootstrap=200)
 
 
+    def test_bootstrap_order_uses_valid_time_not_origin_labels_or_input_order(self):
+        rows = fixture()
+        renamed = []
+        for row in rows:
+            copy = dict(row)
+            index = int(copy["origin"][1:])
+            copy["origin"] = f"z{12 - index:02d}"
+            renamed.append(copy)
+        args = dict(
+            baseline_model="NAIVE", evidence_class="synthetic",
+            n_bootstrap=250, block_length=3, random_seed=19,
+        )
+        original = statistical_evidence(rows, **args)
+        shuffled = statistical_evidence(list(reversed(renamed)), **args)
+        self.assertEqual(original["cells"][0]["models"], shuffled["cells"][0]["models"])
+
+    def test_rejects_block_length_larger_than_paired_sample(self):
+        with self.assertRaisesRegex(ValueError, "cannot exceed"):
+            statistical_evidence(
+                fixture(), baseline_model="NAIVE", evidence_class="synthetic",
+                n_bootstrap=200, block_length=13,
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
