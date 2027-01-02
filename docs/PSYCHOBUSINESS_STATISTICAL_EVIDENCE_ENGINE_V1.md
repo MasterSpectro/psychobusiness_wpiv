@@ -13,7 +13,7 @@ Pour chaque origine appariée, l'erreur est (e_t = y_t - \hat y_t). Le gain MAE 
 
 ## Incertitude temporelle
 
-Le module applique un bootstrap circulaire par blocs mobiles aux paires d'erreurs alignées dans le temps. Chaque réplication rééchantillonne des blocs contigus pour conserver une partie de la dépendance sérielle, puis recalcule les gains MAE et RMSE. Les quantiles donnent des intervalles bootstrap. Une graine explicite rend les résultats reproductibles.
+Le module applique un bootstrap circulaire par blocs mobiles aux paires d'erreurs alignées dans le temps. L'ordre chronologique est établi à partir de `valid_time`, puis de `origin` en cas d'égalité : les identifiants de prévision ne sont jamais supposés chronologiques. Chaque réplication rééchantillonne des blocs contigus pour conserver une partie de la dépendance sérielle, puis recalcule les gains MAE et RMSE. La longueur de bloc doit être positive et ne peut dépasser le nombre d'origines appariées. Les quantiles donnent des intervalles bootstrap. Une graine explicite rend les résultats reproductibles.
 
 Le choix de longueur de bloc est substantiel : il doit être justifié par la fréquence, la dynamique des erreurs et la quantité de données. Une analyse de sensibilité sur plusieurs longueurs de bloc est recommandée avant toute interprétation empirique. Les blocs circulaires sont un outil pratique, pas une solution universelle.
 
