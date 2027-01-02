@@ -21,16 +21,28 @@
     ],
     "hicp_release_events": [
       {
+        "target_month": "2023-10",
+        "release_date": "2023-11-17",
+        "source": "https://ec.europa.eu/eurostat/documents/2995521/17766951/2-31102023-AP-EN.pdf",
+        "evidence": "Eurostat states full HICP data for October 2023 scheduled for 17 November 2023."
+      },
+      {
         "target_month": "2023-11",
         "release_date": "2023-12-19",
         "source": "https://ec.europa.eu/eurostat/documents/2995521/18005473/2-30112023-AP-EN.pdf",
         "evidence": "Eurostat states full HICP data for November 2023 scheduled for 19 December 2023."
       },
       {
-        "target_month": "2024-01",
-        "release_date": "2024-02-22",
-        "source": "https://ec.europa.eu/eurostat/documents/2995521/18426685/2-01022024-AP-EN.pdf",
-        "evidence": "Eurostat states full HICP data for January 2024 scheduled for 22 February 2024."
+        "target_month": "2023-12",
+        "release_date": "2024-01-17",
+        "source": "https://ec.europa.eu/eurostat/documents/2995521/18261481/2-05012024-AP-EN.pdf",
+        "evidence": "Eurostat states full HICP data for December 2023 scheduled for 17 January 2024."
+      },
+      {
+        "target_month": "2024-10",
+        "release_date": "2024-11-19",
+        "source": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-31102024-ap",
+        "evidence": "Eurostat states full HICP data for October 2024 scheduled for 19 November 2024."
       },
       {
         "target_month": "2024-11",
@@ -43,12 +55,6 @@
         "release_date": "2025-01-17",
         "source": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07012025-ap",
         "evidence": "Eurostat states full HICP data for December 2024 scheduled for 17 January 2025."
-      },
-      {
-        "target_month": "2025-01",
-        "release_date": "2025-02-24",
-        "source": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-03022025-ap",
-        "evidence": "Eurostat states full HICP data for January 2025 scheduled for 24 February 2025."
       }
     ]
   },
@@ -58,9 +64,11 @@
       "fieldwork_end": "2022-11-02",
       "ces_microdata_release": "2023-02-07",
       "ces_release_period": "Q4 2022",
-      "target_hicp_month": "2023-11",
-      "hicp_first_full_release": "2023-12-19",
-      "days_between_predictor_release_and_target_release": 315
+      "target_hicp_month": "2023-10",
+      "hicp_first_full_release": "2023-11-17",
+      "days_between_predictor_release_and_target_release": 283,
+      "survey_month": "2022-10",
+      "hicp_release_source": "https://ec.europa.eu/eurostat/documents/2995521/17766951/2-31102023-AP-EN.pdf"
     },
     {
       "wave": 35,
@@ -69,43 +77,53 @@
       "ces_release_period": "Q4 2022",
       "target_hicp_month": "2023-11",
       "hicp_first_full_release": "2023-12-19",
-      "days_between_predictor_release_and_target_release": 315
+      "days_between_predictor_release_and_target_release": 315,
+      "survey_month": "2022-11",
+      "hicp_release_source": "https://ec.europa.eu/eurostat/documents/2995521/18005473/2-30112023-AP-EN.pdf"
     },
     {
       "wave": 36,
       "fieldwork_end": "2023-01-04",
       "ces_microdata_release": "2023-02-07",
       "ces_release_period": "Q4 2022",
-      "target_hicp_month": "2024-01",
-      "hicp_first_full_release": "2024-02-22",
-      "days_between_predictor_release_and_target_release": 380
+      "target_hicp_month": "2023-12",
+      "hicp_first_full_release": "2024-01-17",
+      "days_between_predictor_release_and_target_release": 344,
+      "survey_month": "2022-12",
+      "hicp_release_source": "https://ec.europa.eu/eurostat/documents/2995521/18261481/2-05012024-AP-EN.pdf"
     },
     {
       "wave": 46,
       "fieldwork_end": "2023-11-01",
       "ces_microdata_release": "2024-02-06",
       "ces_release_period": "Q4 2023",
-      "target_hicp_month": "2024-11",
-      "hicp_first_full_release": "2024-12-18",
-      "days_between_predictor_release_and_target_release": 316
+      "target_hicp_month": "2024-10",
+      "hicp_first_full_release": "2024-11-19",
+      "days_between_predictor_release_and_target_release": 287,
+      "survey_month": "2023-10",
+      "hicp_release_source": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-31102024-ap"
     },
     {
       "wave": 47,
       "fieldwork_end": "2023-12-06",
       "ces_microdata_release": "2024-02-06",
       "ces_release_period": "Q4 2023",
-      "target_hicp_month": "2024-12",
-      "hicp_first_full_release": "2025-01-17",
-      "days_between_predictor_release_and_target_release": 346
+      "target_hicp_month": "2024-11",
+      "hicp_first_full_release": "2024-12-18",
+      "days_between_predictor_release_and_target_release": 316,
+      "survey_month": "2023-11",
+      "hicp_release_source": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-29112024-ap"
     },
     {
       "wave": 48,
       "fieldwork_end": "2024-01-03",
       "ces_microdata_release": "2024-02-06",
       "ces_release_period": "Q4 2023",
-      "target_hicp_month": "2025-01",
-      "hicp_first_full_release": "2025-02-24",
-      "days_between_predictor_release_and_target_release": 384
+      "target_hicp_month": "2024-12",
+      "hicp_first_full_release": "2025-01-17",
+      "days_between_predictor_release_and_target_release": 346,
+      "survey_month": "2023-12",
+      "hicp_release_source": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07012025-ap"
     }
   ],
   "interpretation": {
@@ -113,7 +131,13 @@
     "eligible_origins": 6,
     "rule": "CES microdata publication date must be strictly earlier than the first full HICP publication date for the target month.",
     "caveat": "These six origins are supported by explicit ECB/EUROSTAT public release statements. This does not establish release dates for all other waves or prove that every relevant C1152 field is present/usable in the corresponding public file.",
-    "lead_time_definition": "Calendar days between the public CES microdata release and first full HICP publication for the target month; not the fieldwork-to-target interval."
+    "lead_time_definition": "Calendar days between public CES microdata release and first full HICP publication for the A0030-derived target month.",
+    "target_month_rule": "A0030 monthly reference month + 12 calendar months; A0030 is a running monthly identifier starting at 4 for April 2020.",
+    "verified_release_lead_days": {
+      "minimum": 283,
+      "maximum": 346,
+      "unit": "calendar_days"
+    }
   },
   "unverified": "Exact CES microdata release dates for the remaining monthly waves 31-81, including the contents of every quarterly vintage, remain unverified."
 }
