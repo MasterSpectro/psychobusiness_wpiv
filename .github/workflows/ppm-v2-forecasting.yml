@@ -39,3 +39,4 @@ jobs:
           python -m unittest discover -s tests -p "test_ppm_v2_temporal_validation.py" -v
           python -m unittest discover -s tests -p "test_ppm_v2_uncertainty.py" -v
           python -m unittest discover -s tests -p "test_ppm_v2_evaluation.py" -v
+          # Synthetic software checks only; no CES/HICP empirical execution.
