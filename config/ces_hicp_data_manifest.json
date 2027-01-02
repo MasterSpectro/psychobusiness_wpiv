@@ -83,8 +83,8 @@
       "identifier_frequency": "monthly",
       "c1152_start": "wave 31 (July 2022), replaces C1150",
       "verified_origin_evidence": "config/ces_known_release_origins.json",
-      "documented_real_time_origins": 6,
-      "remaining_wave_release_dates_unverified": 45
+      "remaining_wave_release_dates_unverified": 45,
+      "documented_candidate_origins": 6
     },
     "microdata_release_audit": {
       "first_publication": "November 2022",
@@ -114,13 +114,13 @@
           "source": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.pr240206~3fecc82626.en.html"
         }
       ],
-      "documented_real_time_origins": 6,
       "remaining_waves_with_unverified_release_dates": 45,
       "source_document": "docs/PSYCHOBUSINESS_CES_RELEASE_VINTAGE_AUDIT_2027-01-02.md",
       "no_release_date_inference_from_cadence": true,
       "documented_origin_candidates": 6,
       "file_content_verified": false,
-      "C1152_wave_presence_verified": false
+      "C1152_wave_presence_verified": false,
+      "strict_temporal_ordering_passes": 6
     },
     "operational_forecast_origins": {
       "documented_candidate_minimum": 6,
