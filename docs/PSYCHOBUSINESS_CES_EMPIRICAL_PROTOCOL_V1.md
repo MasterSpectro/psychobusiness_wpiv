@@ -172,3 +172,11 @@ Ordre de travail recommandé :
 6. seulement ensuite lancer les comparaisons hors échantillon et publier tous les résultats.
 
 **Aucune conclusion empirique sur Psychobusiness n'est revendiquée par ce document.**
+
+
+## Sources documentaires officielles
+
+- ECB, *Consumer Expectations Survey — Data and methodological information* (guide et conditions microdonnées, publication du 23 octobre 2026) : https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html
+- Eurostat, *Harmonised index of consumer prices (HICP) — ECOICOP ver.2, indices and rates of change, monthly data*, jeu `prc_hicp_minr`, DOI : https://doi.org/10.2908/prc_hicp_minr
+- Eurostat, page du jeu `prc_hicp_minr` : https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr
+- Eurostat, ancien jeu `prc_hicp_manr` (arrêté et remplacé) : https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_manr
