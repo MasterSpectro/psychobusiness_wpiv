@@ -261,7 +261,24 @@
         },
         "note": "Combined series uses the legacy ECOICOP1 first-published data for 2023-08..2023-12 and ECOICOP2 first-released data from 2024-01 onward; overlap is exactly equal across 24 months 2024-01..2025-12 at one-decimal published precision."
       },
-      "publication_dates_status": "exact_monthly_release_dates_not_yet_mapped_from_historical_Eurostat_calendar"
+      "publication_dates_status": "exact_monthly_release_dates_not_yet_mapped_from_historical_Eurostat_calendar",
+      "unified_target_series": {
+        "path": "outputs/ces_hicp_first_release_targets.csv",
+        "build_script": "scripts/build_ces_hicp_first_release_targets.py",
+        "target_months": 40,
+        "start": "2023-08",
+        "end": "2026-11",
+        "legacy_ecoicop1_months": 5,
+        "ecoicop2_months": 35,
+        "overlap_policy": "fail_closed_if_any_overlap_differs; 24-month overlap checked exactly",
+        "bridge_workflow_run_id": 53312113148,
+        "artifact_id": 18471746349,
+        "artifact_url": "https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/53312113148/artifacts/18471746349",
+        "csv_sha256": "b00a4da83926ba038b0d7fc5119e81bd88230377051a571eaff177438b82c285",
+        "artifact_sha256": "sha256:43106807c864421a65e8672b55b0328c9c5a483a174a8cf9b4e705bc3a4545fa",
+        "storage": "GitHub Actions artifact only; not committed to repository",
+        "validation_status": "40 rows verified; 5 ECOICOP1 + 35 ECOICOP2; 24/24 overlap values exact"
+      }
     }
   },
   "blocking_configuration_differences": [
