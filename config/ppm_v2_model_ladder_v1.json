@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "specification_id": "PSYCHOBUSINESS_PPM_V2_MODEL_LADDER_V1",
+  "status": "operational_design_scaffold_not_frozen",
+  "empirical_execution_authorized": false,
+  "target_tracks_must_remain_separate": true,
+  "forecast_form": "direct_horizon",
+  "forecast_origin_information_rule": "Every feature, transformation, vintage, and release timestamp must be available no later than the forecast origin.",
+  "common_evaluation_rule": "All model comparisons use the exact intersection of eligible forecast origins and observed target values.",
+  "model_ladder": [
+    {
+      "id": "M0",
+      "role": "target_history_baseline",
+      "concept": "Use only the target's own history, with lags supported by the authenticated monthly calendar.",
+      "feature_families": ["target_lags", "optional_predeclared_seasonal_lag"],
+      "equation": "Y_(t+h) = f0(Y_t, Y_(t-1), ..., Y_(t-L)) + error",
+      "exclusions": ["CES psychological features", "external economic covariates"],
+      "estimator_status": "not_locked"
+    },
+    {
+      "id": "M1",
+      "role": "conventional_economic_benchmark",
+      "concept": "M0 plus a small predeclared set of conventional economic predictors available at origin.",
+      "feature_families": ["M0", "economic_predictors"],
+      "equation": "Y_(t+h) = f1(target_history, E_t) + error",
+      "predictor_contract": "Each E feature requires a source, concept, frequency, vintage policy, release timestamp, transformation, and missingness rule.",
+      "estimator_status": "not_locked"
+    },
+    {
+      "id": "M2",
+      "role": "psychological_mean_increment",
+      "concept": "M1 plus predeclared aggregate means of CES expectation distributions.",
+      "feature_families": ["M1", "psychological_mean_features"],
+      "equation": "Y_(t+h) = f2(target_history, E_t, mean(P_t)) + error",
+      "candidate_features": ["weighted_mean_implied_expectation"],
+      "preconditions": ["Validated question wording and scale", "Verified probability-bin representatives", "Tail-bin sensitivity analysis", "Verified survey weights"],
+      "estimator_status": "not_locked"
+    },
+    {
+      "id": "M3",
+      "role": "psychological_distributional_increment",
+      "concept": "M2 plus a deliberately small set of distributional features that represent heterogeneity beyond the mean.",
+      "feature_families": ["M2", "distributional_features"],
+      "equation": "Y_(t+h) = f3(target_history, E_t, mean(P_t), D_t) + error",
+      "candidate_features": ["weighted_between_respondent_expectation_variance", "mean_within_entropy", "aggregate_entropy", "jensen_shannon_disagreement"],
+      "non_features": ["effective_sample_size_is_quality_control_not_a_behavioral_predictor", "jensen_shannon_disagreement_is_not_polarization", "no_influence_concentration_proxy_without_a_validated_measure"],
+      "estimator_status": "not_locked"
+    }
+  ],
+  "feature_definitions": {
+    "weighted_mean_implied_expectation": "Weighted mean of respondent-level expected values obtained from the probability-bin vector and an authenticated, frozen set of bin representatives.",
+    "weighted_between_respondent_expectation_variance": "Weighted variance across respondent-level expected values, using the same frozen representatives and valid respondent set.",
+    "mean_within_entropy": "Survey-weighted mean of respondent-level normalized Shannon entropy across the probability bins.",
+    "aggregate_entropy": "Normalized Shannon entropy of the survey-weighted mean probability vector.",
+    "jensen_shannon_disagreement": "Aggregate entropy minus weighted mean within-respondent entropy; an information-theoretic disagreement measure, not a direct polarization measure."
+  },
+  "estimation_rules": {
+    "primary_candidate_family": "regularized_linear_direct_forecast",
+    "candidate_family_status": "provisional_not_selected",
+    "all_preprocessing_fit_inside_training_window": true,
+    "all_scaling_fit_inside_training_window": true,
+    "feature_selection_inside_nested_chronological_training_only": true,
+    "hyperparameter_tuning_inside_nested_chronological_training_only": true,
+    "final_holdout_must_not_be_used_for_any_model_choice": true,
+    "same_target_and_origin_set_for_all_models": true,
+    "failed_fit_policy": "Record model-origin failure; do not silently impute a forecast. Report the common-origin intersection and failure counts.",
+    "missing_predictor_policy": "Predeclare per-feature handling; no post-origin interpolation or use of future values."
+  },
+  "complexity_controls": {
+    "feature_count": "Keep small relative to the effective number of independent origins; no automatic inclusion of all candidate features.",
+    "collinearity": "Report correlation and conditioning diagnostics within training data; use regularization selected only by nested chronological validation.",
+    "feature_stability": "Report selection/frequency and coefficient stability across rolling origins; unstable features cannot support a strong mechanism claim.",
+    "distributional_features": "Require incremental out-of-sample gain over M2, not merely statistical association in-sample."
+  },
+  "target_tracks": [
+    {
+      "id": "HICP_FR_T_PLUS_12",
+      "role": "primary_candidate",
+      "outcome": "French HICP all-items annual inflation rate at calendar month t+12",
+      "horizon": "12 calendar months",
+      "psychological_predictors": "CES expectation distributions available at the forecast origin",
+      "interpretation_limit": "Aggregate forecasting performance does not establish individual psychological causality."
+    },
+    {
+      "id": "CES_C6120_NEXT_WAVE",
+      "role": "secondary_behavioral_candidate",
+      "outcome": "Household spending expectation at next eligible monthly CES wave",
+      "horizon": "one eligible CES monthly wave",
+      "interpretation_limit": "Expectation outcome is not realized household spending."
+    },
+    {
+      "id": "CES_C1120_NEXT_WAVE",
+      "role": "unresolved_alternative_not_equivalent",
+      "outcome": "Individual open-ended price expectation at next eligible monthly CES wave",
+      "horizon": "one eligible CES monthly wave",
+      "interpretation_limit": "Do not substitute for C6120 without a separate construct rationale and preregistered analysis."
+    }
+  ],
+  "freeze_blockers": [
+    "Choose and freeze one target per analysis track without pooling tracks.",
+    "Resolve the C6120 versus C1120 secondary-outcome mismatch.",
+    "Authenticate CES vintage files, wave inventory, variable definitions, weights, probability recoding, and release timestamps.",
+    "Freeze economic predictor list and real-time vintage policy.",
+    "Freeze probability-bin representatives and tail-bin sensitivity protocol.",
+    "Audit sample size, effective number of forecast origins, and feasible model complexity.",
+    "Freeze minimum training window, nested tuning grid, practical-gain threshold, and uncertainty procedure.",
+    "Sign and archive final preregistration before opening the final holdout."
+  ]
+}

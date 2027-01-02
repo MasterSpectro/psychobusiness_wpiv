@@ -1,0 +1,77 @@
+name: Psychobusiness HICP first-release bridge audit
+on:
+  pull_request:
+    paths:
+      - "scripts/fetch_eurostat_hicp_first_release.py"
+      - "scripts/fetch_eurostat_hicp_legacy_first_release.py"
+      - "scripts/compare_hicp_first_release_versions.py"
+      - "scripts/build_ces_hicp_first_release_targets.py"
+      - "tests/test_fetch_eurostat_hicp_first_release.py"
+      - "tests/test_fetch_eurostat_hicp_legacy_first_release.py"
+      - "tests/test_compare_hicp_first_release_versions.py"
+      - "tests/test_build_ces_hicp_first_release_targets.py"
+      - ".github/workflows/psychobusiness-hicp-first-release-bridge.yml"
+  push:
+    branches:
+      - "research/ces-empirical-preregistration-v1-2027-01-02"
+    paths:
+      - "scripts/fetch_eurostat_hicp_first_release.py"
+      - "scripts/fetch_eurostat_hicp_legacy_first_release.py"
+      - "scripts/compare_hicp_first_release_versions.py"
+      - "scripts/build_ces_hicp_first_release_targets.py"
+      - "tests/test_fetch_eurostat_hicp_first_release.py"
+      - "tests/test_fetch_eurostat_hicp_legacy_first_release.py"
+      - "tests/test_compare_hicp_first_release_versions.py"
+      - "tests/test_build_ces_hicp_first_release_targets.py"
+      - ".github/workflows/psychobusiness-hicp-first-release-bridge.yml"
+permissions:
+  contents: read
+jobs:
+  bridge-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test first-release extractors and bridge diagnostic
+        run: |
+          python -m unittest discover -s tests -p "test_fetch_eurostat_hicp_first_release.py" -v
+          python -m unittest discover -s tests -p "test_fetch_eurostat_hicp_legacy_first_release.py" -v
+          python -m unittest discover -s tests -p "test_compare_hicp_first_release_versions.py" -v
+          python -m unittest discover -s tests -p "test_build_ces_hicp_first_release_targets.py" -v
+      - name: Fetch ECOICOP1 first-published values including overlap
+        run: |
+          python scripts/fetch_eurostat_hicp_legacy_first_release.py \
+            --start-period "2023-07" --end-period "2025-12" \
+            --output outputs/hicp_fr_legacy_first_release.csv
+      - name: Fetch ECOICOP2 first-released values
+        run: |
+          python scripts/fetch_eurostat_hicp_first_release.py \
+            --start-period "2024-01" --end-period "2026-11" \
+            --output outputs/hicp_fr_first_release.csv
+      - name: Compare overlapping first-release periods
+        run: |
+          python scripts/compare_hicp_first_release_versions.py \
+            --legacy outputs/hicp_fr_legacy_first_release.csv \
+            --ecoicop2 outputs/hicp_fr_first_release.csv \
+            --output outputs/hicp_first_release_bridge.json
+      - name: Build unified 40-month HICP target series
+        run: |
+          python scripts/build_ces_hicp_first_release_targets.py \
+            --legacy outputs/hicp_fr_legacy_first_release.csv \
+            --ecoicop2 outputs/hicp_fr_first_release.csv \
+            --output outputs/ces_hicp_first_release_targets.csv
+      - name: Upload first-release series, bridge diagnostic and provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: eurostat-hicp-fr-first-release-bridge
+          path: |
+            outputs/hicp_fr_legacy_first_release.csv
+            outputs/hicp_fr_legacy_first_release.csv.manifest.json
+            outputs/hicp_fr_first_release.csv
+            outputs/hicp_fr_first_release.csv.manifest.json
+            outputs/hicp_first_release_bridge.json
+            outputs/ces_hicp_first_release_targets.csv
+            outputs/ces_hicp_first_release_targets.csv.manifest.json
+          retention-days: 30

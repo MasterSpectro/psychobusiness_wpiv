@@ -1,0 +1,27 @@
+name: PPM V2 research feature contract
+on:
+  pull_request:
+    paths:
+      - "wpiv/ppm_v2_features.py"
+      - "tests/test_ppm_v2_features.py"
+      - ".github/workflows/ppm-v2-feature-contract.yml"
+  push:
+    branches:
+      - "research/ces-empirical-preregistration-v1-2027-01-02"
+    paths:
+      - "wpiv/ppm_v2_features.py"
+      - "tests/test_ppm_v2_features.py"
+      - ".github/workflows/ppm-v2-feature-contract.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  feature-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run synthetic PPM V2 feature tests
+        run: python -m unittest discover -s tests -p "test_ppm_v2_features.py" -v

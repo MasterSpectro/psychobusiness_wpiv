@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "PSYCHOBUSINESS_PREDICTIVE_COMPARISON_V1",
+  "created_utc_date": "2027-01-02",
+  "status": "preregistered_design_scaffold",
+  "execution_status": "blocked_pending_data_and_measurement_gates",
+  "empirical_execution_authorized": false,
+  "authorization_gates": {
+    "historical_vintage_authenticated": false,
+    "outcome_vintage_and_release_history_authenticated": false,
+    "target_definition_and_alignment_verified": false,
+    "predictor_availability_at_forecast_origin_verified": false,
+    "construct_indicator_stability_approved": false,
+    "temporal_comparability_approved": false,
+    "analysis_freeze_and_preregistration_signed": false
+  },
+  "scientific_question": "Does PPM V2 improve genuine out-of-sample forecasts over established simple, statistical and econometric benchmarks on the same forecast origins?",
+  "outcome_tracks_separate": true,
+  "outcome_tracks": [
+    {
+      "id": "HICP_FR_T_PLUS_12",
+      "role": "primary_candidate",
+      "definition": "French HICP all-items annual inflation rate at the documented calendar month t+12 relative to CES fieldwork origin.",
+      "unit": "percentage points",
+      "alignment_status": "pending_authenticated_release_and_wave_alignment",
+      "restriction": "Real-time target value and first-publication/revision history must be reconstructed; do not use revised future values unavailable at the forecast origin."
+    },
+    {
+      "id": "CES_C6120_NEXT_WAVE",
+      "role": "secondary_behavioral_track",
+      "definition": "CES household spending expectation at the next eligible monthly wave, subject to verified wording and vintage comparability.",
+      "unit": "official CES scale; exact scale metadata pending",
+      "alignment_status": "pending_vintage_and_construct_audit",
+      "restriction": "Not interchangeable with HICP and not an observed spending outcome."
+    }
+  ],
+  "forecast_horizon": {
+    "primary": "12 calendar months",
+    "secondary": "one eligible CES monthly wave",
+    "forecast_origins": "Only origins for which every model can produce a forecast and target is observed under the locked release policy."
+  },
+  "validation_design": {
+    "ordering": "strict_chronological",
+    "scheme": "rolling_origin_with_expanding_training_window",
+    "development": "chronological development origins used for model selection and hyperparameter tuning only",
+    "final_holdout_definition": "last_contiguous_20_percent_of_eligible_forecast_origins",
+    "random_split_allowed": false,
+    "final_test_set_used_for_tuning": false,
+    "feature_cutoff": "information_available_at_forecast_origin_only",
+    "minimum_training_window": "pending_authenticated_inventory",
+    "gap_policy": "No bridging across missing target months; report each unavailable origin and retain common-origin comparisons.",
+    "tuning": "Nested chronological tuning within development data only; all preprocessing and scaling fitted on each training window.",
+    "revision_policy": "Use target and predictor vintages available at the forecast origin for real-time claims; separately label any revised-data retrospective analysis."
+  },
+  "models": [
+    {
+      "id": "PPM_V2",
+      "family": "Psychobusiness predictive model",
+      "role": "model_under_test",
+      "locked_specification_reference": null,
+      "tuning_data": "training_window_only",
+      "forecast_origin_rule": "no_information_after_origin",
+      "required_output": "point forecast and calibrated predictive distribution/intervals",
+      "implementation_status": "prototype_exists_not_locked_for_target",
+      "implementation_note": "Nested temporal estimator prototype exists on a separate research branch; target-specific forecast specification is not locked in this CES branch."
+    },
+    {
+      "id": "NAIVE_LAST",
+      "family": "naive",
+      "role": "benchmark",
+      "definition": "Last observed target value carried forward.",
+      "tuning_data": "training_window_only",
+      "forecast_origin_rule": "no_information_after_origin",
+      "implementation_status": "implemented_in_prior_branch_not_integrated",
+      "locked_specification_reference": null,
+      "implementation_note": "Persistence baseline documented in docs/PPM_NAIVE_BASELINES_AUDIT_V1.md on research/ppm-naive-baselines-v1-2027-01-01."
+    },
+    {
+      "id": "SEASONAL_NAIVE",
+      "family": "naive",
+      "role": "benchmark",
+      "definition": "Last observed value at the same seasonal period, only when seasonality and required history are documented.",
+      "tuning_data": "training_window_only",
+      "forecast_origin_rule": "no_information_after_origin",
+      "implementation_status": "planned_not_implemented",
+      "locked_specification_reference": null,
+      "implementation_note": "Conditional comparator; include only if seasonal structure and enough history are supported."
+    },
+    {
+      "id": "NAIVE_EXPANDING_MEAN",
+      "family": "naive",
+      "role": "benchmark",
+      "definition": "Expanding mean of target values observed in the training window only.",
+      "tuning_data": "training_window_only",
+      "forecast_origin_rule": "no_information_after_origin",
+      "implementation_status": "implemented_in_prior_branch_not_integrated",
+      "locked_specification_reference": null,
+      "implementation_note": "Expanding-mean baseline documented in docs/PPM_NAIVE_BASELINES_AUDIT_V1.md on research/ppm-naive-baselines-v1-2027-01-01."
+    },
+    {
+      "id": "DRIFT",
+      "family": "naive",
+      "role": "benchmark",
+      "definition": "Random-walk-with-drift extrapolation estimated from training data only.",
+      "tuning_data": "training_window_only",
+      "forecast_origin_rule": "no_information_after_origin",
+      "implementation_status": "implemented_in_prior_branch_not_integrated",
+      "locked_specification_reference": null,
+      "implementation_note": "Linear-trend drift baseline documented in docs/PPM_NAIVE_BASELINES_AUDIT_V1.md on research/ppm-naive-baselines-v1-2027-01-01."
+    },
+    {
+      "id": "ARIMA",
+      "family": "statistical_time_series",
+      "role": "benchmark",
+      "definition": "ARIMA/SARIMA order selection using training-window-only chronological validation.",
+      "tuning_data": "training_window_only",
+      "forecast_origin_rule": "no_information_after_origin",
+      "implementation_status": "planned_not_implemented",
+      "locked_specification_reference": null,
+      "implementation_note": "Not implemented in the inspected PPM naive-baseline branch."
+    },
+    {
+      "id": "ETS",
+      "family": "statistical_time_series",
+      "role": "benchmark",
+      "definition": "Exponential smoothing state-space models; seasonal form only if supported by training data.",
+      "tuning_data": "training_window_only",
+      "forecast_origin_rule": "no_information_after_origin",
+      "implementation_status": "planned_not_implemented",
+      "locked_specification_reference": null,
+      "implementation_note": "Not implemented in the inspected PPM naive-baseline branch."
+    },
+    {
+      "id": "ECONOMETRIC_ARIMAX",
+      "family": "econometric",
+      "role": "benchmark",
+      "definition": "Pre-specified dynamic regression/ARIMAX with only predictors demonstrably available at the forecast origin.",
+      "tuning_data": "training_window_only",
+      "forecast_origin_rule": "no_information_after_origin",
+      "implementation_status": "planned_not_implemented",
+      "locked_specification_reference": null,
+      "implementation_note": "Target-specific real-time exogenous feature contract not yet implemented."
+    }
+  ],
+  "evaluation": {
+    "common_forecast_origins_required": true,
+    "intervals_required": true,
+    "metrics": [
+      {
+        "id": "MAE",
+        "purpose": "primary point-forecast loss; same target unit"
+      },
+      {
+        "id": "RMSE",
+        "purpose": "penalize larger forecast errors"
+      },
+      {
+        "id": "MASE",
+        "purpose": "scale error against training-only naive reference"
+      },
+      {
+        "id": "MEAN_ERROR",
+        "purpose": "forecast bias; actual minus forecast"
+      },
+      {
+        "id": "WIS",
+        "purpose": "proper scoring of predictive intervals/quantiles"
+      },
+      {
+        "id": "COVERAGE_80",
+        "purpose": "empirical coverage of nominal 80% interval"
+      },
+      {
+        "id": "COVERAGE_95",
+        "purpose": "empirical coverage of nominal 95% interval"
+      },
+      {
+        "id": "MEAN_INTERVAL_WIDTH_80",
+        "purpose": "sharpness of 80% interval"
+      },
+      {
+        "id": "MEAN_INTERVAL_WIDTH_95",
+        "purpose": "sharpness of 95% interval"
+      }
+    ],
+    "uncertainty": "Paired moving-block bootstrap over forecast origins; block length selected and frozen using development data. Report 95% confidence intervals for loss differences.",
+    "secondary_test": "Diebold-Mariano-style paired forecast-loss test with appropriate small-sample/HAC correction only if the number and dependence structure of origins justify it; not a substitute for effect size and confidence interval.",
+    "calibration": "Assess interval coverage and width jointly; do not reward trivially wide intervals. Report calibration by horizon and major pre-specified regime where sample size permits.",
+    "reporting": "Report every model, common-origin count, missing origins, point metrics, interval metrics, paired differences, uncertainty intervals and convergence/failure counts.",
+    "inferential_feasibility": {
+      "minimum_paired_origins_for_inference": "pending_power_and_horizon_dependence_audit",
+      "overlapping_horizon_dependence": true,
+      "diebold_mariano_hac_minimum_lags": "horizon_minus_one",
+      "small_sample_correction": "HLN_only_when_defined_and_sample_size_is_adequate",
+      "block_bootstrap_minimum_blocks": "to_be_set_on_development_data_before_final_holdout",
+      "fallback": "If the effective number of independent forecast blocks is inadequate, report descriptive paired losses and uncertainty limitations; make no significance or superiority claim."
+    }
+  },
+  "decision_rule": {
+    "primary_comparison": "PPM_V2_vs_best_baseline_selected_on_development_only",
+    "paired_loss_uncertainty": "moving_block_bootstrap_on_forecast_origins",
+    "claim_requires_positive_lower_95pct_gain_bound": true,
+    "practical_gain_threshold": "to_be_preregistered_before_final_holdout",
+    "secondary_guardrails": [
+      "No material degradation in RMSE relative to the selected baseline.",
+      "Prediction intervals must show defensible calibration and non-degenerate sharpness.",
+      "Improvement must not be driven by a single isolated period; inspect rolling-origin loss differences."
+    ],
+    "causal_interpretation_allowed": false,
+    "null_interpretation": "If the confidence interval includes zero or performance is unstable, conclude that incremental predictive value has not been demonstrated; do not reinterpret a non-significant result as proof of equivalence."
+  },
+  "exclusions": [
+    "No random train/test split for primary time-series claims.",
+    "No feature whose release date is after the forecast origin.",
+    "No tuning, feature selection, threshold selection or model redesign on the final holdout.",
+    "No pooling of HICP and CES behavioral outcomes into one target.",
+    "No use of revised historical values in a real-time backtest unless the analysis is explicitly labelled retrospective.",
+    "No causal interpretation from predictive superiority.",
+    "No empirical execution until all authorization gates are independently documented as passed and the preregistration is frozen."
+  ]
+}

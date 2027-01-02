@@ -1,0 +1,93 @@
+name: Psychobusiness CES wave-HICP calendar
+# Includes structural vintage validation and aggregate-only sample quality diagnostics.
+
+on:
+  pull_request:
+    paths:
+      - "config/ces_wave_calendar.json"
+      - "scripts/build_ces_wave_calendar.py"
+      - "tests/test_ces_wave_calendar.py"
+      - "config/ces_known_release_origins.json"
+      - "tests/test_ces_known_release_origins.py"
+      - "config/ces_historical_availability_audit.json"
+      - "outputs/ces_historical_availability_audit.csv"
+      - "tests/test_ces_historical_availability_audit.py"
+      - "scripts/ces_vintage_file_validator.py"
+      - "tests/test_ces_vintage_file_validator.py"
+      - "scripts/ces_sample_quality_audit.py"
+      - "tests/test_ces_sample_quality_audit.py"
+      - "config/ces_temporal_comparability_register.json"
+      - "scripts/ces_temporal_comparability_validator.py"
+      - "tests/test_ces_temporal_comparability_validator.py"
+      - "config/predictive_benchmark_protocol.json"
+      - "scripts/validate_predictive_benchmark_protocol.py"
+      - "tests/test_predictive_benchmark_protocol.py"
+      - "wpiv/ppm_v2_features.py"
+      - "tests/test_ppm_v2_features.py"
+      - "config/ces_construct_indicator_stability_register.json"
+      - "scripts/ces_construct_indicator_stability_validator.py"
+      - "tests/test_ces_construct_indicator_stability_validator.py"
+      - "wpiv/ppm_v2_features.py"
+      - "tests/test_ppm_v2_features.py"
+      - ".github/workflows/psychobusiness-ces-wave-calendar.yml"
+  push:
+    branches:
+      - "research/ces-empirical-preregistration-v1-2027-01-02"
+    paths:
+      - "config/ces_known_release_origins.json"
+      - "tests/test_ces_known_release_origins.py"
+      - "config/ces_historical_availability_audit.json"
+      - "outputs/ces_historical_availability_audit.csv"
+      - "tests/test_ces_historical_availability_audit.py"
+      - "scripts/ces_vintage_file_validator.py"
+      - "tests/test_ces_vintage_file_validator.py"
+      - "scripts/ces_sample_quality_audit.py"
+      - "tests/test_ces_sample_quality_audit.py"
+      - "config/ces_temporal_comparability_register.json"
+      - "scripts/ces_temporal_comparability_validator.py"
+      - "tests/test_ces_temporal_comparability_validator.py"
+      - "config/ces_construct_indicator_stability_register.json"
+      - "scripts/ces_construct_indicator_stability_validator.py"
+      - "tests/test_ces_construct_indicator_stability_validator.py"
+      - ".github/workflows/psychobusiness-ces-wave-calendar.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  calendar-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate calendar contract
+        run: python -m unittest discover -s tests -p 'test_ces_wave_calendar.py' -v
+      - name: Validate documented real-time CES-HICP origins
+        run: python -m unittest discover -s tests -p "test_ces_known_release_origins.py" -v
+      - name: Validate historical availability audit register
+        run: python -m unittest discover -s tests -p "test_ces_historical_availability_audit.py" -v
+      - name: Validate CES vintage file validator
+        run: python -m unittest discover -s tests -p "test_ces_vintage_file_validator.py" -v
+      - name: Validate aggregate CES sample quality audit
+        run: python -m unittest discover -s tests -p "test_ces_sample_quality_audit.py" -v
+      - name: Validate CES temporal comparability register
+        run: python -m unittest discover -s tests -p "test_ces_temporal_comparability_validator.py" -v
+      - name: Validate CES temporal comparability register structure
+        run: python scripts/ces_temporal_comparability_validator.py --file config/ces_temporal_comparability_register.json
+      - name: Validate CES construct-indicator stability tests
+        run: python -m unittest discover -s tests -p "test_ces_construct_indicator_stability_validator.py" -v
+      - name: Validate CES construct-indicator stability register structure
+        run: python scripts/ces_construct_indicator_stability_validator.py --file config/ces_construct_indicator_stability_register.json
+      - name: Validate comparative predictive benchmark protocol tests
+        run: python -m unittest discover -s tests -p "test_predictive_benchmark_protocol.py" -v
+      - name: Validate comparative predictive benchmark protocol structure
+        run: python scripts/validate_predictive_benchmark_protocol.py --file config/predictive_benchmark_protocol.json
+      - name: Run isolated PPM V2 feature contract tests
+        run: python -m unittest discover -s tests -p "test_ppm_v2_features.py" -v
+      - name: Build metadata-only alignment CSV
+        run: python scripts/build_ces_wave_calendar.py --output /tmp/ces_wave_hicp_alignment.csv
+      - name: Verify generated row count
+        run: test "$(($(wc -l < /tmp/ces_wave_hicp_alignment.csv) - 1))" -eq 51

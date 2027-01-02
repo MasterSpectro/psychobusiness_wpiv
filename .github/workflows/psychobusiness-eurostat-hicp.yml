@@ -1,0 +1,45 @@
+name: Psychobusiness Eurostat HICP extraction
+on:
+  workflow_dispatch:
+    inputs:
+      start_period:
+        description: "First monthly observation (YYYY-MM)"
+        required: true
+        default: "1996-01"
+      end_period:
+        description: "Last monthly observation (YYYY-MM)"
+        required: true
+        default: "2026-11"
+  push:
+    branches:
+      - "research/ces-empirical-preregistration-v1-2027-01-02"
+    paths:
+      - "scripts/fetch_eurostat_hicp.py"
+      - "tests/test_fetch_eurostat_hicp.py"
+      - ".github/workflows/psychobusiness-eurostat-hicp.yml"
+permissions:
+  contents: read
+jobs:
+  extract-public-series:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test Eurostat JSON-stat parser
+        run: python -m unittest discover -s tests -p "test_fetch_eurostat_hicp.py" -v
+      - name: Fetch current public Eurostat HICP series
+        run: |
+          python scripts/fetch_eurostat_hicp.py \
+            --start-period "${{ inputs.start_period || '1996-01' }}" \
+            --end-period "${{ inputs.end_period || '2026-11' }}" \
+            --output outputs/hicp_fr_annual_rate.csv
+      - name: Upload public HICP extract and provenance manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: eurostat-hicp-fr-annual-rate
+          path: |
+            outputs/hicp_fr_annual_rate.csv
+            outputs/hicp_fr_annual_rate.csv.manifest.json
+          retention-days: 30

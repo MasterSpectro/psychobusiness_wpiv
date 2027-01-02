@@ -1,0 +1,50 @@
+name: Psychobusiness Eurostat HICP first-release extraction
+on:
+  pull_request:
+    paths:
+      - "scripts/fetch_eurostat_hicp_first_release.py"
+      - "tests/test_fetch_eurostat_hicp_first_release.py"
+      - ".github/workflows/psychobusiness-eurostat-hicp-first-release.yml"
+  push:
+    branches:
+      - "research/ces-empirical-preregistration-v1-2027-01-02"
+    paths:
+      - "scripts/fetch_eurostat_hicp_first_release.py"
+      - "tests/test_fetch_eurostat_hicp_first_release.py"
+      - ".github/workflows/psychobusiness-eurostat-hicp-first-release.yml"
+  workflow_dispatch:
+    inputs:
+      start_period:
+        description: "First monthly observation (YYYY-MM)"
+        required: true
+        default: "2024-01"
+      end_period:
+        description: "Last monthly observation (YYYY-MM)"
+        required: true
+        default: "2026-11"
+permissions:
+  contents: read
+jobs:
+  extract-first-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test first-release parser
+        run: python -m unittest discover -s tests -p "test_fetch_eurostat_hicp_first_release.py" -v
+      - name: Fetch first-released HICP values
+        run: |
+          python scripts/fetch_eurostat_hicp_first_release.py \
+            --start-period "${{ inputs.start_period || '2024-01' }}" \
+            --end-period "${{ inputs.end_period || '2026-11' }}" \
+            --output outputs/hicp_fr_first_release.csv
+      - name: Upload first-release HICP and provenance manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: eurostat-hicp-fr-first-release
+          path: |
+            outputs/hicp_fr_first_release.csv
+            outputs/hicp_fr_first_release.csv.manifest.json
+          retention-days: 30

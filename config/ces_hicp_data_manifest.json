@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "audit_date": "2027-01-02",
+  "project": "Psychobusiness",
+  "study": "CES France — predictive value of distributional expectations",
+  "status": "empirical_execution_blocked",
+  "ces": {
+    "provider": "European Central Bank",
+    "dataset": "Consumer Expectations Survey microdata",
+    "official_url": "https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey/html/data_methodological.en.html",
+    "microdata_guide_date": "2026-10-23",
+    "primary_country": "FR",
+    "primary_module": "monthly",
+    "primary_variables": [
+      "C1152_1-10"
+    ],
+    "first_eligible_wave": 31,
+    "first_eligible_wave_date": "2022-07",
+    "monthly_weight": "WGT",
+    "quarterly_weight": "WGT_Q",
+    "respondent_id": "A0010",
+    "wave_id": "A0030",
+    "weight_type": "cross_sectional_by_wave",
+    "release_frequency": "quarterly",
+    "vintage_status": "historical_vintages_not_verified",
+    "real_time_reconstruction_possible": false,
+    "validation_mode_if_no_vintages": "pseudo_out_of_sample_using_latest_revised_vintage",
+    "repository_policy": {
+      "individual_microdata_in_public_git": false,
+      "commercial_use_allowed": false,
+      "redistribution_allowed": false,
+      "research_environment_required": true,
+      "no_reidentification_or_external_individual_linkage": true
+    },
+    "coverage_audit": {
+      "audited_waves_2026": [
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "france_monthly_rows_2026_reported_by_existing_audit": 27626,
+      "france_quarterly_rows_2026_reported_by_existing_audit": 9119,
+      "france_background_rows_reported_by_existing_audit": 24457,
+      "historical_2022_2025_wave_inventory": "not_yet_recomputed"
+    },
+    "fieldwork_and_release_dates": "fieldwork dates transcribed for waves 31-81; exact microdata release dates not verified",
+    "fieldwork_calendar": {
+      "source": "ECB CES Microdata Guide 2026 v10, monthly-module A0030, pages 58-60; distinct from quarterly-module A0030 on page 162",
+      "path": "config/ces_wave_calendar.json",
+      "audit_document": "docs/PSYCHOBUSINESS_CES_WAVE_HICP_ALIGNMENT_2027-01-02.md",
+      "waves_included": 51,
+      "wave_range": [
+        31,
+        81
+      ],
+      "target_month_rule": "A0030 monthly reference month + 12 calendar months; reference month = April 2020 + (wave_id - 4) months",
+      "target_months_in_current_hicp_extract": 41,
+      "covered_wave_range": [
+        31,
+        71
+      ],
+      "target_month_range_in_current_extract": [
+        "2023-07",
+        "2026-11"
+      ],
+      "later_target_wave_range": [
+        72,
+        81
+      ],
+      "later_target_month_range": [
+        "2026-12",
+        "2027-09"
+      ],
+      "exact_microdata_release_date_by_wave": "unverified",
+      "operational_forecast_origins": "not_calculable",
+      "genuine_real_time_oos_status": "not_certifiable_without_archived_release_vintages",
+      "identifier_frequency": "monthly",
+      "c1152_start": "wave 31 (July 2022), replaces C1150",
+      "verified_origin_evidence": "config/ces_known_release_origins.json",
+      "remaining_wave_release_dates_unverified": 45,
+      "documented_candidate_origins": 6
+    },
+    "microdata_release_audit": {
+      "first_publication": "November 2022",
+      "cadence": "quarterly, usually January, April, July, October",
+      "current_page_update_date": "2026-10-23",
+      "archived_quarterly_file_vintages": "not verified",
+      "wave_specific_release_dates": "partially verified: Q4 2022 and Q4 2023 releases document six monthly waves",
+      "documented_release_events": [
+        {
+          "release_date": "2023-02-07",
+          "reference_period": "Q4 2022",
+          "waves": [
+            34,
+            35,
+            36
+          ],
+          "source": "https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.pr230207~c1d632f643.en.html"
+        },
+        {
+          "release_date": "2024-02-06",
+          "reference_period": "Q4 2023",
+          "waves": [
+            46,
+            47,
+            48
+          ],
+          "source": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.pr240206~3fecc82626.en.html"
+        }
+      ],
+      "remaining_waves_with_unverified_release_dates": 45,
+      "source_document": "docs/PSYCHOBUSINESS_CES_RELEASE_VINTAGE_AUDIT_2027-01-02.md",
+      "no_release_date_inference_from_cadence": true,
+      "documented_origin_candidates": 6,
+      "file_content_verified": false,
+      "C1152_wave_presence_verified": false,
+      "strict_temporal_ordering_passes": 6
+    },
+    "operational_forecast_origins": {
+      "documented_candidate_minimum": 6,
+      "strict_temporal_ordering_passes": 6,
+      "total_potential_origins": 51,
+      "remaining_unverified": 45,
+      "file_content_verified": false,
+      "C1152_presence_verified": false,
+      "verified_release_lead_days": {
+        "minimum": 283,
+        "maximum": 346,
+        "unit": "calendar_days"
+      },
+      "validation_status": "six provisional candidates pass date-ordering check; actual quarterly file contents and valid French C1152 observations not yet audited"
+    },
+    "real_time_reconstruction_status": "partial_evidence_only: six documented origins; full 51-wave reconstruction not possible without remaining vintages"
+  },
+  "hicp": {
+    "provider": "Eurostat",
+    "dataset_code": "prc_hicp_minr",
+    "doi": "10.2908/prc_hicp_minr",
+    "official_url": "https://ec.europa.eu/eurostat/databrowser/product/view/prc_hicp_minr",
+    "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr",
+    "filters": {
+      "freq": "M",
+      "unit": "RCH_A",
+      "coicop18": "TOTAL",
+      "geo": "FR"
+    },
+    "measure": "annual_rate_of_change",
+    "unit_label": "percent",
+    "coverage_as_of_2026_12_17": {
+      "start": "1996-01",
+      "end": "2026-11"
+    },
+    "extraction_status": "completed_artifact_only",
+    "vintage_and_revision_policy": "current series is latest-vintage; first-release target must use prc_hicp_fpd (ECOICOP2) and legacy prc_hicp_fp (ECOICOP1) where appropriate",
+    "flags_must_be_preserved": true,
+    "legacy_repository_extract": {
+      "path": "data/raw/fr_hicp_annual_rate.csv",
+      "last_period": "2025-12",
+      "status": "legacy_only_not_active_target",
+      "reason": "old ECB ICP extract; contains discontinuation/replacement note for February 2026"
+    },
+    "reuse_policy": {
+      "commercial_and_noncommercial_reuse": "generally_allowed_for_Eurostat_data_subject_to_individual_exceptions",
+      "attribution_required": true,
+      "modifications_must_be_disclosed": true,
+      "citation": "Source: Eurostat, dataset prc_hicp_minr, DOI 10.2908/prc_hicp_minr"
+    },
+    "extraction": {
+      "retrieved_at_utc": "2027-01-02T14:25:25Z",
+      "requested_period": {
+        "start": "1996-01",
+        "end": "2026-11"
+      },
+      "returned_rows": 371,
+      "non_missing_values": 359,
+      "missing_periods": {
+        "start": "1996-01",
+        "end": "1996-12",
+        "count": 12
+      },
+      "flagged_observations": 240,
+      "observation_status_counts": {
+        "e": 240
+      },
+      "estimated_periods": {
+        "start": "1997-01",
+        "end": "2016-12",
+        "count": 240
+      },
+      "csv_sha256": "8fe6c33a7fc7571cd1b6c68ffe0280e41df70505905ef731980b7e197e158762",
+      "workflow_run_id": 53310327612,
+      "artifact_id": 18470558492,
+      "artifact_url": "https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/53310327612/artifacts/18470558492",
+      "storage": "GitHub Actions artifact only; not committed to repository",
+      "unflagged_observations": 119,
+      "target_window_quality": {
+        "start": "2023-08",
+        "end": "2026-11",
+        "estimated_flagged_observations": 0,
+        "note": "These months correspond to the explicit fieldwork-end-plus-12-month target convention for waves 31-70; they do not prove historical predictor availability or vintage availability."
+      }
+    },
+    "first_release": {
+      "dataset_code": "prc_hicp_fpd",
+      "source_url": "https://ec.europa.eu/eurostat/databrowser/product/page/prc_hicp_fpd",
+      "legacy_dataset_code": "prc_hicp_fp",
+      "legacy_status": "frozen_replaced",
+      "current_v2_coverage_start": "2024-01",
+      "current_v2_coverage_end": "2026-11",
+      "target_window_v2_months": [
+        "2024-01",
+        "2026-11"
+      ],
+      "target_window_legacy_months": [
+        "2023-08",
+        "2023-12"
+      ],
+      "v2_filters": {
+        "freq": "M",
+        "unit": "RCH_A",
+        "coicop18": "TOTAL",
+        "release": "FIN",
+        "geo": "FR"
+      },
+      "measure": "first-released annual rate of change",
+      "extraction_script": "scripts/fetch_eurostat_hicp_first_release.py",
+      "extraction_status": "41_month_A0030_aligned_target_series_built_and_validated",
+      "technical_correction": "January 2026 first-released data published 2026-02-25 were technically corrected 2026-03-03",
+      "classification_bridge": "not specified; ECOICOP1 and ECOICOP2 must not be concatenated without documented comparability decision",
+      "publication_date_source": "Eurostat Euro indicators release calendar; exact monthly dates to be archived",
+      "source_vintage_policy": "Use first-released HICP values for target; do not treat latest revised prc_hicp_minr as first-release vintage",
+      "release_selection": "FIN = final full HICP release; excludes FLS flash estimate",
+      "extraction": {
+        "retrieved_at_utc": "2027-01-02T14:37:49.722107Z",
+        "requested_period": {
+          "start": "2024-01",
+          "end": "2026-11"
+        },
+        "returned_rows": 35,
+        "non_missing_values": 35,
+        "flagged_observations": 0,
+        "missing_periods": [],
+        "csv_sha256": "a7ffd2b0ebab1ba95703b544e72c5112957fe483bc6142fb9cb02daff9e59cc9",
+        "workflow_run_id": 53311707634,
+        "artifact_id": 18471566626,
+        "artifact_url": "https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/53311707634/artifacts/18471566626",
+        "storage": "GitHub Actions artifact only; not committed to repository",
+        "note": "35 final first-released monthly observations, Jan 2024-Nov 2026. This is target data vintage, not CES predictor availability evidence."
+      },
+      "legacy_extraction": {
+        "dataset_code": "prc_hicp_fp",
+        "filters": {
+          "freq": "M",
+          "unit": "RCH_A",
+          "coicop": "CP00",
+          "release": "FIN",
+          "geo": "FR"
+        },
+        "requested_period": {
+          "start": "2023-07",
+          "end": "2025-12"
+        },
+        "returned_rows": 30,
+        "non_missing_values": 30,
+        "csv_sha256": "61d9745763971b4fc947aa0d2bb2c9142545755093362d7b10b75311b037c1d2",
+        "workflow_run_id": 53313197901,
+        "artifact_id": 18472490928,
+        "artifact_url": "https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/53313197901/artifacts/18472490928",
+        "storage": "GitHub Actions artifact only; not committed to repository"
+      },
+      "version_bridge": {
+        "workflow_run_id": 53311908745,
+        "artifact_id": 18471177366,
+        "artifact_url": "https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/53311908745/artifacts/18471177366",
+        "overlap_period": {
+          "start": "2024-01",
+          "end": "2025-12"
+        },
+        "overlap_count": 24,
+        "exact_matches": 24,
+        "mean_absolute_difference_pp": 0,
+        "maximum_absolute_difference_pp": 0,
+        "interpretation": "All 24 published annual-rate values match exactly at the disseminated precision. This is a strong empirical bridge diagnostic, not proof of full methodological equivalence."
+      },
+      "target_month_coverage": {
+        "legacy_first_release_months": {
+          "start": "2023-07",
+          "end": "2023-12",
+          "count": 6
+        },
+        "ecoicop2_first_release_months": {
+          "start": "2024-01",
+          "end": "2026-11",
+          "count": 35
+        },
+        "combined_target_months": {
+          "start": "2023-07",
+          "end": "2026-11",
+          "count": 41
+        },
+        "note": "Primary target month = monthly A0030 reference month +12. ECOICOP1 is used for Jul-Dec2023, ECOICOP2 from Jan2024 onward; overlap is checked over 24 months."
+      },
+      "publication_dates_status": "exact first-full-release dates verified for six documented CES origins; remaining target months not mapped",
+      "unified_target_series": {
+        "path": "outputs/ces_hicp_first_release_targets.csv",
+        "build_script": "scripts/build_ces_hicp_first_release_targets.py",
+        "target_months": 41,
+        "start": "2023-07",
+        "end": "2026-11",
+        "legacy_ecoicop1_months": 6,
+        "ecoicop2_months": 35,
+        "overlap_policy": "fail_closed_if_any_overlap_differs; 24-month overlap checked exactly",
+        "bridge_workflow_run_id": 53313197901,
+        "artifact_id": 18472490928,
+        "artifact_url": "https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/53313197901/artifacts/18472490928",
+        "csv_sha256": "ffa378fbf7bb42ecaaf508c48eaf632867563ea0668df1918df8ea19283c663a",
+        "artifact_sha256": "sha256:091ae3cbb858e816c303bb9a4da859defce81794a5cd3313a4b786700aacda4a",
+        "storage": "GitHub Actions artifact only; not committed to repository",
+        "validation_status": "41 rows verified; 6 ECOICOP1 + 35 ECOICOP2; 24/24 overlap values exact"
+      }
+    }
+  },
+  "blocking_configuration_differences": [
+    "config/outcome.yml targets HICP t+12, while config/study.yml sets test_horizon=next_wave",
+    "config/study.yml clusters errors by respondent_id; this does not define uncertainty for aggregate country-wave HICP forecasts",
+    "45 monthly CES wave-specific release dates and archived quarterly file contents remain unverified; six origins have explicit public release evidence"
+  ],
+  "next_steps": [
+    "resolve public repository exposure and history remediation separately",
+    "obtain CES microdata only in an authorized controlled research environment",
+    "recover historical CES quarterly releases or official ECB confirmation for remaining 45 monthly waves",
+    "map exact Eurostat first-full-HICP release dates for all remaining target months",
+    "audit C1152 response quality, weights and exclusions using authorized data",
+    "verify that the six documented waves contain valid French C1152 responses in the relevant quarterly files",
+    "count only origins where predictors were accessible before the first publication of the HICP target",
+    "if remaining CES historical vintages cannot be obtained, preregister the broader study explicitly as pseudo-out-of-sample"
+  ]
+}
