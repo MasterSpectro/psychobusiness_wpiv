@@ -30,6 +30,8 @@ Elle ne constitue pas, à elle seule, une estimation non paramétrique de l'info
 
 La période exacte, les vagues retenues et les exclusions ne seront fixées qu'après inventaire des fichiers autorisés, contrôle du dictionnaire correspondant à chaque version et audit des dates de terrain.
 
+**Gestion des vintages CES :** le guide ECB précise que les fichiers mensuels et trimestriels sont remplacés à chaque publication jusqu'à complétion des fichiers annuels, et que des fichiers plus anciens peuvent aussi être remplacés en cas de révision. Il faut donc conserver, dans l'environnement autorisé, chaque version effectivement utilisée avec date de téléchargement, date de publication, numéro/version du guide et empreinte SHA-256. Si les vintages historiques « tels que disponibles à l'époque » ne peuvent pas être reconstruits, l'expérience devra être décrite comme une validation temporelle sur données révisées, et non comme une simulation complète de prévision en temps réel.
+
 ## 3. Variables et construction des caractéristiques
 
 ### 3.1 Instrument C1152
