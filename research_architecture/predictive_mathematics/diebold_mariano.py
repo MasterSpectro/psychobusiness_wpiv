@@ -3,7 +3,7 @@
 The loss differential is baseline loss minus candidate loss, so a positive
 mean indicates lower candidate loss. Uses Bartlett Newey-West long-run
 variance and optional Harvey-Leybourne-Newbold finite-sample scaling.
-P-values are asymptotic normal approximations.
+P-values use a Student-t reference after HLN correction, or an asymptotic normal reference otherwise.
 """
 from math import erfc, exp, lgamma, log, log1p, sqrt
 from statistics import NormalDist
@@ -87,14 +87,15 @@ def _student_t_two_sided_p_value(statistic, degrees_of_freedom):
 
 def diebold_mariano(
     records, *, baseline_model, loss="squared", hac_lags=None,
-    confidence_level=0.95, small_sample_correction=True,
+    confidence_level=0.95, significance_level=0.05, small_sample_correction=True,
 ):
     """Compare predictive accuracy using paired loss differentials.
 
     The differential is baseline loss minus candidate loss; positive favours
     the candidate. valid_time must be chronologically sortable (prefer ISO-8601).
     For overlapping h-step forecasts, HAC lags must be at least h-1.
-    The two-sided p-value uses the asymptotic standard normal distribution.
+    After HLN correction, the two-sided p-value uses a Student-t reference
+    with n-1 degrees of freedom; otherwise it uses the asymptotic normal.
     """
     if loss not in ("absolute", "squared"):
         raise ValueError("loss must be 'absolute' or 'squared'")
@@ -108,6 +109,12 @@ def diebold_mariano(
         or not 0.5 < confidence_level < 1
     ):
         raise ValueError("confidence_level must be between 0.5 and 1")
+    if (
+        isinstance(significance_level, bool)
+        or not isinstance(significance_level, (int, float))
+        or not 0.0 < significance_level < 1.0
+    ):
+        raise ValueError("significance_level must be between 0 and 1")
     if not isinstance(small_sample_correction, bool):
         raise ValueError("small_sample_correction must be a boolean")
 
@@ -165,7 +172,7 @@ def diebold_mariano(
             else:
                 raw_stat, statistic = None, None
                 correction = 1.0
-                p_value = 1.0 if mean_diff == 0 else 0.0
+                p_value = None
                 interval = [mean_diff, mean_diff]
                 variance_status = "degenerate_zero_hac_variance"
             candidates.append({
@@ -178,13 +185,16 @@ def diebold_mariano(
                 "hac_long_run_variance": lrv,
                 "standard_error": se,
                 "confidence_level": confidence_level,
+        "significance_level": significance_level,
                 "mean_loss_differential_interval": interval,
                 "dm_statistic_raw": raw_stat,
                 "small_sample_correction_factor": correction,
                 "dm_statistic": statistic,
-                "p_value_two_sided_asymptotic_normal": p_value,
+                "p_value_two_sided": p_value,
                 "variance_status": variance_status,
-                "reject_equal_predictive_accuracy_at_nominal_level": p_value < 1.0 - confidence_level,
+                "reject_equal_predictive_accuracy_at_nominal_level": (
+                    p_value < significance_level if p_value is not None else None
+                ),
             })
         cells.append({
             "target_id": cell["target_id"], "horizon": horizon,
@@ -207,7 +217,7 @@ def diebold_mariano(
         "limitations": [
             "The test assumes correctly paired forecasts and meaningful chronological ordering.",
             "HAC lag choice affects inference; overlapping h-step forecasts require at least h-1 lags.",
-            "The small-sample scaling correction does not make the asymptotic normal p-value exact.",
+            "The Student-t reference after HLN correction remains an approximation, not an exact finite-sample guarantee.",
             "The confidence interval uses the HAC standard error for the mean loss differential.",
             "No correction is applied for multiple candidates, targets, horizons or loss functions.",
             "Forecast design, predictor availability, data revisions and out-of-sample provenance require upstream audit.",
