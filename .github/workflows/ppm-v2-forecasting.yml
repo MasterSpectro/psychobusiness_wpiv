@@ -5,9 +5,11 @@ on:
       - "wpiv/ppm_v2_forecasting.py"
       - "wpiv/ppm_v2_temporal_validation.py"
       - "wpiv/ppm_v2_uncertainty.py"
+      - "wpiv/ppm_v2_evaluation.py"
       - "tests/test_ppm_v2_forecasting.py"
       - "tests/test_ppm_v2_temporal_validation.py"
       - "tests/test_ppm_v2_uncertainty.py"
+      - "tests/test_ppm_v2_evaluation.py"
       - ".github/workflows/ppm-v2-forecasting.yml"
   push:
     branches:
@@ -31,8 +33,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run synthetic forecasting, temporal split, and uncertainty tests
+      - name: Run synthetic forecasting, temporal split, uncertainty, and evaluation tests
         run: |
           python -m unittest discover -s tests -p "test_ppm_v2_forecasting.py" -v
           python -m unittest discover -s tests -p "test_ppm_v2_temporal_validation.py" -v
           python -m unittest discover -s tests -p "test_ppm_v2_uncertainty.py" -v
+          python -m unittest discover -s tests -p "test_ppm_v2_evaluation.py" -v
