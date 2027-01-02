@@ -52,6 +52,20 @@ The new script `scripts/fetch_eurostat_hicp_first_release.py` extracts France al
 
 A documented technical caveat: Eurostat reports that the first-released January 2026 data published on 25 February 2026 were technically corrected on 3 March 2026. This exception must be retained in the provenance record; “first released” does not guarantee that the stored first-release dataset was never technically corrected.
 
+### 3.1 Legacy series and classification overlap check
+
+The legacy extractor `scripts/fetch_eurostat_hicp_legacy_first_release.py` retrieved the ECOICOP1 first-published France all-items annual rates for 2023-08 through 2025-12 (29/29 non-missing values), using `prc_hicp_fp` and `release=FIN`.
+
+A reproducible comparison script, `scripts/compare_hicp_first_release_versions.py`, compared the 24-month overlap (2024-01 through 2025-12) between ECOICOP1 and ECOICOP2 first-release series:
+- 24 overlapping months;
+- 24 exact matches at the published one-decimal precision;
+- mean absolute difference: 0.0 percentage point;
+- maximum absolute difference: 0.0 percentage point.
+
+This is strong evidence that the two first-release series align over the overlap at the published precision. It is not, by itself, proof that every aspect of the classifications or methods is equivalent. The five 2023 target months (2023-08 to 2023-12) can therefore be retained as a separate legacy segment, with the overlap diagnostic documented.
+
+The combined first-release target coverage is now 40 months: five ECOICOP1 months (2023-08 to 2023-12) and 35 ECOICOP2 months (2024-01 to 2026-11). The combined data and bridge diagnostic are in the same artifact: https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/53311908745/artifacts/18471177366. Legacy CSV SHA-256: `86a0a285179b46d903782a489f55bc788261997bfc5af27fcfe82e1cc99bf91e`.
+
 **Extraction réalisée le 2 janvier 2027 :** l'extracteur a récupéré 35 observations mensuelles de 2024-01 à 2026-11, toutes non manquantes et sans drapeau d'observation dans le résultat. Le filtre `release=FIN` sélectionne la publication mensuelle complète/finale et exclut le flash estimate (`FLS`). SHA-256 du CSV : `a7ffd2b0ebab1ba95703b544e72c5112957fe483bc6142fb9cb02daff9e59cc9`. L'artefact GitHub Actions (30 jours) est disponible ici : https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/53311707634/artifacts/18471566626. Cette extraction est vérifiée techniquement ; elle ne fournit pas, à elle seule, la date de publication historique de chaque mois.
 
 Official sources:
