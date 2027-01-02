@@ -83,11 +83,11 @@ class DieboldMarianoTests(unittest.TestCase):
         )
         alt = []
         for row in rows:
-            copy = dict(row)
-            if copy["model_id"] == "CANDIDATE":
+            if row["model_id"] == "CANDIDATE":
+                copy = dict(row)
                 copy["model_id"] = "ALTERNATIVE"
                 copy["predicted"] = copy["actual"] - (0.8 + (int(copy["origin"][-2:]) % 3) / 10)
-            alt.append(copy)
+                alt.append(copy)
         result = diebold_mariano(
             rows + alt, baseline_model="BASE", multiplicity_correction="holm"
         )
