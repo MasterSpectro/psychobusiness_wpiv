@@ -15,7 +15,7 @@ Official source: https://www.ecb.europa.eu/stats/ecb_surveys/consumer_exp_survey
 
 The ECB data page states that microdata publication began in November 2022 and follows a quarterly release schedule. The FAQ says updates usually occur in January, April, July and October. The guide explains that monthly and quarterly data are delivered in annual files; the latest files are replaced at each release until the yearly file is complete, and older files can also be replaced after revisions.
 
-The currently exposed ECB page lists the downloadable yearly files and gives the page/file update date 23 October 2026. It does not expose a wave-by-wave historical publication timestamp or an archive of the original quarterly files.
+The currently exposed ECB page lists the downloadable yearly files and gives the page/file update date 23 October 2026. It does not expose a wave-by-wave historical publication timestamp or an archive of the original quarterly files. The ECB distinguishes the monthly publication of aggregate statistics (in the last 10 days of each month) from the quarterly publication of respondent-level microdata. The monthly aggregate press-release date must therefore not be used as a proxy for the microdata availability date. The current page lists the annual microdata files from 2020 onward, all with the current page update date 23 October 2026; this is not the original publication timestamp for each historical quarterly vintage.
 
 Therefore the following facts are established:
 - the first public microdata release began in November 2022;
