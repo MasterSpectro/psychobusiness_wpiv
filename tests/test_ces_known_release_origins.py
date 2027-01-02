@@ -47,13 +47,18 @@ class KnownCesReleaseOriginsTests(unittest.TestCase):
 
     def test_claimed_eligible_count_matches_rows(self):
         self.assertEqual(
-            self.data["interpretation"]["eligible_origins"],
+            self.data["interpretation"]["documented_candidate_origins"],
             len(self.data["documented_origins"]),
         )
         self.assertEqual(
-            self.data["interpretation"]["verified_real_time_origins"],
+            self.data["interpretation"]["strict_temporal_ordering_passes"],
             len(self.data["documented_origins"]),
         )
+
+    def test_file_content_is_not_misrepresented_as_verified(self):
+        self.assertFalse(self.data["interpretation"]["microdata_file_content_verified"])
+        self.assertFalse(self.data["interpretation"]["C1152_wave_presence_verified"])
+        self.assertIn("provisional_candidates", self.data["interpretation"]["status"])
 
     def test_remaining_waves_are_explicitly_unverified(self):
         self.assertIn("remain unverified", self.data["unverified"])
