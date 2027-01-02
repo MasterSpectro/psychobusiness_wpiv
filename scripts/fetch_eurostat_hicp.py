@@ -5,6 +5,7 @@ import argparse
 import csv
 import hashlib
 import json
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -117,6 +118,12 @@ def write_outputs(records: list[dict], url: str, output: Path, start_period: str
         "returned_rows": len(records),
         "non_missing_values": sum(row["OBS_VALUE"] is not None for row in records),
         "flagged_observations": sum(bool(row["OBS_STATUS"]) for row in records),
+        "observation_status_counts": dict(sorted(Counter(
+            row["OBS_STATUS"] for row in records if row["OBS_STATUS"]
+        ).items())),
+        "missing_periods": [
+            row["TIME_PERIOD"] for row in records if row["OBS_VALUE"] is None
+        ],
         "csv_sha256": digest,
         "reuse_notice": "Source: Eurostat, dataset prc_hicp_minr. Any transformations must be disclosed.",
     }
