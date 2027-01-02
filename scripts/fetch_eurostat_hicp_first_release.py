@@ -16,7 +16,7 @@ from urllib.request import Request, urlopen
 
 DATASET = "prc_hicp_fpd"
 BASE_URL = f"https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{DATASET}"
-FILTERS = {"freq": "M", "unit": "RCH_A", "coicop18": "TOTAL", "geo": "FR"}
+FILTERS = {"freq": "M", "unit": "RCH_A", "coicop18": "TOTAL", "release": "FIN", "geo": "FR"}
 
 
 def _lookup(container, index):
