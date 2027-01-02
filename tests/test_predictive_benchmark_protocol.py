@@ -134,7 +134,7 @@ class PredictiveBenchmarkProtocolTests(unittest.TestCase):
             "diebold_mariano_hac_minimum_lags": 0,
             "block_bootstrap_minimum_blocks": "to_be_set_on_development_data_before_final_holdout",
         }
-        self.assertTrue(any("horizon_minus_one" in e for e in validate_benchmark(spec)))
+        self.assertTrue(any("h-1 HAC lags" in e for e in validate_benchmark(spec)))
 
     def test_causal_claim_is_rejected(self):
         spec = valid_spec()
