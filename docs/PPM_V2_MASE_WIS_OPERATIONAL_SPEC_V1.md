@@ -39,3 +39,14 @@ La couverture empirique est descriptive, pas une preuve automatique de calibrati
 API : score_mase(actual_by_origin, forecasts_by_model, training_history_by_origin, seasonal_period=...) et score_wis(actual_by_origin, forecasts_by_model, block_length=...).
 
 La réussite des tests synthétiques validera uniquement le comportement logiciel. Elle ne certifiera ni les microdonnées CES, ni les vintages HICP, ni les origines, ni une supériorité prédictive de Psychobusiness.
+
+
+## Intégration au rapport comparatif
+
+Le module d'évaluation intégré accepte désormais les historiques par origine et les prévisions probabilistes en arguments optionnels :
+
+- `training_history_by_origin` + `mase_seasonal_period` déclenchent MASE ;
+- `probabilistic_forecasts_by_model` déclenche WIS ;
+- les deux résultats doivent couvrir exactement les mêmes origines communes que les scores ponctuels ; toute divergence déclenche une erreur plutôt qu'une comparaison sur des sous-échantillons différents.
+
+Les arguments MASE/WIS sont facultatifs pour préserver la compatibilité des appels antérieurs. Lorsqu'ils ne sont pas fournis, le rapport indique explicitement que la métrique correspondante n'a pas été calculée. La couverture reste un diagnostic descriptif et le rapport conserve le garde-fou d'absence d'autorisation empirique.
