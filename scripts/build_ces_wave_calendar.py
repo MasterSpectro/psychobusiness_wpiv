@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a transparent CES wave-to-HICP target calendar from official fieldwork dates.
+"""Build a CES wave-to-HICP calendar from the official monthly A0030 reference month.
 
 This script uses only the public calendar metadata in config/ces_wave_calendar.json.
 It does not read or require CES microdata.
@@ -34,11 +34,17 @@ def build_rows(manifest: dict) -> list[dict[str, str | int]]:
         end = date.fromisoformat(item["fieldwork_end"])
         if end < start:
             raise ValueError(f"Wave {item['wave']}: fieldwork_end precedes fieldwork_start")
-        target = add_months(end, 12)
+        wave = int(item["wave"])
+        survey_month = add_months(date(2020, 4, 1), wave - 4)
+        survey_month_text = survey_month.strftime("%Y-%m")
+        if item.get("survey_month") != survey_month_text:
+            raise ValueError(f"Wave {wave}: A0030-derived survey_month mismatch")
+        target = add_months(survey_month, 12)
         target_month = target.strftime("%Y-%m")
         in_coverage = coverage_start <= target_month <= coverage_end
         output.append({
-            "wave": int(item["wave"]),
+            "wave": wave,
+            "survey_month": survey_month_text,
             "fieldwork_start": start.isoformat(),
             "fieldwork_end": end.isoformat(),
             "target_hicp_month": target_month,
@@ -66,7 +72,7 @@ def main() -> None:
         writer.writerows(rows)
     print(f"wrote {len(rows)} wave rows to {args.output}")
     print(f"target months within extracted HICP coverage: {sum(r['target_in_extracted_coverage'] == 'true' for r in rows)}")
-    print("forecast-origin dates remain unverified; no operational OOS claim is made")
+    print("target month = monthly A0030 reference month + 12; forecast-origin dates remain unverified")
 
 
 if __name__ == "__main__":
