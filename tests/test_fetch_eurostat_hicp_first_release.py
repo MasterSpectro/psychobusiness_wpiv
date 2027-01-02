@@ -22,12 +22,13 @@ class FirstReleaseHicpTests(unittest.TestCase):
 
     def test_jsonstat_values_and_statuses_are_parsed(self):
         payload = {
-            "id": ["freq", "unit", "coicop18", "geo", "TIME_PERIOD"],
-            "size": [1, 1, 1, 1, 2],
+            "id": ["freq", "unit", "coicop18", "release", "geo", "TIME_PERIOD"],
+            "size": [1, 1, 1, 1, 1, 2],
             "dimension": {
                 "freq": {"category": {"index": {"M": 0}}},
                 "unit": {"category": {"index": {"RCH_A": 0}}},
                 "coicop18": {"category": {"index": {"TOTAL": 0}}},
+                "release": {"category": {"index": {"FIN": 0}}},
                 "geo": {"category": {"index": {"FR": 0}}},
                 "TIME_PERIOD": {"category": {"index": {"2024-01": 0, "2024-02": 1}}},
             },
