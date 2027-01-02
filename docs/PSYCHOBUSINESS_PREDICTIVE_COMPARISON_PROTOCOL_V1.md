@@ -118,3 +118,8 @@ The distinction is important: estimator-level superiority under a declared synth
 - PPM V2 has a nested temporal estimator prototype on a separate branch, but the exact target-specific forecasting specification must be frozen and referenced before any empirical comparison.
 
 The machine-readable model registry now distinguishes `prototype_exists_not_locked_for_target`, `implemented_in_prior_branch_not_integrated`, `planned_not_implemented` and `locked_and_integrated`. No placeholder is accepted as a locked implementation reference.
+
+
+## 11. Taille d'échantillon et dépendance des prévisions
+
+Pour une prévision à horizon 12 mois avec origines mensuelles, les erreurs successives peuvent se chevaucher et être fortement dépendantes. Le test de Diebold–Mariano ne sera donc pas appliqué mécaniquement : le nombre minimal d'origines appariées, les retards HAC (au moins h−1 pour des prévisions chevauchantes), la correction HLN et le nombre de blocs bootstrap doivent être justifiés avant le holdout final. Si le nombre effectif de blocs est insuffisant, les résultats restent descriptifs et aucune supériorité statistique n'est revendiquée. Le seuil n'est pas fixé arbitrairement avant l'inventaire authentifié des origines.
