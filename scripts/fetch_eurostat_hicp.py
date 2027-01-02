@@ -121,6 +121,9 @@ def write_outputs(records: list[dict], url: str, output: Path, start_period: str
         "observation_status_counts": dict(sorted(Counter(
             row["OBS_STATUS"] for row in records if row["OBS_STATUS"]
         ).items())),
+        "estimated_periods": [
+            row["TIME_PERIOD"] for row in records if row["OBS_STATUS"] == "e"
+        ],
         "missing_periods": [
             row["TIME_PERIOD"] for row in records if row["OBS_VALUE"] is None
         ],
