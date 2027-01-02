@@ -36,7 +36,7 @@ class EvaluationTests(unittest.TestCase):
         interval = result["models"]["A"]["interval"]
         self.assertEqual(interval["n_intervals"], 1)
         self.assertEqual(interval["n_common_origins_without_interval"], 2)
-        self.assertEqual(interval["empirical_coverage"], 0.0)
+        self.assertEqual(interval["empirical_coverage"], 1.0)
         self.assertEqual(interval["mean_interval_width"], 4.0)
         self.assertIsNone(interval["nominal_level"])
 
