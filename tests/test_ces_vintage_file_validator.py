@@ -67,5 +67,15 @@ class CESVintageFileValidatorTests(unittest.TestCase):
         self.assertTrue(result["valid"])
 
 
+    def test_tab_delimited_file_is_supported(self):
+        path = self.make_csv(
+            "wave\tcountry\tC1152_1-10\trespondent_id\tweight\n"
+            "34\tFrance\t2.5\tabc\t1.0\n"
+        )
+        result = inspect_csv(path, 34, "wave", "country", "France",
+                             "C1152_1-10", "respondent_id", "weight")
+        self.assertTrue(result["valid"])
+
+
 if __name__ == "__main__":
     unittest.main()
