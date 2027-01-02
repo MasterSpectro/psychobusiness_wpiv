@@ -5,7 +5,7 @@ mean indicates lower candidate loss. Uses Bartlett Newey-West long-run
 variance and optional Harvey-Leybourne-Newbold finite-sample scaling.
 P-values are asymptotic normal approximations.
 """
-from math import erfc, sqrt
+from math import erfc, exp, lgamma, log, log1p, sqrt
 from statistics import NormalDist
 
 from research_architecture.predictive_mathematics.forecast_comparison import compare_forecasts
@@ -29,6 +29,60 @@ def _hac_long_run_variance(values, max_lag):
         weight = 1.0 - lag / (max_lag + 1.0)
         long_run += 2.0 * weight * covariance
     return max(0.0, long_run)
+
+
+def _beta_continued_fraction(a, b, x):
+    """Continued fraction for the regularized incomplete beta function."""
+    max_iterations, epsilon, tiny = 200, 3.0e-14, 1.0e-300
+    qab, qap, qam = a + b, a + 1.0, a - 1.0
+    c, d = 1.0, 1.0 - qab * x / qap
+    if abs(d) < tiny:
+        d = tiny
+    d = 1.0 / d
+    result = d
+    for m in range(1, max_iterations + 1):
+        m2 = 2 * m
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2))
+        d = 1.0 + aa * d
+        if abs(d) < tiny:
+            d = tiny
+        c = 1.0 + aa / c
+        if abs(c) < tiny:
+            c = tiny
+        d = 1.0 / d
+        result *= d * c
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
+        d = 1.0 + aa * d
+        if abs(d) < tiny:
+            d = tiny
+        c = 1.0 + aa / c
+        if abs(c) < tiny:
+            c = tiny
+        d = 1.0 / d
+        delta = d * c
+        result *= delta
+        if abs(delta - 1.0) < epsilon:
+            return result
+    raise ArithmeticError("incomplete beta continued fraction did not converge")
+
+
+def _regularized_incomplete_beta(x, a, b):
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    front = exp(lgamma(a + b) - lgamma(a) - lgamma(b)
+                + a * log(x) + b * log1p(-x))
+    if x < (a + 1.0) / (a + b + 2.0):
+        return front * _beta_continued_fraction(a, b, x) / a
+    return 1.0 - front * _beta_continued_fraction(b, a, 1.0 - x) / b
+
+
+def _student_t_two_sided_p_value(statistic, degrees_of_freedom):
+    x = degrees_of_freedom / (degrees_of_freedom + statistic * statistic)
+    return _regularized_incomplete_beta(
+        x, degrees_of_freedom / 2.0, 0.5
+    )
 
 
 def diebold_mariano(
@@ -101,7 +155,11 @@ def diebold_mariano(
                         raise ValueError("small-sample correction is undefined for this sample size and forecast horizon")
                     correction = sqrt(term)
                 statistic = raw_stat * correction
-                p_value = erfc(abs(statistic) / sqrt(2.0))
+                p_value = (
+                    _student_t_two_sided_p_value(statistic, n - 1)
+                    if small_sample_correction
+                    else erfc(abs(statistic) / sqrt(2.0))
+                )
                 interval = [mean_diff - z_critical * se, mean_diff + z_critical * se]
                 variance_status = "positive_hac_variance"
             else:
@@ -139,7 +197,10 @@ def diebold_mariano(
         "test": "Diebold-Mariano with Bartlett Newey-West long-run variance",
         "loss_differential": "baseline_loss_minus_candidate_loss",
         "positive_mean_differential": "candidate_has_lower_mean_loss",
-        "p_value_method": "two_sided_asymptotic_standard_normal",
+        "p_value_method": (
+            "two_sided_student_t_df_n_minus_1_after_HLN_correction"
+            if small_sample_correction else "two_sided_asymptotic_standard_normal"
+        ),
         "small_sample_correction": small_sample_correction,
         "confidence_level": confidence_level,
         "cells": cells,
