@@ -59,18 +59,18 @@
         31,
         81
       ],
-      "target_month_rule": "calendar month containing fieldwork_end plus 12 calendar months",
-      "target_months_in_current_hicp_extract": 40,
+      "target_month_rule": "A0030 monthly reference month + 12 calendar months; reference month = April 2020 + (wave_id - 4) months",
+      "target_months_in_current_hicp_extract": 41,
       "covered_wave_range": [
         31,
-        70
+        71
       ],
       "target_month_range_in_current_extract": [
-        "2023-08",
+        "2023-07",
         "2026-11"
       ],
       "later_target_wave_range": [
-        71,
+        72,
         81
       ],
       "later_target_month_range": [
@@ -125,11 +125,11 @@
       "remaining_unverified": 45,
       "validation_status": "date-ordering verified for six only; C1152 data quality/availability and full-vintage contents not audited",
       "verified_release_lead_days": {
-        "minimum": 315,
-        "maximum": 384,
+        "minimum": 283,
+        "maximum": 346,
         "unit": "calendar_days"
       },
-      "note": "Lead time is between the public CES microdata release and first full HICP target publication, not fieldwork end to target month."
+      "note": "Lead time is between the public CES microdata release and first full HICP publication for the A0030 reference month +12 target."
     },
     "real_time_reconstruction_status": "partial_evidence_only: six documented origins; full 51-wave reconstruction not possible without remaining vintages"
   },
@@ -258,12 +258,12 @@
           "geo": "FR"
         },
         "requested_period": {
-          "start": "2023-08",
+          "start": "2023-07",
           "end": "2025-12"
         },
-        "returned_rows": 29,
-        "non_missing_values": 29,
-        "csv_sha256": "86a0a285179b46d903782a489f55bc788261997bfc5af27fcfe82e1cc99bf91e",
+        "returned_rows": 30,
+        "non_missing_values": 30,
+        "csv_sha256": "pending_reextract",
         "workflow_run_id": 53311908745,
         "artifact_id": 18471177366,
         "artifact_url": "https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/53311908745/artifacts/18471177366",
@@ -285,9 +285,9 @@
       },
       "target_month_coverage": {
         "legacy_first_release_months": {
-          "start": "2023-08",
+          "start": "2023-07",
           "end": "2023-12",
-          "count": 5
+          "count": 6
         },
         "ecoicop2_first_release_months": {
           "start": "2024-01",
@@ -295,20 +295,20 @@
           "count": 35
         },
         "combined_target_months": {
-          "start": "2023-08",
+          "start": "2023-07",
           "end": "2026-11",
-          "count": 40
+          "count": 41
         },
-        "note": "Combined series uses the legacy ECOICOP1 first-published data for 2023-08..2023-12 and ECOICOP2 first-released data from 2024-01 onward; overlap is exactly equal across 24 months 2024-01..2025-12 at one-decimal published precision."
+        "note": "Primary target months derive from monthly A0030 reference month +12. ECOICOP1 is used for Jul-Dec2023, ECOICOP2 from Jan2024 onward; overlap is checked over 24 months."
       },
-      "publication_dates_status": "exact first-full-release dates verified for the target months of the six documented CES origins; remaining target months not mapped",
+      "publication_dates_status": "exact first-full-release dates verified for six documented CES origins; remaining target months not mapped",
       "unified_target_series": {
         "path": "outputs/ces_hicp_first_release_targets.csv",
         "build_script": "scripts/build_ces_hicp_first_release_targets.py",
-        "target_months": 40,
-        "start": "2023-08",
+        "target_months": 41,
+        "start": "2023-07",
         "end": "2026-11",
-        "legacy_ecoicop1_months": 5,
+        "legacy_ecoicop1_months": 6,
         "ecoicop2_months": 35,
         "overlap_policy": "fail_closed_if_any_overlap_differs; 24-month overlap checked exactly",
         "bridge_workflow_run_id": 53312113148,
@@ -317,7 +317,7 @@
         "csv_sha256": "b00a4da83926ba038b0d7fc5119e81bd88230377051a571eaff177438b82c285",
         "artifact_sha256": "sha256:43106807c864421a65e8672b55b0328c9c5a483a174a8cf9b4e705bc3a4545fa",
         "storage": "GitHub Actions artifact only; not committed to repository",
-        "validation_status": "40 rows verified; 5 ECOICOP1 + 35 ECOICOP2; 24/24 overlap values exact"
+        "validation_status": "pending_rebuild_after_A0030_target_alignment"
       }
     }
   },
