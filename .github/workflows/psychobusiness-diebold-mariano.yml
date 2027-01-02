@@ -13,6 +13,8 @@ on:
       - "research/diebold-mariano-validation-v1-2027-01-02"
     paths:
       - "research_architecture/predictive_mathematics/diebold_mariano.py"
+      - "research_architecture/predictive_mathematics/multiple_testing.py"
+      - "research_architecture/predictive_mathematics/tests/test_multiple_testing.py"
       - "research_architecture/predictive_mathematics/tests/test_diebold_mariano.py"
       - "research_architecture/predictive_mathematics/forecast_comparison.py"
       - ".github/workflows/psychobusiness-diebold-mariano.yml"
