@@ -26,8 +26,8 @@ def build_targets(legacy: dict[str, float], ecoicop2: dict[str, float]) -> list[
         raise ValueError(f"First-release ECOICOP overlap mismatch: {mismatches[:5]}")
     periods = sorted(set(legacy) | set(ecoicop2))
     expected = []
-    year, month = 2023, 8
-    for _ in range(40):
+    year, month = 2023, 7
+    for _ in range(41):
         expected.append(f"{year:04d}-{month:02d}")
         month += 1
         if month == 13:
@@ -35,7 +35,7 @@ def build_targets(legacy: dict[str, float], ecoicop2: dict[str, float]) -> list[
             month = 1
     if periods != expected:
         raise ValueError(
-            f"Expected exactly 40 consecutive target months 2023-08..2026-11; "
+            f"Expected exactly 41 consecutive target months 2023-07..2026-11; "
             f"got {len(periods)} periods ({periods[:1]}..{periods[-1:]})"
         )
     rows = []
