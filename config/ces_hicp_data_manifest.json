@@ -51,7 +51,7 @@
     },
     "fieldwork_and_release_dates": "fieldwork dates transcribed for waves 31-81; exact microdata release dates not verified",
     "fieldwork_calendar": {
-      "source": "ECB CES microdata guide 2026 v10, monthly A0030, pages 58-60",
+      "source": "ECB CES microdata guide 2026 v10, monthly A0030 table, pages 58-60; verified against exact monthly wave IDs 31-81",
       "path": "config/ces_wave_calendar.json",
       "audit_document": "docs/PSYCHOBUSINESS_CES_WAVE_HICP_ALIGNMENT_2027-01-02.md",
       "waves_included": 51,
@@ -79,7 +79,18 @@
       ],
       "exact_microdata_release_date_by_wave": "unverified",
       "operational_forecast_origins": "not_calculable",
-      "genuine_real_time_oos_status": "not_certifiable_without_archived_release_vintages"
+      "genuine_real_time_oos_status": "not_certifiable_without_archived_release_vintages",
+      "identifier_frequency": "monthly",
+      "c1152_start": "wave 31 (July 2022), replaces C1150"
+    },
+    "microdata_release_audit": {
+      "first_publication": "November 2022",
+      "cadence": "quarterly, usually January, April, July, October",
+      "historical_wave_specific_release_dates": "not exposed on current ECB page; unverified",
+      "archived_quarterly_file_vintages": "not verified",
+      "current_page_update_date": "2026-10-23",
+      "source_document": "docs/PSYCHOBUSINESS_CES_RELEASE_VINTAGE_AUDIT_2027-01-02.md",
+      "no_release_date_inference_from_cadence": true
     }
   },
   "hicp": {
@@ -101,7 +112,7 @@
       "end": "2026-11"
     },
     "extraction_status": "completed_artifact_only",
-    "vintage_and_revision_policy": "to_be_documented_at_extraction",
+    "vintage_and_revision_policy": "current series is latest-vintage; first-release target must use prc_hicp_fpd (ECOICOP2) and legacy prc_hicp_fp (ECOICOP1) where appropriate",
     "flags_must_be_preserved": true,
     "legacy_repository_extract": {
       "path": "data/raw/fr_hicp_annual_rate.csv",
@@ -149,20 +160,51 @@
         "estimated_flagged_observations": 0,
         "note": "These months correspond to the explicit fieldwork-end-plus-12-month target convention for waves 31-70; they do not prove historical predictor availability or vintage availability."
       }
+    },
+    "first_release": {
+      "dataset_code": "prc_hicp_fpd",
+      "source_url": "https://ec.europa.eu/eurostat/databrowser/product/page/prc_hicp_fpd",
+      "legacy_dataset_code": "prc_hicp_fp",
+      "legacy_status": "frozen_replaced",
+      "current_v2_coverage_start": "2024-01",
+      "current_v2_coverage_end": "2026-11",
+      "target_window_v2_months": [
+        "2024-01",
+        "2026-11"
+      ],
+      "target_window_legacy_months": [
+        "2023-08",
+        "2023-12"
+      ],
+      "v2_filters": {
+        "freq": "M",
+        "unit": "RCH_A",
+        "coicop18": "TOTAL",
+        "geo": "FR"
+      },
+      "measure": "first-released annual rate of change",
+      "extraction_script": "scripts/fetch_eurostat_hicp_first_release.py",
+      "extraction_status": "script_added_ci_pending",
+      "technical_correction": "January 2026 first-released data published 2026-02-25 were technically corrected 2026-03-03",
+      "classification_bridge": "not specified; ECOICOP1 and ECOICOP2 must not be concatenated without documented comparability decision",
+      "publication_date_source": "Eurostat Euro indicators release calendar; exact monthly dates to be archived",
+      "source_vintage_policy": "Use first-released HICP values for target; do not treat latest revised prc_hicp_minr as first-release vintage"
     }
   },
   "blocking_configuration_differences": [
     "config/outcome.yml targets HICP t+12, while config/study.yml sets test_horizon=next_wave",
     "config/study.yml clusters errors by respondent_id; this does not define uncertainty for aggregate country-wave HICP forecasts",
-    "historical CES vintages and exact wave-specific microdata release dates remain unverified; operational OOS origin count is not calculable"
+    "historical CES wave-specific release dates and archived quarterly file contents remain unverified; HICP first-release series extraction and classification bridge are pending"
   ],
   "next_steps": [
     "resolve public repository exposure and history remediation separately",
     "obtain CES microdata only in an authorized controlled research environment",
-    "verify exact ECB quarterly release dates and archived file versions for waves 31-81",
+    "obtain archived ECB quarterly release files or written wave-level release-date confirmation",
+    "extract and inspect Eurostat first-released HICP values; preserve flags and provenance",
+    "retrieve exact historical HICP release dates from the Eurostat calendar/news releases",
+    "decide and document the ECOICOP1-to-ECOICOP2 comparability treatment for August-December 2023",
     "audit C1152 response quality, weights and exclusions using authorized data",
-    "establish first-publication HICP availability and revisions for each target month",
-    "count only origins where all predictors were accessible before the HICP target was published",
-    "if vintages cannot be obtained, preregister the study explicitly as pseudo-out-of-sample"
+    "count only origins where predictors were accessible before the first publication of the HICP target",
+    "if CES historical vintages cannot be obtained, preregister the study explicitly as pseudo-out-of-sample"
   ]
 }
