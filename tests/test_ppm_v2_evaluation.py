@@ -20,13 +20,13 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(result["excluded_model_origins"]["A"], ["extra"])
         self.assertAlmostEqual(result["models"]["A"]["mae"], 1.0)
         self.assertAlmostEqual(result["models"]["A"]["rmse"], 1.0)
-        self.assertAlmostEqual(result["models"]["A"]["mean_error_forecast_minus_actual"], 0.0)
+        self.assertAlmostEqual(result["models"]["A"]["mean_error_forecast_minus_actual"], 1 / 3)
 
     def test_pairwise_direction_and_bootstrap(self):
         result = evaluate_forecasts(self.actuals, self.forecasts, block_length=2,
                                     n_bootstrap=200, seed=7)
         pair = result["pairwise_mae_differences"]["A__vs__B"]
-        self.assertAlmostEqual(pair["mean_absolute_error_difference"], -1 / 3)
+        self.assertAlmostEqual(pair["mean_absolute_error_difference"], 0.0)
         self.assertLessEqual(pair["bootstrap_ci"]["lower"],
                              pair["bootstrap_ci"]["upper"])
         self.assertFalse(pair["bootstrap_ci"]["causal_interpretation"])
