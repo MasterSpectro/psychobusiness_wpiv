@@ -19,6 +19,10 @@ class MASETests(unittest.TestCase):
     def test_short_history_rejected(self):
         with self.assertRaisesRegex(ValueError,"insufficient_training_history"):
             score_mase({"o":2},{"A":{"o":2},"B":{"o":3}},{"o":[5]})
+    def test_missing_training_history_not_silently_dropped(self):
+        with self.assertRaisesRegex(ValueError,"missing_training_history_for_common_origin"):
+            score_mase({"a":2,"b":3},{"A":{"a":2,"b":3},"B":{"a":1,"b":2}},
+                       {"a":[1,2,3]})
 
 class WISTests(unittest.TestCase):
     def setUp(self):
@@ -44,6 +48,10 @@ class WISTests(unittest.TestCase):
         bad={k:dict(v) for k,v in self.f.items()}; bad["A"]=dict(bad["A"])
         bad["A"]["o1"]={"median":10,"intervals":{"0.5":{"lower":8,"upper":12},"0.9":{"lower":9,"upper":15}}}
         with self.assertRaisesRegex(ValueError,"not_nested"): score_wis(self.y,bad)
+    def test_median_must_be_inside_each_central_interval(self):
+        bad={k:dict(v) for k,v in self.f.items()}; bad["A"]=dict(bad["A"])
+        bad["A"]["o1"]={"median":13,"intervals":{"0.5":{"lower":8,"upper":12},"0.9":{"lower":5,"upper":15}}}
+        with self.assertRaisesRegex(ValueError,"median_outside_central_interval"): score_wis(self.y,bad)
     def test_levels_must_match_across_models(self):
         bad={k:dict(v) for k,v in self.f.items()}; bad["B"]=dict(bad["B"])
         bad["B"]["o2"]={"median":20,"intervals":{"0.8":{"lower":12,"upper":28}}}
