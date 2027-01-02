@@ -127,17 +127,20 @@
     }
   ],
   "interpretation": {
-    "verified_real_time_origins": 6,
-    "eligible_origins": 6,
-    "rule": "CES microdata publication date must be strictly earlier than the first full HICP publication date for the target month.",
-    "caveat": "These six origins are supported by explicit ECB/EUROSTAT public release statements. This does not establish release dates for all other waves or prove that every relevant C1152 field is present/usable in the corresponding public file.",
-    "lead_time_definition": "Calendar days between public CES microdata release and first full HICP publication for the A0030-derived target month.",
+    "documented_candidate_origins": 6,
+    "strict_temporal_ordering_passes": 6,
+    "microdata_file_content_verified": false,
+    "C1152_wave_presence_verified": false,
+    "status": "provisional_candidates_pending_file_content_verification",
+    "rule": "CES microdata publication date must be strictly earlier than the first full HICP publication date for the A0030-derived target month.",
     "target_month_rule": "A0030 monthly reference month + 12 calendar months; A0030 is a running monthly identifier starting at 4 for April 2020.",
+    "lead_time_definition": "Calendar days between public CES microdata release and first full HICP publication for the A0030 reference month +12 target.",
     "verified_release_lead_days": {
       "minimum": 283,
       "maximum": 346,
       "unit": "calendar_days"
-    }
+    },
+    "caveat": "The ECB press releases document quarterly microdata publication dates. The mapping of those Q4 releases to the corresponding monthly A0030 waves is consistent with the survey quarter, but the actual historical file contents and C1152 values have not been opened or verified."
   },
   "unverified": "Exact CES microdata release dates for the remaining monthly waves 31-81, including the contents of every quarterly vintage, remain unverified."
 }
