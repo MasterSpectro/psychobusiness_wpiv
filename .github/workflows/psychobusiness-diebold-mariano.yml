@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - "research_architecture/predictive_mathematics/diebold_mariano.py"
+      - "research_architecture/predictive_mathematics/multiple_testing.py"
+      - "research_architecture/predictive_mathematics/tests/test_multiple_testing.py"
       - "research_architecture/predictive_mathematics/tests/test_diebold_mariano.py"
       - "research_architecture/predictive_mathematics/forecast_comparison.py"
       - ".github/workflows/psychobusiness-diebold-mariano.yml"
@@ -29,5 +31,6 @@ jobs:
         run: python -m unittest research_architecture.predictive_mathematics.tests.test_diebold_mariano -v
       - name: Run statistical evidence and upstream comparison tests
         run: |
+          python -m unittest research_architecture.predictive_mathematics.tests.test_multiple_testing -v
           python -m unittest research_architecture.predictive_mathematics.tests.test_statistical_evidence -v
           python -m unittest research_architecture.predictive_mathematics.tests.test_forecast_comparison -v
