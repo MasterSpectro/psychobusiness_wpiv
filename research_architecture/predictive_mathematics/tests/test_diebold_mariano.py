@@ -22,10 +22,21 @@ class DieboldMarianoTests(unittest.TestCase):
             [2.0, 2.2, 1.8, 2.1, 1.9, 2.0, 2.1, 1.9, 2.0, 2.2, 1.8, 2.1],
             [0.5, 0.7, 0.4, 0.6, 0.5, 0.4, 0.7, 0.5, 0.6, 0.4, 0.5, 0.6],
         )
-        item = diebold_mariano(rows, baseline_model="BASE")["cells"][0]["candidates"][0]
+        result = diebold_mariano(rows, baseline_model="BASE")
+        item = result["cells"][0]["candidates"][0]
         self.assertGreater(item["mean_loss_differential_baseline_minus_candidate"], 0)
         self.assertTrue(item["candidate_improves_mean_loss"])
         self.assertEqual(item["hac_lags"], 0)
+        self.assertEqual(result["p_value_method"], "two_sided_student_t_df_n_minus_1_after_HLN_correction")
+        self.assertGreaterEqual(item["p_value_two_sided_asymptotic_normal"], 0.0)
+        self.assertLessEqual(item["p_value_two_sided_asymptotic_normal"], 1.0)
+
+    def test_without_hln_uses_asymptotic_normal_reference(self):
+        rows = make_records([2.0, 2.2, 1.8, 2.1, 1.9, 2.0, 2.1, 1.9],
+                            [0.5, 0.7, 0.4, 0.6, 0.5, 0.4, 0.7, 0.5])
+        result = diebold_mariano(rows, baseline_model="BASE",
+                                 small_sample_correction=False)
+        self.assertEqual(result["p_value_method"], "two_sided_asymptotic_standard_normal")
 
     def test_worse_candidate_has_negative_mean_loss_differential(self):
         rows = make_records([0.3] * 12, [2.0] * 12)
