@@ -147,6 +147,8 @@ def audit_csv(path: Path, wave_col: str, country_col: str, country: str,
     transitions = []
     ordered = sorted(ids_by_wave)
     for previous, current in zip(ordered, ordered[1:]):
+        if current != previous + 1:
+            continue
         prev_ids, curr_ids = ids_by_wave[previous], ids_by_wave[current]
         retained = prev_ids & curr_ids
         transitions.append({
