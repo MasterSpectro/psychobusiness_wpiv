@@ -1,4 +1,4 @@
-"""Build a single 40-month HICP first-release target series from both classifications."""
+"""Build a single 41-month HICP first-release target series from both classifications."""
 from __future__ import annotations
 
 import argparse
