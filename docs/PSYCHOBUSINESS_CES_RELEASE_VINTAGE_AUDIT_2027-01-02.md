@@ -48,7 +48,7 @@ The official metadata says first-released data preserve the observations as rele
 - target months January 2024–November 2026 (waves 36–70) can use `prc_hicp_fpd` with ECOICOP v2 filters;
 - the two classification versions must not be silently concatenated without a documented harmonisation/bridge decision.
 
-The new script `scripts/fetch_eurostat_hicp_first_release.py` extracts France all-items annual HICP rates from `prc_hicp_fpd` for January 2024–November 2026, preserving Eurostat status flags and writing a SHA-256 provenance manifest. It is deliberately separate from the current-vintage extractor.
+The new script `scripts/fetch_eurostat_hicp_first_release.py` extracts France all-items annual HICP rates from `prc_hicp_fpd` for January 2024–November 2026, explicitly selecting `release=FIN` (the full/final monthly publication, not the euro-area flash estimate), preserving Eurostat status flags and writing a SHA-256 provenance manifest. Filters: `freq=M`, `unit=RCH_A`, `coicop18=TOTAL`, `release=FIN`, `geo=FR`. It is deliberately separate from the current-vintage extractor.
 
 A documented technical caveat: Eurostat reports that the first-released January 2026 data published on 25 February 2026 were technically corrected on 3 March 2026. This exception must be retained in the provenance record; “first released” does not guarantee that the stored first-release dataset was never technically corrected.
 
