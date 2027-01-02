@@ -146,3 +146,40 @@ python scripts/ces_temporal_comparability_validator.py --file config/ces_tempora
 ```
 
 A valid register means its documentation and decision rules are internally consistent. It does not mean the underlying CES questionnaire history has been fully reviewed or that any wave is approved for estimation.
+
+
+## 8. Construct-to-indicator stability and validity audit
+
+The metadata-only scaffold is `config/ces_construct_indicator_stability_register.json`. It intentionally starts with an empty `constructs` array: no construct is assumed to exist in the CES instrument until the questionnaire and matching vintage metadata have been reviewed. The eight audit dimensions are review prompts, not completed findings.
+
+For each candidate construct, the register requires:
+- an explicit definition, scope and theoretical role;
+- a documented operationalization linking the construct to one or more observed indicators;
+- exact variable names verified against the authenticated vintage's official metadata, with source, locator and vintage identifier;
+- response scale, units, reference period, routing, missingness and imputation details;
+- temporal stability and, where meaningful, cross-wave measurement-invariance evidence;
+- a scoring rule before any composite index is accepted;
+- criterion/predictive-validity evidence before forecast eligibility is considered.
+
+### Three separate gates
+
+1. **Documentary stability:** the question, variable definition, scale, coding and routing are documented for each relevant vintage.
+2. **Measurement stability:** evidence supports that the indicator continues to represent the same construct over time. Use an appropriate method for the measurement level and design; longitudinal CFA/invariance is one possible method, not a universal requirement.
+3. **Predictive validity:** the construct adds out-of-sample predictive value beyond defensible benchmarks, with uncertainty and calibration assessed.
+
+Passing one gate does not imply passing the others. A variable may be documented but not measurement-invariant; it may be stable but not predictive. A construct may be useful descriptively while remaining ineligible for forecasting.
+
+### Forecast eligibility
+
+The validator rejects `forecast_eligible=true` unless the vintage is authenticated, the construct is documented and fully operationalized, temporal stability is supported, invariance is established or explicitly not applicable, predictive validity is supported, and every indicator is verified against the authenticated vintage metadata. Composite scores additionally require a declared scoring rule.
+
+The validator's synthetic passing example exists only to test the software contract. It is not evidence about the CES.
+
+### Validation
+
+```bash
+python -m unittest discover -s tests -p "test_ces_construct_indicator_stability_validator.py" -v
+python scripts/ces_construct_indicator_stability_validator.py --file config/ces_construct_indicator_stability_register.json
+```
+
+A successful run validates the register structure and decision safeguards only. It does not complete the empirical measurement audit or authorize CES estimation.
