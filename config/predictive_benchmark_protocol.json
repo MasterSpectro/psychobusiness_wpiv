@@ -186,7 +186,15 @@
     "uncertainty": "Paired moving-block bootstrap over forecast origins; block length selected and frozen using development data. Report 95% confidence intervals for loss differences.",
     "secondary_test": "Diebold-Mariano-style paired forecast-loss test with appropriate small-sample/HAC correction only if the number and dependence structure of origins justify it; not a substitute for effect size and confidence interval.",
     "calibration": "Assess interval coverage and width jointly; do not reward trivially wide intervals. Report calibration by horizon and major pre-specified regime where sample size permits.",
-    "reporting": "Report every model, common-origin count, missing origins, point metrics, interval metrics, paired differences, uncertainty intervals and convergence/failure counts."
+    "reporting": "Report every model, common-origin count, missing origins, point metrics, interval metrics, paired differences, uncertainty intervals and convergence/failure counts.",
+    "inferential_feasibility": {
+      "minimum_paired_origins_for_inference": "pending_power_and_horizon_dependence_audit",
+      "overlapping_horizon_dependence": true,
+      "diebold_mariano_hac_minimum_lags": "horizon_minus_one",
+      "small_sample_correction": "HLN_only_when_defined_and_sample_size_is_adequate",
+      "block_bootstrap_minimum_blocks": "to_be_set_on_development_data_before_final_holdout",
+      "fallback": "If the effective number of independent forecast blocks is inadequate, report descriptive paired losses and uncertainty limitations; make no significance or superiority claim."
+    }
   },
   "decision_rule": {
     "primary_comparison": "PPM_V2_vs_best_baseline_selected_on_development_only",
