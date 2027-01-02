@@ -1,13 +1,12 @@
 import copy
 import unittest
-
 from scripts.validate_predictive_benchmark_protocol import validate_benchmark
 
 
 def valid_spec():
     model_ids = [
-        "PPM_V2", "NAIVE_LAST", "SEASONAL_NAIVE", "DRIFT",
-        "ARIMA", "ETS", "ECONOMETRIC_ARIMAX",
+        "PPM_V2", "NAIVE_LAST", "NAIVE_EXPANDING_MEAN", "DRIFT",
+        "SEASONAL_NAIVE", "ARIMA", "ETS", "ECONOMETRIC_ARIMAX",
     ]
     metrics = [
         "MAE", "RMSE", "MASE", "MEAN_ERROR", "WIS",
@@ -39,7 +38,8 @@ def valid_spec():
             "id": mid,
             "tuning_data": "training_window_only",
             "forecast_origin_rule": "no_information_after_origin",
-            "locked_specification_reference": "docs/PPM_V2_LOCKED_SPEC.md" if mid == "PPM_V2" else None,
+            "implementation_status": "planned_not_implemented",
+            "locked_specification_reference": None,
         } for mid in model_ids],
         "evaluation": {
             "common_forecast_origins_required": True,
@@ -93,10 +93,18 @@ class PredictiveBenchmarkProtocolTests(unittest.TestCase):
         ]
         self.assertTrue(any("COVERAGE_95" in e for e in validate_benchmark(spec)))
 
-    def test_unlocked_ppm_specification_is_rejected(self):
+    def test_ppm_v2_must_be_locked_before_claiming_locked_status(self):
         spec = valid_spec()
-        next(m for m in spec["models"] if m["id"] == "PPM_V2")["locked_specification_reference"] = ""
-        self.assertTrue(any("locked specification reference" in e for e in validate_benchmark(spec)))
+        ppm = next(m for m in spec["models"] if m["id"] == "PPM_V2")
+        ppm["implementation_status"] = "locked_and_integrated"
+        ppm["locked_specification_reference"] = None
+        self.assertTrue(any("concrete specification reference" in e for e in validate_benchmark(spec)))
+
+    def test_unlocked_ppm_cannot_carry_a_locked_reference(self):
+        spec = valid_spec()
+        ppm = next(m for m in spec["models"] if m["id"] == "PPM_V2")
+        ppm["locked_specification_reference"] = "docs/placeholder.md"
+        self.assertTrue(any("cannot claim a locked specification" in e for e in validate_benchmark(spec)))
 
     def test_empirical_authorization_cannot_be_enabled_in_scaffold(self):
         spec = valid_spec()
