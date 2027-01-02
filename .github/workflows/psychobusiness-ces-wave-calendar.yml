@@ -1,4 +1,5 @@
 name: Psychobusiness CES wave-HICP calendar
+# Includes structural vintage validation and aggregate-only sample quality diagnostics.
 
 on:
   pull_request:
