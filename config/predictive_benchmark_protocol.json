@@ -57,10 +57,12 @@
       "id": "PPM_V2",
       "family": "Psychobusiness predictive model",
       "role": "model_under_test",
-      "locked_specification_reference": "TO_BE_LOCKED_BEFORE_EXECUTION",
+      "locked_specification_reference": null,
       "tuning_data": "training_window_only",
       "forecast_origin_rule": "no_information_after_origin",
-      "required_output": "point forecast and calibrated predictive distribution/intervals"
+      "required_output": "point forecast and calibrated predictive distribution/intervals",
+      "implementation_status": "prototype_exists_not_locked_for_target",
+      "implementation_note": "Nested temporal estimator prototype exists on a separate research branch; target-specific forecast specification is not locked in this CES branch."
     },
     {
       "id": "NAIVE_LAST",
@@ -68,7 +70,10 @@
       "role": "benchmark",
       "definition": "Last observed target value carried forward.",
       "tuning_data": "training_window_only",
-      "forecast_origin_rule": "no_information_after_origin"
+      "forecast_origin_rule": "no_information_after_origin",
+      "implementation_status": "implemented_in_prior_branch_not_integrated",
+      "locked_specification_reference": null,
+      "implementation_note": "Persistence baseline documented in docs/PPM_NAIVE_BASELINES_AUDIT_V1.md on research/ppm-naive-baselines-v1-2027-01-01."
     },
     {
       "id": "SEASONAL_NAIVE",
@@ -76,7 +81,21 @@
       "role": "benchmark",
       "definition": "Last observed value at the same seasonal period, only when seasonality and required history are documented.",
       "tuning_data": "training_window_only",
-      "forecast_origin_rule": "no_information_after_origin"
+      "forecast_origin_rule": "no_information_after_origin",
+      "implementation_status": "planned_not_implemented",
+      "locked_specification_reference": null,
+      "implementation_note": "Conditional comparator; include only if seasonal structure and enough history are supported."
+    },
+    {
+      "id": "NAIVE_EXPANDING_MEAN",
+      "family": "naive",
+      "role": "benchmark",
+      "definition": "Expanding mean of target values observed in the training window only.",
+      "tuning_data": "training_window_only",
+      "forecast_origin_rule": "no_information_after_origin",
+      "implementation_status": "implemented_in_prior_branch_not_integrated",
+      "locked_specification_reference": null,
+      "implementation_note": "Expanding-mean baseline documented in docs/PPM_NAIVE_BASELINES_AUDIT_V1.md on research/ppm-naive-baselines-v1-2027-01-01."
     },
     {
       "id": "DRIFT",
@@ -84,7 +103,10 @@
       "role": "benchmark",
       "definition": "Random-walk-with-drift extrapolation estimated from training data only.",
       "tuning_data": "training_window_only",
-      "forecast_origin_rule": "no_information_after_origin"
+      "forecast_origin_rule": "no_information_after_origin",
+      "implementation_status": "implemented_in_prior_branch_not_integrated",
+      "locked_specification_reference": null,
+      "implementation_note": "Linear-trend drift baseline documented in docs/PPM_NAIVE_BASELINES_AUDIT_V1.md on research/ppm-naive-baselines-v1-2027-01-01."
     },
     {
       "id": "ARIMA",
@@ -92,7 +114,10 @@
       "role": "benchmark",
       "definition": "ARIMA/SARIMA order selection using training-window-only chronological validation.",
       "tuning_data": "training_window_only",
-      "forecast_origin_rule": "no_information_after_origin"
+      "forecast_origin_rule": "no_information_after_origin",
+      "implementation_status": "planned_not_implemented",
+      "locked_specification_reference": null,
+      "implementation_note": "Not implemented in the inspected PPM naive-baseline branch."
     },
     {
       "id": "ETS",
@@ -100,7 +125,10 @@
       "role": "benchmark",
       "definition": "Exponential smoothing state-space models; seasonal form only if supported by training data.",
       "tuning_data": "training_window_only",
-      "forecast_origin_rule": "no_information_after_origin"
+      "forecast_origin_rule": "no_information_after_origin",
+      "implementation_status": "planned_not_implemented",
+      "locked_specification_reference": null,
+      "implementation_note": "Not implemented in the inspected PPM naive-baseline branch."
     },
     {
       "id": "ECONOMETRIC_ARIMAX",
@@ -108,7 +136,10 @@
       "role": "benchmark",
       "definition": "Pre-specified dynamic regression/ARIMAX with only predictors demonstrably available at the forecast origin.",
       "tuning_data": "training_window_only",
-      "forecast_origin_rule": "no_information_after_origin"
+      "forecast_origin_rule": "no_information_after_origin",
+      "implementation_status": "planned_not_implemented",
+      "locked_specification_reference": null,
+      "implementation_note": "Target-specific real-time exogenous feature contract not yet implemented."
     }
   ],
   "evaluation": {
