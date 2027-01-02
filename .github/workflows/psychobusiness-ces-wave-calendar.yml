@@ -8,6 +8,9 @@ on:
       - "tests/test_ces_wave_calendar.py"
       - "config/ces_known_release_origins.json"
       - "tests/test_ces_known_release_origins.py"
+      - "config/ces_historical_availability_audit.json"
+      - "outputs/ces_historical_availability_audit.csv"
+      - "tests/test_ces_historical_availability_audit.py"
       - ".github/workflows/psychobusiness-ces-wave-calendar.yml"
   push:
     branches:
@@ -15,6 +18,9 @@ on:
     paths:
       - "config/ces_known_release_origins.json"
       - "tests/test_ces_known_release_origins.py"
+      - "config/ces_historical_availability_audit.json"
+      - "outputs/ces_historical_availability_audit.csv"
+      - "tests/test_ces_historical_availability_audit.py"
       - ".github/workflows/psychobusiness-ces-wave-calendar.yml"
   workflow_dispatch:
 
@@ -33,6 +39,8 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_ces_wave_calendar.py' -v
       - name: Validate documented real-time CES-HICP origins
         run: python -m unittest discover -s tests -p "test_ces_known_release_origins.py" -v
+      - name: Validate historical availability audit register
+        run: python -m unittest discover -s tests -p "test_ces_historical_availability_audit.py" -v
       - name: Build metadata-only alignment CSV
         run: python scripts/build_ces_wave_calendar.py --output /tmp/ces_wave_hicp_alignment.csv
       - name: Verify generated row count
