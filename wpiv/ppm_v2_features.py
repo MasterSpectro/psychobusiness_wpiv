@@ -31,7 +31,11 @@ def kish_effective_sample_size(weights: Sequence[float]) -> float:
     ws = [_finite_float(w, "weight") for w in weights]
     if not ws or any(w <= 0 for w in ws):
         raise ValueError("weights_must_be_nonempty_finite_and_positive")
-    return sum(ws) ** 2 / sum(w * w for w in ws)
+    total = sum(ws)
+    squares = sum(w * w for w in ws)
+    if not math.isfinite(total) or not math.isfinite(squares) or squares <= 0:
+        raise ValueError("weight_totals_must_be_finite")
+    return total ** 2 / squares
 
 
 def build_wave_features(
@@ -84,7 +88,10 @@ def build_wave_features(
                     if weight <= 0:
                         reason = "non_positive_weight"
                     else:
-                        valid.append(( [x / 100.0 for x in raw], weight ))
+                        # Close only the tiny rounding residual admitted by the documented tolerance.
+                        # Rows outside tolerance are excluded; this is not a repair of malformed answers.
+                        mass = sum(raw) / 100.0
+                        valid.append(([ (x / 100.0) / mass for x in raw ], weight))
                         continue
         excluded[reason] = excluded.get(reason, 0) + 1
 
@@ -108,6 +115,7 @@ def build_wave_features(
         "exclusions": excluded,
         "weight_sum": total_weight,
         "effective_sample_size": kish_effective_sample_size([w for _, w in valid]),
+        "accepted_rows_closed_for_rounding": True,
         "mean_probability_vector": q,
         "mean_within_entropy": h_within,
         "aggregate_entropy": h_between,
