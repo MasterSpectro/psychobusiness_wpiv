@@ -1,0 +1,27 @@
+name: PPM V2 forecasting prototype
+on:
+  pull_request:
+    paths:
+      - "wpiv/ppm_v2_forecasting.py"
+      - "tests/test_ppm_v2_forecasting.py"
+      - ".github/workflows/ppm-v2-forecasting.yml"
+  push:
+    branches:
+      - "research/ces-empirical-preregistration-v1-2027-01-02"
+    paths:
+      - "wpiv/ppm_v2_forecasting.py"
+      - "tests/test_ppm_v2_forecasting.py"
+      - ".github/workflows/ppm-v2-forecasting.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  forecasting-prototype:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run synthetic forecasting prototype tests
+        run: python -m unittest discover -s tests -p "test_ppm_v2_forecasting.py" -v
