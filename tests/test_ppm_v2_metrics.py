@@ -6,9 +6,9 @@ class MASETests(unittest.TestCase):
     def test_origin_specific_training_scale(self):
         r=score_mase({"a":14,"b":16},{"A":{"a":13,"b":14},"B":{"a":12,"b":15}},
                      {"a":[10,12,11,13],"b":[10,12,11,13,15]})
-        self.assertAlmostEqual(r["training_only_scale_by_origin"]["a"],4/3)
-        self.assertAlmostEqual(r["training_only_scale_by_origin"]["b"],1.25)
-        self.assertAlmostEqual(r["models"]["A"]["mase"],((1/(4/3))+(2/1.25))/2)
+        self.assertAlmostEqual(r["training_only_scale_by_origin"]["a"],5/3)
+        self.assertAlmostEqual(r["training_only_scale_by_origin"]["b"],7/4)
+        self.assertAlmostEqual(r["models"]["A"]["mase"],((1/(5/3))+(2/(7/4)))/2)
     def test_seasonal_lag(self):
         r=score_mase({"o":12},{"A":{"o":11},"B":{"o":10}},
                      {"o":[1,2,3,4,2,3]},seasonal_period=4)
