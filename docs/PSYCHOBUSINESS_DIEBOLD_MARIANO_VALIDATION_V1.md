@@ -23,7 +23,7 @@ Le facteur de correction de petit échantillon de Harvey-Leybourne-Newbold peut 
 
 ## Sorties et interprétation
 
-Le moteur renvoie, pour chaque candidat, le différentiel moyen de perte, son intervalle normal fondé sur l'erreur-type HAC, la statistique DM corrigée ou non, et une p-value bilatérale : loi de Student à n-1 degrés de liberté après correction HLN, ou approximation normale asymptotique sans correction. Une variance HAC nulle est signalée comme cas dégénéré au lieu de produire une division par zéro.
+Le moteur renvoie, pour chaque candidat, le différentiel moyen de perte, son intervalle normal fondé sur l'erreur-type HAC, la statistique DM corrigée ou non, et une p-value bilatérale : loi de Student à n-1 degrés de liberté après correction HLN, ou approximation normale asymptotique sans correction. Une variance HAC nulle est signalée comme cas dégénéré : la p-value et la décision de rejet sont laissées indéfinies au lieu de produire une conclusion artificielle. Le seuil de test (alpha) est paramétrable séparément du niveau de confiance de l'intervalle.
 
 Une p-value faible indique une incompatibilité avec l'égalité des précisions prédictives sous les hypothèses du test et l'estimateur de variance choisi. Elle ne mesure ni l'importance pratique de l'amélioration, ni la probabilité que Psychobusiness soit vrai.
 
@@ -32,7 +32,7 @@ Une p-value faible indique une incompatibilité avec l'égalité des précisions
 - L'appariement exact est obligatoire ; les comparaisons non appariées sont rejetées.
 - La dépendance temporelle, le choix des retards HAC et la structure de chevauchement doivent être justifiés.
 - La correction HLN ne supprime pas toutes les limites de petit échantillon.
-- Les p-values sont asymptotiques et aucune correction de multiplicité n'est appliquée.
+- Les p-values reposent sur une référence de Student après correction HLN ou sur l'approximation normale asymptotique sans correction ; aucune correction de multiplicité n'est appliquée.
 - La provenance empirique, la disponibilité réelle des prédicteurs, les révisions de données, les pondérations et le statut hors échantillon doivent être audités en amont.
 - Une différence statistiquement détectable ne suffit pas à établir une importance économique ou une explication psychologique.
 
