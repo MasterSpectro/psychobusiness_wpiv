@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "register_status": "metadata_only_scaffold",
+  "created_utc_date": "2027-01-02",
+  "policy": {
+    "no_unverified_variable_names": true,
+    "no_assumed_constructs": true,
+    "no_inferred_measurement_invariance": true,
+    "no_composite_without_scoring_rule": true,
+    "no_forecast_eligibility_without_all_gates": true,
+    "synthetic_tests_are_not_empirical_evidence": true
+  },
+  "audit_dimensions": [
+    {
+      "dimension": "construct_definition",
+      "evidence_status": "needs_review",
+      "audit_question": "What latent concept is intended, and what is explicitly outside its scope?",
+      "source": "",
+      "source_locator": "",
+      "evidence_excerpt": "",
+      "evidence_sha256": null
+    },
+    {
+      "dimension": "operationalization",
+      "evidence_status": "needs_review",
+      "audit_question": "Which observed responses represent the construct, with what mapping and rationale?",
+      "source": "",
+      "source_locator": "",
+      "evidence_excerpt": "",
+      "evidence_sha256": null
+    },
+    {
+      "dimension": "indicator_metadata",
+      "evidence_status": "needs_review",
+      "audit_question": "Exact variable names, labels and definitions verified against the same authenticated vintage.",
+      "source": "",
+      "source_locator": "",
+      "evidence_excerpt": "",
+      "evidence_sha256": null
+    },
+    {
+      "dimension": "response_scale_and_coding",
+      "evidence_status": "needs_review",
+      "audit_question": "Units, scale anchors, category order, special values, recodes and top/bottom coding.",
+      "source": "",
+      "source_locator": "",
+      "evidence_excerpt": "",
+      "evidence_sha256": null
+    },
+    {
+      "dimension": "reference_period_and_routing",
+      "evidence_status": "needs_review",
+      "audit_question": "Reference horizon, question order, skip logic, eligibility and routing changes.",
+      "source": "",
+      "source_locator": "",
+      "evidence_excerpt": "",
+      "evidence_sha256": null
+    },
+    {
+      "dimension": "missingness_and_imputation",
+      "evidence_status": "needs_review",
+      "audit_question": "Structural skips versus nonresponse, imputation, suppression and changing missing-value codes.",
+      "source": "",
+      "source_locator": "",
+      "evidence_excerpt": "",
+      "evidence_sha256": null
+    },
+    {
+      "dimension": "cross_wave_measurement_invariance",
+      "evidence_status": "needs_review",
+      "audit_question": "Configural/metric/scalar or other appropriate invariance evidence; do not assume CFA is always suitable.",
+      "source": "",
+      "source_locator": "",
+      "evidence_excerpt": "",
+      "evidence_sha256": null
+    },
+    {
+      "dimension": "criterion_and_predictive_validity",
+      "evidence_status": "needs_review",
+      "audit_question": "External criterion, temporal ordering, out-of-sample benchmark and calibration evidence.",
+      "source": "",
+      "source_locator": "",
+      "evidence_excerpt": "",
+      "evidence_sha256": null
+    }
+  ],
+  "constructs": []
+}
