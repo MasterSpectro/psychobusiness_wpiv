@@ -22,9 +22,13 @@ on:
       - "config/predictive_benchmark_protocol.json"
       - "scripts/validate_predictive_benchmark_protocol.py"
       - "tests/test_predictive_benchmark_protocol.py"
+      - "wpiv/ppm_v2_features.py"
+      - "tests/test_ppm_v2_features.py"
       - "config/ces_construct_indicator_stability_register.json"
       - "scripts/ces_construct_indicator_stability_validator.py"
       - "tests/test_ces_construct_indicator_stability_validator.py"
+      - "wpiv/ppm_v2_features.py"
+      - "tests/test_ppm_v2_features.py"
       - ".github/workflows/psychobusiness-ces-wave-calendar.yml"
   push:
     branches:
@@ -81,6 +85,8 @@ jobs:
         run: python -m unittest discover -s tests -p "test_predictive_benchmark_protocol.py" -v
       - name: Validate comparative predictive benchmark protocol structure
         run: python scripts/validate_predictive_benchmark_protocol.py --file config/predictive_benchmark_protocol.json
+      - name: Run isolated PPM V2 feature contract tests
+        run: python -m unittest discover -s tests -p "test_ppm_v2_features.py" -v
       - name: Build metadata-only alignment CSV
         run: python scripts/build_ces_wave_calendar.py --output /tmp/ces_wave_hicp_alignment.csv
       - name: Verify generated row count
