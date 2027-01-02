@@ -28,8 +28,8 @@ class DieboldMarianoTests(unittest.TestCase):
         self.assertTrue(item["candidate_improves_mean_loss"])
         self.assertEqual(item["hac_lags"], 0)
         self.assertEqual(result["p_value_method"], "two_sided_student_t_df_n_minus_1_after_HLN_correction")
-        self.assertGreaterEqual(item["p_value_two_sided_asymptotic_normal"], 0.0)
-        self.assertLessEqual(item["p_value_two_sided_asymptotic_normal"], 1.0)
+        self.assertGreaterEqual(item["p_value_two_sided"], 0.0)
+        self.assertLessEqual(item["p_value_two_sided"], 1.0)
 
     def test_without_hln_uses_asymptotic_normal_reference(self):
         rows = make_records([2.0, 2.2, 1.8, 2.1, 1.9, 2.0, 2.1, 1.9],
@@ -69,11 +69,17 @@ class DieboldMarianoTests(unittest.TestCase):
             diebold_mariano(make_records([1.0] * 8, [0.5] * 8),
                             baseline_model="BASE", loss="mape")
 
+    def test_rejects_invalid_significance_level(self):
+        rows = make_records([1.0] * 8, [0.5] * 8)
+        with self.assertRaisesRegex(ValueError, "significance_level"):
+            diebold_mariano(rows, baseline_model="BASE", significance_level=1.0)
+
     def test_zero_variance_is_flagged_instead_of_dividing_by_zero(self):
         rows = make_records([2.0] * 10, [1.0] * 10)
         item = diebold_mariano(rows, baseline_model="BASE")["cells"][0]["candidates"][0]
         self.assertEqual(item["variance_status"], "degenerate_zero_hac_variance")
-        self.assertEqual(item["p_value_two_sided_asymptotic_normal"], 0.0)
+        self.assertIsNone(item["p_value_two_sided"])
+        self.assertIsNone(item["reject_equal_predictive_accuracy_at_nominal_level"])
 
     def test_rejects_unpaired_forecasts(self):
         rows = make_records([1.0] * 8, [0.5] * 8)
