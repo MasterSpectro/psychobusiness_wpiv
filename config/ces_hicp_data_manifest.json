@@ -69,7 +69,7 @@
       "start": "1996-01",
       "end": "2026-11"
     },
-    "extraction_status": "pending",
+    "extraction_status": "completed_artifact_only",
     "vintage_and_revision_policy": "to_be_documented_at_extraction",
     "flags_must_be_preserved": true,
     "legacy_repository_extract": {
@@ -77,6 +77,32 @@
       "last_period": "2025-12",
       "status": "legacy_only_not_active_target",
       "reason": "old ECB ICP extract; contains discontinuation/replacement note for February 2026"
+    },
+    "reuse_policy": {
+      "commercial_and_noncommercial_reuse": "generally_allowed_for_Eurostat_data_subject_to_individual_exceptions",
+      "attribution_required": true,
+      "modifications_must_be_disclosed": true,
+      "citation": "Source: Eurostat, dataset prc_hicp_minr, DOI 10.2908/prc_hicp_minr"
+    },
+    "extraction": {
+      "retrieved_at_utc": "2027-01-02T14:25:25Z",
+      "requested_period": {
+        "start": "1996-01",
+        "end": "2026-11"
+      },
+      "returned_rows": 371,
+      "non_missing_values": 359,
+      "missing_periods": 12,
+      "flagged_observations": 240,
+      "observation_status_counts": {
+        "e": 240
+      },
+      "estimated_periods": "captured in the workflow artifact manifest",
+      "csv_sha256": "8fe6c33a7fc7571cd1b6c68ffe0280e41df70505905ef731980b7e197e158762",
+      "workflow_run_id": 53310266625,
+      "artifact_id": 18469918567,
+      "artifact_url": "https://github.com/MasterSpectro/psychobusiness_wpiv/actions/runs/53310266625/artifacts/18469918567",
+      "storage": "GitHub Actions artifact only; not committed to repository"
     }
   },
   "blocking_configuration_differences": [
